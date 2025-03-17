@@ -365,7 +365,8 @@ void TPrmTempl::cntrCmdProc( XMLNode *opt )
 	    int row = s2i(opt->attr("row"));
 	    int col = s2i(opt->attr("col"));
 	    if(io(row)->flg()&TPrmTempl::LockAttr)	throw err_sys(_("Changing locked attribute is not allowed."));
-	    if((col == 0 || col == 1) && !opt->text().size())	throw err_sys(_("Empty value is not allowed."));
+	    if((col == 0 || (col == 1 && !Mess->translDyn())) && !opt->text().size())
+		throw err_sys(_("Empty value is not allowed."));
 	    modif();
 	    switch(col) {
 		case 0:

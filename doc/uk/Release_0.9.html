@@ -357,17 +357,19 @@
 <li> Застосування-вивантаження змін LTS дерева до репозиторію та складання цього.</li></ul>
 <p><b><u>2. Тиждень(і) тестування та після-складання:</u></b><br />
 </p>
-<ul><li> Анонсування релізу-оновлення, також на <a class="external text" href="https://www.facebook.com/Roman.Savochenko" rel="nofollow noreferrer noopener" target="_blank">FaceBook</a> і <a class="external text" href="https://www.linkedin.com/in/roman-savochenko-71b50272/" rel="nofollow noreferrer noopener" target="_blank">LinkedIn</a>.</li>
+<ul><li> Оновлення <a class="external text" href="http://oscada.org/ua/golovna/zavantazhiti/" rel="nofollow noreferrer noopener" target="_blank">сторінки Завантаження</a>.</li>
+<li> Анонсування релізу-оновлення, також на <a class="external text" href="https://www.facebook.com/Roman.Savochenko" rel="nofollow noreferrer noopener" target="_blank">FaceBook</a> і <a class="external text" href="https://www.linkedin.com/in/roman-savochenko-71b50272/" rel="nofollow noreferrer noopener" target="_blank">LinkedIn</a>.</li>
 <li> Гаряче тестування збірок релізу.</li>
 <li> Завершення та виправлення перекладу ПротоколуЗмін та документації.</li>
 <li> Генерація актуальної позамережевої документації використовуючи сервісну процедуру "<a href="Libs_Service_procedures.html#docOffLine" title="Special:MyLanguage/Libs/Service procedures">EXT: Off-line documentation</a>".</li>
-<li> Застосування-вивантаження виправлень релізу до репозиторію та складання цього щодо другої збірки, і для кожного тижня виправлення критичних помилок — перший тиждень без критичних виправлень означатиме завершення випуску LTS, тож, КОРИСТУВАЧІ — тестуйте ретельно LTS реліз щоб потім не скаржитись на його кінцеву збірку!</li></ul>
+<li> Застосування-вивантаження виправлень релізу до репозиторію та складання цього щодо другої збірки, і для кожного тижня виправлення критичних помилок — перший тиждень без критичних виправлень означатиме завершення випуску LTS, тож, КОРИСТУВАЧІ — тестуйте ретельно LTS реліз щоб потім не скаржитись на його кінцеву збірку!</li>
+<li> Оновлення бінарних копій стандартних бібліотек OpenSCADA: <a class="external" href="http://oscada.org/wiki/File:OscadaLibs.db.gz" title="File:OscadaLibs.db.gz">OscadaLibs.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaBase.db.gz" title="File:VcaBase.db.gz">VcaBase.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaElectroEls.db.gz" title="File:VcaElectroEls.db.gz">VcaElectroEls.db</a>.</li></ul>
 </div>
-<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3011" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
+<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3013" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a></u></b><br />
 </p>
-<ul><li> оновлення TDE до 14.1.3;</li>
-<li> відновлення запуску <b>nm-applet</b> у системному лотку;</li>
+<ul><li> оновлення TDE до 14.1.3, а також складання латаного для Debian 8,10 ARMHF;</li>
+<li> відновлення запуску <b>nm-applet</b> у системному лотку і видалення пакету "raspi-firmware" із встановлень Debian 12;</li>
 <li> формалізація часткового відгалуження TDE за підпроєктом — the <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#TDE" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a>;</li>
 <li> TDE &gt; tdebase-trinity &gt; Konqueror: Запобігання інколи дублюванню елементів у елементі вкладки "Система (system:/)" через подвійний виклик <i>setOpen(true)</i>;</li>
 <li> TDE &gt; tdebase-trinity &gt; QuickLauncher: Завершення виправлення появи у QuickLauncher порожніх елементів після видалення якогось елементу, що пов'язано із вставленням вже відсутнього desktop-файлу (після деінсталяції програми) із популярностей;</li>
@@ -421,8 +423,8 @@
 <dl><dd><ul><li> initRemCntr: <b style="color: red">1.1</b></li>
 <li> fileServerHTTP: 1.0 =&gt; <b>1.2</b></li></ul></dd></dl>
 <ul><li> LibsDB.OscadaLibs.LowDevLib: 1.5 =&gt; <b>1.6</b></li></ul>
-<dl><dd><ul><li> S1BP: <b style="color: red">1.0</b></li>
-<li> 1W: <b style="color: red">1.1</b></li>
+<dl><dd><ul><li> 1W: <b style="color: red">2.1</b></li>
+<li> S1BP: <b style="color: red">1.0</b></li>
 <li> UC96: 1.0 =&gt; <b>1.2</b></li></ul></dd></dl>
 <ul><li> LibsDB.OscadaLibs.DevLib: 3.0 =&gt; <b>3.1</b></li></ul>
 <dl><dd><ul><li> ergomera125: <b style="color: red">0.5</b></li>
@@ -470,8 +472,10 @@
 <p><b><u><span id="Upd8MessTrFix" title="#Upd8MessTrFix">КОНЦЕПТУАЛЬНЕ &gt; Переклад Повідомлень (виправлення <a href="Release_0.9.html#MessTrFix" title="Special:MyLanguage/Documents/Release 0.9">концептуальних змін попередніх оновлень</a>) </span> </u></b><br />
 </p>
 <ul><li> LibsDB.OscadaLibs: Автоматичне оновлення деяких перекладів.</li>
-<li> FIX:LibsDB.vcaBase.wlb_Main.RootPgSo: Атрибут "Проц. програвання демо (demoPlayProc)" встановлено у тип "Текст (переклад)".</li>
-<li> LibsDB.vcaBase.wlb_Main: Доповнено динамічними повідомленнями із перекладом Українською для основних у DiskSMART і UPS, протягом представлення у "Властивості об'єкту (objProps)".</li>
+<li> LibsDB.vcaBase.wlb_Main:
+<ul><li> Доповнено динамічними повідомленнями із перекладом Українською для основних у DiskSMART і UPS, протягом представлення у "Властивості об'єкту (objProps)".</li>
+<li> anShow,anShow1: Доповнено перекладом динамічних повідомлень із атрибутів параметрів NAME і DESCR.</li>
+<li> FIX:RootPgSo: Атрибут "Проц. програвання демо (demoPlayProc)" встановлено у тип "Текст (переклад)".</li></ul></li>
 <li> SYS,DAQ,UI.VCAEngine: Реалізація вимкнення перекладу рядків конфігураційних полів, атрибутів Збору Даних, атрибутів Користувацького Інтерфейсу при зміні у динамічному виконанні:
 <ul><li> SYS,DAQ,DB.{FireBird,MySQL,ODBC,PostgreSQL,SQLite}: доповнення уніфікованим методом <i>{TCfg,TVal}::isTransl()</i> перевірки перекладу елементу, і переведення на нього всюди;</li>
 <li> TVal: доповнення прапорцем "mNoTransl" і функціями поводження із ним: <i>noTransl()</i>, <i>setNoTransl()</i>, <i>TValue::setNoTransl()</i>;</li>
@@ -481,10 +485,12 @@
 <li> при виклику Користувацького API <i>TVal::set()</i>;</li>
 <li> UI.VCAEngine: при зміні атрибуту Віджету у контексті Сеансу для опрацьовуваних віджетів і при записі до атрибуту Збору Даних за посиланням.</li></ul></li>
 <li> Параметри Збору Даних додано відновленням перекладення динамічно зміненого поля при завантажені.</li></ul></li>
+<li> FIX:SYS: TMess: Додання повідомлень до таблиці "Trs" увімкнено лише у рівні повідомлень Налагодження, задля запобігання залиттю таблиці будь якими перекладеними повідомленнями і ні.</li>
 <li> FIX:DAQ.OPC_UA,Protocol.HTTP,UI.{QTCfg,Vision}: Виправлення і вдосконалення деяких оригінальних повідомлень.</li>
 <li> FIX:Збір Даних: Виправлення-завершення динамічного перекладу для заголовку об'єкту контролера і параметра.
 <ul><li> FIX: Шаблони виправлено-адаптовано до динамічного перекладу у використанні назв ВВ.</li>
 <li> FIX: Виправлення-завершення динамічного перекладу запиту значень у Керувальному Запиті <b>TValue::"get:/serv/attr"</b> для неархівних елементів.</li>
+<li> Шаблони параметрів дозволено до встановлення порожніх імен задля очищення їх перекладу у режимі динамічного перекладу.</li>
 <li> FIX:DAQGate: Дещо виправлено переклад Українською.</li>
 <li> FIX:JavaLikeCalk: Дещо вдосконалено у перекладі.</li></ul></li>
 <li> FIX:Protocol.OPC_UA: Адаптація до динамічного перекладу у запитах даних.</li>
@@ -499,7 +505,7 @@
 <li> FIX:VSE002: Переписано у режим послідовного читання пакетів, тобто виявлення усіх пакетів із зауваженням невідомих.</li>
 <li> FIX:Incubator: Виправлення значення поля 'Транспорт (transport)'.</li></ul></li>
 <li> tmplib_LowDevLib: Доповнено шаблоном "BT: ATORCH S1BP (S1BP)" із документуванням і повним перекладом українською.
-<ul><li> Доповнено шаблоном "1-Дріт (1W)" як поєднання 1W_DS9097 і 1W_DS9097U перед доданням I2C Драйверів і розширено параметром "Додавати лише при скануванні", із документуванням і повним перекладом українською.</li>
+<ul><li> Доповнено шаблоном "1-Дріт (1W)" як поєднання 1W_DS9097 і 1W_DS9097U перед доданням I2C Драйверів і розширено параметром "Додавати лише при скануванні", із документуванням і повним перекладом українською. Додання підтримки I2C Драйверу DS2482-100 і деякі вдосконалення із виправленням.</li>
 <li> UC96: Розширено підтримкою ATORCH UD24. Розширено читанням: "Вольти максимум (Vup)", "Вольти мінімум (Vdwn)", "Дата+, В (Dplus)", "Дата-, В (Dminus)".</li></ul></li>
 <li> FIX:tmplib_base.fileServerHTTP: Розширено передавання великих даних у шматках шляхом прямого запису функцією <i>writeTo()</i>. Для цього доповнено атрибутами: "Транспорт (tr)", "Протокол (prt)" і "Відправник (sender)".</li>
 <li> FIX:flb_doc.diagram: Додано креслення неперіодичних прямих даних на кшталт місяці. Реалізація округлення великих інтервалів точок Кривими Кубічної Безіє.</li></ul></li>

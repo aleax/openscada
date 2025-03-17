@@ -393,7 +393,8 @@ string TMess::translGet( const string &ibase, const string &lang, const string &
 		    break;
 		}
 		// Create new record in the translation table of the data source
-		else if((iA+1) == addrs.rend() /*&& langCodeBase().size()*/) {
+		// !!!! Only in the Debug mode
+		else if((iA+1) == addrs.rend() && mess_lev() == TMess::Debug /*&& langCodeBase().size()*/) {
 		    //  Removeing the translation column for the SINGLE translation mode and the base language
 		    if(langCodeBase().empty() || trLang == langCodeBase())
 			req.elem().fldDel(req.elem().fldId(tStrVl.c_str()));

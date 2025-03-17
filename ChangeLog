@@ -1,3 +1,17 @@
+2025-03-17 Roman 0.9.8
+- !!!:FIX:LibsDB.OscadaLibs: tmplib_LowDevLib.1W: Adding of support the I2C Driver DS2482-100
+    and some improving with fixing.
+- LibsDB.vcaBase: wlb_Main.{anShow,anShow1}: Appended of translation dynamic messages
+    from parameter attributes NAME and DESCR.
+- FIX:TMess: Adding messages to the table "Trs" is enabled only in the messages level Debug,
+    for preventing flooding to the table of any translated messages and not.
+- DAQ: Parameter templates allowed in setting empty names for their translation clearing
+	in the dynamic translation mode.
+    OPC-UA: Improved in substitution true connection timeout from the transport
+	    at OpcUa_ClntConDefTm there on the Client side.
+	libOPC_UA: Appended by the definitions: OpcUa_ClntConDefTm (10000), OpcUa_ServerMaxQueueSize (1000).
+
+
 2025-03-08 Roman 0.9.8
 - !!!:LibsDB.OscadaLibs: tmplib_base.initRemCntr: Added of access control on the remote connection
 	and blocking the not permitted host during configurable time.

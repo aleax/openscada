@@ -3,7 +3,7 @@
 /********************************************************************************
  *   Copyright (C) 2009-2025 by Roman Savochenko, <roman@oscada.org>		*
  *										*
- *   Version: 2.3.0								*
+ *   Version: 2.3.1								*
  *	* implementing UserName authentication on the Server side.		*
  *   Version: 2.2.2								*
  *	* UA::symmetricEncrypt() and UA::symmetricDecrypt() merged		*
@@ -124,8 +124,10 @@ namespace OPC
 #define OpcUa_ProtocolVersion		0
 #define OpcUa_SecCnlLimit		10
 #define OpcUa_SecCnlDefLifeTime		300000
+#define OpcUa_ClntConDefTm		10000	//Default connection timeout
 #define OpcUa_ClntPublishResentCntr	2
 #define OpcUa_ServerMaxPublishQueue	10
+#define OpcUa_ServerMaxQueueSize	1000
 
 #define OpcUa_NPosID		0xFFFFFFFF
 

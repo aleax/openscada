@@ -1,7 +1,7 @@
 
 //OpenSCADA OPC_UA implementation library file: libOPC_UA.cpp
 /******************************************************************************
- *   Copyright (C) 2009-2024 by Roman Savochenko, <roman@oscada.org>	      *
+ *   Copyright (C) 2009-2025 by Roman Savochenko, <roman@oscada.org>	      *
  *									      *
  *   This library is free software; you can redistribute it and/or modify     *
  *   it under the terms of the GNU Lesser General Public License as	      *
@@ -1855,7 +1855,7 @@ void Client::protIO( XML_N &io )
 		rez = "";
 		//Waiting for request response, or just read the channel if there is no request
 		continueReadChnk:
-		resp_len = messIO(NULL, 0, buf, sizeof(buf), -(waitResponse&&rez.empty()?10000:1));	//?!?! Get 10000 from the transport timeouts
+		resp_len = messIO(NULL, 0, buf, sizeof(buf), (waitResponse && rez.empty()) ? -OpcUa_ClntConDefTm : -1);
 		rez.append(buf, resp_len);
 
 		//Reading the whole package
@@ -4618,7 +4618,7 @@ uint32_t Server::EP::mItSet( uint32_t ssId, uint32_t mItId, MonitoringMode md, c
 	if(!nd.isNull())	mIt.nd = nd;
 	if(aid != OpcUa_NPosID)	mIt.aid = aid;
 	if((int)tmToRet != -1)	mIt.tmToRet = tmToRet;
-	if(qSz != OpcUa_NPosID)	mIt.qSz = std::max(uint32_t(1), std::min(uint32_t(1000),qSz));	//?!?! Make the upper limit configurable
+	if(qSz != OpcUa_NPosID)	mIt.qSz = std::max(uint32_t(1), std::min(uint32_t(OpcUa_ServerMaxQueueSize),qSz));
 	if(dO >= 0)		mIt.dO = dO;
 	if(cH != OpcUa_NPosID)	mIt.cH = cH;
 	if(ifltr)		mIt.fltr = *ifltr;

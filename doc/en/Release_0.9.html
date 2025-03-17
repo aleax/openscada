@@ -357,17 +357,19 @@
 <li> Committing the LTS tree changes to the repository and building that.</li></ul>
 <p><b><u>2. The testing and post-building week(s):</u></b><br />
 </p>
-<ul><li> Announcing the release-update, also on <a class="external text" href="https://www.facebook.com/Roman.Savochenko" rel="nofollow noreferrer noopener" target="_blank">FaceBook</a> and <a class="external text" href="https://www.linkedin.com/in/roman-savochenko-71b50272/" rel="nofollow noreferrer noopener" target="_blank">LinkedIn</a>.</li>
+<ul><li> Updating the <a class="external text" href="http://oscada.org/en/main/download/" rel="nofollow noreferrer noopener" target="_blank">Download page</a>.</li>
+<li> Announcing the release-update, also on <a class="external text" href="https://www.facebook.com/Roman.Savochenko" rel="nofollow noreferrer noopener" target="_blank">FaceBook</a> and <a class="external text" href="https://www.linkedin.com/in/roman-savochenko-71b50272/" rel="nofollow noreferrer noopener" target="_blank">LinkedIn</a>.</li>
 <li> Hot testing the release build.</li>
 <li> Finishing and fixing the ChangeLog translating and the documentation.</li>
 <li> Generating the actual offline documentation using the service procedure "<a href="Libs_Service_procedures.html#docOffLine" title="Special:MyLanguage/Libs/Service procedures">EXT: Off-line documentation</a>".</li>
-<li> Committing the release fixes to the repository and building that for the second build, and for each week of appearing critical fixes — the first week without the critical fixes means the final of the LTS releasing, so, USERS — test closely the LTS release for do not complain to its final build!</li></ul>
+<li> Committing the release fixes to the repository and building that for the second build, and for each week of appearing critical fixes — the first week without the critical fixes means the final of the LTS releasing, so, USERS — test closely the LTS release for do not complain to its final build!</li>
+<li> Updating binary copies of standard OpenSCADA libraries: <a class="external" href="http://oscada.org/wiki/File:OscadaLibs.db.gz" title="File:OscadaLibs.db.gz">OscadaLibs.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaBase.db.gz" title="File:VcaBase.db.gz">VcaBase.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaElectroEls.db.gz" title="File:VcaElectroEls.db.gz">VcaElectroEls.db</a>.</li></ul>
 </div>
-<p>This update of the <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">0.9 LTS release</a> fixes about 70 bugs and appends MANY improvements with several of significant-conceptual ones, which you can read wholly in <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3011" rel="nofollow noreferrer noopener" target="_blank">the update ChangeLog</a>.
+<p>This update of the <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">0.9 LTS release</a> fixes about 70 bugs and appends MANY improvements with several of significant-conceptual ones, which you can read wholly in <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3013" rel="nofollow noreferrer noopener" target="_blank">the update ChangeLog</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Automation Linux distributive of the project OpenSCADA</a></u></b><br />
 </p>
-<ul><li> updating TDE to 14.1.3;</li>
-<li> restoring of starting <b>nm-applet</b> in the system tray;</li>
+<ul><li> updating TDE to 14.1.3 and building patched also for Debian 8,10 ARMHF;</li>
+<li> restoring of starting <b>nm-applet</b> in the system tray and removing the "raspi-firmware" package from Debian 12 installations;</li>
 <li> formalisation the partial TDE forking under the subproject — the <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#TDE" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Automation Linux distributive of the project OpenSCADA</a>;</li>
 <li> TDE &gt; tdebase-trinity &gt; Konqueror: Preventing of items sometime doubling in the tab item "System (system:/)" through doubly call <i>setOpen(true)</i>;</li>
 <li> TDE &gt; tdebase-trinity &gt; QuickLauncher: Completing of fixing of appearance in QuickLauncher of empty-zero items after removing some item, what related with inserting already missing desktop-file (after uninstalling the application) from the popularity;</li>
@@ -421,8 +423,8 @@
 <dl><dd><ul><li> initRemCntr: <b style="color: red">1.1</b></li>
 <li> fileServerHTTP: 1.0 =&gt; <b>1.2</b></li></ul></dd></dl>
 <ul><li> LibsDB.OscadaLibs.LowDevLib: 1.5 =&gt; <b>1.6</b></li></ul>
-<dl><dd><ul><li> S1BP: <b style="color: red">1.0</b></li>
-<li> 1W: <b style="color: red">1.1</b></li>
+<dl><dd><ul><li> 1W: <b style="color: red">2.1</b></li>
+<li> S1BP: <b style="color: red">1.0</b></li>
 <li> UC96: 1.0 =&gt; <b>1.2</b></li></ul></dd></dl>
 <ul><li> LibsDB.OscadaLibs.DevLib: 3.0 =&gt; <b>3.1</b></li></ul>
 <dl><dd><ul><li> ergomera125: <b style="color: red">0.5</b></li>
@@ -470,8 +472,10 @@
 <p><b><u><span id="Upd8MessTrFix" title="#Upd8MessTrFix">CONCEPTUAL &gt; Messages Translation (fixes of the <a href="Release_0.9.html#MessTrFix" title="Special:MyLanguage/Documents/Release 0.9">conceptual changes of the previous updates</a>) </span> </u></b><br />
 </p>
 <ul><li> LibsDB.OscadaLibs: Automatic updating some translation.</li>
-<li> FIX:LibsDB.vcaBase.wlb_Main.RootPgSo: The attribute "Procedure of the Demo play (demoPlayProc)" set to the type "Text (translate)".</li>
-<li> LibsDB.vcaBase.wlb_Main: Appended of the dynamic messages with Ukrainian translation for main ones of DiskSMART and UPS during representing by "Object properties (objProps)".</li>
+<li> LibsDB.vcaBase.wlb_Main:
+<ul><li> Appended of the dynamic messages with Ukrainian translation for main ones of DiskSMART and UPS during representing by "Object properties (objProps)".</li>
+<li> anShow,anShow1: Appended of translation dynamic messages from parameter attributes NAME and DESCR.</li>
+<li> FIX:RootPgSo: The attribute "Procedure of the Demo play (demoPlayProc)" set to the type "Text (translate)".</li></ul></li>
 <li> SYS,DAQ,UI.VCAEngine: Implementing of disabling translation of string configuration fields, DAQ attributes, UI attributes at changing in the dynamic execution:
 <ul><li> SYS,DAQ,DB.{FireBird,MySQL,ODBC,PostgreSQL,SQLite}: appending the unified method <i>{TCfg,TVal}::isTransl()</i> of checking translation the element, and moving on its everywhere;</li>
 <li> TVal: appending the "mNoTransl" flag and functions of its treating: <i>noTransl()</i>, <i>setNoTransl()</i>, <i>TValue::setNoTransl()</i>;</li>
@@ -481,10 +485,12 @@
 <li> at the User API call <i>TVal::set()</i>;</li>
 <li> UI.VCAEngine: at Widget attribute change in the Session context for widgets in processing and at writing to DAQ attribute by links.</li></ul></li>
 <li> the DAQ Parameters added of restoring the translation of dynamically changed configuration fields at load.</li></ul></li>
+<li> FIX:SYS: TMess: Adding messages to the table "Trs" is enabled only in the messages level Debug, for preventing flooding to the table of any translated messages and not.</li>
 <li> FIX:DAQ.OPC_UA,Protocol.HTTP,UI.{QTCfg,Vision}: Fixing and improving some original messages.</li>
 <li> FIX:DAQ: Fixing-finishing the dynamic translation for title of the controller and parameter object.
 <ul><li> FIX: Templates fixed-adapted to the dynamic translation in using the IO names.</li>
 <li> FIX: Fixing-finishing the dynamic translation of values requesting in the Control Request <b>TValue::"get:/serv/attr"</b> for non archiving elements.</li>
+<li> Parameter templates allowed in setting empty names for their translation clearing in the dynamic translation mode.</li>
 <li> FIX:DAQGate: Some fixed in Ukrainian translation.</li>
 <li> FIX:JavaLikeCalk: Some improved in the translation.</li></ul></li>
 <li> FIX:Protocol.OPC_UA: Adaption to the dynamic translation in data requests.</li>
@@ -499,7 +505,7 @@
 <li> FIX:VSE002: Rewrote in the packages sequential reading mode, that is detection all packages with notifying unknown.</li>
 <li> FIX:Incubator: Fixing value of the 'Transport (transport)' field.</li></ul></li>
 <li> tmplib_LowDevLib: Appended by the template "BT: ATORCH S1BP (S1BP)" with documenting and completed translation to Ukrainian.
-<ul><li> Appended by the template "1-Wire (1W)", which merged from 1W_DS9097 and 1W_DS9097U before appending I2C Drivers and expanded by an option "Only add attributes at scan", with documenting and completed translation to Ukrainian.</li>
+<ul><li> Appended by the template "1-Wire (1W)", which merged from 1W_DS9097 and 1W_DS9097U before appending I2C Drivers and expanded by an option "Only add attributes at scan", with documenting and completed translation to Ukrainian. Adding of support the I2C Driver DS2482-100 and some improving with fixing.</li>
 <li> UC96: Expanded for support ATORCH UD24. Expanded by reading: "Volts maximum (Vup)", "Volts minimum (Vdwn)", "Data+, V (Dplus)", "Data-, V (Dminus)".</li></ul></li>
 <li> FIX:tmplib_base.fileServerHTTP: Expanded of big data transferring in chunks by the direct writing function <i>writeTo()</i>. For that appended by the attributes: "Transport (tr)", "Protocol (prt)" and "Sender (sender)".</li>
 <li> FIX:flb_doc.diagram: Adding of drawing non periodic direct data like months. Implementing of rounding big interval points by the Besier Cubic Curves.</li></ul></li>
