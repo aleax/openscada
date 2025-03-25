@@ -1,4 +1,8 @@
 2025-03-24 Roman (stable)
+- FIX:Archive: Fixed in missing terminator to ctrMkNode3().
+
+
+2025-03-24 Roman (stable)
 - !!!:FIX:LibsDB.OscadaLibs: tmplib_LowDevLib.1W: Adding of support the I2C Driver DS2482-100
     and some improving with fixing.
 - !!:FIX:LibsDB.vcaBase: wlb_Main:

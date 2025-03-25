@@ -347,8 +347,8 @@ void TValue::cntrCmdProc( XMLNode *opt )
 	if(ctrChkNode2(opt,"get",SEC_RD)) {
 	    vector<string> vLs2;
 	    // Prepare headers
-	    ctrMkNode3("list",opt,-1,"/arch/arch/atr","",SEC_RD);
-	    ctrMkNode3("list",opt,-1,"/arch/arch/prc","",SEC_RD|SEC_WR);
+	    ctrMkNode3("list",opt,-1,"/arch/arch/atr","",SEC_RD, NULL);
+	    ctrMkNode3("list",opt,-1,"/arch/arch/prc","",SEC_RD|SEC_WR, NULL);
 	    SYS->archive().at().modList(vLs);
 	    for(unsigned iTa = 0; iTa < vLs.size(); iTa++) {
 		SYS->archive().at().at(vLs[iTa]).at().valList(vLs2);
