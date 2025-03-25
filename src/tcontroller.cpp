@@ -574,7 +574,8 @@ void TController::cntrCmdProc( XMLNode *opt )
 	    }
 	}
 	if(owner().tpPrmSize()) {
-	    ctrMkNode("grp",opt,-1,"/br/prm_",_("Parameter"),RWRWR_,"","",2, "idm",i2s(limObjNm_SZ).c_str(), "idSz",i2s(limObjID_SZ).c_str());
+	    ctrMkNode("grp",opt,-1,"/br/prm_",_("Parameter"),RWRWR_,"","",2,
+		"idm",i2s(limObjNm_SZ).c_str(), "idSz",i2s(limObjID_SZ).c_str());
 	    if(ctrMkNode("area",opt,-1,"/prm",_("Parameters"),R_R_R_)) {
 		if(owner().tpPrmSize() > 1)
 		    ctrMkNode("fld",opt,-1,"/prm/t_prm",_("Add parameters to the type"),RWRW__,"","",3,

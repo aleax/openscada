@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.BFN file: mod_BFN.cpp
 /***************************************************************************
- *   Copyright (C) 2010-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2010-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -36,7 +36,7 @@
 #define MOD_NAME	trS("BFN module")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"0.6.33"
+#define MOD_VER		"0.6.34"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Support Big Farm Net (BFN) modules for Viper CT/BAS and other from \"Big Dutchman\" (http://www.bigdutchman.com).")
 #define LICENSE		"GPL2"
@@ -217,8 +217,8 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
     else if(a_path == "/symbs/codes") {
 	MtxAlloc res(mSymbRes, true);
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
-	    XMLNode *n_id	= ctrMkNode("list",opt,-1,"/symbs/codes/id","");
-	    XMLNode *n_text	= ctrMkNode("list",opt,-1,"/symbs/codes/text","");
+	    XMLNode *n_id	= ctrMkNode("list",opt,-1,"/symbs/codes/id","",RWRWR_,"root",SDAQ_ID);
+	    XMLNode *n_text	= ctrMkNode("list",opt,-1,"/symbs/codes/text","",RWRWR_,"root",SDAQ_ID);
 
 	    for(map<unsigned,string>::iterator is = mSymbCode.begin(); is != mSymbCode.end(); is++) {
 		if(n_id)	n_id->childAdd("el")->setText(u2s(is->first));
@@ -244,9 +244,9 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
     else if(a_path == "/symbs/alrms") {
 	MtxAlloc res(mSymbRes, true);
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
-	    XMLNode *n_id	= ctrMkNode("list",opt,-1,"/symbs/alrms/id","");
-	    XMLNode *n_code	= ctrMkNode("list",opt,-1,"/symbs/alrms/code","");
-	    XMLNode *n_text	= ctrMkNode("list",opt,-1,"/symbs/alrms/text","");
+	    XMLNode *n_id	= ctrMkNode("list",opt,-1,"/symbs/alrms/id","",RWRWR_,"root",SDAQ_ID);
+	    XMLNode *n_code	= ctrMkNode("list",opt,-1,"/symbs/alrms/code","",RWRWR_,"root",SDAQ_ID);
+	    XMLNode *n_text	= ctrMkNode("list",opt,-1,"/symbs/alrms/text","",RWRWR_,"root",SDAQ_ID);
 
 	    for(map<unsigned,AlrmSymb>::iterator is = mSymbAlrm.begin(); is != mSymbAlrm.end(); is++) {
 		if(n_id)	n_id->childAdd("el")->setText(u2s(is->first));

@@ -58,7 +58,7 @@ The element''s names and their parameters are available in languages: English, U
 
 Author: Roman Savochenko <roman@oscada.org>
 Founded: September 2007
-Version: 2.2.0
+Version: 2.2.2
 License: GPLv2
 DOC: Libs_Main_graphical_elements|Libs/Main_graphical_elements','wlb_Main','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAA1hAAANsAGkB5ZwAAAA
 GXRFWHRDb21tZW50AENyZWF0ZWQgd2l0aCBHSU1QV4EOFwAABTxJREFUeJzt2XFo3GcZwPHPZdFO
@@ -91,7 +91,7 @@ a2szNDQ003rWz1l8E6+v4549pu7vO8XPaqeq5K4XUXBF9j0PVV1f6D+L53+M5OTk5OTk5OTk5OTk
 
 Автор: Роман Савоченко <roman@oscada.org>
 Засновано: Вересень 2007
-Версія: 2.2.0
+Версія: 2.2.2
 Ліцензія: GPLv2
 DOC: Libs_Main_graphical_elements|Libs/Main_graphical_elements','Основные элементы','Библиотека создаётся для предоставления основных элементов пользовательского интерфейса и содержит графические элементы, которые часто востребованы при формировании пользовательского интерфейса автоматизации технологических и общих процессом. Строится библиотека на основе примитивов виджетов и языка внутреннего программирования JavaLikeCalc.
 
@@ -99,7 +99,7 @@ DOC: Libs_Main_graphical_elements|Libs/Main_graphical_elements','Основны�
 
 Автор: Роман Савоченко <roman@oscada.org>
 Основано: Сентябрь 2007
-Версия: 2.2.0
+Версия: 2.2.2
 Лицензия: GPLv2
 DOC: Libs_Main_graphical_elements|Libs/Main_graphical_elements');
 INSERT INTO VCALibs VALUES('mnEls','Mnemo elements','Provides the mnemonic elements library of the user interface of the industrial automation.
@@ -10426,7 +10426,7 @@ JOc8Tc46rIipxd+i6Zzyl4tDXY3NXguvZ6OZaoW8mfj20ifRdq/NqC8L2bnZyNrDm/tpX6dJp9N5
 if(f_start)	toFastCalc = toFastCalc_ = false;
 
 if(!pDscr.isEVal())
-	tipTool = pDscr + ((!pErr.isEVal()&&pErr.toInt())?"\n"+tr("Error")+": "+pErr:"");
+	tipTool = tr(pDscr) + ((!pErr.isEVal()&&pErr.toInt())?"\n"+tr("Error")+": "+pErr:"");
 name_text = pName.isEVal() ? tr("No data") : pName;
 val_arg0val = pVal;
 val_font = "Arial 24 1 0 0 0";
@@ -10576,7 +10576,7 @@ var bordWidth_;
 if(bordWidth_.isEVal())	bordWidth_ = bordWidth;
 if(f_stop)	bordWidth = bordWidth_;
 if(!pDscr.isEVal())
-	tipTool = pDscr + ((!pErr.isEVal()&&pErr.toInt())?"\n"+tr("Error")+": "+pErr:"");
+	tipTool = tr(pDscr) + ((!pErr.isEVal()&&pErr.toInt())?"\n"+tr("Error")+": "+pErr:"");
 name_en = pName.length;
 name_text = pName;
 name_geomW = pNameSz;
@@ -12192,8 +12192,8 @@ if(f_start) {
 	objErrCode = 0;
 }
 
-title_text = objName.isEVal() ? tr("Unknown") : objName;
-title_tipTool = objDescr.isEVal() ? "" : objDescr;
+title_text = objName.isEVal() ? tr("Unknown") : tr(objName);
+title_tipTool = objDescr.isEVal() ? "" : tr(objDescr);
 
 //Setting alarms state
 if(!objErr.isEVal() && objErrCode != objErr.toInt()) {
@@ -13269,11 +13269,13 @@ for(ev_rez = "", offEv = 0; (evCur=event.parse(0,"\n",offEv)).length; ) {
 		req = SYS.XMLNode("add").setAttr("path","/sub_Security/%2fbr%2fusr_").setText(userNm_value);
 		if(!SYS.cntrReq(req).toInt()) {
 			userNm_value = req.text();
+			req = SYS.XMLNode("CntrReqs").setAttr("path","/sub_Security/"+userNm_value);
 			if(storeDB.length)
-				SYS.cntrReq(SYS.XMLNode("set").setAttr("path","/sub_Security/"+userNm_value+"/%2fprm%2fdb").setText(storeDB));
+				req.childAdd("set").setAttr("path","/%2fprm%2fdb").setText(storeDB);
 			for(off = 0; (iIt=newUseGrps.parse(0,";",off)).length; )
-				if((oIt=SYS.Security.nodeAt("grp_"+iIt)))
-					oIt.cfgSet("USERS", oIt.cfg("USERS")+userNm_value+";");
+				req.childAdd("set").setAttr("path","/%2fprm%2fgrps").setAttr("key_grp",iIt).setText(1);
+			SYS.cntrReq(req);
+
 			lib_value_ = userNm_value+" ("+userNm_value+")"; userSelVl = userNm_value;
 			userLbUpdt = userSel = SYS.mtime()+500;
 
@@ -13292,34 +13294,44 @@ for(ev_rez = "", offEv = 0; (evCur=event.parse(0,"\n",offEv)).length; ) {
 
 		SYS.cntrReq(SYS.XMLNode("save").setAttr("path","/sub_Security/%2fobj"));	//To save all groups
 	}
-	else if(evCur == "ws_LnAccept:/fullName" && (oIt=SYS.Security.nodeAt("usr_"+userSelVl))) {
-		oIt.cfgSet("DESCR", fullName_value);
-		SYS.cntrReq(SYS.XMLNode("save").setAttr("path","/sub_Security/usr_"+userSelVl+"/%2fobj"));
+	else if(evCur == "ws_LnAccept:/fullName") {
+		req = SYS.XMLNode("CntrReqs").setAttr("path","/sub_Security/usr_"+userSelVl);	
+		req.childAdd("set").setAttr("path","/%2fprm%2fDESCR").setText(fullName_value);
+		req.childAdd("save").setAttr("path","/%2fobj");
+		SYS.cntrReq(req);
+
 		SYS.messNote("OP:"+this.ownerSess().user()+":{Page}."+this.attr("id"), title_text+" : "+tr("Set the user \"%1\" for").replace("%1",userSelVl)+" "+tr("Full name")+" : : "+fullName_value);
 		lib_value_ = fullName_value + " ("+userSelVl+")";
 		userLbUpdt = userSel = SYS.mtime()+500;
 	}
-	else if(evCur == "ws_TxtAccept:/descr" && (oIt=SYS.Security.nodeAt("usr_"+userSelVl))) {
-		oIt.cfgSet("LONGDESCR", descr_value);
-		SYS.cntrReq(SYS.XMLNode("save").setAttr("path","/sub_Security/usr_"+userSelVl+"/%2fobj"));
+	else if(evCur == "ws_TxtAccept:/descr") {
+		req = SYS.XMLNode("CntrReqs").setAttr("path","/sub_Security/usr_"+userSelVl);	
+		req.childAdd("set").setAttr("path","/%2fprm%2fLONGDESCR").setText(descr_value);
+		req.childAdd("save").setAttr("path","/%2fobj");
+		SYS.cntrReq(req);
+
 		SYS.messNote("OP:"+this.ownerSess().user()+":{Page}."+this.attr("id"), title_text+" : "+tr("Set the user \"%1\" for").replace("%1",userSelVl)+" "+tr("Description")+" : : "+descr_value);
 		userSel = SYS.mtime()+500;
 	}
-	else if(evCur == "ws_LnAccept:/pass" && (oIt=SYS.Security.nodeAt("usr_"+userSelVl))) {
-		oIt.cfgSet("PASS", pass_value);
-		SYS.cntrReq(SYS.XMLNode("save").setAttr("path","/sub_Security/usr_"+userSelVl+"/%2fobj")); 
+	else if(evCur == "ws_LnAccept:/pass") {
+		req = SYS.XMLNode("CntrReqs").setAttr("path","/sub_Security/usr_"+userSelVl);	
+		req.childAdd("set").setAttr("path","/%2fprm%2fPASS").setText(pass_value);
+		req.childAdd("save").setAttr("path","/%2fobj");
+		SYS.cntrReq(req);
+
 		SYS.messNote("OP:"+this.ownerSess().user()+":{Page}."+this.attr("id"), title_text+" : "+tr("Set the user \"%1\" for").replace("%1",userSelVl)+" "+tr("Password")+" : : "+tr("CHANGED"));
 		userSel = SYS.mtime()+500;
 	}
-	else if(evCur == "ws_TableChangeSel:/grp" && (oIt=SYS.Security.nodeAt("usr_"+userSelVl)) &&
-			grp_value.length && (oIt1=SYS.Security.nodeAt(grp_value))) {
+	else if(evCur == "ws_TableChangeSel:/grp" && grp_value.length && (oIt1=SYS.Security.nodeAt(grp_value))) {
 		grp_value = grp_value.slice(4);
+
 		SYS.messNote("OP:"+this.ownerSess().user()+":{Page}."+this.attr("id"), title_text+" : "+tr("Set the user \"%1\" for").replace("%1",userSelVl)+" "+(oIt1.user(userSelVl)?tr("Group uncheck"):tr("Group check"))+" : : "+grp_value);
-		users = oIt1.cfg("USERS");
-		//this.messInfo("grp_value="+grp_value+"; users="+users);
-		oIt1.cfgSet("USERS", oIt1.user(userSelVl) ? users.replace(userSelVl+";","") : users+userSelVl+";");
-		SYS.cntrReq(SYS.XMLNode("save").setAttr("path","/sub_Security/grp_"+grp_value+"/%2fobj"));
-		//SYS.cntrReq(SYS.XMLNode("save").setAttr("path","/sub_Security/usr_"+userSelVl+"/%2fobj")); 
+
+		req = SYS.XMLNode("CntrReqs").setAttr("path","/sub_Security/usr_"+userSelVl);	
+		req.childAdd("set").setAttr("path","/%2fprm%2fgrps").setAttr("key_grp",grp_value).setText(!oIt1.user(userSelVl));
+		req.childAdd("save").setAttr("path","/%2fobj");
+		SYS.cntrReq(req);
+
 		userSel = SYS.mtime()+500;
 	}
 	else ev_rez += (evCur+"\n");
@@ -13373,7 +13385,7 @@ if(userSel && SYS.mtime() >= userSel) {
 		grp_items += "</tbl>";
 		grp_value = "";
 	}
-}','','',-1,'id;owner;perm;name;dscr;geomH;evProc;backColor;',1587891375);
+}','','',-1,'owner;perm;name;dscr;geomH;evProc;backColor;',1742368622);
 INSERT INTO wlb_Main VALUES('graphCalc','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAIAAAAt/+nTAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAD
 X0lEQVRYhe2YzU7jRgCAZ8YziWPPjBNTwoJQoBKicEBqJLgguPMkPEDeaXvgxEOgPAGI21aiIK2d
 LPHP+Hc8nh6yaqtNWJVSyaXKd7DkGXv8fRrJkg0vLy8ppZ7nIYSUUlmWua4rhKjruigK27aVUhjj
@@ -13494,6 +13506,36 @@ XZWrnuy4UjmcqEFjko3XHy116na7o8trZtNaBUy0y3XGpZTGGCllFEXGchdvabVaUUaH44tWi3/9
 2zRNVeY+M9vUQzj5PLTH0ntf1q+JtpvVIDp9eXogLPMCofOCzmazMAwPtemPxXHMoDf8FgZAwwBo
 GAANA6BhADQMgIYB0DAAGgZAwwBoGAANA6BhADQMgIYB0DAAGgZA+/cBXGudpin0jD3lef4BCBlp
 6Y0NgVMAAAAASUVORK5CYII=','/wlb_originals/wdg_Box',0,'JavaLikeCalc.JavaScript
+//Generic initialisation
+//----------------------
+var wUser;
+var termPanel;			//Terminator panel, used to control complex fields
+var itEdPanelOff;		//Height offset of the last item of the panel
+
+if(f_start || wUser != this.ownerSess().reqUser()) {
+	wUser = this.ownerSess().reqUser(), f_start = true;
+
+	geomHOrig = 580;
+	toUpdate = toReport = false;
+	fMax = 5; fClrTo = 0;
+	itEdFormMarg = 20;
+	itEdFormX = itEdFormMarg;
+	itEdFormY = this.lab_fltr.attr("geomY");
+	itEdFormW = geomW - 2*itEdFormMarg;
+	itEdFormLineHigh = 20;
+	itEdFormOff = null;	//Height offset of the last item of the configuration form
+	btClassEdit_en = dataEditable && classEditable;
+	if(classFix.length)	classNm_text = class = classFix;
+	else classSel_en = true;
+	colVars = new Object(), colLists = new Object();
+	btClassEdit_value = btEdit_en = btEdit_value = btItEdit_value = false;
+	geomH = geomHOrig;
+	dataTbl_geomY = fltrCol0_geomY + fltrCol0_geomH;
+	dataTbl_geomH = itDel_geomY - dataTbl_geomY + itDel_geomH;
+}
+
+//Functions
+//---------
 function messByLang(iMess) {
 	if((tVl=iMess.match("^"+(this.ownerSess().reqLang().length?this.ownerSess().reqLang():SYS.lang())+":(.+)$","m")).length)
 		return tVl[1];
@@ -13559,31 +13601,43 @@ function getFileFIt(celId, celO, fNm, sz) {
 	return tVl;
 }
 
-var wUser;
+//Cleaning the form item context
+//  ctx - flags of the context specifying
+//        null - all contexts
+//        0x1 - generic context
+//        0x2 - form context
+function cleanFIt( ctx )
+{
+	// Generic form items
+	if(ctx == null || (ctx&0x1)) {
+		itEdFormOff = null;
+		geomH = geomHOrig;
 
-if(f_start || wUser != this.ownerSess().reqUser()) {
-	wUser = this.ownerSess().reqUser(), f_start = true;
+		var wLs = this.nodeList("wdg_");
+		for(var iW = 0; iW < wLs.length; iW++)
+			if(wLs[iW].indexOf("wdg_fItLab") == 0 || wLs[iW].indexOf("wdg_fItVal") == 0)
+				this.wdgDel(wLs[iW].slice(4));
+	}
 
-	geomHOrig = 580;
-	toUpdate = toReport = false;
-	fMax = 5; fClrTo = 0;
-	itEdFormMarg = 20;
-	itEdFormX = itEdFormMarg;
-	itEdFormY = this.lab_fltr.attr("geomY");
-	itEdFormW = geomW - 2*itEdFormMarg;
-	itEdFormLineHigh = 20;
-	itEdFormOff = null;	//Height offset of the last item of the configuration form
-	btClassEdit_en = dataEditable && classEditable;
-	if(classFix.length)	classNm_text = class = classFix;
-	else classSel_en = true;
-	colVars = new Object(), colLists = new Object();
-	btClassEdit_value = btEdit_en = btEdit_value = btItEdit_value = false;
-	geomH = geomHOrig;
-	dataTbl_geomY = fltrCol0_geomY + fltrCol0_geomH;
-	dataTbl_geomH = itDel_geomY - dataTbl_geomY + itDel_geomH;
+	// Panel form items
+	if(ctx == null || (ctx&0x2)) {
+		itEdPanelOff = null;
+		termPanel.wdg_Text1.attrSet("en", 1);
+
+		//Removing all dynamic from the terminator panel
+		var wLs = termPanel.nodeList("wdg_");
+		for(var iW = 0; iW < wLs.length; iW++)
+			if(wLs[iW] != "wdg_Text1")
+				termPanel.wdgDel(wLs[iW].slice(4));
+
+		delete termPanel; termPanel = null;
+	}
 }
 
+if(f_stop && termPanel != null)	cleanFIt(0x2);
+
 //Common events process
+//---------------------
 for(off = 0; (sval=event.parse(0,"\n",off)).length; )
 	if(sval == "ws_BtToggleChange:/btClassEdit")	toUpdate = true, itDel_active = itCopy_active = false, dataTbl_value = "";
 	else if(sval == "ws_BtToggleChange:/btEdit")	toUpdate = true;
@@ -13591,12 +13645,15 @@ for(off = 0; (sval=event.parse(0,"\n",off)).length; )
 		class = ((tVl=classSel_value.match("\\((.+)\\)$")).length) ? tVl[1] : classSel_value;
 		toUpdate = true; colVars = new Object(), colLists = new Object(); fClrTo = 0; dataTbl_value = "";
 		if(itEdFormOff != null)	itEdFormOff = -1;
+		cleanFIt();
 	}
 	else if(sval == "ws_LnAccept:/classEd") {
 		class = ((tVl=classEd_value.match("\\((.+)\\)$")).length) ? tVl[1] : classEd_value;
 		toUpdate = true; colVars = new Object(), colLists = new Object();
 	}
 
+//Generic updating
+//----------------
 if((f_start || toUpdate) /*&& !classFix.length*/) {
 	clsLs = SYS.BD.nodeAt(db,".").SQLReq("SELECT DISTINCT CLASS FROM `classes`;");
 	classSel_items = "";
@@ -13629,15 +13686,8 @@ if((f_start || toUpdate) /*&& !classFix.length*/) {
 }
 
 //Removing old edition fields of the item configuration form
-if(f_start || (btClassEdit_value && itEdFormOff != null) || itEdFormOff == -1) {
-	itEdFormOff = null;
-	geomH = geomHOrig;
-
-	wLs = this.nodeList("wdg_");
-	for(iW = 0; iW < wLs.length; iW++)
-		if(wLs[iW].indexOf("wdg_fItLab") == 0 || wLs[iW].indexOf("wdg_fItVal") == 0)
-			this.wdgDel(wLs[iW].slice(4));
-}
+if(f_start || (btClassEdit_value && itEdFormOff != null) || itEdFormOff == -1)
+	cleanFIt(0x1);
 
 //The class edition mode
 if(btClassEdit_value) {
@@ -14050,6 +14100,83 @@ for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
 		for(iW = 0; iW < wLs.length; iW++)
 			if(wLs[iW].indexOf("wdg_fItLab") == 0 || wLs[iW].indexOf("wdg_fItVal") == 0)
 				this[wLs[iW]].attrSet("en", btItEdit_value);
+
+		cleanFIt(0x2);
+	}
+	else if(sval == "ws_TableChangeSel:/dataTbl") {
+		if(termPanel == null) {
+			this.ownerSess().uiCmd("open", "/pg_control/pg_terminator", this.attr("path"));	//With the page address for receiving events from the panel
+			termPanel = this.ownerSess().pg_control.pg_terminator;
+		}
+		if(termPanel) {
+			termPanel.wdg_Text1.attrSet("en", 0);
+			toCreatPanelIt = (itEdPanelOff == null);	//Creating the panel items
+
+			// Items creating
+			dataTblOneReq = SYS.BD.nodeAt(db,".").SQLReq("SELECT `ID`,"+clsLsReq+" FROM `sh_"+class+"` WHERE `ID`=''"+dataTbl_value+"'';");
+			for(iR = 1; iR < dataTblOneReq.length; iR++)
+				for(iC = 0; dataTblOneReq[iR][0] == dataTbl_value && iC < dataTblOneReq[iR].length; iC++) {
+					itVlNm = itVlId = dataTblOneReq[0][iC];
+					celO = null;
+					if((itVlId.indexOf("SP_") == 0 && !(celO=clsLsO[itVlId.slice(3)]).isEVal()) || ((itVlId == "NAME" || itVlId == "DSCR") && !(celO=clsLsO["*"+itVlId]).isEVal()))
+						itVlNm = celO.name;
+					if(celO == null || celO.tp.parse(0,":") != "file")	continue;
+					if((itVl=dataTblOneReq[iR][iC]) == "<NULL>") itVl = "";
+					if(celO != null && celO.tp.parse(0,":") == "file" && !celO.tp.parse(2,":").length) {
+						for(iF = 0, off = 0, itVlRez = ""; (itVlEl=itVl.parseLine(0,off)).length; iF++)
+							if((iF%2) == 0)	itVlRez += (itVlRez.length?"\n":"") + itVlEl;
+						itVl = itVlRez;
+					}
+					if(toCreatPanelIt) {
+						if(itEdPanelOff == null)	itEdPanelOff = 0, geomZoff = 0;
+						itEdPanelW = termPanel.attr("geomW");
+						// Label
+						nwlO = termPanel.wdgAdd("fItLab"+itVlId, "", "/wlb_originals/wdg_Text");
+						nwlO.attrSet("geomX",0).attrSet("geomW",itEdPanelW)
+							.attrSet("geomY",itEdPanelOff).attrSet("geomH",itEdFormLineHigh)
+							.attrSet("text",itVlNm+":").attrSet("alignment",8).attrSet("font","Arial 13 0 0 1");
+						itEdPanelOff += itEdFormLineHigh;
+						// Value
+						if(celO.tp.parse(0,":") == "file") {
+							nwO = termPanel.wdgAdd("fItVal"+itVlId, "", "/wlb_originals/wdg_FormEl");
+							nwO.attrSet("geomX",0).attrSet("geomW",itEdPanelW)
+								.attrSet("geomY",itEdPanelOff).attrSet("geomH",itEdFormLineHigh).attrSet("geomZ",geomZoff++)
+								.attrSet("active",1).attrSet("elType",4).attrSet("tipTool",tr("Select file"));
+							itEdPanelOff += itEdFormLineHigh;
+							nwOe = termPanel.wdgAdd("fItVal"+itVlId+"_GT", "", "/wlb_originals/wdg_FormEl");
+							nwOe.attrSet("geomX",0).attrSet("geomW",itEdPanelW/3)
+								.attrSet("geomY",itEdPanelOff).attrSet("geomH",itEdFormLineHigh).attrSet("geomZ",geomZoff++)
+								.attrSet("elType",3).attrSet("mode",4).attrSet("tipTool",tr("Get")).attrSet("img","upm");
+							nwOe = termPanel.wdgAdd("fItVal"+itVlId+"_LD", "", "/wlb_originals/wdg_FormEl");
+							nwOe.attrSet("geomX",itEdPanelW/3).attrSet("geomW",itEdPanelW/3)
+								.attrSet("geomY",itEdPanelOff).attrSet("geomH",itEdFormLineHigh).attrSet("geomZ",geomZoff++)
+								.attrSet("active",1).attrSet("elType",3).attrSet("mode",3).attrSet("tipTool",tr("Load")).attrSet("img","downm")
+								.attrSet("owner",this.btEdit.attr("owner")).attrSet("perm",0664);
+							nwOe = termPanel.wdgAdd("fItVal"+itVlId+"_CL", "", "/wlb_originals/wdg_FormEl");
+							nwOe.attrSet("geomX",2*itEdPanelW/3).attrSet("geomW",itEdPanelW/3)
+								.attrSet("geomY",itEdPanelOff).attrSet("geomH",itEdFormLineHigh).attrSet("geomZ",geomZoff++)
+								.attrSet("elType",3).attrSet("tipTool",tr("Clear")).attrSet("name","X")
+								.attrSet("owner",this.btEdit.attr("owner")).attrSet("perm",0664);
+							itEdPanelOff += itEdFormLineHigh;
+							delete nwOe;
+						}
+					} else nwlO = termPanel.wdgAt("fItLab"+itVlId), nwO = termPanel.wdgAt("fItVal"+itVlId);
+					//Dynamic
+					// Value
+					if(celO.tp.parse(0,":") == "file") {
+						//  Size appending
+						for(tVl2 = "", off = 0; (tVl=itVl.parseLine(0,off)).length; )
+							tVl2 += (tVl2.length?"\n":"") + tVl + ";;" + (getFileFIt(itVlId,celO,tVl,true)/1024).toPrecision(4) + "KiB";
+						itVl = tVl2;
+
+						nwO.attrSet("items",itVl).attrSet("value",itVl.parseLine(0));
+						termPanel["fItVal"+itVlId+"_GT"].attrSet("active",itVl.length);
+						termPanel["fItVal"+itVlId+"_CL"].attrSet("active",itVl.length);
+						termPanel["fItVal"+itVlId+"_LD"].attrSet("value","|||"+celO.tp.parse(3,":")).attrSet("active", itVl.split("\n").length < max(1,celO.tp.parse(1,":").toInt()));
+					}
+					delete nwlO; delete nwO;
+				}
+		}
 	}
 	else if(sval == "ws_BtRelease:/itAdd") {
 		nmLs = vlLs = "";
@@ -14114,18 +14241,19 @@ for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
 		}
 		else if(!fAct) fClrTo = fN+1;
 
-		toUpdate = true; toCalcCycles = 1;
+		toUpdate = true, toCalcCycles = 1;
 	}
 	else if(sval.slice(0,17) == "ws_LnAccept:/fltr")	toUpdate = true, toCalcCycles = 1;
 	//File Load
-	else if((tVl=sval.match("^ws_BtLoad:/fItVal(.+)_LD$")).length) {
-		celO = clsLsO[celId=tVl[1].slice(3)];
-		fItVal = (fItValFileLD=this["fItValSP_"+celId+"_LD"]).attr("value");
-		dataTblOneReq = SYS.BD.nodeAt(db,".").SQLReq("SELECT `SP_"+celId+"` FROM `sh_"+class+"` WHERE `ID`=''"+this.fItValID.attr("text")+"'';");
+	else if((tVl=sval.match("^ws_BtLoad:(.*)/fItVal(.+)_LD$")).length) {
+		formO = tVl[1].length ? termPanel : this;
+		celO = clsLsO[celId=tVl[2].slice(3)];
+		fItVal = (fItValFileLD=formO["fItValSP_"+celId+"_LD"]).attr("value");
+		dataTblOneReq = SYS.BD.nodeAt(db,".").SQLReq("SELECT `SP_"+celId+"` FROM `sh_"+class+"` WHERE `ID`=''"+dataTbl_value+"'';");
 		off = 0; tVl = fItVal.parseLine(0, off);
-		fItValFileNm = tVl.parse(2,"|");
+		fItValFileNm = tVl.parse(2, "|");
 		fItValFile = fItVal.slice(off);
-		fItValFileSL = this["fItValSP_"+celId];
+		fItValFileSL = formO["fItValSP_"+celId];
 		if(celO.tp.parse(2,":").length) {
 			if(SYS.fileSize(celO.tp.parse(2,":")+"/"+fItValFileNm) > 0) {
 				off = fItValFileNm.length; fItValFileExt = fItValFileNm.parseEnd(0, ".", off); fItValFileNm = fItValFileNm.slice(0, off+1);
@@ -14135,7 +14263,7 @@ for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
 			SYS.fileWrite(celO.tp.parse(2,":")+"/"+fItValFileNm, fItValFile);
 			SYS.BD.nodeAt(db,".").SQLReq("UPDATE `sh_"+class+"` SET `SP_"+celId+"`="
 					"''"+SYS.strEncode(fItValFileNm+((dataTblOneReq[1][0].length && dataTblOneReq[1][0] != "<NULL>")?"\n"+dataTblOneReq[1][0]:""),"SQL")+"'' "
-					"WHERE `ID`=''"+this.fItValID.attr("text")+"'';");
+					"WHERE `ID`=''"+dataTbl_value+"'';");
 		}
 		else {
 			if(fItValFileSL.attr("items").indexOf(fItValFileNm) >= 0) {	//Enumeration equal files
@@ -14145,26 +14273,28 @@ for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
 			}
 			SYS.BD.nodeAt(db,".").SQLReq("UPDATE `sh_"+class+"` SET `SP_"+celId+"`="
 					"''"+SYS.strEncode(fItValFileNm+"\n"+SYS.strEncode(fItValFile,"Base64")+((dataTblOneReq[1][0].length && dataTblOneReq[1][0] != "<NULL>")?"\n"+dataTblOneReq[1][0]:""),"SQL")+"'' "
-					"WHERE `ID`=''"+this.fItValID.attr("text")+"'';");
+					"WHERE `ID`=''"+dataTbl_value+"'';");
 		}
 		fItValFileSL.attrSet("items",fItValFileNm+";;"+(fItValFile.length/1024).toPrecision(4)+"KiB\n"+fItValFileSL.attr("items"))
 						.attrSet("value",fItValFileNm+";;"+(fItValFile.length/1024).toPrecision(4)+"KiB");
-		delete dataTblOneReq;
-		delete fItValFile;
-		delete fItVal;
-		this["fItValSP_"+celId+"_GT"].attrSet("active",1);
-		this["fItValSP_"+celId+"_CL"].attrSet("active",1);
+		delete dataTblOneReq; delete fItValFile; delete fItVal;
+
+		formO["fItValSP_"+celId+"_GT"].attrSet("active",1);
+		formO["fItValSP_"+celId+"_CL"].attrSet("active",1);
 		fItValFileLD.attrSet("value","|||"+celO.tp.parse(3,":")).attrSet("active",fItValFileSL.attr("items").split("\n").length < max(1,celO.tp.parse(1,":").toInt()));
 
-		if(celO.tp.parse(4,":").toInt())
-			this["fItValSP_"+celId+"_VW"].attrSet("src", ((tVl=SYS.UI.mimeGet(fItValFileNm)).indexOf("image/") >= 0)
+		if(formO != this)	toUpdate = true, toCalcCycles = 1;
+		else if(celO.tp.parse(4,":").toInt())
+			formO["fItValSP_"+celId+"_VW"].attrSet("src", ((tVl=SYS.UI.mimeGet(fItValFileNm)).indexOf("image/") >= 0)
 				? "data:"+tVl+"\n"+SYS.strEncode(getFileFIt("SP_"+celId,celO),"Base64") : "");
+		delete fItValFileLD; delete fItValFileSL; delete formO;
 	}
 	//File Clear
-	else if((tVl=sval.match("^ws_BtRelease:/fItVal(.+)_CL$")).length) {
-		celO = clsLsO[celId=tVl[1].slice(3)];
-		fItValFileNm = this["fItValSP_"+celId].attr("value").parse(0,";;");
-		dataTblOneReq = SYS.BD.nodeAt(db,".").SQLReq("SELECT `SP_"+celId+"` FROM `sh_"+class+"` WHERE `ID`=''"+this.fItValID.attr("text")+"'';");
+	else if((tVl=sval.match("^ws_BtRelease:(.*)/fItVal(.+)_CL$")).length) {
+		formO = tVl[1].length ? termPanel : this;
+		celO = clsLsO[celId=tVl[2].slice(3)];
+		fItValFileNm = formO["fItValSP_"+celId].attr("value").parse(0,";;");
+		dataTblOneReq = SYS.BD.nodeAt(db,".").SQLReq("SELECT `SP_"+celId+"` FROM `sh_"+class+"` WHERE `ID`=''"+dataTbl_value+"'';");
 		isFStor = celO.tp.parse(2,":").length;
 		for(iF = 0, off = 0; (tVl=dataTblOneReq[1][0].parseLine(0,off)).length; iF++)
 			if((isFStor || (iF%2) == 0) && tVl == fItValFileNm) {
@@ -14175,7 +14305,7 @@ for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
 				break;
 			}
 		SYS.BD.nodeAt(db,".").SQLReq("UPDATE `sh_"+class+"` SET `SP_"+celId+"`=''"+SYS.strEncode(dataTblOneReq[1][0],"SQL")+"'' "
-					"WHERE `ID`=''"+this.fItValID.attr("text")+"'';");
+					"WHERE `ID`=''"+dataTbl_value+"'';");
 
 		if(!isFStor) {
 			for(iF = 0, off = 0, itVlRez = ""; (itVlEl=dataTblOneReq[1][0].parseLine(0,off)).length; iF++)
@@ -14188,17 +14318,22 @@ for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
 			tVl2 += (tVl2.length?"\n":"") + tVl + ";;" + (getFileFIt("SP_"+celId,celO,tVl,true)/1024).toPrecision(4) + "KiB";
 		itVlRez = tVl2;
 
-		this["fItValSP_"+celId].attrSet("items",itVlRez).attrSet("value",itVlRez.parseLine(0));
-		this["fItValSP_"+celId+"_GT"].attrSet("active",itVlRez.length);
-		this["fItValSP_"+celId+"_CL"].attrSet("active",itVlRez.length);
+		formO["fItValSP_"+celId].attrSet("items",itVlRez).attrSet("value",itVlRez.parseLine(0));
+		formO["fItValSP_"+celId+"_GT"].attrSet("active",itVlRez.length);
+		formO["fItValSP_"+celId+"_CL"].attrSet("active",itVlRez.length);
 
-		if(celO.tp.parse(4,":").toInt())
-			this["fItValSP_"+celId+"_VW"].attrSet("src", (itVlRez.length && (tVl=SYS.UI.mimeGet(itVlRez.parseLine(0).parse(0,";;"))).indexOf("image/") >= 0)
+		if(formO != this)	toUpdate = true, toCalcCycles = 1;
+		else if(celO.tp.parse(4,":").toInt())
+			formO["fItValSP_"+celId+"_VW"].attrSet("src", (itVlRez.length && (tVl=SYS.UI.mimeGet(itVlRez.parseLine(0).parse(0,";;"))).indexOf("image/") >= 0)
 						? "data:"+tVl+"\n"+SYS.strEncode(getFileFIt("SP_"+celId,celO),"Base64") : "");
+		delete formO;
 	}
 	//File Get
-	else if((tVl=sval.match("^ws_BtRelease:/fItVal(.+)_GT$")).length && (celO=clsLsO[tVl[1].slice(3)]).tp.parse(0,":") == "file")
-		this["fItVal"+tVl[1]+"_GT"].attrSet("value","||"+(tVl2=this["fItVal"+tVl[1]].attr("value").parse(0,";;"))+"|"+SYS.UI.mimeGet(tVl2)+"\n"+getFileFIt(tVl[1],celO));
+	else if((tVl=sval.match("^ws_BtRelease:(.*)/fItVal(.+)_GT$")).length && (celO=clsLsO[tVl[2].slice(3)]).tp.parse(0,":") == "file") {
+		formO = tVl[1].length ? termPanel : this;
+		formO["fItVal"+tVl[2]+"_GT"].attrSet("value","||"+(tVl2=formO["fItVal"+tVl[2]].attr("value").parse(0,";;"))+"|"+SYS.UI.mimeGet(tVl2)+"\n"+getFileFIt(tVl[2],celO,tVl2));
+		delete formO;
+	}
 	//File Select
 	else if((tVl=sval.match("^ws_CombChange:/fItVal(.+)$")).length && (celO=clsLsO[tVl[1].slice(3)]).tp.parse(0,":") == "file")
 		this["fItVal"+tVl[1]+"_VW"].attrSet("src",((tVl=SYS.UI.mimeGet(this["fItVal"+tVl[1]].attr("value").parse(0,";;"))).indexOf("image/") >= 0)
@@ -14259,7 +14394,7 @@ if(fClrTo >= 0) {
 if(toCalcCycles > 0.1) {
 	this.attrSet("event", this.attr("event")+"usr_calc\n");	//!!!! Just to calc in the next session cycle for update
 	toCalcCycles = max(0, toCalcCycles-1);
-}','','',-1,'owner;name;dscr;geomX;geomY;geomW;geomH;geomZ;evProc;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1736698649);
+}','','',-1,'owner;name;dscr;geomX;geomY;geomW;geomH;geomZ;evProc;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1742802934);
 INSERT INTO wlb_Main VALUES('weather','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAxCAIAAADldTjtAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAO
 KUlEQVRogdVa228bV3o/Z87cyRnebyJF8SJLsmRZchy7cSUncQyjDjbbNhssdrsLNFsUaNEWfSgK
 9F/xS9CgD3loUewiKFqk62w2XslO1rZs2bEki5JMihJ1o3jRkJwZzu30YWxqRMluI2eb7PdEHn7n
@@ -23674,7 +23809,7 @@ but sometimes there is a need to provide this capability from the user interface
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Vinnica Poultry Farm
-Version: 1.6.3
+Version: 1.7.0
 License: GPLv2',32,'','','','Елемент-кадр слугує для надання можливості контролю користувачів з інтерфейсу самого користувача.
 Тобто, типово ця функція надається програмісту SCADA на рівні конфігурації підсистеми "Безпека",
 але інколи виникає потреба надання такої можливості з інтерфейсу користувача та із низкою обмежень на контрольованих користувачів та їх групи, що цей кадр здійснює та загалом надає функції:
@@ -23684,7 +23819,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для над�
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Вінницька Птахофабрика
-Версія: 1.6.3
+Версія: 1.7.0
 Ліцензія: GPLv2','','Элемент-кадр служит для предоставления возможности контроля пользователей из интерфейса самого пользователя.
 Т.е., типично эта функция предоставляется программисту SCADA на уровне конфигурации подсистемы "Безопасность",
 но иногда возникает необходимость предоставления такой возможности из интерфейса пользователя и с рядом ограничений на контролируемых пользователей и их группы, что этот кадр осуществляет и в целом предоставляет функции:
@@ -23694,7 +23829,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для над�
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Винницкая Птицефабрика
-Версия: 1.6.3
+Версия: 1.7.0
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('alarmsAct','dscr','The element serves to dynamically display the active violations in a tabular form and to highlight them in color and text. The violations are obtained from the buffer of current-active violations of OpenSCADA. In fact, the element implements the primitive "Protocol" functions for violations and extension opportunities.
 
@@ -23997,38 +24132,38 @@ Also this element generates alarms on the corresponding parameter settings.
 The element commonly uses and represents the representative structure of the "Analog signal" DAQ-template.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.3.2
+Version: 1.3.3
 License: GPLv2',32,'','','','Елемент слугує для відображення поточного значения аналогового параметру та режиму регулятору, якщо параметр є таким.
 Також цей елемент генерує сигналізації (alarms) за відповідними уставкам параметру.
 Елемент загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал".
 
 Автор: Роман Савоченко <roman@oscada,org>
-Версія: 1.3.2
+Версія: 1.3.3
 Ліцензія: GPLv2','','Элемент служит для отображения текущего значения аналогового параметра и режима регулятора, если параметр является таковым.
 Также этот элемент генерирует сигнализации (alarms) по соответствующим уставкам параметра.
 Элемент в целом использует и представляет представительскую структуру DAQ-шаблона "Аналоговый сигнал".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 1.3.2
+Версия: 1.3.3
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('anShow1','dscr','The element is used to display the current value of the analog parameter and a short prefix of the measured value type.
 Also this element generates alarms on the corresponding parameter settings.
 The element commonly uses and represents the representative structure of the "Analog signal" DAQ-template.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.4.1
+Version: 1.4.2
 License: GPLv2',32,'','','','Елемент слугує для відображення поточного значения аналогового параметру та короткого префіксу виміряного значення.
 Також цей елемент генерує сигналізації (alarms) за відповідними уставкам параметру.
 Елемент загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал".
 
 Автор: Роман Савоченко <roman@oscada,org>
-Версія: 1.4.1
+Версія: 1.4.2
 Ліцензія: GPLv2','','Элемент служит для отображения текущего значения аналогового параметра и краткого префиксу измеренного значения.
 Также этот элемент генерирует сигнализации (alarms) по соответствующим уставкам параметра.
 Элемент в целом использует и представляет представительскую структуру DAQ-шаблона "Аналоговый сигнал".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 1.4.1
+Версия: 1.4.2
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('cntrRegul','dscr','Element-frame is used for adjustment of PID-regulator, includes information about the parameter-regulator, fields of the regulator''s settings and the "Diagram" primitive, to monitor the trends of the regulator and browsing history.
 
@@ -24429,10 +24564,11 @@ The frame provides currently and in future for next features:
   - adding, copying and removing of records-rows of the table in the edition mode;
   - generation of the report document of the selected item, which is ready to print and convenient in complete observing;
   - generation of the report document of the main table with accounting the filter settings and natural show the specific fields;
-  - detailed control panel-form of the selected item with the specific fields.
+  - detailed control panel-form of the selected item with the specific fields;
+  - fast control and accessing data of the complex fields through the dynamic Control Panel based on the Terminator frame.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.0.10
+Version: 2.1.1
 License: GPLv2',32,'','','','Елемент-кадр слугує для контролю складу зі зберігання-керування речами різних класів-категорій. Початково його розроблено та перевірено на класі "Бібліотека". Кадр передбачає прямий доступ до БД за SQL та наразі підтримує лише MySQL/MariaDB.
 
 Кадр надає наразі, та надасть у майбутньому, наступні властивості:
@@ -24443,10 +24579,11 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для кон�
   - додання, копіювання та видалення записів-рядків таблиці у режимі редагування;
   - генерація звітної документації до обраного елементу, готової до друку та зручної для повного огляду;
   - генерація звітної документації до основної таблиці з урахуванням налаштувань фільтру та природним відображенням специфічних полів;
-  - деталізована панель-форма керування обраним елементом зі специфічними полями.
+  - деталізована панель-форма керування обраним елементом зі специфічними полями;
+  - швидкий контроль і доступ до даних складних полів через динамічну Панель Керування, засновану на Термінальному кадрі.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.0.10
+Версія: 2.1.1
 Лицензия: GPLv2','','','','','','');
 INSERT INTO wlb_Main_io VALUES('storeHouse','geomX','6',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('storeHouse','geomY','62',32,'','','','','','','','','','');
@@ -29195,7 +29332,7 @@ INSERT INTO wlb_Main_uio VALUES('ImgLab','st_img','Parameter: status "{img}:{bCo
 INSERT INTO wlb_Main_uio VALUES('userManager','denyGroups','Deny to control: groups, separated by '';''',131077,'root;users;Archive;BD;DAQ;ModSched;Protocol;Security;Special;Transport;UI;',9,'','','','Заборонене до контролю: групи, поділені '';''','','','Запрещённые для редактирования: группы, разделённые '';''','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('userManager','denyUsers','Deny to control: users, separated by '';''',131077,'root;',9,'','','','Заборонене до контролю: користувачі, поділені '';''','','','Запрещённые для редактирования: пользователи, разделённые '';''','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('userManager','newUseGrps','Groups of new created user',131077,'UI;Guest',8,'','','','Групи новоствореного користувача','','','Группы новосозданного пользователя','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('userManager','storeDB','DB of saving new users',131077,'',9,'','','','БД зберігання нових користувачів','','','БД хранения новых пользователей','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('userManager','storeDB','DB of saving new users',131077,'<gen>',9,'','','','БД зберігання нових користувачів','','','БД хранения новых пользователей','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('userManager','mess','Dialog message',131077,'Are you sure to delete this user?',0,'','','userDel','Повідомлення діалогу','Ви дійсно бажаєте видалити користувача?','','Сообщение диалога','Вы действительно желаете удалить пользователя?','','','','','');
 INSERT INTO wlb_Main_uio VALUES('RootPgSo','backColorButton','Button color: back',147461,'#555555',72,'','','','','','','','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('RootPgSo','backColorButtonSel','Button color: back selected',147461,'#777799',72,'','','','','','','','','','','','','');

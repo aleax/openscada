@@ -31,7 +31,7 @@
 #define MOD_NAME	trS("Data sources gate")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.14.4"
+#define MOD_VER		"2.14.5"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows to locate data sources of the remote OpenSCADA stations to local ones.")
 #define LICENSE		"GPL2"
@@ -990,39 +990,39 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,RWRWR_,"root",SDAQ_ID,1,
+	ctrMkNode3("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Manual restart of the enabled controller object causes the force resync at the sync period >= 0.\n"
-		"Restart to refresh the removed source data configuration."));
+		"Restart to refresh the removed source data configuration."), NULL);
 	ctrRemoveNode(opt,"/cntr/cfg/PERIOD");
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,RWRWR_,"root",SDAQ_ID,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|SEC_WR,
 	    "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str(), NULL);
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID, "help",TMess::labTaskPrior().c_str(), NULL);
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/TM_REST_DT",EVAL_STR,RWRWR_,"root",SDAQ_ID, "help",_("Zero to disable the access to the remote archive."), NULL);
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/WR_ASYNCH",EVAL_STR,RWRWR_,"root",SDAQ_ID,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str(), NULL);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/TM_REST_DT",EVAL_STR,SEC_RD|SEC_WR, "help",_("Zero to disable the access to the remote archive."), NULL);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/WR_ASYNCH",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Enables of writing in the common acquisition cycle for the buffer of accumulated values, by one request.\n"
 		    "Useful for slow and not reliable networks-connections since the writing buffer stores data before the connection restore and the real writing."), NULL);
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/SYNCPER",EVAL_STR,RWRWR_,"root",SDAQ_ID, "help",_("Zero to disable the periodic sync and -1 for the sync disabling at the start also."), NULL);
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/STATIONS",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SYNCPER",EVAL_STR,SEC_RD|SEC_WR, "help",_("Zero to disable the periodic sync and -1 for the sync disabling at the start also."), NULL);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/STATIONS",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR),
 	    "dest","select", "select","/cntr/cfg/SEL_STAT_lst",
 	    "help",_("List of remote OpenSCADA station IDs used in this controller."), "rows", "2", NULL);
-	ctrMkNode2("comm",opt,-4,"/cntr/cfg/host_lnk",_("Go to configuration of the remote stations list"),enableStat()?0:RWRW__,"root",SDAQ_ID,
+	ctrMkNode2("comm",opt,-4,"/cntr/cfg/host_lnk",_("Go to configuration of the remote stations list"),enableStat()?0:RWRW__,"","",
 	    "tp","lnk", NULL);
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/CNTRPRM",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/CNTRPRM",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 	    "help",_("List of remote OpenSCADA full controller objects or individual controller parameters. Address example:\n"
 		     "  System.AutoDA - for a controller object;\n"
 		     "  System.AutoDA.UpTimeStation - for a controller parameter."), NULL);
-	ctrMkNode2("fld",opt,-3,"/cntr/cfg/CPRM_TREE",_("Parameters tree"),(enableStat()&&(!startStat()))?RWRW__:0,"root",SDAQ_ID,
+	ctrMkNode2("fld",opt,-3,"/cntr/cfg/CPRM_TREE",_("Parameters tree"),(enableStat()&&(!startStat()))?RWRW__:0,"","",
 	    "dest","select", "select","/cntr/cfg/CPRM_lst", NULL);
 	return;
     }
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/cntr/st/runSt" && ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR) && s2i(opt->text()) && enableStat()) {
+    if(a_path == "/cntr/st/runSt" && ctrChkNode2(opt,"set",SEC_WR) && s2i(opt->text()) && enableStat()) {
 	syncForce = true;
 	start();
     }
-    else if(a_path == "/cntr/cfg/SEL_STAT_lst" && ctrChkNode(opt)) {
+    else if(a_path == "/cntr/cfg/SEL_STAT_lst" && ctrChkNode(opt,"get")) {
 	vector<TTransportS::ExtHost> list;
 	SYS->transport().at().extHostList("*", list);
 	for(unsigned iL = 0; iL < list.size(); iL++)
@@ -1031,8 +1031,8 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	opt->childAdd("el")->setText("");
     }
     else if(a_path == "/cntr/cfg/CPRM_TREE") {
-	if(ctrChkNode(opt,"get",RWRW__,"root",SDAQ_ID,SEC_RD)) opt->setText(TBDS::genPrmGet(owner().nodePath()+"selCPRM","",opt->attr("user")));
-	if(ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode(opt,"get",RWRW__,"","",SEC_RD)) opt->setText(TBDS::genPrmGet(owner().nodePath()+"selCPRM","",opt->attr("user")));
+	if(ctrChkNode(opt,"set",RWRW__,"","",SEC_WR)) {
 	    if(opt->text() == _("<<Append current>>")) {
 		string vLs = cfg("CNTRPRM"), vS, setVl = TBDS::genPrmGet(owner().nodePath()+"selCPRM","",opt->attr("user"));
 		for(int off = 0; (vS=TSYS::strLine(vLs,0,&off)).size(); )
@@ -1043,7 +1043,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	    else TBDS::genPrmSet(owner().nodePath()+"selCPRM", TSYS::pathLev(opt->text(),0), opt->attr("user"));
 	}
     }
-    else if(a_path == "/cntr/cfg/CPRM_lst" && ctrChkNode(opt))
+    else if(a_path == "/cntr/cfg/CPRM_lst" && ctrChkNode(opt,"get"))
 	for(map<string,StHd>::iterator st = mStatWork.begin(); enableStat() && st != mStatWork.end(); ++st) {
 	    if(st->second.cntr > 0) continue;
 	    XMLNode req("list");
@@ -1056,7 +1056,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 		break;
 	    }
 	}
-    else if(a_path == "/cntr/cfg/host_lnk" && ctrChkNode(opt,"get",RWRW__,"root",SDAQ_ID,SEC_RD)) opt->setText("/Transport");
+    else if(a_path == "/cntr/cfg/host_lnk" && ctrChkNode(opt,"get",RWRW__,"","",SEC_RD)) opt->setText("/Transport");
     else TController::cntrCmdProc(opt);
 }
 
@@ -1370,19 +1370,19 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	ctrRemoveNode(opt, "/prm");
 	if(isEmpty) { ctrRemoveNode(opt,"/val"); ctrRemoveNode(opt, "/arch"); }
 
-	if(ctrMkNode("area",opt,0,"/prm",_("Parameter"))) {
-	    if(ctrMkNode("area",opt,-1,"/prm/st",_("State of the local representative parameter"))) {
-		ctrMkNode("fld",opt,-1,"/prm/st/type",_("Type"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
+	if(ctrMkNode("area",opt,0,"/prm",_("Parameter"),R_R_R_)) {
+	    if(ctrMkNode("area",opt,-1,"/prm/st",_("State of the local representative parameter"),R_R_R_)) {
+		ctrMkNode("fld",opt,-1,"/prm/st/type",_("Type"),R_R_R_,"","",1, "tp","str");
 		if(owner().enableStat())
-		    ctrMkNode("fld",opt,-1,"/prm/st/en",_("Enabled"),RWRWR_,"root",SDAQ_ID,1,"tp","bool");
-		ctrMkNode("fld",opt,-1,"/prm/st/id",_("Identifier"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		ctrMkNode("fld",opt,-1,"/prm/st/nm",_("Name"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		ctrMkNode("fld",opt,-1,"/prm/st/stats",_("Stations"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		ctrMkNode("fld",opt,-1,"/prm/st/addr",_("Address in remote source"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		ctrMkNode("fld",opt,-1,"/prm/st/arhAttrs",_("Archiving attributes"),R_R_R_,"root",SDAQ_ID,2,"tp","str",
+		    ctrMkNode3("fld",opt,-1,"/prm/st/en",_("Enabled"),SEC_RD|SEC_WR, "tp","bool", NULL);
+		ctrMkNode("fld",opt,-1,"/prm/st/id",_("Identifier"),R_R_R_,"","",1, "tp","str");
+		ctrMkNode("fld",opt,-1,"/prm/st/nm",_("Name"),R_R_R_,"","",1, "tp","str");
+		ctrMkNode("fld",opt,-1,"/prm/st/stats",_("Stations"),R_R_R_,"","",1, "tp","str");
+		ctrMkNode("fld",opt,-1,"/prm/st/addr",_("Address in remote source"),R_R_R_,"","",1, "tp","str");
+		ctrMkNode("fld",opt,-1,"/prm/st/arhAttrs",_("Archiving attributes"),R_R_R_,"","",2, "tp","str",
 		    "help",_("The attributes are archiving both locally and remotely, so for them only archives requesting is used."));
 	    }
-	    XMLNode *cfgN = ctrMkNode("area",opt,-1,"/prm/cfg",_("Configuration"));
+	    XMLNode *cfgN = ctrMkNode3("area",opt,-1,"/prm/cfg",_("Configuration"),SEC_RD, NULL);
 	    if(cfgN && !isEmpty) {
 		// Get remote parameter's config section
 		string scntr;
@@ -1403,19 +1403,19 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	return;
     }
     //Process command to page
-    if(a_path == "/prm/st/type" && ctrChkNode(opt))		opt->setText(type().descr);
+    if(a_path == "/prm/st/type" && ctrChkNode(opt,"get"))	opt->setText(type().descr);
     else if(a_path == "/prm/st/en") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(enableStat()?"1":"0");
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(enableStat()?"1":"0");
+	if(ctrChkNode2(opt,"set",SEC_WR)) {
 	    if(!owner().enableStat()) throw TError(nodePath(), _("Controller is not started!"));
 	    else s2i(opt->text())?enable():disable();
 	}
     }
-    else if(a_path == "/prm/st/id" && ctrChkNode(opt))	opt->setText(id());
-    else if(a_path == "/prm/st/nm" && ctrChkNode(opt))	opt->setText(name());
-    else if(a_path == "/prm/st/stats" && ctrChkNode(opt)) opt->setText(mStats.getS());
-    else if(a_path == "/prm/st/addr" && ctrChkNode(opt))  opt->setText(mPrmAddr.getS());
-    else if(a_path == "/prm/st/arhAttrs" && ctrChkNode(opt)) {
+    else if(a_path == "/prm/st/id" && ctrChkNode(opt,"get"))	opt->setText(id());
+    else if(a_path == "/prm/st/nm" && ctrChkNode(opt,"get"))	opt->setText(name());
+    else if(a_path == "/prm/st/stats" && ctrChkNode(opt,"get"))	opt->setText(mStats.getS());
+    else if(a_path == "/prm/st/addr" && ctrChkNode(opt,"get"))	opt->setText(mPrmAddr.getS());
+    else if(a_path == "/prm/st/arhAttrs" && ctrChkNode(opt,"get")) {
 	string attrs;
 	vector<string> listV;
 	vlList(listV);
@@ -1426,7 +1426,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     }
     else if(a_path == "/prm/cfg/SHIFR" || a_path == "/prm/cfg/NAME" || a_path == "/prm/cfg/DESCR")
 	TParamContr::cntrCmdProc(opt);
-    else if(a_path.compare(0,4,"/prm") == 0) {
+    else if(a_path.find("/prm") == 0) {
 	//Request to remote host
 	string scntr;
 	for(int cOff = 0; (scntr=TSYS::strParse(stats(),0,";",&cOff)).size(); )

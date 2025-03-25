@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tmodschedul.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -469,10 +469,10 @@ void TModSchedul::cntrCmdProc( XMLNode *opt )
     else if(a_path == "/ms/chk_now" && ctrChkNode(opt,"set",RWRW__,"root",SMSH_ID,SEC_WR))	libLoad(SYS->modDir(),true);
     else if(a_path == "/ms/libs") {
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SMSH_ID,SEC_RD)) {
-	    XMLNode *n_nm	= ctrMkNode("list",opt,-1,"/ms/libs/path","");
-	    XMLNode *n_tm	= ctrMkNode("list",opt,-1,"/ms/libs/tm","");
-	    XMLNode *n_mods	= ctrMkNode("list",opt,-1,"/ms/libs/mods","");
-	    XMLNode *n_en	= ctrMkNode("list",opt,-1,"/ms/libs/en","");
+	    XMLNode *n_nm	= ctrMkNode("list",opt,-1,"/ms/libs/path","",R_R_R_,"root",SMSH_ID);
+	    XMLNode *n_tm	= ctrMkNode("list",opt,-1,"/ms/libs/tm","",R_R_R_,"root",SMSH_ID);
+	    XMLNode *n_mods	= ctrMkNode("list",opt,-1,"/ms/libs/mods","",R_R_R_,"root",SMSH_ID);
+	    XMLNode *n_en	= ctrMkNode("list",opt,-1,"/ms/libs/en","",RWRWR_,"root",SMSH_ID);
 	    MtxAlloc res(schM, true);
 	    for(unsigned i_sl = 0; i_sl < schHD.size(); i_sl++) {
 		if(n_nm)	n_nm->childAdd("el")->setText(schHD[i_sl].name);

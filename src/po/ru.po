@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-02-15 22:39+0200\n"
+"POT-Creation-Date: 2025-03-25 12:48+0200\n"
 "PO-Revision-Date: 2007-10-05 19:25+0300\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -583,7 +583,7 @@ msgid "Error closing database '%s'!"
 msgstr "Ошибка закрытия БД '%s'!"
 
 #, fuzzy
-msgid "The node is not stored."
+msgid "The node has no storage."
 msgstr "Не поддерживается режим данных '%d'"
 
 msgid "The requested entry is missing."
@@ -2198,16 +2198,6 @@ msgstr "Получен сигнал прерывания. Остановка с�
 msgid "Close the process %d of the child!"
 msgstr "Закрытие дочернего процесса %d!"
 
-#, fuzzy
-msgid "Floating point exception!"
-msgstr "Исключение операции с плавающей точкой!"
-
-msgid "Program aborted!"
-msgstr "Программа прервана!"
-
-msgid "Segmentation fault signal!"
-msgstr "Сигнал нарушения сегментации памяти!"
-
 #, c-format
 msgid "Unknown signal %d!"
 msgstr "Неизвестный сигнал %d!"
@@ -3203,6 +3193,16 @@ msgstr "Имя проекта установлено в:"
 
 msgid "already started."
 msgstr "уже запущен."
+
+#, fuzzy
+#~ msgid "Floating point exception!"
+#~ msgstr "Исключение операции с плавающей точкой!"
+
+#~ msgid "Program aborted!"
+#~ msgstr "Программа прервана!"
+
+#~ msgid "Segmentation fault signal!"
+#~ msgstr "Сигнал нарушения сегментации памяти!"
 
 #, c-format
 #~ msgid "Item %d of the path '%s' is missing!"

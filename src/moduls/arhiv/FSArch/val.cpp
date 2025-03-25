@@ -1,7 +1,7 @@
 
 //OpenSCADA module Archive.FSArch file: val.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -650,11 +650,11 @@ void ModVArch::cntrCmdProc( XMLNode *opt )
     else if(a_path == "/prm/add/chk_nw" && ctrChkNode(opt,"set",RWRW__,"root",SARH_ID,SEC_WR))	checkArchivator(true);
     else if(a_path == "/arch/arch" && ctrChkNode(opt)) {
 	// Fill Archives table
-	XMLNode *n_arch = ctrMkNode("list",opt,-1,"/arch/arch/0","");
-	XMLNode *n_per  = ctrMkNode("list",opt,-1,"/arch/arch/1","");
-	XMLNode *n_size = ctrMkNode("list",opt,-1,"/arch/arch/2","");
-	XMLNode *n_lstRd = ctrMkNode("list",opt,-1,"/arch/arch/3","");
-	XMLNode *f_size = ctrMkNode("list",opt,-1,"/arch/arch/4","");
+	XMLNode *n_arch = ctrMkNode("list",opt,-1,"/arch/arch/0","",R_R_R_,"root",SARH_ID);
+	XMLNode *n_per  = ctrMkNode("list",opt,-1,"/arch/arch/1","",R_R_R_,"root",SARH_ID);
+	XMLNode *n_size = ctrMkNode("list",opt,-1,"/arch/arch/2","",R_R_R_,"root",SARH_ID);
+	XMLNode *n_lstRd = ctrMkNode("list",opt,-1,"/arch/arch/3","",R_R_R_,"root",SARH_ID);
+	XMLNode *f_size = ctrMkNode("list",opt,-1,"/arch/arch/4","",R_R_R_,"root",SARH_ID);
 
 	ResAlloc res(archRes, false);
 	for(map<string,TVArchEl*>::iterator iel = archEl.begin(); iel != archEl.end(); ++iel) {

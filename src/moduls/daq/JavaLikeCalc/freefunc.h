@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.JavaLikeCalc file: freefunc.h
 /***************************************************************************
- *   Copyright (C) 2005-2019 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -31,7 +31,6 @@
 #include <tconfig.h>
 
 //#define OSC_DEBUG
-//#define IN_F_SHARE_REGS
 
 #define EXT_F_LIM	128
 #define EXT_F_AS_PREF	"stFunc:"
@@ -159,21 +158,9 @@ class Reg
 	};
 
 	//Methods
-	Reg( ) : mPos(-1), mObjEl(false), mLock(false), 
-#ifdef IN_F_SHARE_REGS
-	    mInFnc(false),
-#endif
-	    mTp(Free)	{  }
-	Reg( int ipos ) : mPos(ipos), mObjEl(false), mLock(false),
-#ifdef IN_F_SHARE_REGS
-	    mInFnc(false),
-#endif
-	    mTp(Free)	{  }
-	Reg( const Reg &src ) : mPos(-1), mObjEl(false), mLock(false),
-#ifdef IN_F_SHARE_REGS
-	    mInFnc(false),
-#endif
-	    mTp(Free)	{ operator=(src); }
+	Reg( ) : mPos(-1), mObjEl(false), mLock(false), mTp(Free)	{  }
+	Reg( int ipos ) : mPos(ipos), mObjEl(false), mLock(false), mTp(Free)	{  }
+	Reg( const Reg &src ) : mPos(-1), mObjEl(false), mLock(false), mTp(Free) { operator=(src); }
 	~Reg( );
 
 	Reg &operator=( const Reg &irg );
@@ -199,13 +186,8 @@ class Reg
 	void setVar( int ivar )			{ setType(Var); el.io = ivar; }
 	void setPAttr( const AutoHD<TVal> &ivattr )	{ setType(PrmAttr); *el.pA = ivattr; }
 
-#ifdef IN_F_SHARE_REGS
-	bool inFnc( ) const			{ return mInFnc; }
-	void setInFnc( bool vl )		{ mInFnc = vl; }
-#else
 	string inFnc( ) const			{ return mInFnc; }
 	void setInFnc( const string &vl )	{ mInFnc = vl; }
-#endif
 
 	void free( );
 
@@ -217,11 +199,7 @@ class Reg
 	string	mNm;
 	unsigned mObjEl :1,	//Object's element
 		 mLock  :1;	//Locked register
-#ifdef IN_F_SHARE_REGS
-	unsigned mInFnc :1;	//In internal function context
-#else
 	string	mInFnc;		//In internal function context
-#endif
 
 	Type	mTp;
 	El	el;
@@ -393,11 +371,7 @@ class Func : public TConfig, public TFunction
 					//0x02 - break operator flag;
 					//0x04 - continue operator flag;
 					//0x08 - error flag
-#ifdef IN_F_SHARE_REGS
-	    vector< vector<RegW> > inFShareRegs;	//Shared registers stack of the internal functions
-#else
 	    map<int, vector< vector<RegW> > > inFRegs;	//Shared registers stack of the internal functions per function
-#endif
 	};
 
 	//Methods
@@ -433,11 +407,7 @@ class Func : public TConfig, public TFunction
 	vector<Reg*>	mRegs;		//Registers list in action
 	vector<Reg*>	mTmpRegs;	//Constant temporary list
 	deque<Reg*>	fPrmst;		//Function's parameters stack
-#ifdef IN_F_SHARE_REGS
-	vector<int>	mShareRegs;	//Shared registers to store the internal functions context
-#else
 	map<int, vector<int> >	mInFncRegs; //Input functions' personal registers list
-#endif
 	ResRW		&parseRes;
 	unsigned	cntrInF		: 8,
 			cntrCnst	: 16,

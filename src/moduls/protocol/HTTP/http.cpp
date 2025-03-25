@@ -36,7 +36,7 @@
 #define MOD_NAME	trS("HTTP-realization")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"3.9.3"
+#define MOD_VER		"3.9.4"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides support for the HTTP protocol for WWW-based user interfaces.")
 #define LICENSE		"GPL2"
@@ -648,8 +648,8 @@ void TProt::cntrCmdProc( XMLNode *opt )
 	int idrow = s2i(opt->attr("row"));
 	string idcol = opt->attr("col");
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SPRT_ID,SEC_RD)) {
-	    XMLNode *n_addrs	= ctrMkNode("list",opt,-1,"/prm/cfg/alog/addrs","");
-	    XMLNode *n_user	= ctrMkNode("list",opt,-1,"/prm/cfg/alog/user","");
+	    XMLNode *n_addrs	= ctrMkNode("list",opt,-1,"/prm/cfg/alog/addrs","",RWRWR_,"root",SPRT_ID);
+	    XMLNode *n_user	= ctrMkNode("list",opt,-1,"/prm/cfg/alog/user","",RWRWR_,"root",SPRT_ID);
 
 	    MtxAlloc res(authM, true);
 	    for(unsigned iA = 0; iA < mALog.size(); iA++) {

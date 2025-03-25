@@ -2243,9 +2243,9 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 	TValBuf buf(TFld::String, 0, 0, false, true);
 	getVals(buf, beg, end, TBDS::genPrmGet(owner().nodePath()+"vArch",DEF_vArch,opt->attr("user")), 2000);
 
-	XMLNode *n_tm   = ctrMkNode("list",opt,-1,"/val/val/0","",0440);
-	XMLNode *n_utm	= ctrMkNode("list",opt,-1,"/val/val/0a","",0440);
-	XMLNode *n_val  = ctrMkNode("list",opt,-1,"/val/val/1","",0440);
+	XMLNode *n_tm	= ctrMkNode("list",opt,-1,"/val/val/0","",R_R___,"root",SARH_ID);
+	XMLNode *n_utm	= ctrMkNode("list",opt,-1,"/val/val/0a","",R_R___,"root",SARH_ID);
+	XMLNode *n_val	= ctrMkNode("list",opt,-1,"/val/val/1","",R_R___,"root",SARH_ID);
 
 	int64_t c_tm = buf.begin();
 	if(buf.end() && buf.begin())
@@ -2526,10 +2526,10 @@ void TVArchivator::cntrCmdProc( XMLNode *opt )
     else if(a_path.compare(0,8,"/prm/cfg") == 0) TConfig::cntrCmdProc(this, opt, TSYS::pathLev(a_path,2), "root", SARH_ID, RWRWR_);
     else if(a_path == "/arch/arch" && ctrChkNode(opt)) {
 	// Fill Archives table
-	XMLNode *n_arch = ctrMkNode("list",opt,-1,"/arch/arch/0","");
-	XMLNode *n_per  = ctrMkNode("list",opt,-1,"/arch/arch/1","");
-	XMLNode *n_size = ctrMkNode("list",opt,-1,"/arch/arch/2","");
-	XMLNode *n_lstRd = ctrMkNode("list",opt,-1,"/arch/arch/3","");
+	XMLNode *n_arch = ctrMkNode("list",opt,-1,"/arch/arch/0","",R_R_R_,"root",SARH_ID);
+	XMLNode *n_per  = ctrMkNode("list",opt,-1,"/arch/arch/1","",R_R_R_,"root",SARH_ID);
+	XMLNode *n_size = ctrMkNode("list",opt,-1,"/arch/arch/2","",R_R_R_,"root",SARH_ID);
+	XMLNode *n_lstRd = ctrMkNode("list",opt,-1,"/arch/arch/3","",R_R_R_,"root",SARH_ID);
 
 	ResAlloc res(archRes,false);
 	for(map<string,TVArchEl*>::iterator iel = archEl.begin(); iel != archEl.end(); ++iel) {

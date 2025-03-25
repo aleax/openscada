@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-02-15 22:39+0200\n"
+"POT-Creation-Date: 2025-03-25 12:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -506,7 +506,7 @@ msgstr ""
 msgid "Error closing database '%s'!"
 msgstr ""
 
-msgid "The node is not stored."
+msgid "The node has no storage."
 msgstr ""
 
 msgid "The requested entry is missing."
@@ -1806,15 +1806,6 @@ msgstr ""
 
 #, c-format
 msgid "Close the process %d of the child!"
-msgstr ""
-
-msgid "Floating point exception!"
-msgstr ""
-
-msgid "Program aborted!"
-msgstr ""
-
-msgid "Segmentation fault signal!"
 msgstr ""
 
 #, c-format

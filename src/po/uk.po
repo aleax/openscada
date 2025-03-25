@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-02-15 22:39+0200\n"
+"POT-Creation-Date: 2025-03-25 12:48+0200\n"
 "PO-Revision-Date: 2020-10-25 10:52+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team:  <uk@li.org>\n"
@@ -587,8 +587,8 @@ msgstr "Закриття транзакції: пріоритет окремої
 msgid "Error closing database '%s'!"
 msgstr "Помилка закриття БД '%s'!"
 
-msgid "The node is not stored."
-msgstr "Вузол не зберігається."
+msgid "The node has no storage."
+msgstr "Вузол не має сховища."
 
 msgid "The requested entry is missing."
 msgstr "Запитаний запис відсутній."
@@ -2214,15 +2214,6 @@ msgstr "Отримано сигнал переривання роботи. Зу�
 msgid "Close the process %d of the child!"
 msgstr "Закриття процесу нащадка %d!"
 
-msgid "Floating point exception!"
-msgstr "Виключення з плаваючою крапкою!"
-
-msgid "Program aborted!"
-msgstr "Програму перевано!"
-
-msgid "Segmentation fault signal!"
-msgstr "Сигнал помилки сегментації пам'яті!"
-
 #, c-format
 msgid "Unknown signal %d!"
 msgstr "Невідомий сигнал %d!"
@@ -3210,6 +3201,15 @@ msgstr "Встановлено назву проєкту у:"
 
 msgid "already started."
 msgstr "вже запущено."
+
+#~ msgid "Floating point exception!"
+#~ msgstr "Виключення з плаваючою крапкою!"
+
+#~ msgid "Program aborted!"
+#~ msgstr "Програму перевано!"
+
+#~ msgid "Segmentation fault signal!"
+#~ msgstr "Сигнал помилки сегментації пам'яті!"
 
 #, c-format
 #~ msgid "Item %d of the path '%s' is missing!"

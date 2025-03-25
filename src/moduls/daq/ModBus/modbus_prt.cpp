@@ -1503,11 +1503,11 @@ void Node::cntrCmdProc( XMLNode *opt )
 	if(a_path == "/dt/io") {
 	    TFunction *f = data && data->func() ? data->func() : this;
 	    if(ctrChkNode(opt,"get",RWRWR_,"root",SPRT_ID,SEC_RD)) {
-		XMLNode *nId   = ctrMkNode("list",opt,-1,"/dt/io/id","");
-		XMLNode *nNm   = ctrMkNode("list",opt,-1,"/dt/io/nm","");
-		XMLNode *nType = ctrMkNode("list",opt,-1,"/dt/io/tp","");
-		XMLNode *nLnk  = ctrMkNode("list",opt,-1,"/dt/io/lnk","");
-		XMLNode *nVal  = ctrMkNode("list",opt,-1,"/dt/io/vl","");
+		XMLNode *nId   = ctrMkNode("list",opt,-1,"/dt/io/id","",(enableStat()?R_R_R_:RWRWR_),"root",SPRT_ID);
+		XMLNode *nNm   = ctrMkNode("list",opt,-1,"/dt/io/nm","",(enableStat()?R_R_R_:RWRWR_),"root",SPRT_ID);
+		XMLNode *nType = ctrMkNode("list",opt,-1,"/dt/io/tp","",(enableStat()?R_R_R_:RWRWR_),"root",SPRT_ID);
+		XMLNode *nLnk  = ctrMkNode("list",opt,-1,"/dt/io/lnk","",(enableStat()?R_R_R_:RWRWR_),"root",SPRT_ID);
+		XMLNode *nVal  = ctrMkNode("list",opt,-1,"/dt/io/vl","",RWRWR_,"root",SPRT_ID);
 
 		for(int id = 0; id < f->ioSize(); id++) {
 		    if(nId)	nId->childAdd("el")->setText(f->io(id)->id());

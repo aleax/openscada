@@ -1,4 +1,40 @@
-2025-03-01 Roman (stable)
+2025-03-24 Roman (stable)
+- !!!:FIX:LibsDB.OscadaLibs: tmplib_LowDevLib.1W: Adding of support the I2C Driver DS2482-100
+    and some improving with fixing.
+- !!:FIX:LibsDB.vcaBase: wlb_Main:
+    anShow,anShow1: Appended of translation dynamic messages from parameter attributes NAME and DESCR.
+    !!:FIX:storeHouse: Appending dynamic control panel to the selected items in the table
+	for fast control and accessing data of the complex fields, currently that is "file".
+	In role of the dynamic panel there is used the Terminator frame.
+	FIX: Preventing some form items locking by deleting fItValFileLD and fItValFileSL.
+    !:userManager: Moving to the Control Interface commands to work in redundant systems.
+- !!:FIX:Security,ModSchedul,DAQ.{Function,Templates,BFN,JavaLikeCalc,OPC_UA,Siemens},
+	Archive.{.,FSArch},Protocol.{ModBus,OPC_UA,HTTP,UserProtocol},UI.VCAEngine:
+    Adding permission to column-list fields of the Table control elements of the Control Interface
+	to work not only from root-root.
+- FIX:TMess: Adding messages to the table "Trs" is enabled only in the messages level Debug,
+    for preventing flooding to the table of any translated messages and not.
+- DB: Renaming the message "The node is not stored." to "The node has no storage.".
+- !!!:DAQ:
+    !!: Adaption to ACL for: DAQ-Templates and their configuration, DAQ-Attributes, DAQ.DAQGate.
+    Parameter templates allowed in setting empty names for their translation clearing
+	in the dynamic translation mode.
+    !:FIX:ModBus,OPC_UA,Siemens: Adding of encoding the attributes ID of the standard parameter type,
+	that is read from configuration.
+    !!!:JavaLikeCalc: Implementing the "var" statement for true scope processing,
+	    that is defining new variables in functions with the statement and using global ones without.
+	!: Operations of equivalency and not equivalency are expanded for comparing the objects
+	    by their representative string.
+	Removing code at the definition IN_F_SHARE_REGS.
+    OPC-UA: Improved in substitution true connection timeout from the transport
+	    at OpcUa_ClntConDefTm there on the Client side.
+	libOPC_UA: Appended by the definitions: OpcUa_ClntConDefTm (10000), OpcUa_ServerMaxQueueSize (1000).
+- !!:UI.VCAEngine: Appending of the not processed events sending to a page who opened the source page.
+    Moving to AutoHD<SessWdg> in the argument "src" of the function Session::uiCmd()
+	to ensure the object presence.
+
+
+2025-03-10 Roman (stable)
 - !!!:LibsDB.OscadaLibs:
     !!: Appended of the user "RemCntr" with password "RemCntr" and in the group DAQ for use in
 	the initiative remote connections to the OpenSCADA server.

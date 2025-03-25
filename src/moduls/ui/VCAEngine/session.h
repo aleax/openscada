@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VCAEngine file: session.h
 /***************************************************************************
- *   Copyright (C) 2007-2022 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -98,7 +98,7 @@ class Session : public TCntrNode
 	void openReg( const string &id );
 	bool openUnreg( const string &id );
 
-	void uiCmd( const string &com, const string &prm, SessWdg *src = NULL );
+	void uiCmd( const string &com, const string &prm, AutoHD<SessWdg> src = NULL );
 
 	string sessAttr( const string &idw, const string &id, bool onlyAllow = false );
 	void sessAttrSet( const string &idw, const string &id, const string &val );

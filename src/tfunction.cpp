@@ -327,12 +327,12 @@ void TFunction::cntrCmdProc( XMLNode *opt )
     else if(a_path == "/func/cfg/NAME" && ctrChkNode(opt))	opt->setText(name());
     else if(a_path == "/func/cfg/DESCR" && ctrChkNode(opt))	opt->setText(descr());
     else if(a_path == "/io/io" && ctrChkNode(opt,"get",R_R_R_,"root",grp,SEC_RD)) {
-	XMLNode *n_id	= ctrMkNode("list",opt,-1,"/io/io/0","");
-	XMLNode *n_nm	= ctrMkNode("list",opt,-1,"/io/io/1","");
-	XMLNode *n_type	= ctrMkNode("list",opt,-1,"/io/io/2","");
-	XMLNode *n_mode	= ctrMkNode("list",opt,-1,"/io/io/3","");
-	XMLNode *n_hide	= ctrMkNode("list",opt,-1,"/io/io/4","");
-	XMLNode *n_def	= ctrMkNode("list",opt,-1,"/io/io/5","");
+	XMLNode *n_id	= ctrMkNode("list",opt,-1,"/io/io/0","",R_R_R_,"root",grp);
+	XMLNode *n_nm	= ctrMkNode("list",opt,-1,"/io/io/1","",R_R_R_,"root",grp);
+	XMLNode *n_type	= ctrMkNode("list",opt,-1,"/io/io/2","",R_R_R_,"root",grp);
+	XMLNode *n_mode	= ctrMkNode("list",opt,-1,"/io/io/3","",R_R_R_,"root",grp);
+	XMLNode *n_hide	= ctrMkNode("list",opt,-1,"/io/io/4","",R_R_R_,"root",grp);
+	XMLNode *n_def	= ctrMkNode("list",opt,-1,"/io/io/5","",R_R_R_,"root",grp);
 	//XMLNode *n_vect	= ctrId(opt,"6");
 	for(int iIO = 0; iIO < ioSize(); iIO++) {
 	    string tmp_str;

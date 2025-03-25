@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Библиотеки/НизкоУровневыеУстройства</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Libs%2FLowLevelDevices&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Libs/LowLevelDevices" title="Libs/LowLevelDevices">Libs/LowLevelDevices</a> and the translation is 11% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/Libs_LowLevelDevices.html" title="Libs/LowLevelDevices (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--stub">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--med" href="../uk/Libs_LowLevelDevices.html" title="Бібліотеки/НизькоРівневіПристрої (49% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Libs%2FLowLevelDevices&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Libs/LowLevelDevices" title="Libs/LowLevelDevices">Libs/LowLevelDevices</a> and the translation is 11% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/Libs_LowLevelDevices.html" title="Libs/LowLevelDevices (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--stub">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--med" href="../uk/Libs_LowLevelDevices.html" title="Бібліотеки/НизькоРівневіПристрої (50% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -850,17 +850,18 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <table class="wikitable">
 
 <tr>
-<td> <span id="1W" title="#1W"><h3><span class="mw-headline" id="1-Wire_.281W.29"><span class="mw-headline-number">4</span> 1-Wire (<a href="Libs_LowLevelDevices.html#1W" title="Special:MyLanguage/Libs/LowLevelDevices">1W</a>)</span></h3></span> </td>
-<td> 1.0 </td>
+<td> <span id="1W" title="#1W"><h3><span class="mw-headline" id="1-Wire_.281W.29"><span class="mw-headline-number">4</span> 1-Wire (<a href="Libs_LowLevelDevices.html#1W" title="Special:MyLanguage/Libs/LowLevelDevices">1W</a>)</span></h3></span>
+</td>
+<td> 2.1 </td>
 <td> GPLv2 </td>
 <td> * </td>
-<td> en,uk 
+<td> en,uk
 </td>
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a>
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevs1WOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="745" src="../en/files/LibsLowLevDevs1WOp.png" width="298" /></a></div>
-<p><span id="1W" title="#1W">One Wire</span> sensors bus implementing by 1Wire adapters DS9097 and DS9097U. Supported direct and parasite powering for the temperature sensors.<br />
-Supported 1Wire devices: DS1820, DS1820/DS18S20/DS1920 (not tested), DS1822 (not tested), DS2413, DS2408, DS2450, DS2438.<br />
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevs1WOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="740" src="../en/files/LibsLowLevDevs1WOp.png" width="270" /></a></div>
+<p><span id="1W" title="#1W">One Wire</span> One Wire sensors bus implementing by 1Wire adaptors DS9097, DS9097U (DS2480B) on the bus RS232 and by the chip DS2482-100 on the bus I2C. Supported direct and parasite powering for the temperature sensors.
+</p><p>Supported 1Wire devices: DS1820, DS1820/DS18S20/DS1920 (not tested), DS1822 (not tested), DS2413, DS2408, DS2450, DS2438.<br />
 <a class="image" href="http://oscada.org/wiki/File:Ds9097.png"><img alt="Ds9097.png" height="500" src="../en/files/Ds9097.png" width="404" /></a>
 </p><p><b><u>Template IOs</u></b><br />
 </p>
@@ -884,6 +885,18 @@ Supported 1Wire devices: DS1820, DS1820/DS18S20/DS1920 (not tested), DS1822 (not
 <td> Not attribute </td>
 <td> Constant </td>
 <td> 1Wire:/dev/ttyS0
+</td></tr>
+<tr>
+<td> addr </td>
+<td> Address of the I2C driver
+<p>[24...27] - for DS2482-100
+</p>
+</td>
+<td> Integer </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Constant </td>
+<td> 24
 </td></tr>
 <tr>
 <td> tmResc </td>
@@ -913,15 +926,20 @@ Supported 1Wire devices: DS1820, DS1820/DS18S20/DS1920 (not tested), DS1822 (not
 <td> 3
 </td></tr>
 <tr>
-<td> adapter </td>
-<td> Type of the detected adaptor
-<p>0 - DS9097<br />
-1 - DS9097U
-</p>
-</td>
-<td> Integer </td>
+<td> adapterS </td>
+<td> Type of the detected adaptor </td>
+<td> String </td>
 <td> Input </td>
 <td> Read only </td>
+<td> Variable </td>
+<td> No detected
+</td></tr>
+<tr>
+<td> adapter </td>
+<td> Code of the detected adaptor </td>
+<td> Integer </td>
+<td> Input </td>
+<td> Not attribute </td>
 <td> Variable </td>
 <td> -1
 </td></tr>
@@ -942,6 +960,15 @@ Supported 1Wire devices: DS1820, DS1820/DS18S20/DS1920 (not tested), DS1822 (not
 <td> Not attribute </td>
 <td> Variable </td>
 <td> 0
+</td></tr>
+<tr>
+<td> tr </td>
+<td> Вихідний транспорт </td>
+<td> Object </td>
+<td> Output </td>
+<td> Not attribute </td>
+<td> Variable </td>
+<td>
 </td></tr>
 <tr>
 <td> this </td>
@@ -988,13 +1015,14 @@ Supported 1Wire devices: DS1820, DS1820/DS18S20/DS1920 (not tested), DS1822 (not
 <td> Variable </td>
 <td> 0
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevs1WCfg.png" title="Configuration."><img alt="Configuration." height="264" src="../en/files/LibsLowLevDevs1WCfg.png" width="361" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevs1WCfg.png" title="Configuration."><img alt="Configuration." height="301" src="../en/files/LibsLowLevDevs1WCfg.png" width="316" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
 <dl><dd>1. Create and start <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">a logical controller object</a> or use any presented one with the needed scheduling properties.</dd>
 <dd>2. Create <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">a logical parameter object</a> and select the template for that, one for each the devices. Enable the parameter.</dd>
 <dd>3. Into the tab "Template configuration" of the logical parameter object you need to set:
-<ul><li> <i>Transport</i> — to the address of the automatically created transport with its parameters after ":", according to <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">the function SYS.Transport.outAt() address format</a>, where the device address corresponds to the serial device with a DS9097 adapter.</li>
+<ul><li> <i>Transport</i> — to the address of the automatically created transport with its parameters after ":", according to <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">the function SYS.Transport.outAt() address format</a>, where the device address corresponds to the serial device with a DS9097 adaptor or the I2C device like to "/dev/i2c-1".</li>
+<li> <i>Address of the I2C driver</i> — in decimal number of address the I2C driver on the bus above and in range pointed in help to the field.</li>
 <li> <i>Rescan period</i> — periodicity of rescaning for new and removed devices search.</li>
 <li> <i>Only add at scan</i> — the sign of adding devices only at scan, that is preventing also their removing (mark of removed) at any wrong request on bad busses.</li>
 <li> <i>Tries after which set value to EVAL</i> — quantity of wrong tries before setting the attributes in EVAL.</li></ul></dd>

@@ -308,8 +308,8 @@ int TMdContr::messIO( const char *obuf, int len_ob, char *ibuf, int len_ib, int 
 {
     if(!connect()) connect(true);
     try {
-	//?!?! Check for the timeout error or not
-	return tr.at().messIO(obuf, len_ob, ibuf, len_ib, time);
+	return tr.at().messIO(obuf, len_ob, ibuf, len_ib,
+	    (time==-OpcUa_ClntConDefTm)?-1000*s2i(tr.at().timings()):time);
     } catch(TError&) { return 0; }
 }
 
@@ -656,8 +656,8 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	mBrwsVar = opt->text();
     }
     else if(enableStat() && a_path == "/ndBrws/attrs" && ctrChkNode(opt)) {
-	XMLNode *n_attr	= ctrMkNode("list",opt,-1,"/ndBrws/attrs/0","",R_R_R_);
-	XMLNode *n_val	= ctrMkNode("list",opt,-1,"/ndBrws/attrs/1","",R_R_R_);
+	XMLNode *n_attr	= ctrMkNode("list",opt,-1,"/ndBrws/attrs/0","",R_R_R_,"root",SDAQ_ID);
+	XMLNode *n_val	= ctrMkNode("list",opt,-1,"/ndBrws/attrs/1","",R_R_R_,"root",SDAQ_ID);
 
 	// Prepare request for all typical
 	string cNodeId = i2s(OpcUa_RootFolder);
@@ -883,7 +883,7 @@ void TMdPrm::loadDATA( bool incl )
 	    int itOff = 0;
 	    aNd = NodeId::fromAddr(aIt, false, &itOff).toAddr(); TSYS::strParse(aIt, 0, "|", &itOff);
 	    aFlg = TSYS::strParse(aIt, 0, "|", &itOff);
-	    aId = TSYS::strParse(aIt, 0, "|", &itOff);
+	    aId = TSYS::strEncode(sTrm(TSYS::strParse(aIt,0,"|",&itOff)), TSYS::oscdID);
 	    aNm = TSYS::strParse(aIt, 0, "|", &itOff);
 
 	    string svtp;
