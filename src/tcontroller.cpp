@@ -553,21 +553,21 @@ void TController::cntrCmdProc( XMLNode *opt )
 	if(ctrMkNode("area",opt,-1,"/cntr",_("Controller"),R_R_R_)) {
 	    if(ctrMkNode("area",opt,-1,"/cntr/st",_("State"),R_R_R_)) {
 		ctrMkNode("fld",opt,-1,"/cntr/st/status",_("Status"),R_R_R_,"","",1, "tp","str");
-		ctrMkNode3("fld",opt,-1,"/cntr/st/enSt",_("Enabled"),SEC_RD|SEC_WR, "tp","bool", NULL);
-		ctrMkNode3("fld",opt,-1,"/cntr/st/runSt",_("Running"),SEC_RD|SEC_WR, "tp","bool", NULL);
+		ctrMkNode3("fld",opt,-1,"/cntr/st/enSt",_("Enabled"),SEC_RD|SEC_WR, "tp","bool");
+		ctrMkNode3("fld",opt,-1,"/cntr/st/runSt",_("Running"),SEC_RD|SEC_WR, "tp","bool");
 		ctrMkNode3("fld",opt,-1,"/cntr/st/db",_("Storage"),SEC_RD|SEC_WR,
-		    "tp","str", "dest","select", "select","/db/list", "help",TMess::labStor().c_str(), NULL);
+		    "tp","str", "dest","select", "select","/db/list", "help",TMess::labStor().c_str());
 		if(DB(true).size())
 		    ctrMkNode3("comm",opt,-1,"/cntr/st/removeFromDB",TSYS::strMess(_("Remove from '%s'"),
-			TMess::labStorFromCode(DB(true)).c_str()).c_str(),SEC_RD|SEC_WR, "help",TMess::labStorRem(mDB).c_str(), NULL);
+			TMess::labStorFromCode(DB(true)).c_str()).c_str(),SEC_RD|SEC_WR, "help",TMess::labStorRem(mDB).c_str());
 		ctrMkNode("fld",opt,-1,"/cntr/st/timestamp",_("Date of modification"),R_R_R_,"","",1, "tp","time");
 	    }
-	    if(ctrMkNode3("area",opt,-1,"/cntr/cfg",_("Configuration"),SEC_RD,NULL)) {
+	    if(ctrMkNode3("area",opt,-1,"/cntr/cfg",_("Configuration"),SEC_RD)) {
 		TConfig::cntrCmdMake(this,opt,"/cntr/cfg",0,"","",SEC_RD|SEC_WR);
 		for(unsigned iTpP = 0; iTpP < owner().tpPrmSize(); ++iTpP)	//????[v1.0] Remove
 		    if(owner().tpPrmAt(iTpP).mDB.size() && tbl(owner().tpPrmAt(iTpP)) == tblStd(owner().tpPrmAt(iTpP)))
 			ctrRemoveNode(opt, ("/cntr/cfg/"+owner().tpPrmAt(iTpP).mDB).c_str());
-		ctrMkNode3("fld",opt,-1,"/cntr/cfg/DESCR",EVAL_STR,SEC_RD|SEC_WR, "SnthHgl","1", NULL);
+		ctrMkNode3("fld",opt,-1,"/cntr/cfg/DESCR",EVAL_STR,SEC_RD|SEC_WR, "SnthHgl","1");
 		ctrRemoveNode(opt, "/cntr/cfg/MESS_LEV");
 		ctrRemoveNode(opt, "/cntr/cfg/REDNT");
 		ctrRemoveNode(opt, "/cntr/cfg/REDNT_RUN");

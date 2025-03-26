@@ -31,7 +31,7 @@
 #define MOD_NAME	trS("Data sources gate")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.14.5"
+#define MOD_VER		"2.14.6"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows to locate data sources of the remote OpenSCADA stations to local ones.")
 #define LICENSE		"GPL2"
@@ -992,27 +992,27 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	TController::cntrCmdProc(opt);
 	ctrMkNode3("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Manual restart of the enabled controller object causes the force resync at the sync period >= 0.\n"
-		"Restart to refresh the removed source data configuration."), NULL);
+		"Restart to refresh the removed source data configuration."));
 	ctrRemoveNode(opt,"/cntr/cfg/PERIOD");
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|SEC_WR,
-	    "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str(), NULL);
-	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str(), NULL);
-	ctrMkNode3("fld",opt,-1,"/cntr/cfg/TM_REST_DT",EVAL_STR,SEC_RD|SEC_WR, "help",_("Zero to disable the access to the remote archive."), NULL);
+	    "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/TM_REST_DT",EVAL_STR,SEC_RD|SEC_WR, "help",_("Zero to disable the access to the remote archive."));
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/WR_ASYNCH",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Enables of writing in the common acquisition cycle for the buffer of accumulated values, by one request.\n"
-		    "Useful for slow and not reliable networks-connections since the writing buffer stores data before the connection restore and the real writing."), NULL);
-	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SYNCPER",EVAL_STR,SEC_RD|SEC_WR, "help",_("Zero to disable the periodic sync and -1 for the sync disabling at the start also."), NULL);
+		    "Useful for slow and not reliable networks-connections since the writing buffer stores data before the connection restore and the real writing."));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SYNCPER",EVAL_STR,SEC_RD|SEC_WR, "help",_("Zero to disable the periodic sync and -1 for the sync disabling at the start also."));
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/STATIONS",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR),
 	    "dest","select", "select","/cntr/cfg/SEL_STAT_lst",
-	    "help",_("List of remote OpenSCADA station IDs used in this controller."), "rows", "2", NULL);
+	    "help",_("List of remote OpenSCADA station IDs used in this controller."), "rows", "2");
 	ctrMkNode2("comm",opt,-4,"/cntr/cfg/host_lnk",_("Go to configuration of the remote stations list"),enableStat()?0:RWRW__,"","",
-	    "tp","lnk", NULL);
+	    "tp","lnk");
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/CNTRPRM",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 	    "help",_("List of remote OpenSCADA full controller objects or individual controller parameters. Address example:\n"
 		     "  System.AutoDA - for a controller object;\n"
-		     "  System.AutoDA.UpTimeStation - for a controller parameter."), NULL);
+		     "  System.AutoDA.UpTimeStation - for a controller parameter."));
 	ctrMkNode2("fld",opt,-3,"/cntr/cfg/CPRM_TREE",_("Parameters tree"),(enableStat()&&(!startStat()))?RWRW__:0,"","",
-	    "dest","select", "select","/cntr/cfg/CPRM_lst", NULL);
+	    "dest","select", "select","/cntr/cfg/CPRM_lst");
 	return;
     }
 
@@ -1374,7 +1374,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	    if(ctrMkNode("area",opt,-1,"/prm/st",_("State of the local representative parameter"),R_R_R_)) {
 		ctrMkNode("fld",opt,-1,"/prm/st/type",_("Type"),R_R_R_,"","",1, "tp","str");
 		if(owner().enableStat())
-		    ctrMkNode3("fld",opt,-1,"/prm/st/en",_("Enabled"),SEC_RD|SEC_WR, "tp","bool", NULL);
+		    ctrMkNode3("fld",opt,-1,"/prm/st/en",_("Enabled"),SEC_RD|SEC_WR, "tp","bool");
 		ctrMkNode("fld",opt,-1,"/prm/st/id",_("Identifier"),R_R_R_,"","",1, "tp","str");
 		ctrMkNode("fld",opt,-1,"/prm/st/nm",_("Name"),R_R_R_,"","",1, "tp","str");
 		ctrMkNode("fld",opt,-1,"/prm/st/stats",_("Stations"),R_R_R_,"","",1, "tp","str");
@@ -1382,7 +1382,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 		ctrMkNode("fld",opt,-1,"/prm/st/arhAttrs",_("Archiving attributes"),R_R_R_,"","",2, "tp","str",
 		    "help",_("The attributes are archiving both locally and remotely, so for them only archives requesting is used."));
 	    }
-	    XMLNode *cfgN = ctrMkNode3("area",opt,-1,"/prm/cfg",_("Configuration"),SEC_RD, NULL);
+	    XMLNode *cfgN = ctrMkNode3("area",opt,-1,"/prm/cfg",_("Configuration"),SEC_RD);
 	    if(cfgN && !isEmpty) {
 		// Get remote parameter's config section
 		string scntr;

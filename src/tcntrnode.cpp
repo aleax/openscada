@@ -1156,8 +1156,8 @@ TVariant TCntrNode::objFuncCall( const string &iid, vector<TVariant> &prms, cons
     throw err_sys(_("Error the function '%s' or missing its parameters."), iid.c_str());
 }
 
-XMLNode *TCntrNode::_ctrMkNode( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &dscr,
-    int perm, const char *owner, const char *group )
+XMLNode *TCntrNode::ctrMkNode( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &dscr,
+    int perm, const char *owner, const char *group, int n_attr, ... )
 {
     int woff = 0;
     string req = nd->attr("path");
@@ -1205,60 +1205,13 @@ XMLNode *TCntrNode::_ctrMkNode( const char *n_nd, XMLNode *nd, int pos, const ch
     obj->setName(n_nd)->setAttr("id", reqt1)->setAttr("acs", i2s(n_acs | ((perm>>3)&070)));
     if(dscr != EVAL_STR) obj->setAttr("dscr", dscr);
 
-    return obj;
-}
-
-XMLNode *TCntrNode::ctrMkNode( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &dscr,
-    int perm, const char *owner, const char *group, int n_attr, ... )
-{
-    XMLNode *obj = _ctrMkNode(n_nd, nd, pos, path, dscr, perm, owner, group);
-
-    //Get addon attributes
+    //Getting addon attributes
     if(obj && n_attr) {
 	char *atr_id, *atr_vl;
 	va_list argptr;
 	va_start(argptr,n_attr);
 	for(int iA = 0; iA < n_attr; iA++) {
 	    if(!(atr_id=va_arg(argptr,char*)) || !(atr_vl=va_arg(argptr, char*))) break;
-	    obj->setAttr(atr_id, atr_vl);
-	}
-	va_end(argptr);
-    }
-
-    return obj;
-}
-
-XMLNode *TCntrNode::ctrMkNode2( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &dscr,
-    int perm, const char *owner, const char *group, ... )
-{
-    XMLNode *obj = _ctrMkNode(n_nd, nd, pos, path, dscr, perm, owner, group);
-
-    //Get addon attributes
-    if(obj) {
-	char *atr_id, *atr_vl;
-	va_list argptr;
-	va_start(argptr, group);
-	while(true) {
-	    if(!(atr_id=va_arg(argptr,char*)) || !(atr_vl=va_arg(argptr,char*))) break;
-	    obj->setAttr(atr_id, atr_vl);
-	}
-	va_end(argptr);
-    }
-
-    return obj;
-}
-
-XMLNode *TCntrNode::ctrMkNode3( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &dscr, int mode_perm, ... )
-{
-    XMLNode *obj = _ctrMkNode(n_nd, nd, pos, path, dscr, mode_perm, "", "");
-
-    //Get addon attributes
-    if(obj) {
-	char *atr_id, *atr_vl;
-	va_list argptr;
-	va_start(argptr, mode_perm);
-	while(true) {
-	    if(!(atr_id=va_arg(argptr,char*)) || !(atr_vl=va_arg(argptr,char*))) break;
 	    obj->setAttr(atr_id, atr_vl);
 	}
 	va_end(argptr);
@@ -1308,11 +1261,6 @@ bool TCntrNode::ctrChkNode( XMLNode *nd, const char *cmd, int perm, const char *
     nd->setAttr("rez", i2s(TError::NoError));
 
     return true;
-}
-
-bool TCntrNode::ctrChkNode2( XMLNode *nd, const char *cmd, char mode )
-{
-    return ctrChkNode(nd, cmd, -1, "", "", mode);
 }
 
 void TCntrNode::cntrCmdProc( XMLNode *opt )

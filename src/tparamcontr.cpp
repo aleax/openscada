@@ -478,12 +478,12 @@ void TParamContr::cntrCmdProc( XMLNode *opt )
 			"help",_("The type changing leads to lose some data of the specific configurations."));
 		else ctrMkNode("fld",opt,-1,"/prm/st/type",_("Type"),R_R_R_,"root",SDAQ_ID,1,"tp","str");*/
 		if(owner().enableStat())
-		    ctrMkNode3("fld",opt,-1,"/prm/st/en",_("Enabled"),SEC_RD|SEC_WR, "tp","bool", NULL);
+		    ctrMkNode3("fld",opt,-1,"/prm/st/en",_("Enabled"),SEC_RD|SEC_WR, "tp","bool");
 		ctrMkNode("fld",opt,-1,"/prm/st/timestamp",_("Date of modification"),R_R_R_,"","",1, "tp","time");
 	    }
-	    if(ctrMkNode3("area",opt,-1,"/prm/cfg",_("Configuration"),SEC_RD,NULL)) {
+	    if(ctrMkNode3("area",opt,-1,"/prm/cfg",_("Configuration"),SEC_RD)) {
 		TConfig::cntrCmdMake(this,opt,"/prm/cfg",0,"","",SEC_RD|SEC_WR);
-		ctrMkNode3("fld",opt,-1,"/prm/cfg/DESCR",EVAL_STR,SEC_RD|SEC_WR, "SnthHgl","1", NULL);
+		ctrMkNode3("fld",opt,-1,"/prm/cfg/DESCR",EVAL_STR,SEC_RD|SEC_WR, "SnthHgl","1");
 		ctrRemoveNode(opt,"/prm/cfg/OWNER");
 		ctrRemoveNode(opt,"/prm/cfg/TIMESTAMP");
 	    }

@@ -1,8 +1,15 @@
-2025-03-24 Roman (stable)
-- FIX:Archive: Fixed in missing terminator to ctrMkNode3().
+2025-03-26 Roman (stable)
+- !!!!:SYS.TCntrNode: The function ctrMkNode2() and ctrMkNode3() moved into the corresponding
+	definitions as a link to ctrMkNode() with appending the last termination NULL argument,
+	and the last NULL was removed in all calls of the functions.
+    The function ctrChkNode2() moved into the corresponding definition as a link to ctrChkNode().
 
 
-2025-03-24 Roman (stable)
+2025-03-25 Roman (stable)
+- FIX:Archive: Fixed of missing terminator to ctrMkNode3().
+
+
+2025-03-25 Roman (stable)
 - !!!:FIX:LibsDB.OscadaLibs: tmplib_LowDevLib.1W: Adding of support the I2C Driver DS2482-100
     and some improving with fixing.
 - !!:FIX:LibsDB.vcaBase: wlb_Main:

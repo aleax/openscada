@@ -272,7 +272,7 @@ void TValue::cntrCmdProc( XMLNode *opt )
     if(opt->name() == "info") {
 	TCntrNode::cntrCmdProc(opt);
 	ctrMkNode("oscada_cntr", opt, -1, "/", TSYS::strMess(_("Parameter: %s"),nodeName()), RWRWR_, "", "");
-	if(ctrMkNode3("area",opt,-1,"/val",_("Attributes"),SEC_RD,NULL)) {
+	if(ctrMkNode3("area",opt,-1,"/val",_("Attributes"),SEC_RD)) {
 	    //  Add attributes list
 	    vlList(vLs);
 	    for(unsigned iEl = 0; iEl < vLs.size(); iEl++) {
@@ -308,19 +308,19 @@ void TValue::cntrCmdProc( XMLNode *opt )
 		}
 	    }
 	}
-	if(ctrMkNode3("area",opt,-1,"/arch",_("Archiving"),SEC_RD,NULL)) {
+	if(ctrMkNode3("area",opt,-1,"/arch",_("Archiving"),SEC_RD)) {
 	    //  Archiving
-	    if(ctrMkNode3("table",opt,-1,"/arch/arch",_("Archiving"),SEC_RD|SEC_WR,"key","atr",NULL)) {
+	    if(ctrMkNode3("table",opt,-1,"/arch/arch",_("Archiving"),SEC_RD|SEC_WR,"key","atr")) {
 		vector<string> vLs2;
-		ctrMkNode3("list",opt,-1,"/arch/arch/atr",_("Attribute"),SEC_RD, "tp","str", NULL);
-		ctrMkNode3("list",opt,-1,"/arch/arch/prc",_("Archiving"),SEC_RD|SEC_WR, "tp","bool", NULL);
+		ctrMkNode3("list",opt,-1,"/arch/arch/atr",_("Attribute"),SEC_RD, "tp","str");
+		ctrMkNode3("list",opt,-1,"/arch/arch/prc",_("Archiving"),SEC_RD|SEC_WR, "tp","bool");
 		SYS->archive().at().modList(vLs);
 		for(unsigned iTa = 0; iTa < vLs.size(); iTa++) {
 		    SYS->archive().at().at(vLs[iTa]).at().valList(vLs2);
 		    for(unsigned iA = 0; iA < vLs2.size(); iA++) {
 			if(!SYS->archive().at().at(vLs[iTa]).at().valAt(vLs2[iA]).at().startStat()) continue;
 			string a_id = SYS->archive().at().at(vLs[iTa]).at().valAt(vLs2[iA]).at().workId();
-			ctrMkNode3("list",opt,-1,("/arch/arch/"+a_id).c_str(),a_id,SEC_RD|SEC_WR, "tp","bool", NULL);
+			ctrMkNode3("list",opt,-1,("/arch/arch/"+a_id).c_str(),a_id,SEC_RD|SEC_WR, "tp","bool");
 		    }
 		}
 	    }
@@ -347,8 +347,8 @@ void TValue::cntrCmdProc( XMLNode *opt )
 	if(ctrChkNode2(opt,"get",SEC_RD)) {
 	    vector<string> vLs2;
 	    // Prepare headers
-	    ctrMkNode3("list",opt,-1,"/arch/arch/atr","",SEC_RD, NULL);
-	    ctrMkNode3("list",opt,-1,"/arch/arch/prc","",SEC_RD|SEC_WR, NULL);
+	    ctrMkNode3("list",opt,-1,"/arch/arch/atr","",SEC_RD);
+	    ctrMkNode3("list",opt,-1,"/arch/arch/prc","",SEC_RD|SEC_WR);
 	    SYS->archive().at().modList(vLs);
 	    for(unsigned iTa = 0; iTa < vLs.size(); iTa++) {
 		SYS->archive().at().at(vLs[iTa]).at().valList(vLs2);

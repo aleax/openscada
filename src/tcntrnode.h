@@ -57,6 +57,13 @@ using __gnu_cxx::hash_map;
 #define RWR___  0640
 #define RW____  0600
 
+#define ctrMkNode2(n_nd, nd, pos, path, dscr, perm, owner, group, ...) \
+    ctrMkNode(n_nd, nd, pos, path, dscr, perm, owner, group, 20, ##__VA_ARGS__, NULL)
+#define ctrMkNode3(n_nd, nd, pos, path, dscr, mode_perm, ...) \
+    ctrMkNode(n_nd, nd, pos, path, dscr, mode_perm, "", "", 20, ##__VA_ARGS__, NULL)
+#define ctrChkNode2(nd, cmd, mode) \
+    ctrChkNode(nd, cmd, -1, "", "", mode)
+
 using std::string;
 using std::vector;
 
@@ -112,19 +119,12 @@ class TCntrNode
 
 	// Static functions
 	//  Controll Field
-	static XMLNode *ctrId( XMLNode *inf, const string &n_id, bool noex = false );		//get node for it full identifier
+	static XMLNode *ctrId( XMLNode *inf, const string &n_id, bool noex = false );		//get node for its full identifier
 	XMLNode *ctrMkNode( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &dscr,
 	    int perm = RWRWRW, const char *owner = "root", const char *group = "root", int n_attr = 0, ... );
-	XMLNode *ctrMkNode2( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &dscr,
-	    int perm = RWRWRW, const char *owner = "root", const char *group = "root", ... );	//End by zero pointer
-	XMLNode *ctrMkNode3( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &dscr,
-	    int mode_perm = SEC_RD|SEC_WR, ... ); //End by zero pointer
-	XMLNode *_ctrMkNode( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &dscr,
-	    int perm = RWRWRW, const char *owner = "root", const char *group = "root" );
 	static bool ctrRemoveNode( XMLNode *nd, const char *path );
 	bool ctrChkNode( XMLNode *nd, const char *cmd = "get", int perm = R_R_R_, const char *owner = "root",
 	    const char *group = "root", char mode = SEC_RD );
-	bool ctrChkNode2( XMLNode *nd, const char *cmd = "get", char mode = SEC_RD );
 
     protected:
 	//Methods

@@ -254,13 +254,13 @@ void TPrmTempl::cntrCmdProc( XMLNode *opt )
 		ctrMkNode("fld",opt,-1,"/tmpl/st/use",_("Used"),R_R_R_,"","",1, "tp","dec");
 		ctrMkNode("fld",opt,-1,"/tmpl/st/timestamp",_("Date of modification"),R_R_R_,"","",1, "tp","time");
 	    }
-	    if(ctrMkNode3("area",opt,-1,"/tmpl/cfg",_("Configuration"),SEC_RD,NULL)) {
-		ctrMkNode3("fld",opt,-1,"/tmpl/cfg/ID",_("Identifier"),SEC_RD, "tp","str", NULL);
-		ctrMkNode3("fld",opt,-1,"/tmpl/cfg/NAME",_("Name"),SEC_RD|SEC_WR, "tp","str", "len",i2s(limObjNm_SZ).c_str(), NULL);
+	    if(ctrMkNode3("area",opt,-1,"/tmpl/cfg",_("Configuration"),SEC_RD)) {
+		ctrMkNode3("fld",opt,-1,"/tmpl/cfg/ID",_("Identifier"),SEC_RD, "tp","str");
+		ctrMkNode3("fld",opt,-1,"/tmpl/cfg/NAME",_("Name"),SEC_RD|SEC_WR, "tp","str", "len",i2s(limObjNm_SZ).c_str());
 		ctrMkNode3("fld",opt,-1,"/tmpl/cfg/DESCR",_("Description"),SEC_RD|SEC_WR,
-		    "tp","str", "cols","100", "rows","4", "SnthHgl","1", NULL);
+		    "tp","str", "cols","100", "rows","4", "SnthHgl","1");
 		ctrMkNode3("fld",opt,-1,"/tmpl/cfg/MAXCALCTM",_("Maximum calculate time, seconds"),SEC_RD|(startStat()?0:SEC_WR),
-		    "tp","dec", "min","0", "max","3600", NULL);
+		    "tp","dec", "min","0", "max","3600");
 	    }
 	}
 	if(ctrMkNode("area",opt,-1,"/io",_("IO"),R_R_R_)) {
@@ -701,10 +701,10 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 
     MtxAlloc res(lnkRes, true);
     //Get page info
-    if(opt->name() == "info" && obj->ctrMkNode3("area",opt,-1,pref.c_str(),_("Template configuration"),SEC_RD,NULL)) {
+    if(opt->name() == "info" && obj->ctrMkNode3("area",opt,-1,pref.c_str(),_("Template configuration"),SEC_RD)) {
 	vector<string> list;
-	obj->ctrMkNode3("fld",opt,-1,(pref+"/attr_only").c_str(),_("Show attributes"),SEC_RD|SEC_WR, "tp","bool", NULL);
-	if(obj->ctrMkNode3("area",opt,-1,(pref+"/prm").c_str(),_("Parameters"),SEC_RD,NULL))
+	obj->ctrMkNode3("fld",opt,-1,(pref+"/attr_only").c_str(),_("Show attributes"),SEC_RD|SEC_WR, "tp","bool");
+	if(obj->ctrMkNode3("area",opt,-1,(pref+"/prm").c_str(),_("Parameters"),SEC_RD))
 	    for(int iIO = 0; iIO < ioSize(); iIO++) {
 		//Updating the selection items in the dynamic translation mode
 		if(func()->io(iIO)->flg()&IO::Selectable && Mess->translDyn() &&
@@ -731,7 +731,7 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 			if(list[iL] == nprm) f_ok = true;
 		    if(!f_ok) {
 			obj->ctrMkNode3("fld",opt,-1,(pref+"/prm/pr_"+i2s(iIO)).c_str(),nprm,SEC_RD|SEC_WR,
-			    "tp","str", "dest","sel_ed", "select",(pref+"/prm/pl_"+i2s(iIO)).c_str(), "help",lnkHelp().c_str(), NULL);
+			    "tp","str", "dest","sel_ed", "select",(pref+"/prm/pl_"+i2s(iIO)).c_str(), "help",lnkHelp().c_str());
 			list.push_back(nprm);
 		    }
 		}
@@ -751,7 +751,7 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 				break;
 			    case IO::Object:	fullTxt = true;	break;
 			}
-		    XMLNode *wn = obj->ctrMkNode3("fld",opt,-1,(pref+"/prm/el_"+i2s(iIO)).c_str(),nprm1,SEC_RD|SEC_WR, "tp",tip, NULL);
+		    XMLNode *wn = obj->ctrMkNode3("fld",opt,-1,(pref+"/prm/el_"+i2s(iIO)).c_str(),nprm1,SEC_RD|SEC_WR, "tp",tip);
 		    if(nOff < (int)nprm.size()) wn->setAttr("help",nprm.substr(nOff));
 		    if(wn && is_lnk) wn->setAttr("dest","sel_ed")->setAttr("select",pref+"/prm/ls_"+i2s(iIO))->
 					 setAttr("help",(wn->attr("help").size()?wn->attr("help")+"\n\n":"")+lnkHelp());
@@ -1019,21 +1019,21 @@ void TPrmTmplLib::cntrCmdProc( XMLNode *opt )
 		ctrMkNode("fld",opt,-1,"/lib/st/st",_("Accessible"),RWRWR_,"","",1, "tp","bool");
 		if(isStdStorAddr())
 		    ctrMkNode3("fld",opt,-1,"/lib/st/db",_("Storage"),SEC_RD|SEC_WR,
-			"tp","str", "dest","select", "select","/db/list", "help",TMess::labStor().c_str(), NULL);
+			"tp","str", "dest","select", "select","/db/list", "help",TMess::labStor().c_str());
 		else ctrMkNode3("fld",opt,-1,"/lib/st/db",_("Library DB"),SEC_RD|SEC_WR,
 			"tp","str", "dest","sel_ed", "select",("/db/tblList:tmplib_"+id()).c_str(),
 			"help",TSYS::strMess(_("Storage address in the format \"{DB module}.{DB name}.{Table name}\".\nTo use %s, set '%s.{Table name}'."),
-					TMess::labStorFromCode(DB_GEN).c_str(),DB_GEN).c_str(), NULL);
+					TMess::labStorFromCode(DB_GEN).c_str(),DB_GEN).c_str());
 		if(DB(true).size())
 		    ctrMkNode3("comm",opt,-1,"/lib/st/removeFromDB",TSYS::strMess(_("Remove from '%s'"),
-			TMess::labStorFromCode(DB(true)).c_str()).c_str(),SEC_RD|SEC_WR, "help",TMess::labStorRem(mDB).c_str(), NULL);
+			TMess::labStorFromCode(DB(true)).c_str()).c_str(),SEC_RD|SEC_WR, "help",TMess::labStorRem(mDB).c_str());
 		ctrMkNode("fld",opt,-1,"/lib/st/timestamp",_("Date of modification"),R_R_R_,"","",1, "tp","time");
 	    }
-	    if(ctrMkNode3("area",opt,-1,"/lib/cfg",_("Configuration"),SEC_RD,NULL)) {
-		ctrMkNode3("fld",opt,-1,"/lib/cfg/ID",_("Identifier"),SEC_RD, "tp","str", NULL);
-		ctrMkNode3("fld",opt,-1,"/lib/cfg/NAME",_("Name"),SEC_RD|SEC_WR, "tp","str", "len",i2s(limObjNm_SZ).c_str(), NULL);
+	    if(ctrMkNode3("area",opt,-1,"/lib/cfg",_("Configuration"),SEC_RD)) {
+		ctrMkNode3("fld",opt,-1,"/lib/cfg/ID",_("Identifier"),SEC_RD, "tp","str");
+		ctrMkNode3("fld",opt,-1,"/lib/cfg/NAME",_("Name"),SEC_RD|SEC_WR, "tp","str", "len",i2s(limObjNm_SZ).c_str());
 		ctrMkNode3("fld",opt,-1,"/lib/cfg/DESCR",_("Description"),SEC_RD|SEC_WR,
-		    "tp","str", "cols","100", "rows","3", "SnthHgl","1", NULL);
+		    "tp","str", "cols","100", "rows","3", "SnthHgl","1");
 	    }
 	}
 	if(ctrMkNode("area",opt,-1,"/tmpl",_("Parameter templates"),R_R_R_))
