@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define MOD_SUBTYPE	"VCAEngine"
-#define MOD_VER		"7.15.3"
+#define MOD_VER		"7.16.2"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("The main engine of the visual control area.")
 #define LICENSE		"GPL2"
@@ -866,9 +866,9 @@ void Engine::cntrCmdProc( XMLNode *opt )
 	string idcol = opt->attr("col").c_str();
 	string idvl = opt->attr("key_id");
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SUI_ID,SEC_RD)) {
-	    XMLNode *n_id	= ctrMkNode("list",opt,-1,"/ses/ast/id","");
-	    XMLNode *n_proj	= ctrMkNode("list",opt,-1,"/ses/ast/proj","");
-	    XMLNode *n_user	= ctrMkNode("list",opt,-1,"/ses/ast/user","");
+	    XMLNode *n_id	= ctrMkNode("list",opt,-1,"/ses/ast/id","",RWRWR_,"root",SUI_ID);
+	    XMLNode *n_proj	= ctrMkNode("list",opt,-1,"/ses/ast/proj","",RWRWR_,"root",SUI_ID);
+	    XMLNode *n_user	= ctrMkNode("list",opt,-1,"/ses/ast/user","",RWRWR_,"root",SUI_ID);
 
 	    ResAlloc res(mSesRes, false);
 	    for(map<string,string>::iterator isa = mSessAuto.begin(); isa != mSessAuto.end(); isa++) {

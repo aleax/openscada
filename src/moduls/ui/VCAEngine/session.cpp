@@ -354,7 +354,7 @@ bool Session::openUnreg( const string &iid )
 
 AutoHD<SessPage> Session::at( const string &id ) const	{ return chldAt(mPage, id); }
 
-void Session::uiCmd( const string &com, const string &prm, SessWdg *src )
+void Session::uiCmd( const string &com, const string &prm, AutoHD<SessWdg> src )
 {
     //Find of pattern adequancy for opened page
     string oppg, pBase;		//Opened page according of pattern
@@ -369,7 +369,7 @@ void Session::uiCmd( const string &com, const string &prm, SessWdg *src )
     }
 
     pBase = oppg;
-    if(pBase.empty() && src) pBase = src->addr();
+    if(pBase.empty() && !src.freeStat()) pBase = src.at().addr();
 
     //Individual commands process
     try {
@@ -437,8 +437,8 @@ void Session::uiCmd( const string &com, const string &prm, SessWdg *src )
 	    //	((AutoHD<SessPage>)mod->nodeAt(oppg)).at().attrAt("pgOpenSrc").at().setS("");
 
 	    cpg.at().setPathAsOpen(cpgAddr);	//To descry links
-	    if(src) cpg.at().attrAt("pgOpenSrc").at().setS(src->addr(), true);
-	    else cpg.at().attrAt("pgOpen").at().setB(true, true);
+	    if(src.freeStat()) cpg.at().attrAt("pgOpen").at().setB(true, true);
+	    else cpg.at().attrAt("pgOpenSrc").at().setS(src.at().addr(), true);
 	}
     }
     catch(TError &er) {
@@ -668,8 +668,7 @@ TVariant Session::objFuncCall( const string &id, vector<TVariant> &prms, const s
     //  prm - parameter of the command that is whether just the opened page path or its searching mask;
     //  src - source page/widget what cause to open a new page.
     if(id == "uiCmd" && prms.size() >= 2) {
-	AutoHD<SessWdg> swdg = (prms.size() >= 3) ? nodeAt(prms[2].getS(), 1, 0, 0, true) : NULL;
-	uiCmd(prms[0].getS(), prms[1].getS(), swdg.freeStat() ? NULL :  &swdg.at());
+	uiCmd(prms[0].getS(), prms[1].getS(), (prms.size() >= 3) ? nodeAt(prms[2].getS(),1,0,0,true) : NULL);
 	return true;
     }
     // int period( bool isReal = false ) - getting the session processing period, <isReal> for the real one
@@ -2306,9 +2305,9 @@ void SessWdg::calc( bool first, bool last, int pos )
 			sprc_path = TSYS::strSepParse(sprc, 0, ':', &t_off);
 			if(sprc_ev == sev_ev && (sprc_path == "*" || sprc_path == sev_path)) {
 			    sprc_path = TSYS::strSepParse(sprc, 0, ':', &t_off);
-			    SessWdg *sev = this;
-			    if(!sev_path.empty()) sev = (TSYS::pathLev(sev_path,0).compare(0,4,"ses_") == 0) ?
-					    &((AutoHD<SessWdg>)mod->nodeAt(sev_path)).at() :  &((AutoHD<SessWdg>)nodeAt(sev_path)).at();
+			    AutoHD<SessWdg> sev(this);
+			    if(sev_path.size())
+				sev = (TSYS::pathLev(sev_path,0).find("ses_") == 0) ? mod->nodeAt(sev_path) : nodeAt(sev_path);
 			    ownerSess()->uiCmd(sprc_path, TSYS::strSepParse(sprc,0,':',&t_off), sev);
 			    evProc = true;
 			}
@@ -2318,20 +2317,24 @@ void SessWdg::calc( bool first, bool last, int pos )
 			else sevup += sev_ev + ":" + (TSYS::pathLev(sev_path,0).compare(0,4,"ses_")?addr():"") + sev_path + "\n";
 		    }
 		}
-		// Put left events to parent widget
+		// Put left events
 		SessWdg *owner = ownerSessWdg(true);
 		if(owner && !sevup.empty()) {
+		    // ... to parent Widget/Page
 		    if(!isPg) owner->eventAdd(sevup);
-		    // Up event to the upper page
 		    else {
+			// ... to source Widget/Page of opening this one Page
+			if((sev_path=attrAt("pgOpenSrc").at().getS()).size())
+			    ((AutoHD<SessWdg>)mod->nodeAt(sev_path)).at().eventAdd(sevup);
+			// ... to the upper page
 			vector<string> lst = ownerSess()->openList();
 			string prev;
 			for(unsigned iF = 0; iF < lst.size(); iF++)
 			    if(lst[iF] == addr()) {
-				if(prev.size()) ((AutoHD<SessPage>)mod->nodeAt(prev)).at().eventAdd(sevup);
+				if(prev.size() && prev != sev_path)
+				    ((AutoHD<SessWdg>)mod->nodeAt(prev)).at().eventAdd(sevup);
 				break;
-			    }
-			    else prev = lst[iF];
+			    } else prev = lst[iF];
 		    }
 		}
 	    }

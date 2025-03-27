@@ -43,7 +43,7 @@
 #define MOD_NAME	trS("Siemens DAQ and Beckhoff")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"4.5.3"
+#define MOD_VER		"4.5.5"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides for support of data sources of Siemens PLCs by means of Hilscher CIF cards (using the MPI protocol)\
  and LibnoDave library (or the own implementation) for the rest. Also there is supported the data sources of the firm Beckhoff for the\
@@ -384,13 +384,13 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
     else if(a_path == "/mod/dev") {
 	if(ctrChkNode(opt)) {
 	    // Fill Archives table
-	    XMLNode *n_brd  = ctrMkNode("list",opt,-1,"/mod/dev/brd","");
-	    XMLNode *n_fwnm = ctrMkNode("list",opt,-1,"/mod/dev/fwnm","");
-	    XMLNode *n_fwver= ctrMkNode("list",opt,-1,"/mod/dev/fwver","");
-	    XMLNode *n_phAddr = ctrMkNode("list",opt,-1,"/mod/dev/phAddr","");
-	    XMLNode *n_irq  = ctrMkNode("list",opt,-1,"/mod/dev/irq","");
-	    XMLNode *n_pba  = ctrMkNode("list",opt,-1,"/mod/dev/addr","");
-	    XMLNode *n_pbspd= ctrMkNode("list",opt,-1,"/mod/dev/speed","");
+	    XMLNode *n_brd  = ctrMkNode("list",opt,-1,"/mod/dev/brd","",R_R_R_,"root",SDAQ_ID);
+	    XMLNode *n_fwnm = ctrMkNode("list",opt,-1,"/mod/dev/fwnm","",R_R_R_,"root",SDAQ_ID);
+	    XMLNode *n_fwver= ctrMkNode("list",opt,-1,"/mod/dev/fwver","",R_R_R_,"root",SDAQ_ID);
+	    XMLNode *n_phAddr = ctrMkNode("list",opt,-1,"/mod/dev/phAddr","",R_R_R_,"root",SDAQ_ID);
+	    XMLNode *n_irq  = ctrMkNode("list",opt,-1,"/mod/dev/irq","",R_R_R_,"root",SDAQ_ID);
+	    XMLNode *n_pba  = ctrMkNode("list",opt,-1,"/mod/dev/addr","",RWRWR_,"root",SDAQ_ID);
+	    XMLNode *n_pbspd= ctrMkNode("list",opt,-1,"/mod/dev/speed","",RWRWR_,"root",SDAQ_ID);
 
 	    for(int iB = 0; iB < MAX_DEV_BOARDS; iB++) {
 		if(n_brd)	n_brd->childAdd("el")->setText(i2s(cif_devs[iB].board));
@@ -1786,7 +1786,7 @@ void TMdPrm::loadDATA( bool incl )
 	    int elOff = 0;
 	    ai  = TSYS::strParse(sel, 0, ":", &elOff);
 	    aflg = TSYS::strParse(sel, 0, ":", &elOff);
-	    aid = TSYS::strParse(sel, 0, ":", &elOff);
+	    aid = TSYS::strEncode(sTrm(TSYS::strParse(sel,0,":",&elOff)), TSYS::oscdID);
 	    anm = sel.substr(elOff);
 	    if(anm.empty()) anm = aid;
 

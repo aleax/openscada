@@ -1,3 +1,33 @@
+2025-03-26 Roman 0.9.8
+- !!:FIX:LibsDB.vcaBase: wlb_Main:
+    !!:FIX:storeHouse: Appending dynamic control panel to the selected items in the table
+	for fast control and accessing data of the complex fields, currently that is "file".
+	In role of the dynamic panel there is used the Terminator frame.
+	FIX: Preventing some form items locking by deleting fItValFileLD and fItValFileSL.
+    !:userManager: Moving to the Control Interface commands to work in redundant systems.
+- !!:FIX:Security,ModSchedul,DAQ.{Function,Templates,BFN,JavaLikeCalc,OPC_UA,Siemens},
+	Archive.{.,FSArch},Protocol.{ModBus,OPC_UA,HTTP,UserProtocol},UI.VCAEngine:
+    Adding permission to column-list fields of the Table control elements of the Control Interface
+	to work not only from root-root.
+- !!!!:SYS.TCntrNode: The function ctrMkNode2() and ctrMkNode3() moved into the corresponding
+	definitions as a link to ctrMkNode() with appending the last termination NULL argument,
+	and the last NULL was removed in all calls of the functions.
+    The function ctrChkNode2() moved into the corresponding definition as a link to ctrChkNode().
+- DB: Renaming the message "The node is not stored." to "The node has no storage.".
+- !!!:DAQ:
+    !!: Adaption to ACL for: DAQ-Templates and their configuration, DAQ-Attributes, DAQ.DAQGate.
+    !!!:JavaLikeCalc: Implementing the "var" statement for true scope processing,
+	    that is defining new variables in functions with the statement and using global ones without.
+	!: Operations of equivalency and not equivalency are expanded for comparing the objects
+	    by their representative string.
+	Removing code at the definition IN_F_SHARE_REGS.
+    !:FIX:ModBus,OPC_UA,Siemens: Adding of encoding the attributes ID of the standard parameter type,
+	that is read from configuration.
+- !!:UI.VCAEngine: Appending of the not processed events sending to a page who opened the source page.
+    Moving to AutoHD<SessWdg> in the argument "src" of the function Session::uiCmd()
+	to ensure the object presence.
+
+
 2025-03-17 Roman 0.9.8
 - !!!:FIX:LibsDB.OscadaLibs: tmplib_LowDevLib.1W: Adding of support the I2C Driver DS2482-100
     and some improving with fixing.

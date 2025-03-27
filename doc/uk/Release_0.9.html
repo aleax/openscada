@@ -365,12 +365,16 @@
 <li> Застосування-вивантаження виправлень релізу до репозиторію та складання цього щодо другої збірки, і для кожного тижня виправлення критичних помилок — перший тиждень без критичних виправлень означатиме завершення випуску LTS, тож, КОРИСТУВАЧІ — тестуйте ретельно LTS реліз щоб потім не скаржитись на його кінцеву збірку!</li>
 <li> Оновлення бінарних копій стандартних бібліотек OpenSCADA: <a class="external" href="http://oscada.org/wiki/File:OscadaLibs.db.gz" title="File:OscadaLibs.db.gz">OscadaLibs.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaBase.db.gz" title="File:VcaBase.db.gz">VcaBase.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaElectroEls.db.gz" title="File:VcaElectroEls.db.gz">VcaElectroEls.db</a>.</li></ul>
 </div>
-<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3013" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
+<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3017" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a></u></b><br />
 </p>
 <ul><li> оновлення TDE до 14.1.3, а також складання латаного для Debian 8,10 ARMHF;</li>
 <li> відновлення запуску <b>nm-applet</b> у системному лотку і видалення пакету "raspi-firmware" із встановлень Debian 12;</li>
 <li> формалізація часткового відгалуження TDE за підпроєктом — the <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#TDE" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a>;</li>
+<li> TDE &gt; tdepowersave-trinity: Запобігання блокуванню-залипанню ознаки "blacklisted_running" після виконання однієї з програм у чорному переліку.</li>
+<li> TDE &gt; basket-trinity: Виправлення не заміни обраних блоків у нотатку за вставлення RTE, просте додання перед блоком.</li>
+<li> TDE &gt; tdepim-trinity &gt; KOrganizer: Запобігання появі двох діалогів редагування елементу і нового елементу за подвійним клацанням на клітинці із елементами у місячному перегляді.</li>
+<li> TDE &gt; krusader-trinity: Виправлення оновлення панелі джерела за операцій переміщення.</li>
 <li> TDE &gt; tdebase-trinity &gt; Konqueror: Запобігання інколи дублюванню елементів у елементі вкладки "Система (system:/)" через подвійний виклик <i>setOpen(true)</i>;</li>
 <li> TDE &gt; tdebase-trinity &gt; QuickLauncher: Завершення виправлення появи у QuickLauncher порожніх елементів після видалення якогось елементу, що пов'язано із вставленням вже відсутнього desktop-файлу (після деінсталяції програми) із популярностей;</li>
 <li> TDE &gt; krusader-trinity: Запобігання примусовому блокуванню змонтованих медіа-тек після зміни локальної директорії на віддалену-віртуальну, шляхом зміни локальної теки у Дім. Також запобігання течі пам'яті на виклику функції <i>getcwd(0, 0)</i> без звільнення її результату;</li>
@@ -382,7 +386,7 @@
 <li> TDE &gt; tdelibs-trinity &gt; MIME: Додання підтримки медіа-формату WEBM;</li>
 <li> xine-lib: Переключення "display_queue.mutex" у Відео виході на рекурсивний режим для запобігання зависань у <i>xine_new_framegrab_video_port()</i>;</li>
 <li> TDE &gt; tdemultimedia-trinity &gt; XineThumbnails: У Картинках до Відео від Xine вимкнено Аудіо від <i>xine_new_framegrab_audio_port()</i> і відкориговано передачу кольору. На додаток до запобігання мертвим блокуванням у Xine;</li>
-<li> TDE &gt; tdelibs-trinity &gt; TDE IO: Встановлення часу очікування підключення підлеглого SLAVE_CONNECTION_TIMEOUT_MIN із 2 у 10 для запобігання помилок відсутності підлеглого FILE на загалом повільному обладнані і HDD/SSD із повільними секторами;</li>
+<li> TDE &gt; tdelibs-trinity &gt; TDE IO: Встановлення часу очікування підключення підлеглого SLAVE_CONNECTION_TIMEOUT_MIN із 2 у 10 і SLAVE_CONNECTION_TIMEOUT_MAX із 10 у 30 для запобігання помилок відсутності підлеглого FILE на загалом повільному обладнані і HDD/SSD із повільними секторами;</li>
 <li> TDE &gt; tdeadmin-trinity &gt; KPackage: Доповнення меню "APT Додаткове" елементами: "Очищення (<span style="border: solid gray 1px; padding: 1px; font-family: monospace; font-size: 1.2em; white-space: nowrap;">apt-get clean</span>)", "Автовидалення (<span style="border: solid gray 1px; padding: 1px; font-family: monospace; font-size: 1.2em; white-space: nowrap;">apt-get autoremove</span>)";</li>
 <li> TDE &gt; tqt3-trinity: Запобігання зависанням на креслені помилкових образів символів у TQTextEngine, помічено у KCharSelect на сторінці 15;</li>
 <li> TDE &gt; tdelibs-trinity: Виправлення підставлення коректного року у kdatepicker відповідно до обраної Календарної Системи;</li>
@@ -404,6 +408,7 @@
 <dl><dd> (<a href="#Upd8ControlObjProp">Реалізація властивостей Об'єктів Контролю</a>, <a href="#Upd8ControlObjACL">Реалізація користувацького ACL до вузлів контролю</a>, <a href="#Upd8InitCon">Реалізація ініціативних підключень</a>, <a href="#Upd8ExpProjMan">Розширення менеджменту проєктів</a>, <a href="#Upd8MessTrFix">Переклад Повідомлень — виправлення концептуальних змін попередніх оновлень</a>)</dd></dl>
 <ul><li> Підсистеми "Транспорти" OpenSCADA: 20 =&gt; <b>21</b></li>
 <li> DAQ.DAQGate: 2.13 =&gt; <b>2.14</b></li>
+<li> DAQ.JavaLikeCalc: 5.6 =&gt; <b>5.7</b></li>
 <li> Archive.FSArch: 3.8 =&gt; <b>3.9</b></li>
 <li> Transport.SSL: 4.5 =&gt; <b style="color: red">5.1</b></li></ul>
 <dl><dd> (<a href="#Upd8SSLSockAddrResolv">Уніфікація і заміщення вирішення адрес різними способами</a>)</dd></dl>
@@ -413,7 +418,7 @@
 <dl><dd> (<a href="#Upd8OPC_UA">Правильна автентифікація із контролем доступу</a>)</dd></dl>
 <ul><li> Protocol.HTTP: 3.8 =&gt; <b>3.9</b></li>
 <li> UI.QTCfg: 6.0 =&gt; <b>6.1</b></li>
-<li> UI.VCAEngine: 7.13 =&gt; <b>7.15</b></li>
+<li> UI.VCAEngine: 7.13 =&gt; <b>7.16</b></li>
 <li> UI.Vision: 9.1 =&gt; <b>9.4</b></li>
 <li> UI.WebUser: 1.6 =&gt; <b style="color: red">2.0</b></li></ul>
 <dl><dd> (<a href="#Upd8WebUserExt">Розширення підтримкою прямого запису</a>)</dd></dl>
@@ -430,10 +435,11 @@
 <dl><dd><ul><li> ergomera125: <b style="color: red">0.5</b></li>
 <li> mbBase: 1.2 =&gt; <b>1.3</b></li></ul></dd></dl>
 <ul><li> LibsDB.vcaBase.Main</li></ul>
-<dl><dd><ul><li> grph_panel: 1.5 =&gt; <b>1.6</b></li>
+<dl><dd><ul><li> storeHouse: 1.4 =&gt; <b style="color: red">2.1</b></li></ul>
+<dl><dd> (<a href="#Upd8StoreHouse">Додано вкладення файлів і попередній перегляд зображень</a>)</dd></dl>
+<ul><li> grph_panel: 1.5 =&gt; <b>1.6</b></li>
 <li> doc_panel: 1.2 =&gt; <b>1.3</b></li>
-<li> storeHouse: 1.4 =&gt; <b style="color: red">2.0</b></li></ul>
-<dl><dd> (<a href="#Upd8StoreHouse">Додано вкладення файлів і попередній перегляд зображень</a>)</dd></dl></dd></dl>
+<li> userManager: 1.6 =&gt; <b>1.7</b></li></ul></dd></dl>
 <ul><li> LibsDB.vcaTest.test.docTestGasNodeDayRep: 1.0 =&gt; <b>1.1</b></li></ul>
 <p><b><u><span id="Upd8ControlObjProp" title="#Upd8ControlObjProp">КОНЦЕПТУАЛЬНЕ &gt; Реалізація властивостей Об'єктів Контролю</span> </u></b><br />
 </p>
@@ -447,13 +453,13 @@
 <ul><li> Система:
 <ul><li> TCntrNode:
 <ul><li> нові функції <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>;</li>
-<li> переведення із статичного із деяким вдосконаленням і адаптацією до ACL із сумісністю прямих правил для функцій інтерфейсу керування: <i>ctrMkNode()</i>, <i>ctrMkNode2()</i>, <i>_ctrMkNode()</i>, <i>ctrChkNode()</i>;</li>
-<li> нові функції інтерфейсу керування для ACL: <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>;</li>
-<li> <i>_ctrMkNode()</i> перемкнено у режим без виключення за відсутності контейнерних вузлів, просто не створювати і повертати NULL.</li></ul></li>
+<li> переведення із статичного із деяким вдосконаленням і адаптацією до ACL із сумісністю прямих правил для функцій інтерфейсу керування: <i>ctrMkNode()</i>, <i>ctrChkNode()</i>;</li>
+<li> нове визначення-макрос інтерфейсу керування для ACL: <i>ctrMkNode3()</i> як посилання на <i>ctrMkNode()</i> із автоматичним аргументом переривання NULL, <i>ctrChkNode2()</i> як посилання на <i>ctrChkNode()</i>;</li>
+<li> <i>ctrMkNode()</i> перемкнено у режим без виключення за відсутності контейнерних вузлів, просто не створювати і повертати NULL.</li></ul></li>
 <li> TFld: <i>cntrCmdMake()</i> додано аргументом <i>cntrO</i> для зв'язування із Вузлом Контролю, і весь код адаптовано до цього.</li>
 <li> TConfig: <i>cntrCmdMake()</i> і <i>cntrCmdProc()</i> додано аргументом <i>cntrO</i> для зв'язування із Вузлом Контролю, і весь код адаптовано до цього.</li></ul></li>
 <li> Транспорти: TTransportS: <i>cntrCmdPrm()</i> додано аргументом <i>cntrO</i> для зв'язування із Вузлом Контролю, і весь код адаптовано до цього.</li>
-<li> Збір Даних: Ініціювальна адаптація до ACL у полях опису Об'єктів Контролеру і Параметру, типові власник-доступ для підсистеми Збір Даних встановлено у "root:DAQ"-0775.</li>
+<li> Збір Даних: Адаптація до ACL у полях опису Об'єктів Контролеру і Параметру, DAQ-Шаблонах і їх конфігурації, DAQ-Атрибутах, DAQ.DAQGate. Типові власник-доступ для підсистеми Збір Даних встановлено у "root:DAQ"-0775.</li>
 <li> Protocol.OPC_UA: Використання ACL у перевірці доступу.</li></ul>
 <p><b><u><span id="Upd8InitCon" title="#Upd8InitCon">КОНЦЕПТУАЛЬНЕ &gt; <a href="DAQ.html#PassiveAndInitiative" title="Special:MyLanguage/Documents/DAQ">Концентрація різних OpenSCADA хостів на загальному сервері, як для ІнтернетРечей (IoT) на OpenSCADA, так і ні</a> </span> </u></b><br />
 </p>
@@ -514,12 +520,13 @@
 <ul><li> grph_panel,doc_panel: Додання перевірки активності контрольованого тренду або документу, і закриття за його неактивності. Переведення у полі розміру-глибини на редагований комбобокс із чисельним номером і множником людським текстом, засновано на новій функції Користувацького API <i>time2str()</i> і <i>str2time()</i>, тобто видалення тут поля типу.</li>
 <li> docRepDay,docRepMonth,docUsersSet,docRepInstVals,docDin,docRep2WorkSh,docAlarmsRep,docMessRep: Адаптація до відкриття панелі контролю документів після декількох секунд запуску-відкриття, тобто для надання контролю документом при відображені у QtWebengine.</li>
 <li> grpGraph,grpCadr,doc_panel,grph_panel,prescrEdit,prescrRun,prescrRunSimple,accept,treeSelect,calendar,userManager,alarmsStReport,docRepDay,docRepMonth,docRepYear},wlb_prescr.{prescrEdit,prescrRun,prescrRunSimple: Змінну <i>ev_cur</i> перейменовано у <i>evCur</i>.</li>
-<li> <span id="Upd8StoreHouse" title="#Upd8StoreHouse">storeHouse</span>: Розширено підтримкою включення файлів як до MySQL поля LONGTEXT, так і до FS. Додання попереднього перегляду завантажених зображень у формі і звіті елементу.</li>
+<li> <span id="Upd8StoreHouse" title="#Upd8StoreHouse">storeHouse</span>: Розширено підтримкою включення файлів як до MySQL поля LONGTEXT, так і до FS. Додання попереднього перегляду завантажених зображень у формі і звіті елементу. Додання динамічної панелі керування до обраних елементів у таблиці для швидкого контролю і доступу до даних складних полів.</li>
 <li> FIX:grpGraph10: Виправлено у атрибуті "geomZ" для включених віджетів "el9" і "el10".</li>
 <li> FIX:RootPgSo: Покращено, встановленням виконання демо-процедури на паузу за відсутності запитів на WEB, чим запобігаючи відкриттю усіх сторінок до реального закриття. Прямий перелік сторінок доповнено перевіркою прав сторінок.</li>
 <li> FIX:grpGraph: Виправлено у атрибуті "geomZ" для включених віджетів "trnd1" і "arh".</li>
 <li> FIX:weather: Доповнення піктограмами представлення різних станів. Виправлено у гарантуванні отримання годинних даних при проблемах підключення.</li>
-<li> treeSelect: Оновлення піктограми кадру із покращенням назви.</li></ul></li>
+<li> treeSelect: Оновлення піктограми кадру із покращенням назви.</li>
+<li> userManager: Переведення на команди Інтерфейсу Керування для роботи у резервованих системах.</li></ul></li>
 <li> wlb_doc.docRepYear: Переключення креслення прямих даних на діаграмі у неперіодичний режим.</li></ul></li>
 <li> LibsDB.vcaTest.wlb_test.docTestGasNodeDayRep: Адаптація до відкриття панелі контролю документу при встановленні атрибуту "pgOpen" і не встановленому атрибуті "pgOpen" у панелі, оскільки документ архівний, тобто для надання контролю документом при відображені у QtWebengine.</li>
 <li> ModelsDB.AGLKS:
@@ -529,7 +536,7 @@
 <i>!!!!:Зміни</i>:
 </p>
 <ul><li> Система: Тип змінних обмеження "limUserFile_SZ", "limUserIts_N" змінено у беззнакове.
-<ul><li> TCntrNode: переведення зі статичного із перейменуванням деяких аргументів: <i>ctrMkNode()</i>, <i>ctrMkNode2()</i>, <i>_ctrMkNode()</i>, <i>ctrChkNode()</i>. Зміна прототипу функції <i>objPropSet()</i> у аргументі "val".</li>
+<ul><li> TCntrNode: переведення зі статичного із перейменуванням деяких аргументів: <i>ctrMkNode()</i>, <i>ctrChkNode()</i>. Переведення <i>ctrMkNode2()</i> у визначення-макрос із автоматичним аргументом переривання NULL. Поєднання <i>_ctrMkNode()</i> до <i>ctrMkNode()</i>. Зміна прототипу функції <i>objPropSet()</i> у аргументі "val".</li>
 <li> TVal: Переведення у константу для <i>fld()</i>.</li>
 <li> TFld: До <i>cntrCmdMake()</i> додано аргумент "cntrO" із перейменуванням деяких аргументів.</li>
 <li> TConfig: До <i>cntrCmdMake()</i> і <i>cntrCmdProc()</i> додано аргумент "cntrO" із перейменуванням деяких аргументів.</li></ul></li>
@@ -544,7 +551,7 @@
 <li> TCfg,TVal: Новий уніфікований метод <i>isTransl()</i>.</li>
 <li> TVal: Нові функції: <i>noTransl()</i>, <i>setNoTransl()</i>.</li>
 <li> TValue: Нова функція <i>setNoTransl()</i>.</li>
-<li> TCntrNode: Нові функції: <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>, <i>property()</i>, <i>propertyClrGrp()</i>. Додання функції Користувацького API <i>property()</i>.</li>
+<li> TCntrNode: Нові функції: <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>property()</i>, <i>propertyClrGrp()'</i>; і нові визначення: <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>. Додання функції Користувацького API <i>property()</i>.</li>
 <li> Доповнення параметром обмеження "limObjDscr_SZ" для конфігураційних полів опису (DESCR).</li>
 <li> Додання функції <i>str2time()</i> із розбором людського часу від <i>time2str()</i>, яку також доповнено аргументом "inParts".</li>
 <li> Додання нових функцій Користувацького API із представлення системних у просторі користувача: <i>time2str()</i>, <i>cpct2str()</i>, <i>str2time()</i>.</li>
@@ -557,6 +564,7 @@
 <ul><li> configure.ac: Підняття версії бібліотеки ядра до 3:15:0 і версії програми до 0.9.8. Підняття версії модулів підсистеми "Транспорти" до 21.</li>
 <li> acinclude.m4: Макрос <b>autoconf</b> AX_LIB_MYSQL додано використанням PKG_CONFIG за наявності конфігураційного файлу, для складання із MySQL у оточеннях крос-компіляції з бінарним <b>mysql_config</b> або <b>mariadb_config</b>. Видалення зайвих макросів: AX_LIB_SQLITE3, BNV_HAVE_QT. Деяке покращення макросу AX_LIB_POSTGRESQL.</li>
 <li> data/{debian,debian_mod}: Додання "openscada-server.service" і "openscada-plc.service", також закоментованим записом "dh_installsystemd" у "rules", і що переключено до використання у Debian 12,11,10 і Ubuntu 24.04,22.04,20.04. Додання MySQL типову залежність "default-libmysqlclient-dev".</li></ul></li>
+<li> FIX:Security,ModSchedul,DAQ.{Function,Templates,BFN,JavaLikeCalc,OPC_UA,Siemens},Archive.{.,FSArch},Protocol.{ModBus,OPC_UA,HTTP,UserProtocol},UI.VCAEngine: Додання властивостей до полів стовпчика-переліку елементів контролю Таблиці від Інтерфейсу Керування для роботи не лише від root-root.</li>
 <li> FIX:LibsDB.OscadaLibs.tmplib_base.fileServerHTTP,UI.WebVision: Уніфіковано обробку передачі даних у послідовності: діапазони медіа у заголовку, великі дані шматками, простий одинокий пакет для малих даних.</li>
 <li> Archive.{MessArchive,MessArchiver,ValArchive},DAQ: Переведення у полі розміру-глибини Інтерфейсу Керування на редагований комбобокс із чисельним номером і множником людським текстом, засновано на новій функції Користувацького API <i>time2str()</i> і <i>str2time()</i>.</li>
 <li> .,DAQ.{BlockCalc,JavaLikeCalc},Protocol.{ModBus,OPC_UA,UserProtocol},UI.{VCAEngine,WebUser}: Доповнено параметром обмеження "limObjDscr_SZ" для конфігураційних полів опису (DESCR) із типовим значенням 1000 і діапазоном [300...1000000].</li>
@@ -569,6 +577,7 @@
 <p><b><u>Збір Даних</u></b><br />
 </p>
 <ul><li> FIX: Виправлено виявлення віддалених архівів для тимчасово порожніх, тобто які не мають джерела.</li>
+<li> JavaLikeCalc: Реалізація оператору "var" щодо обробки правильної області видимості, тобто визначення нових змінних у функціях із оператором і використання глобальних без нього.</li>
 <li> DAQGate: Вдосконалення алгоритму виявлення архівів із наданням інформаційного поля з переліком архівованих атрибутів.</li>
 <li> FIX:ModBus: Виправлено повним опрацюванням рядків із кодуванням, тобто реєстрація усіх регістрів. Запит даних вдосконалено для TCP варіанту щодо очікування хвосту до першого пакету будь якого розміру, тобто не лише MBAP заголовку розміром у 7 байтів.</li></ul>
 <p><b><u>Архіви-Історія</u></b><br />
@@ -599,6 +608,7 @@
 <li> <span id="Upd8WebUserExt" title="#Upd8WebUserExt">WebUser</span>: Переключено на загальну функію <i>HTTP()</i> перенесення із Protocol.HTTP. Доповнено опціональним атрибутом "Транспорт (tr)" процедур обробки і шаблонів, отриманий із об'єкту протоколу. Атрибут "Результат (rez)" дозволено у порожньому значені для запобігання надсилання будь якої відповіді, що передбачає прямий запис із <i>TTransportIn::writeTo()</i>.</li>
 <li> QTCfg: Кнопки Назад і Вперед розширено меню прямого доступу елементів.</li>
 <li> FIX:Vision: Запобігання відмові повноекранного режиму за деяких умов XOrg, коли Qt-прапорець повного екрану випадково очищається, тобто прапорець було продубльовано всередині. Часто відтворюється із Qt6 на Debian 12.</li>
+<li> VCAEngine: Доповнення надсиланням неопрацьованих повідомлень до сторінки, яка відкрила вихідну сторінку.</li>
 <li> WebCfgD: Розширено виклик <i>pageRefresh()</i> інтеграцією часу затримки.</li></ul>
 <h3><span class="mw-headline" id=".5B01.01.7532.2F01.03.2024.5D_.D0.A1.D0.AC.D0.9E.D0.9C.D0.95_.D0.BE.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.BD.D1.8F"><span class="mw-headline-number">7.2</span> [01.01.7532/01.03.2024] СЬОМЕ оновлення</span></h3>
 <p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 60 помилок та додає ДУЖЕ БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=2967" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.

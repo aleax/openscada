@@ -1168,8 +1168,8 @@ void TMdPrm::loadDATA( bool incl )
 	    atp_sub = TSYS::strParse(atp, 1, "_");
 	    ai  = TSYS::strParse(sel, 0, ":", &elOff);
 	    aflg = TSYS::strParse(sel, 0, ":", &elOff);
-	    aid = TSYS::strParse(sel, 0, ":", &elOff);
-	    if(aid.empty()) aid = ai;
+	    aid = TSYS::strEncode(sTrm(TSYS::strParse(sel,0,":",&elOff)),TSYS::oscdID);
+	    if(aid.empty()) aid = TSYS::strEncode(sTrm(ai),TSYS::oscdID);
 	    anm = sel.substr(elOff);
 	    if(anm.empty()) anm = aid;
 

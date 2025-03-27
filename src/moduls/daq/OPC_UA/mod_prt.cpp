@@ -936,8 +936,8 @@ void OPCEndPoint::cntrCmdProc( XMLNode *opt )
     }
     else if(a_path == "/ep/cfg/secPlc") {
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SPRT_ID,SEC_RD)) {
-	    XMLNode *n_pol	= ctrMkNode("list",opt,-1,"/ep/cfg/secPlc/0","",RWRWR_);
-	    XMLNode *n_mm	= ctrMkNode("list",opt,-1,"/ep/cfg/secPlc/1","",RWRWR_);
+	    XMLNode *n_pol	= ctrMkNode("list",opt,-1,"/ep/cfg/secPlc/0","",RWRWR_,"root",SPRT_ID);
+	    XMLNode *n_mm	= ctrMkNode("list",opt,-1,"/ep/cfg/secPlc/1","",RWRWR_,"root",SPRT_ID);
 	    MtxAlloc res(secRes, true);
 	    for(unsigned iP = 0; iP < mSec.size(); iP++) {
 		if(n_pol) n_pol->childAdd("el")->setText(mSec[iP].policy);

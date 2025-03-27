@@ -162,7 +162,7 @@ void TValue::cntrCmdProc( XMLNode *opt )
     //Service commands process
     if(a_path == "/serv/attr") {	//Attributes access
 	vlList(vLs);
-	if(ctrChkNode(opt,"list",RWRWRW,"root",SDAQ_ID,SEC_RD)) {	//Full info attributes list
+	if(ctrChkNode(opt,"list",RWRWRW,"","",SEC_RD)) {	//Full info attributes list
 	    AutoHD<TVal> attr;
 	    for(unsigned iEl = 0; iEl < vLs.size(); iEl++) {
 		attr = vlAt(vLs[iEl]);
@@ -175,7 +175,7 @@ void TValue::cntrCmdProc( XMLNode *opt )
 		    setAttr("names", trD(attr.at().fld().selNames()));
 	    }
 	}
-	if(ctrChkNode(opt,"get",RWRWRW,"root",SDAQ_ID,SEC_RD)) {	//All attributes values
+	if(ctrChkNode(opt,"get",RWRWRW,"","",SEC_RD)) {	//All attributes values
 	    int64_t vtm;
 	    string svl;
 	    AutoHD<TVal> vl;
@@ -261,7 +261,7 @@ void TValue::cntrCmdProc( XMLNode *opt )
 									//     of the archive presence and data missing is temporary
 	    }
 	}
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))		//Multi attributes set
+	if(ctrChkNode2(opt,"set",SEC_WR))		//Multi attributes set
 	    for(unsigned iEl = 0; iEl < opt->childSize(); iEl++)
 		vlAt(opt->childGet(iEl)->attr("id")).at().setS(opt->childGet(iEl)->text());
 	return;
@@ -271,13 +271,13 @@ void TValue::cntrCmdProc( XMLNode *opt )
     // Info command process
     if(opt->name() == "info") {
 	TCntrNode::cntrCmdProc(opt);
-	ctrMkNode("oscada_cntr", opt, -1, "/", TSYS::strMess(_("Parameter: %s"),nodeName()), RWRWR_, "root", SDAQ_ID);
-	if(ctrMkNode("area",opt,-1,"/val",_("Attributes"))) {
+	ctrMkNode("oscada_cntr", opt, -1, "/", TSYS::strMess(_("Parameter: %s"),nodeName()), RWRWR_, "", "");
+	if(ctrMkNode3("area",opt,-1,"/val",_("Attributes"),SEC_RD)) {
 	    //  Add attributes list
 	    vlList(vLs);
 	    for(unsigned iEl = 0; iEl < vLs.size(); iEl++) {
 		AutoHD<TVal> vl = vlAt(vLs[iEl]);
-		XMLNode *nE = vl.at().fld().cntrCmdMake(this, opt, "/val", -1, "root", SDAQ_ID, RWRWR_);
+		XMLNode *nE = vl.at().fld().cntrCmdMake(this, opt, "/val", -1, "", "", SEC_RD|SEC_WR);
 		if(nE) {
 		    string sType = _("Unknown");
 		    switch(vl.at().fld().type()) {
@@ -308,19 +308,19 @@ void TValue::cntrCmdProc( XMLNode *opt )
 		}
 	    }
 	}
-	if(ctrMkNode("area",opt,-1,"/arch",_("Archiving"))) {
+	if(ctrMkNode3("area",opt,-1,"/arch",_("Archiving"),SEC_RD)) {
 	    //  Archiving
-	    if(ctrMkNode("table",opt,-1,"/arch/arch",_("Archiving"),RWRWR_,"root",SARH_ID,1,"key","atr")) {
+	    if(ctrMkNode3("table",opt,-1,"/arch/arch",_("Archiving"),SEC_RD|SEC_WR,"key","atr")) {
 		vector<string> vLs2;
-		ctrMkNode("list",opt,-1,"/arch/arch/atr",_("Attribute"),R_R_R_,"root",SARH_ID,1,"tp","str");
-		ctrMkNode("list",opt,-1,"/arch/arch/prc",_("Archiving"),RWRWR_,"root",SARH_ID,1,"tp","bool");
+		ctrMkNode3("list",opt,-1,"/arch/arch/atr",_("Attribute"),SEC_RD, "tp","str");
+		ctrMkNode3("list",opt,-1,"/arch/arch/prc",_("Archiving"),SEC_RD|SEC_WR, "tp","bool");
 		SYS->archive().at().modList(vLs);
 		for(unsigned iTa = 0; iTa < vLs.size(); iTa++) {
 		    SYS->archive().at().at(vLs[iTa]).at().valList(vLs2);
 		    for(unsigned iA = 0; iA < vLs2.size(); iA++) {
 			if(!SYS->archive().at().at(vLs[iTa]).at().valAt(vLs2[iA]).at().startStat()) continue;
 			string a_id = SYS->archive().at().at(vLs[iTa]).at().valAt(vLs2[iA]).at().workId();
-			ctrMkNode("list",opt,-1,("/arch/arch/"+a_id).c_str(),a_id,RWRWR_,"root",SARH_ID,1,"tp","bool");
+			ctrMkNode3("list",opt,-1,("/arch/arch/"+a_id).c_str(),a_id,SEC_RD|SEC_WR, "tp","bool");
 		    }
 		}
 	    }
@@ -331,12 +331,12 @@ void TValue::cntrCmdProc( XMLNode *opt )
     // Commands processing to the page
     if(a_path.find("/val") == 0) {
 	AutoHD<TVal> vl = vlAt(TSYS::pathLev(a_path,1));
-	if(ctrChkNode(opt,"get",(vl.at().fld().flg()&TFld::NoWrite)?R_R_R_:RWRWR_,"root",SDAQ_ID,SEC_RD))
+	if(ctrChkNode2(opt,"get",SEC_RD))
 	    opt->setText((vl.at().fld().type()==TFld::Real) ?
 		    ((vl.at().getR()==EVAL_REAL) ? EVAL_STR : r2s(vl.at().getR(),6)) :
 		    ((/*Mess->translDyn() &&*/ vl.at().isTransl()) ? trD(vl.at().getS()) :
 		    vl.at().getS()));
-	if(ctrChkNode(opt,"set",(vl.at().fld().flg()&TFld::NoWrite)?R_R_R_:RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"set",SEC_WR) && !(vl.at().fld().flg()&TFld::NoWrite)) {
 	    vl.at().setS((/*Mess->translDyn() &&*/ vl.at().isTransl()) ?
 			    trDSet(vl.at().getS(),opt->text()) :
 			    opt->text());
@@ -344,11 +344,11 @@ void TValue::cntrCmdProc( XMLNode *opt )
 	}
     }
     else if(a_path == "/arch/arch") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SARH_ID,SEC_RD)) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) {
 	    vector<string> vLs2;
 	    // Prepare headers
-	    ctrMkNode("list",opt,-1,"/arch/arch/atr","",R_R_R_);
-	    ctrMkNode("list",opt,-1,"/arch/arch/prc","",RWRWR_);
+	    ctrMkNode3("list",opt,-1,"/arch/arch/atr","",SEC_RD);
+	    ctrMkNode3("list",opt,-1,"/arch/arch/prc","",SEC_RD|SEC_WR);
 	    SYS->archive().at().modList(vLs);
 	    for(unsigned iTa = 0; iTa < vLs.size(); iTa++) {
 		SYS->archive().at().at(vLs[iTa]).at().valList(vLs2);
@@ -370,7 +370,7 @@ void TValue::cntrCmdProc( XMLNode *opt )
 			setText(vlAt(vLs[iV]).at().arch().freeStat() ? "0" : (vlAt(vLs[iV]).at().arch().at().archivatorPresent(c_id)?"1":"0"));
 		}
 	}
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SARH_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"set",SEC_WR)) {
 	    bool v_get = s2i(opt->text());
 	    string attr = opt->attr("key_atr");
 	    string col  = opt->attr("col");

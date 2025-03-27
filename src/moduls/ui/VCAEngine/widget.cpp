@@ -1553,13 +1553,13 @@ bool Widget::cntrCmdProcess( XMLNode *opt )
 	if(wattr != "." && !wdgPresent(wattr))	wattr = ".";
 
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SUI_ID,SEC_RD)) {
-	    XMLNode *n_id	= ctrMkNode("list",opt,-1,"/proc/attr/id","");
-	    XMLNode *n_name	= ctrMkNode("list",opt,-1,"/proc/attr/name","");
-	    XMLNode *n_type	= ctrMkNode("list",opt,-1,"/proc/attr/type","");
-	    XMLNode *n_wa	= ctrMkNode("list",opt,-1,"/proc/attr/wa","");
-	    XMLNode *n_proc	= ctrMkNode("list",opt,-1,"/proc/attr/proc","");
-	    XMLNode *n_cfg	= ctrMkNode("list",opt,-1,"/proc/attr/cfg","");
-	    XMLNode *n_cfgtmpl	= ctrMkNode("list",opt,-1,"/proc/attr/cfgtmpl","");
+	    XMLNode *n_id	= ctrMkNode("list",opt,-1,"/proc/attr/id","",RWRWR_,"root",SUI_ID);
+	    XMLNode *n_name	= ctrMkNode("list",opt,-1,"/proc/attr/name","",RWRWR_,"root",SUI_ID);
+	    XMLNode *n_type	= ctrMkNode("list",opt,-1,"/proc/attr/type","",RWRWR_,"root",SUI_ID);
+	    XMLNode *n_wa	= ctrMkNode("list",opt,-1,"/proc/attr/wa","",RWRWR_,"root",SUI_ID);
+	    XMLNode *n_proc	= ctrMkNode("list",opt,-1,"/proc/attr/proc","",RWRWR_,"root",SUI_ID);
+	    XMLNode *n_cfg	= ctrMkNode("list",opt,-1,"/proc/attr/cfg","",RWRWR_,"root",SUI_ID);
+	    XMLNode *n_cfgtmpl	= ctrMkNode("list",opt,-1,"/proc/attr/cfgtmpl","",RWRWR_,"root",SUI_ID);
 
 	    AutoHD<Widget> wdg = (wattr==".")?AutoHD<Widget>(this):wdgAt(wattr);
 	    vector<string> lst;

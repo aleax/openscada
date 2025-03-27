@@ -527,8 +527,8 @@ void TUser::cntrCmdProc( XMLNode *opt )
     else if(a_path == "/prm/grps") {
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SSEC_ID,SEC_RD)) {
 	    // Prepare headers
-	    XMLNode *grp = ctrMkNode("list",opt,-1,"/prm/grps/grp","",R_R_R_);
-	    XMLNode *vl  = ctrMkNode("list",opt,-1,"/prm/grps/vl","",RWRWR_);
+	    XMLNode *grp = ctrMkNode("list",opt,-1,"/prm/grps/grp","",R_R_R_,"root",SSEC_ID);
+	    XMLNode *vl  = ctrMkNode("list",opt,-1,"/prm/grps/vl","",RWRWR_,"root",SSEC_ID);
 	    vector<string> ls;
 	    owner().grpList(ls);
 	    for(unsigned iG = 0; iG < ls.size(); iG++) {

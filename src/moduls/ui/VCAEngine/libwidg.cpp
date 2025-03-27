@@ -464,9 +464,9 @@ void WidgetLib::cntrCmdProc( XMLNode *opt )
 		if(resourceDataGet("res:"+idmime, mimeType, &mimeData)) opt->setText(mimeData);
 	    }
 	    else {
-		XMLNode *n_id = ctrMkNode("list",opt,-1,"/mime/mime/id","");
-		XMLNode *n_tp = ctrMkNode("list",opt,-1,"/mime/mime/tp","");
-		XMLNode *n_dt = ctrMkNode("list",opt,-1,"/mime/mime/dt","");
+		XMLNode *n_id = ctrMkNode("list",opt,-1,"/mime/mime/id","",RWRWR_,"root",SUI_ID);
+		XMLNode *n_tp = ctrMkNode("list",opt,-1,"/mime/mime/tp","",RWRWR_,"root",SUI_ID);
+		XMLNode *n_dt = ctrMkNode("list",opt,-1,"/mime/mime/dt","",RWRWR_,"root",SUI_ID);
 
 		vector<string> lst;
 		string mimeType;

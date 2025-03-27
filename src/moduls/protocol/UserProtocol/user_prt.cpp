@@ -33,7 +33,7 @@
 #define MOD_NAME	trS("User protocol")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"1.6.10"
+#define MOD_VER		"1.6.11"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows you to create your own user protocols on an internal OpenSCADA language.")
 #define LICENSE		"GPL2"
@@ -792,10 +792,10 @@ void UserPrt::cntrCmdProc( XMLNode *opt )
 	ResAlloc res(inCfgRes, false);
 	if(func() && a_path == "/in/io") {
 	    if(ctrChkNode(opt,"get",RWRW__,"root",SPRT_ID,SEC_RD)) {
-		XMLNode *nId   = ctrMkNode("list",opt,-1,"/in/io/id","");
-		XMLNode *nNm   = ctrMkNode("list",opt,-1,"/in/io/nm","");
-		XMLNode *nType = ctrMkNode("list",opt,-1,"/in/io/tp","");
-		XMLNode *nVal  = ctrMkNode("list",opt,-1,"/in/io/vl","");
+		XMLNode *nId   = ctrMkNode("list",opt,-1,"/in/io/id","",R_R___,"root",SPRT_ID);
+		XMLNode *nNm   = ctrMkNode("list",opt,-1,"/in/io/nm","",R_R___,"root",SPRT_ID);
+		XMLNode *nType = ctrMkNode("list",opt,-1,"/in/io/tp","",R_R___,"root",SPRT_ID);
+		XMLNode *nVal  = ctrMkNode("list",opt,-1,"/in/io/vl","",RWRW__,"root",SPRT_ID);
 
 		for(int id = 0; id < func()->ioSize(); id++) {
 		    if(nId)	nId->childAdd("el")->setText(func()->io(id)->id());

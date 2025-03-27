@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"2.0.4"
+#define MOD_VER		"2.0.5"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides for creating your own web-pages on internal OpenSCADA language.")
 #define LICENSE		"GPL2"
@@ -757,10 +757,10 @@ void UserPg::cntrCmdProc( XMLNode *opt )
 	ResAlloc res(cfgRes, false);
 	if(func() && a_path == "/prgm/io") {
 	    if(ctrChkNode(opt,"get",RWRW__,"root",SPRT_ID,SEC_RD)) {
-		XMLNode *nId   = ctrMkNode("list",opt,-1,"/prgm/io/id","");
-		XMLNode *nNm   = ctrMkNode("list",opt,-1,"/prgm/io/nm","");
-		XMLNode *nType = ctrMkNode("list",opt,-1,"/prgm/io/tp","");
-		XMLNode *nVal  = ctrMkNode("list",opt,-1,"/prgm/io/vl","");
+		XMLNode *nId   = ctrMkNode("list",opt,-1,"/prgm/io/id","",R_R___,"root",SPRT_ID);
+		XMLNode *nNm   = ctrMkNode("list",opt,-1,"/prgm/io/nm","",R_R___,"root",SPRT_ID);
+		XMLNode *nType = ctrMkNode("list",opt,-1,"/prgm/io/tp","",R_R___,"root",SPRT_ID);
+		XMLNode *nVal  = ctrMkNode("list",opt,-1,"/prgm/io/vl","",RWRW__,"root",SPRT_ID);
 
 		for(int id = 0; id < func()->ioSize(); id++) {
 		    if(nId)	nId->childAdd("el")->setText(func()->io(id)->id());

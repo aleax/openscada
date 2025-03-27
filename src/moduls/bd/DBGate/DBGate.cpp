@@ -1,7 +1,7 @@
 
 //OpenSCADA module BD.DBGate file: DBGate.cpp
 /***************************************************************************
- *   Copyright (C) 2020-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2020-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -29,7 +29,7 @@
 #define MOD_NAME	trS("DB gate")
 #define MOD_TYPE	SDB_ID
 #define VER_TYPE	SDB_VER
-#define MOD_VER		"1.1.7"
+#define MOD_VER		"1.1.8"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("BD module. Allows to locate databases of the remote OpenSCADA stations to local ones.")
 #define MOD_LICENSE	"GPL2"
@@ -205,7 +205,7 @@ void MBD::cntrCmdProc( XMLNode *opt )
 		  "  DBModule - DB-module identifier of the remote station;\n"
 		  "  DB       - database identifier of the remote station."));
 	ctrMkNode2("comm",opt,4,"/prm/cfg/host_lnk",_("Go to configuration of the remote stations list"),enableStat()?0:RWRW__,"root",SDB_ID,
-	    "tp","lnk", NULL);
+	    "tp","lnk");
 	return;
     }
 

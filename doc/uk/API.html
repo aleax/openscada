@@ -2388,11 +2388,11 @@ Error values for the different data types (definition):
 <li> <i>EVAL_INT64</i> — Error value of the integer 64 type (-9223372036854775807ll);</li>
 <li> <i>EVAL_RFlt</i> — Error value of the real type Float (-3.29E38f);</li>
 <li> <i>EVAL_RDbl</i> — Error value of the real type Double (-1.79E308).</li></ul>
-<p>Типы данных (enum — TVariant::Type):
+<p>Data types (enum — TVariant::Type):
 </p>
 <ul><li> <i>TVariant::Null</i> — data type and data is not set.</li>
-<li> <i>TVariant::Boolean</i> — boolean type (boolean, 8бит).</li>
-<li> <i>TVariant::Integer</i> — integer type (integer, 32бит).</li>
+<li> <i>TVariant::Boolean</i> — boolean type (boolean, 8bit).</li>
+<li> <i>TVariant::Integer</i> — integer type (integer, 32bit).</li>
 <li> <i>TVariant::Real</i> — real type (double).</li>
 <li> <i>TVariant::String</i> — string.</li>
 <li> <i>TVariant::Object</i> — object.</li></ul>
@@ -4019,6 +4019,10 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <li> <i>RWR_R_</i> (0644) — full access to the owner and for the group and the rest — the read-only;</li>
 <li> <i>RWR___</i> (0640) — full access to the owner, read-only — to the group and closed for the rest;</li>
 <li> <i>RW____</i> (0600) — full access to the owner, but for the group and everyone else is closed.</li></ul>
+<dl><dd> Control Interface links (definition):</dd></dl>
+<ul><li> <i>ctrMkNode2(n_nd, nd, pos, path, dscr, perm, owner, group, ...)</i></li></ul>
+<dl><dd> <i>ctrMkNode3(n_nd, nd, pos, path, dscr, mode_perm, ...)</i> — links to <i>ctrMkNode()</i> with appending the last termination NULL argument;</dd></dl>
+<ul><li> <i>ctrChkNode2(nd, cmd, mode)</i> — link to <i>ctrChkNode()</i>.</li></ul>
 <p>Dynamic node's flags (enum TCntrNode::Flag):
 </p>
 <ul><li> <i>TCntrNode::DoDisable</i> — switching-off (0);</li>
@@ -4051,14 +4055,10 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <li> <i>virtual TCntrNode &amp;operator=( const TCntrNode &amp;node );</i> — Virtual copy function of the dynamic tree nodes.</li>
 <li> <i>void cntrCmd( XMLNode *opt, int lev = 0, const string &amp;path = "", int off = 0 );</i> — Command of work with the control interface of the system. The transport transitions to the full path of the following form are supported: "**/sub_Security/usr_root/%2fgen**" где <i>%2fgen</i> — encoded sub-path to a particular field of the page (/gen).</li>
 <li> <i>static XMLNode *ctrId( XMLNode *inf, const string &amp;n_id, bool noex = false );</i> — Getting the XML node by the attribute's value "id" <i>n_id</i>. XML requests of the node by the full path to it are supported (node1/node2/node3).</li>
-<li> <i>XMLNode *_ctrMkNode( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &amp;dscr, int perm = RWRWRW, const char *owner = "root", const char *group = "root" );</i></li></ul>
-<dl><dd><i>XMLNode *ctrMkNode( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &amp;dscr, int perm = RWRWRW, const char *owner = "root", const char *group = "root", int n_attr = 0, ... );</i></dd>
-<dd><i>XMLNode *ctrMkNode2( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &amp;dscr, int perm = RWRWRW, const char *owner = "root", const char *group = "root", ... );</i></dd>
-<dd><i>XMLNode *ctrMkNode3( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &amp;dscr, int mode_perm = SEC_RD|SEC_WR, ... );</i> — Adding the control element to the page. It is possible to specify the set of additional attributes in the number of  <i>n_attr</i> as follows: "<b>{attribute1},{values1}, {attribute2},{values2},...</b>" or by zero pointer at the end of the pair sequence. The attributes <i>owner</i> and <i>group</i> can be in empty string (as in <b>ctrMkNode3()</b>) and <i>perm</i> in -1 for their taking from the <b>nodeAccess()</b> function. The <i>perm</i> attribute also can be both in whole permition form like to <b>RWRWRW</b> or in access bits <b>SEC_RD|SEC_WR</b> for specifying the access mask of the field to the generic node permition.</dd></dl>
-<ul><li> <i>bool ctrRemoveNode( XMLNode *nd, const char *path );</i> — Removing the control element <i>path</i> from the page <i>nd</i>.</li>
-<li> <i>bool ctrChkNode( XMLNode *nd, const char *cmd = "get", int perm = R_R_R_, const char *owner = "root", const char *group = "root", char mode = SEC_RD );</i></li></ul>
-<dl><dd><i>bool ctrChkNode2( XMLNode *nd, const char *cmd = "get", char mode = SEC_RD );</i> — Checking for getting the dynamic command <i>cmd</i> and for the existence of rights to its execution. The attributes <i>owner</i> and <i>group</i> can be in empty string and <i>perm</i> in -1 (as in <b>ctrChkNode2()</b>) for their taking from the <b>nodeAccess()</b> function.</dd></dl>
-<ul><li> <i>ResMtx &amp;dataRes( );</i> — Mutex for using resources of the node in common purpose.</li>
+<li> <i>XMLNode *ctrMkNode( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &amp;dscr, int perm = RWRWRW, const char *owner = "root", const char *group = "root", int n_attr = 0, ... );</i> — Adding the control element to the page. It is possible to specify the set of additional attributes in the number of <i>n_attr</i> as follows: "<b>{attribute1},{values1}, {attribute2},{values2},...</b>" or by zero pointer at the end of the pair sequence (automatically for the definitions <b>ctrMkNode2()</b> and <b>ctrMkNode3()</b>). The attributes <i>owner</i> and <i>group</i> can be in empty string (as in the definition <b>ctrMkNode3()</b>) and <i>perm</i> in -1 for their taking from the <b>nodeAccess()</b> function. The <i>perm</i> attribute also can be both in whole permition form like to <b>RWRWRW</b> or in access bits <b>SEC_RD|SEC_WR</b> for specifying the access mask of the field to the generic node permition.</li>
+<li> <i>bool ctrRemoveNode( XMLNode *nd, const char *path );</i> — Removing the control element <i>path</i> from the page <i>nd</i>.</li>
+<li> <i>bool ctrChkNode( XMLNode *nd, const char *cmd = "get", int perm = R_R_R_, const char *owner = "root", const char *group = "root", char mode = SEC_RD );</i> — Checking for getting the dynamic command <i>cmd</i> and for the existence of rights to its execution. The attributes <i>owner</i> and <i>group</i> can be in empty string and <i>perm</i> in -1 (as in the definition <b>ctrChkNode2()</b>) for their taking from the <b>nodeAccess()</b> function.</li>
+<li> <i>ResMtx &amp;dataRes( );</i> — Mutex for using resources of the node in common purpose.</li>
 <li> <i>virtual const char *nodeName( ) const;</i> — Node's name.</li>
 <li> <i>virtual const char *nodeNameSYSM( ) const;</i> — System message's location entry name, to place it to the system's message text by function "mess_sys" and "err_sys". Empty value, by default, to pass the node.</li>
 <li> <i>string nodePath( char sep = 0, bool from_root = true ) const;</i> — Getting the full path to the node, beginning from the root <i>from_root</i>, and using the separator <i>sep</i> or standard path recording.</li>

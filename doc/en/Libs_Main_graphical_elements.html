@@ -2206,7 +2206,7 @@ Calling the dialogue is made by a characteristic button, at the top right, of <a
 <tr>
 <td> <span id="userManager" title="#userManager"><h3><span class="mw-headline" id="Users_manager_.28userManager.29"><span class="mw-headline-number">3.7</span> Users manager (<a href="Libs_Main_graphical_elements.html#userManager" title="Special:MyLanguage/Libs/Main graphical elements">userManager</a>)</span></h3></span>
 </td>
-<td> 1.6 </td>
+<td> 1.7 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk, ru
@@ -2281,7 +2281,7 @@ In the runtime mode, a list is formed with available users and, at their selecti
 <tr>
 <td> <span id="storeHouse" title="#storeHouse"><h3><span class="mw-headline" id="Storehouse_.28storeHouse.29"><span class="mw-headline-number">3.8</span> Storehouse (<a href="Libs_Main_graphical_elements.html#storeHouse" title="Special:MyLanguage/Libs/Main graphical elements">storeHouse</a>)</span></h3></span>
 </td>
-<td> 1.4 </td>
+<td> 2.1 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk
@@ -2318,8 +2318,9 @@ In the runtime mode, a list is formed with available users and, at their selecti
 <dl><dd><ul><li> the table changes detection and updating switched to the mode of not storing double source content;</li>
 <li> prevented from the complete updating at the attribute "value" modification.</li></ul></dd></dl>
 <ul><li> Appended for the sorting support by columns. Set to the first visible column for sorting at the sorting enable.</li></ul></dd></dl></dd></dl></dd></dl>
-<p><br />
-The frame provides currently and in future for next features:
+<dl><dd><dl><dd><ul><li> VCAEngine: Appending of the not processed events sending to a page who opened the source page.</li>
+<li> JavaLikeCalc: Implementing the "var" statement for true scope processing, that is defining new variables in functions with the statement and using global ones without.</li></ul></dd></dl></dd></dl>
+<p>The frame provides currently and in future for next features:
 </p>
 <ul><li> <b>Class edition mode</b>: observing, creation and edition the storehouse classes with a function of storing data at the field type change.</li>
 <li> <b>Main data observing and edition mode</b>:
@@ -2328,7 +2329,8 @@ The frame provides currently and in future for next features:
 <li> adding, copying and removing of records-rows of the table in the edition mode;</li>
 <li> generation of the report document of the selected item, which is ready to print and convenient in complete observing;</li>
 <li> generation of the report document of the main table with accounting the filter settings and natural show the specific fields;</li>
-<li> detailed control panel-form of the selected item with the specific fields.</li></ul></li></ul>
+<li> detailed control panel-form of the selected item with the specific fields;</li>
+<li> fast control and accessing data of the complex fields through the dynamic Control Panel based on the <a href="#terminator">Terminator frame</a>.</li></ul></li></ul>
 <p>The storehouse classes are stored in the table "classes" with the fixed table structure "<u><b>CLASS</b></u>, <u><b>ID</b></u>, <b>NAME</b>, <b>TP</b> , <b>TBL</b>, <b>FILTER</b>, <b>PROC</b>", where:
 </p>
 <ul><li> <i>CLASS</i> [varchar(20)] — class ID;</li>
@@ -2376,7 +2378,7 @@ In the runtime mode you will see a single big table for class (Fig.3.8b) and dat
 </p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="files/At.png" width="22" /></a> The frame supports now of working with very big "Periodic processing" value and that value is set now to from parent (the value -1). That is possible by a mechanism of the events early processing and the possibility of control the processing periodicity from the procedure.
 </p>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:902px;"><a class="image" href="http://oscada.org/wiki/File:LibMainEls_storeHouseClassR.png"><img class="thumbimage" height="580" src="files/LibMainEls_storeHouseClassR.png" width="900" /></a>  <div class="thumbcaption">Fig.3.8b. The "Storehouse" frame in the runtime mode at the class representing.</div></div></div></div>
-<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:902px;"><a class="image" href="http://oscada.org/wiki/File:LibMainEls_storeHouseDataR.png"><img class="thumbimage" height="580" src="files/LibMainEls_storeHouseDataR.png" width="900" /></a>  <div class="thumbcaption">Fig.3.8c. The "Storehouse" frame in the runtime mode at the data representing.</div></div></div></div>
+<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:1016px;"><a class="image" href="http://oscada.org/wiki/File:LibMainEls_storeHouseDataR.png"><img class="thumbimage" height="580" src="files/LibMainEls_storeHouseDataR.png" width="1014" /></a>  <div class="thumbcaption">Fig.3.8c. The "Storehouse" frame in the runtime mode at the data representing with the control panel.</div></div></div></div>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:902px;"><a class="image" href="http://oscada.org/wiki/File:LibMainEls_storeHouseDataRf.png"><img class="thumbimage" height="761" src="files/LibMainEls_storeHouseDataRf.png" width="900" /></a>  <div class="thumbcaption">Fig.3.8d. The "Storehouse" frame in the runtime mode at the item edition form.</div></div></div></div>
 <p><b><u>Linking and configuring the attributes</u></b><br />
 </p>

@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.JavaLikeCalc file: freefunc.cpp
 /***************************************************************************
- *   Copyright (C) 2005-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -368,23 +368,6 @@ void Func::progCompile( )
     cntrInF = mInFncs.size();
 
     //Prepairing the shared registers list of the internal functions context
-#ifdef IN_F_SHARE_REGS
-    for(unsigned iRg = 0; iRg < mRegs.size(); iRg++) {
-	Reg *tR = mRegs[iRg];
-	if(!tR->inFnc()) continue;
-	switch(tR->type()) {
-	    case Reg::Bool: case Reg::Int: case Reg::Real: case Reg::String:
-		cntrCnst++;
-		if(tR->lock() && tR->name().empty() && tR->inFnc())	tR->setInFnc(false);
-		break;
-	    default: break;
-	}
-	if(!tR->inFnc()) continue;
-	mShareRegs.push_back(iRg);
-	tR->setInFnc("");	//To clean up
-	cntrInFRegs++;
-    }
-#else
     for(unsigned iRg = 0; iRg < mRegs.size(); iRg++) {
 	Reg *tR = mRegs[iRg];
 	if(!tR->inFnc().size()) continue;
@@ -400,7 +383,6 @@ void Func::progCompile( )
 	tR->setInFnc("");	//To clean up
 	cntrInFRegs++;
     }
-#endif
 
     buildClear();
 
@@ -444,16 +426,6 @@ int Func::regNew( bool sep, int recom, bool inFncNS )
 {
     //Getting new register
     unsigned iRg = mRegs.size();
-#ifdef IN_F_SHARE_REGS
-    if(!sep) {
-	if(recom >= 0 && recom < (int)mRegs.size() && !mRegs[recom]->lock() && mRegs[recom]->type() == Reg::Free)
-	    iRg = recom;
-	else for(iRg = 0; iRg < mRegs.size(); iRg++)
-	    if(!mRegs[iRg]->lock() && mRegs[iRg]->type() == Reg::Free)	break;
-    }
-    if(iRg >= mRegs.size()) mRegs.push_back(new Reg(iRg));
-    if(inFncNS && mInFnc.size() && !mRegs[iRg]->inFnc()) mRegs[iRg]->setInFnc(true);
-#else
     if(!sep) {
 	if(recom >= 0 && recom < (int)mRegs.size() && !mRegs[recom]->lock() &&
 		mRegs[recom]->type() == Reg::Free && (!inFncNS || mRegs[recom]->inFnc() == mInFnc))
@@ -464,7 +436,6 @@ int Func::regNew( bool sep, int recom, bool inFncNS )
     }
     if(iRg >= mRegs.size()) mRegs.push_back(new Reg(iRg));
     if(inFncNS) mRegs[iRg]->setInFnc(mInFnc);
-#endif
 
     return iRg;
 }
@@ -472,10 +443,14 @@ int Func::regNew( bool sep, int recom, bool inFncNS )
 int Func::regGet( const string &inm, bool inFncNS )
 {
     string nm = inm;
-#ifndef IN_F_SHARE_REGS
-    if(inFncNS && mInFnc.size()) nm = mInFnc+":"+nm;
-#endif
-    //Checking for allowed registers
+
+    //Checking for internal names firstly
+    if(inFncNS && mInFnc.size())
+	for(int iRg = 0; iRg < (int)mRegs.size(); iRg++)
+	    if(mRegs[iRg]->name() == (mInFnc+":"+nm))
+		return iRg;
+
+    //Checking for global names
     for(int iRg = 0; iRg < (int)mRegs.size(); iRg++)
 	if(mRegs[iRg]->name() == nm)
 	    return iRg;
@@ -493,11 +468,7 @@ int Func::ioGet( const string &nm )
 	    rg->setName(nm);
 	    rg->setVar(i_io);
 	    rg->setLock(true);
-#ifdef IN_F_SHARE_REGS
-	    rg->setInFnc(false);
-#else
 	    rg->setInFnc("");
-#endif
 	    break;
 	}
     return rez;
@@ -522,11 +493,7 @@ void Func::workClear( )
 
 void Func::regClear( )
 {
-#ifdef IN_F_SHARE_REGS
-    mShareRegs.clear();
-#else
     mInFncRegs.clear();
-#endif
     for(unsigned iRg = 0; iRg < mRegs.size(); iRg++)
 	delete mRegs[iRg];
     mRegs.clear();
@@ -2405,16 +2372,18 @@ void Func::exec( TValFunc *val, const uint8_t *cprg, ExecData &dt )
 #ifdef OSC_DEBUG
 		if(mess_lev() == TMess::Debug) mess_debug(nodePath().c_str(), "%ph: %d = %d == %d.", cprg, ptr->rez, ptr->a1, ptr->a2);
 #endif
-		if(!reg[ptr->a1].props().size())
+		if(reg[ptr->a1].props().empty())
 		    switch(reg[ptr->a1].vType(this)) {
-			case Reg::String: reg[ptr->rez] = getValS(val,reg[ptr->a1]) == getValS(val,reg[ptr->a2]);	break;
-			default: reg[ptr->rez] = getValR(val,reg[ptr->a1]) == getValR(val,reg[ptr->a2]);		break;
+			case Reg::String: case Reg::Obj:
+			    reg[ptr->rez] = getValS(val,reg[ptr->a1]) == getValS(val,reg[ptr->a2]);	break;
+			default: reg[ptr->rez] = getValR(val,reg[ptr->a1]) == getValR(val,reg[ptr->a2]);break;
 		    }
 		else {
 		    TVariant op1 = getVal(val,reg[ptr->a1]);
 		    switch(op1.type()) {
-			case TVariant::String: reg[ptr->rez] = op1.getS() == getValS(val,reg[ptr->a2]);	break;
-			default: reg[ptr->rez] = op1.getR() == getValR(val,reg[ptr->a2]);		break;
+			case TVariant::String: case TVariant::Object:
+			    reg[ptr->rez] = op1.getS() == getValS(val,reg[ptr->a2]);	break;
+			default: reg[ptr->rez] = op1.getR() == getValR(val,reg[ptr->a2]);break;
 		    }
 		}
 		cprg += sizeof(SCode); continue;
@@ -2425,16 +2394,18 @@ void Func::exec( TValFunc *val, const uint8_t *cprg, ExecData &dt )
 #ifdef OSC_DEBUG
 		if(mess_lev() == TMess::Debug) mess_debug(nodePath().c_str(), "%ph: %d = %d != %d.", cprg, ptr->rez, ptr->a1, ptr->a2);
 #endif
-		if(!reg[ptr->a1].props().size())
+		if(reg[ptr->a1].props().empty())
 		    switch(reg[ptr->a1].vType(this)) {
-			case Reg::String: reg[ptr->rez] = getValS(val,reg[ptr->a1]) != getValS(val,reg[ptr->a2]);	break;
-			default: reg[ptr->rez] = getValR(val,reg[ptr->a1]) != getValR(val,reg[ptr->a2]);		break;
+			case Reg::String: case Reg::Obj:
+			    reg[ptr->rez] = getValS(val,reg[ptr->a1]) != getValS(val,reg[ptr->a2]);	break;
+			default: reg[ptr->rez] = getValR(val,reg[ptr->a1]) != getValR(val,reg[ptr->a2]);break;
 		    }
 		else {
 		    TVariant op1 = getVal(val,reg[ptr->a1]);
 		    switch(op1.type()) {
-			case TVariant::String: reg[ptr->rez] = op1.getS() != getValS(val,reg[ptr->a2]);	break;
-			default: reg[ptr->rez] = op1.getR() != getValR(val,reg[ptr->a2]);		break;
+			case TVariant::String: case TVariant::Object:
+			    reg[ptr->rez] = op1.getS() != getValS(val,reg[ptr->a2]);	break;
+			default: reg[ptr->rez] = op1.getR() != getValR(val,reg[ptr->a2]);break;
 		    }
 		}
 		cprg += sizeof(SCode); continue;
@@ -2870,27 +2841,6 @@ void Func::exec( TValFunc *val, const uint8_t *cprg, ExecData &dt )
 		    mess_debug(nodePath().c_str(), "%ph: Call internal function/procedure %d = %d(%d).", cprg, ptr->rez, ptr->off, ptr->n);
 #endif
 
-#ifdef IN_F_SHARE_REGS
-		if(dt.inFShareRegs.size() > IN_F_REC_LIM)
-		    mess_err(nodePath().c_str(), _("You have too deep recursion of the internal function call."));
-		else {
-		    // Saving the function registers
-		    dt.inFShareRegs.push_back(vector<RegW>());
-		    dt.inFShareRegs.back().reserve(mShareRegs.size());
-		    for(unsigned iIt = 0; iIt < mShareRegs.size(); iIt++) {
-			unsigned iRg = mShareRegs[iIt];
-			dt.inFShareRegs.back().push_back(reg[iRg]);
-			/* Initiating the automatic variables in EVAL
-			if(mRegs[iRg]->name().size()) {
-			    int iF = 0;
-			    for( ; iF < vmin(ptrF->n, ptr->n); iF++)
-				if(iRg == TSYS::getUnalign16((const uint8_t*)ptrF+sizeof(SFCode)+iF*sizeof(uint16_t)) ||
-					iRg == TSYS::getUnalign16(cprg+sizeof(SCode)+iF*sizeof(uint16_t)))
-				    break;
-			    if(iF >= vmin(ptrF->n,ptr->n)) reg[iRg] = RegW();
-			}*/
-		    }
-#else
 		vector<int> &inFRIds = mInFncRegs[ptr->off];
 		vector< vector<RegW> > &inFRegs = dt.inFRegs[ptr->off];
 
@@ -2904,7 +2854,6 @@ void Func::exec( TValFunc *val, const uint8_t *cprg, ExecData &dt )
 			for(unsigned iIt = 0; iIt < inFRIds.size(); iIt++)
 			    inFRegs.back().push_back(reg[inFRIds[iIt]]);
 		    }
-#endif
 
 		    // Processing the parameters
 		    for(int iF = 0; iF < ptrF->n; iF++) {
@@ -2927,18 +2876,6 @@ void Func::exec( TValFunc *val, const uint8_t *cprg, ExecData &dt )
 				    getVal(val, reg[TSYS::getUnalign16((const uint8_t*)ptrF+sizeof(SFCode)+iF*sizeof(uint16_t))]));
 
 		    // Restoring the function registers
-#ifdef IN_F_SHARE_REGS
-		    for(unsigned iIt = 0; iIt < mShareRegs.size(); iIt++) {
-			unsigned iRg = mShareRegs[iIt];
-			//  Prevent restoring the function arguments
-			int iF = 0;
-			for( ; iF < ptr->n; iF++)
-			    if(iRg == TSYS::getUnalign16(cprg+sizeof(SCode)+iF*sizeof(uint16_t)))
-				break;
-			if(iF >= ptr->n) reg[iRg] = dt.inFShareRegs.back()[iIt];
-		    }
-		    dt.inFShareRegs.pop_back();
-#else
 		    if(inFRegs.size() > 1)
 			for(unsigned iIt = 0; iIt < inFRIds.size(); iIt++) {
 			    unsigned iRg = inFRIds[iIt];
@@ -2950,7 +2887,6 @@ void Func::exec( TValFunc *val, const uint8_t *cprg, ExecData &dt )
 			    if(iF >= ptr->n) reg[iRg] = inFRegs.back()[iIt];
 			}
 		    inFRegs.pop_back();
-#endif
 
 		    // Return rezult
 		    if(ptr->rez) reg[ptr->rez] = getVal(val, reg[ptrF->rez]);
@@ -3038,12 +2974,12 @@ void Func::cntrCmdProc( XMLNode *opt )
     }
     else if(a_path == "/io/io") {
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
-	    XMLNode *nId	= ctrMkNode("list",opt,-1,"/io/io/0","",RWRWR_);
-	    XMLNode *nNm	= ctrMkNode("list",opt,-1,"/io/io/1","",RWRWR_);
-	    XMLNode *nType	= ctrMkNode("list",opt,-1,"/io/io/2","",RWRWR_);
-	    XMLNode *nMode	= ctrMkNode("list",opt,-1,"/io/io/3","",RWRWR_);
-	    XMLNode *nHide	= ctrMkNode("list",opt,-1,"/io/io/4","",RWRWR_);
-	    XMLNode *nDef	= ctrMkNode("list",opt,-1,"/io/io/5","",RWRWR_);
+	    XMLNode *nId	= ctrMkNode("list",opt,-1,"/io/io/0","",RWRWR_,"root",SDAQ_ID);
+	    XMLNode *nNm	= ctrMkNode("list",opt,-1,"/io/io/1","",RWRWR_,"root",SDAQ_ID);
+	    XMLNode *nType	= ctrMkNode("list",opt,-1,"/io/io/2","",RWRWR_,"root",SDAQ_ID);
+	    XMLNode *nMode	= ctrMkNode("list",opt,-1,"/io/io/3","",RWRWR_,"root",SDAQ_ID);
+	    XMLNode *nHide	= ctrMkNode("list",opt,-1,"/io/io/4","",RWRWR_,"root",SDAQ_ID);
+	    XMLNode *nDef	= ctrMkNode("list",opt,-1,"/io/io/5","",RWRWR_,"root",SDAQ_ID);
 	    for(int id = 0; id < ioSize(); id++) {
 		if(nId)   nId->childAdd("el")->setText(io(id)->id());
 		if(nNm)   nNm->childAdd("el")->setText(trD(io(id)->name()));
