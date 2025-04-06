@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebCfgD 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-05-29 09:11+0300\n"
+"POT-Creation-Date: 2025-04-06 09:23+0300\n"
 "PO-Revision-Date: 2007-10-29 15:28+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <uk@li.org>\n"
@@ -139,6 +139,9 @@ msgstr "Елемент '%1' вже присутній."
 msgid "Are you sure you want to remove the node '%1'?"
 msgstr "Ви дійсно бажаєте видалити вузол '%1'?"
 
+msgid "Are you sure you want to remove the nodes: %1 ?"
+msgstr "Ви дійсно бажаєте видалити вузли: %1 ?"
+
 msgid "Copy is impossible."
 msgstr "Копіювання неможливе."
 
@@ -190,6 +193,15 @@ msgstr "Додання елементу"
 msgid "Moving or copying the node"
 msgstr "Переміщення або копіювання вузлу"
 
+msgid "... and yet %1 nodes"
+msgstr "... і ще %1 вузлів"
+
+msgid "Send the command to other selected nodes: %1 ?"
+msgstr "Надіслати команду до інших обраних вузлів: %1 ?"
+
+msgid "Sending the same command to %1 ..."
+msgstr "Надсилання тієї самої команди до %1 ..."
+
 msgid "Name: "
 msgstr "Ім'я: "
 
@@ -229,3 +241,4 @@ msgstr "Опції модуля"
 
 msgid "Go to the configuration of the remote stations list"
 msgstr "Перейти до конфігурації переліку віддалених станцій"
+

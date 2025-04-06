@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VISION file: vis_shape_elfig.cpp
 /***************************************************************************
- *   Copyright (C) 2012-2023 by Roman Savochenko <roman@oscada.org>
+ *   Copyright (C) 2012-2025 by Roman Savochenko <roman@oscada.org>
  *		   2007-2012 by Lysenko Maxim <mlisenko@oscada.org>
  *		   2007-2008 by Yashina Kseniya <ksu@oscada.org>
  *
@@ -1909,8 +1909,8 @@ bool ShapeElFigure::event( WdgView *w, QEvent *event )
 			elFD->itInMotion = &shapeItems[elFD->index];
 			index_temp = elFD->index;
 			QVector<int> init_array;
-			//Connecting the figures
 
+			//Connecting the figures
 			if(status_hold) {
 			    if(current_ss != -1) {
 				if(elFD->itInMotion->type == ShT_Arc) {
@@ -2555,20 +2555,17 @@ bool ShapeElFigure::event( WdgView *w, QEvent *event )
 		    flag_up = true;
 		    elFD->offset = QPointF(0, (QApplication::keyboardModifiers()&Qt::ShiftModifier)?-1:-5);
 		case Qt::Key_Down:
-		    if(!flag_up)
-		    {
+		    if(!flag_up) {
 			flag_down = true;
 			elFD->offset = QPointF(0, (QApplication::keyboardModifiers()&Qt::ShiftModifier)?1:5);
 		    }
 		case Qt::Key_Left:
-		    if(!(flag_up || flag_down))
-		    {
+		    if(!(flag_up || flag_down)) {
 			flag_left = true;
 			elFD->offset = QPointF((QApplication::keyboardModifiers()&Qt::ShiftModifier)?-1:-5, 0);
 		    }
 		case Qt::Key_Right:
-		    if(!(flag_up || flag_down || flag_left))
-		    {
+		    if(!(flag_up || flag_down || flag_left)) {
 			flag_right = true;
 			elFD->offset = QPointF((QApplication::keyboardModifiers()&Qt::ShiftModifier)?1:5, 0);
 		    }
@@ -3006,34 +3003,35 @@ void ShapeElFigure::moveItemTo( const QPointF &pos, WdgView *w )
 bool ShapeElFigure::holds( WdgView *w )
 {
     ElFigDt *elFD = (ElFigDt*)w->shpData;
-    QVector<ShapeItem> &shapeItems = elFD->shapeItems;
+    QVector<ShapeItem> &shIts = elFD->shapeItems;
+    PntMap &pnts = elFD->shapePnts;
 
-    int num, index_hold;
+    int num, iH;
     bool flag_equal;
     elFD->idxArr.clear();
-    for(int i = 0; i < shapeItems.size(); i++) elFD->idxArr.push_back(-1);
+    for(int i = 0; i < shIts.size(); i++) elFD->idxArr.push_back(-1);
     elFD->idxArr[0] = elFD->index;
     num = 0;
     do {
-	index_hold = elFD->idxArr[num];
-	for(int i = 0; i < shapeItems.size(); i++)
-	    if(i != index_hold && ((shapeItems[index_hold].n1 == shapeItems[i].n1) ||
-			(shapeItems[index_hold].n2 == shapeItems[i].n2) ||
-			(shapeItems[index_hold].n1 == shapeItems[i].n2) ||
-			(shapeItems[index_hold].n2 == shapeItems[i].n1)) &&
-			ellipse_draw_startPath == newPath && ellipse_draw_endPath == newPath )
+	iH = elFD->idxArr[num];
+	for(int i = 0; i < shIts.size(); i++)
+	    if(i != iH &&
+		(shIts[iH].n1 == shIts[i].n1 || pnts[shIts[iH].n1] == pnts[shIts[i].n1] ||
+		 shIts[iH].n2 == shIts[i].n2 || pnts[shIts[iH].n2] == pnts[shIts[i].n2] ||
+		 shIts[iH].n1 == shIts[i].n2 || pnts[shIts[iH].n1] == pnts[shIts[i].n2] ||
+		 shIts[iH].n2 == shIts[i].n1 || pnts[shIts[iH].n2] == pnts[shIts[i].n1]) &&
+		ellipse_draw_startPath == newPath && ellipse_draw_endPath == newPath)
 	    {
 		flag_equal = false;
-		for(int j = 0; j <= elFD->cntHolds; j++) {
-		    if(elFD->idxArr[j] == i) flag_equal = 1;
-		}
-		if(flag_equal == 0) { elFD->cntHolds++; elFD->idxArr[elFD->cntHolds] = i; }
+		for(int j = 0; !flag_equal && j <= elFD->cntHolds; j++)
+		    flag_equal = (elFD->idxArr[j] == i);
+
+		if(!flag_equal) { elFD->cntHolds++; elFD->idxArr[elFD->cntHolds] = i; }
 	    }
 	num++;
-    }
-    while(num != (elFD->cntHolds+1));
+    } while(num != (elFD->cntHolds+1));
 
-    return (elFD->cntHolds > 0);
+    return elFD->cntHolds;
 }
 
 //**********************************************************
@@ -3044,38 +3042,34 @@ void ShapeElFigure::moveUpDown( WdgView *w )
 {
     ElFigDt *elFD = (ElFigDt*)w->shpData;
 
-    int rect_num_temp;
     elFD->cntMoveItemTo = 0;
     bool flag_break_move;
     QVector<ShapeItem> &shapeItems = elFD->shapeItems;
     PntMap &pnts = elFD->shapePnts;
     QVector<inundationItem> &inundItems = elFD->inundItems;
 
-    if(elFD->fCtrl && elFD->cntShp)
-    {
-	if(!flag_first_move && flag_check_pnt_inund)
-	{
+    if(elFD->fCtrl && elFD->cntShp) {
+	if(!flag_first_move && flag_check_pnt_inund) {
 	    checkPoint_checkInundation(w);
 	    flag_check_pnt_inund = false;
 	}
 	moveAll(QPointF(), w);
     }
-    else
-    {
-	if(!flag_first_move)
-	{
+    else {
+	if(!flag_first_move) {
 	    elFD->cntHolds = 0;
 	    flag_rect = false;
 	    if(status_hold)	holds(w);			//Calling "holds" to detect is the figure connected with other or not.
-	    if(elFD->cntHolds)					//If the Ctrl is pressed and there are connected figures
-	    {
-		elFD->cntShp = elFD->cntHolds + 1;			//Getting the number of figures to move
-		if(elFD->rectN != -1)				//If there is rect under the mouse pointer
-		{
-		    rect_num_temp = elFD->rectN;
+	    if(elFD->cntHolds) {				//If the Ctrl is pressed and there are connected figures
+		elFD->cntShp = elFD->cntHolds + 1;		//Getting the number of figures to move
+		if(elFD->rectN != -1) {				//If there is rect under the mouse pointer
+		    int rect_num_temp = elFD->rectN;
 		    elFD->rectN = realRectNum(elFD->rectN, w);	//Detecting the number of the rect for moveItemTo
 		    if((elFD->rectN == 2 || elFD->rectN == 3) && shapeItems[elFD->index].type == ShT_Bezier)	flag_rect = false;
-		    if(elFD->rectN == 0 || elFD->rectN == 1)	rectNum0_1(rect_num_temp, w);
+		    if(elFD->rectN == 0 || elFD->rectN == 1) {
+			rect_array.clear();	//!!!! For correct points moving in the chained figures at the middle points after the edge one
+			rectNum0_1(rect_num_temp, w);
+		    }
 		    if((elFD->rectN == 3 || elFD->rectN == 4) && shapeItems[elFD->index].type == ShT_Arc) rectNum3_4(w);
 		}
 	    }
@@ -3335,23 +3329,21 @@ void ShapeElFigure::moveAll( const QPointF &pos, WdgView *w )
 
     num_vector.clear();
     bool flag_break;
-    for( int i = 0; i < elFD->cntShp; i++ )
-    {
+
+    for(int i = 0; i < elFD->cntShp; i++) {
 	elFD->cntMoveItemTo += 1;
 	elFD->fCtrlMove = false;
 	elFD->fCtrl = true;
 	elFD->itInMotion = &shapeItems[elFD->idxArr[i]];
-	if( flag_rect )
-	{
+
+	if(flag_rect) {
 	    elFD->rectN = rect_array[i];
 	    arc_rect = rect_array[0];
 	}
-	if( flag_arc_rect_3_4 )
-	{
-	    if( i == 0 && !flag_down && !flag_up && !flag_right && !flag_left ) elFD->offset = pos - elFD->mPosPrevAll;
-	    if( i > 0 )
-	    {
-		if( arc_rect_array[i] == 0 )
+	if(flag_arc_rect_3_4) {
+	    if(i == 0 && !flag_down && !flag_up && !flag_right && !flag_left) elFD->offset = pos - elFD->mPosPrevAll;
+	    if(i > 0) {
+		if(arc_rect_array[i] == 0)
 		    elFD->offset = scaleRotate(pnts[shapeItems[elFD->idxArr[0]].n1], w) - Prev_pos_1;
 		else
 		    elFD->offset = scaleRotate(pnts[shapeItems[elFD->idxArr[0]].n2], w) - Prev_pos_2;
@@ -3361,8 +3353,7 @@ void ShapeElFigure::moveAll( const QPointF &pos, WdgView *w )
 	}
 	elFD->index = elFD->idxArr[i];
 	moveItemTo(pos, w);
-	if( i == 0 && flag_arc_rect_3_4 )
-	{
+	if(i == 0 && flag_arc_rect_3_4) {
 	    Prev_pos_1 = scaleRotate(pnts[shapeItems[elFD->idxArr[0]].n1], w);
 	    Prev_pos_2 = scaleRotate(pnts[shapeItems[elFD->idxArr[0]].n2], w);
 	}

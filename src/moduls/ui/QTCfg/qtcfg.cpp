@@ -2824,7 +2824,8 @@ int ConfApp::cntrIfCmd( XMLNode &node )
 	//int rez = SYS->transport().at().cntrIfCmd(node,"UIQtCfg",user());
 
 	// Multiple requests to selected nodes in the tree
-	if(rez == TError::NoError && (node.name() == "set" || node.name() == "load" || node.name() == "save") && CtrTree->selectedItems().size() >= 2) {
+	if(rez == TError::NoError && (node.name() == "set" || node.name() == "load" || node.name() == "save") &&
+		CtrTree->selectedItems().size() > 1) {
 	    string reqPath = node.attr("path");
 	    size_t reqElPos = reqPath.rfind("/");
 	    if(reqElPos != string::npos) {

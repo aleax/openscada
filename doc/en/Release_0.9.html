@@ -365,7 +365,7 @@
 <li> Committing the release fixes to the repository and building that for the second build, and for each week of appearing critical fixes — the first week without the critical fixes means the final of the LTS releasing, so, USERS — test closely the LTS release for do not complain to its final build!</li>
 <li> Updating binary copies of standard OpenSCADA libraries: <a class="external" href="http://oscada.org/wiki/File:OscadaLibs.db.gz" title="File:OscadaLibs.db.gz">OscadaLibs.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaBase.db.gz" title="File:VcaBase.db.gz">VcaBase.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaElectroEls.db.gz" title="File:VcaElectroEls.db.gz">VcaElectroEls.db</a>.</li></ul>
 </div>
-<p>This update of the <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">0.9 LTS release</a> fixes about 70 bugs and appends MANY improvements with several of significant-conceptual ones, which you can read wholly in <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3015" rel="nofollow noreferrer noopener" target="_blank">the update ChangeLog</a>.
+<p>This update of the <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">0.9 LTS release</a> fixes about 70 bugs and appends MANY improvements with several of significant-conceptual ones, which you can read wholly in <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3017" rel="nofollow noreferrer noopener" target="_blank">the update ChangeLog</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Automation Linux distributive of the project OpenSCADA</a></u></b><br />
 </p>
 <ul><li> updating TDE to 14.1.3 and building patched also for Debian 8,10 ARMHF;</li>
@@ -423,7 +423,7 @@
 <li> UI.WebUser: 1.6 =&gt; <b style="color: red">2.0</b></li></ul>
 <dl><dd> (<a href="#Upd8WebUserExt">Expanding for support direct writing</a>)</dd></dl>
 <ul><li> UI.WebVision: 6.9 =&gt; <b>6.13</b></li>
-<li> UI.WebCfgD: 2.6 =&gt; <b>2.7</b></li>
+<li> UI.WebCfgD: 2.6 =&gt; <b>2.8</b></li>
 <li> LibsDB.OscadaLibs.base: 2.2 =&gt; <b>2.3</b></li></ul>
 <dl><dd><ul><li> initRemCntr: <b style="color: red">1.1</b></li>
 <li> fileServerHTTP: 1.0 =&gt; <b>1.2</b></li></ul></dd></dl>
@@ -453,9 +453,9 @@
 <ul><li> SYS:
 <ul><li> TCntrNode:
 <ul><li> new functions <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>;</li>
-<li> moving from static with some improving and adaption to ACL with compatibility of the direct rules for the functions of the control interface: <i>ctrMkNode()</i>, <i>ctrMkNode2()</i>, <i>_ctrMkNode()</i>, <i>ctrChkNode()</i>;</li>
-<li> new functions of the control interface for ACL: <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>;</li>
-<li> <i>_ctrMkNode()</i> switched to no exception at missing container nodes, just don't create and return NULL.</li></ul></li>
+<li> moving from static with some improving and adaption to ACL with compatibility of the direct rules for the functions of the control interface: <i>ctrMkNode()</i>, <i>ctrChkNode()</i>;</li>
+<li> new definition-macros of the control interface for ACL: <i>ctrMkNode3()</i> as link to <i>ctrMkNode()</i> with automatic NULL termination argument, <i>ctrChkNode2()</i> as link to <i>ctrChkNode()</i>;</li>
+<li> <i>ctrMkNode()</i> switched to no exception at missing container nodes, just don't create and return NULL.</li></ul></li>
 <li> TFld: <i>cntrCmdMake()</i> added by an argument <i>cntrO</i> for linking with the Control Node, and all code adapted to that.</li>
 <li> TConfig: <i>cntrCmdMake()</i> and <i>cntrCmdProc()</i> added by an argument <i>cntrO</i> for linking with the Control Node, and all code adapted to that.</li></ul></li>
 <li> Transports: TTransportS: <i>cntrCmdPrm()</i> added by an argument <i>cntrO</i> for linking with the Control Node, and all code adapted to that.</li>
@@ -536,7 +536,7 @@
 <i>!!!!:Changes</i>:
 </p>
 <ul><li> SYS: Type of the limit variables "limUserFile_SZ", "limUserIts_N" changed to unsigned.
-<ul><li> TCntrNode: Moving from static with renaming some arguments: <i>ctrMkNode()</i>, <i>ctrMkNode2()</i>, <i>_ctrMkNode()</i>, <i>ctrChkNode()</i>. Changing prototype of the <i>objPropSet()</i> function in the "val" argument.</li>
+<ul><li> TCntrNode: Moving from static with renaming some arguments: <i>ctrMkNode()</i>, <i>ctrChkNode()</i>. Moving <i>ctrMkNode2()</i> to the definition-macros with automatic NULL termination argument. Merging <i>_ctrMkNode()</i> to <i>ctrMkNode()</i>. Changing prototype of the <i>objPropSet()</i> function in the "val" argument.</li>
 <li> TVal: Moving to constant for <i>fld()</i>.</li>
 <li> TFld: <i>cntrCmdMake()</i> added by an argument "cntrO" with renaming some arguments.</li>
 <li> TConfig: <i>cntrCmdMake()</i> and <i>cntrCmdProc()</i> added by an argument "cntrO" with renaming some arguments.</li></ul></li>
@@ -551,7 +551,7 @@
 <li> TCfg,TVal: New unified method <i>isTransl()</i>.</li>
 <li> TVal: New functions: <i>noTransl()</i>, <i>setNoTransl()</i>.</li>
 <li> TValue: New function <i>setNoTransl()</i>.</li>
-<li> TCntrNode: New functions: <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>, <i>property()</i>, <i>propertyClrGrp()</i>. Adding a User API function <i>property()</i>.</li>
+<li> TCntrNode: New functions: <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>property()</i>, <i>propertyClrGrp()</i>; and new definitions: <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>. Adding a User API function <i>property()</i>.</li>
 <li> Appended by the limiting option "limObjDscr_SZ" for the description configuration fields (DESCR).</li>
 <li> Adding function <i>str2time()</i> with parsing the human time from <i>time2str()</i>, which added also by the "inParts" argument.</li>
 <li> Adding new User API functions with representing the system ones in the user space: <i>time2str()</i>, <i>cpct2str()</i>, <i>str2time()</i>.</li>
@@ -2372,5 +2372,5 @@ FIX: The "Translations" tab expansion and fixing for:
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/en">Documents/Release_0.9/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3012</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/en">Documents/Release_0.9/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3018</td></tr></table></body>
 </html>

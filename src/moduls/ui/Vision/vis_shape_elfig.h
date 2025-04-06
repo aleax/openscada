@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VISION file: vis_shape_elfig.h
 /***************************************************************************
- *   Copyright (C) 2012-2015,2020 by Roman Savochenko <roman@oscada.org>
+ *   Copyright (C) 2012-2025 by Roman Savochenko <roman@oscada.org>
  *		   2007-2012 by Lysenko Maxim <mlisenko@oscada.org>
  *		   2007-2008 by Yashina Kseniya <ksu@oscada.org>
  *
@@ -119,7 +119,8 @@ class ElFigDt : public QObject
     public:
 	//Methods
 	ElFigDt( WdgView *wi ) : en(true), active(true), geomMargin(0), mirror(false), orient(0), w(wi),
-	    itInMotion(NULL), cntShp(0), cntHolds(0), rectN(-1), fCtrl(false), fA(false), fCopy(false)	{ }
+	    itInMotion(NULL), cntShp(0), cntHolds(0), rectN(-1), index(-1),
+	    fCtrl(false), fA(false), fCopy(false)	{ }
 
 	int appendPoint( const QPointF &pos, bool flag_down );		//Append the new point to the points' map
 	void dropPoint( int num, int num_shape );			//Drop the point from the points' map
@@ -150,7 +151,8 @@ class ElFigDt : public QObject
 	ShapeItem *itInMotion;				//Selected (moving) figure
 	QVector<int> idxArr;				//Array of the selected figures
 
-	int cntShp, cntMoveItemTo, cntHolds /*-*/, index, rectN;
+	unsigned cntShp, cntHolds;
+	int cntMoveItemTo, index, rectN;
 
 	unsigned fCtrl		:1;
 	unsigned fCtrlMove	:1;
@@ -289,7 +291,7 @@ class ShapeElFigure : public WdgShape
 	unsigned fl_status_move		:1;	//Flag for the calling moveItemTo during the creation of the figure
 	unsigned fl_orto_move		:1;	//Flag for using during the orthogonal line or bezier curve drawing
 	unsigned fl_orto_disable	:1;	//Flag for disabling the orthogonal drawing in the moveItemTo function
-	unsigned status			:1;	//Check fo any primitive paint key pressed
+	unsigned status			:1;	//Check for any primitive paint key pressed
 	//unsigned fMoveHoldMove		:1;	//Moving processing flag hysteresis
 
 	int count_rects, rect_num_arc, arc_rect;

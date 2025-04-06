@@ -365,7 +365,7 @@
 <li> Застосування-вивантаження виправлень релізу до репозиторію та складання цього щодо другої збірки, і для кожного тижня виправлення критичних помилок — перший тиждень без критичних виправлень означатиме завершення випуску LTS, тож, КОРИСТУВАЧІ — тестуйте ретельно LTS реліз щоб потім не скаржитись на його кінцеву збірку!</li>
 <li> Оновлення бінарних копій стандартних бібліотек OpenSCADA: <a class="external" href="http://oscada.org/wiki/File:OscadaLibs.db.gz" title="File:OscadaLibs.db.gz">OscadaLibs.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaBase.db.gz" title="File:VcaBase.db.gz">VcaBase.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaElectroEls.db.gz" title="File:VcaElectroEls.db.gz">VcaElectroEls.db</a>.</li></ul>
 </div>
-<p>This update of the <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">0.9 LTS release</a> fixes about 70 bugs and appends MANY improvements with several of significant-conceptual ones, which you can read wholly in <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3015" rel="nofollow noreferrer noopener" target="_blank">the update ChangeLog</a>.
+<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3017" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a></u></b><br />
 </p>
 <ul><li> оновлення TDE до 14.1.3, а також складання латаного для Debian 8,10 ARMHF;</li>
@@ -402,28 +402,28 @@
 <ul><li> доповнення <a href="Libs_Devices.html" title="Special:MyLanguage/Libs/Devices">сторінки бібліотеки промислових пристроїв</a> описом нових шаблонів;</li>
 <li> доповнення <a href="Libs_LowLevelDevices.html" title="Special:MyLanguage/Libs/LowLevelDevices">сторінки бібліотеки низькорівневих сенсорів та чипів</a> описом нових шаблонів;</li>
 <li> доповнення <a href="Libs_Main.html" title="Special:MyLanguage/Libs/Main">сторінки основної бібліотеки</a> описом нових шаблонів.</li></ul>
-<p><b><u>Нові та значно оновлені частини</u></b><br />
+<p><b><u>New and significantly updated parts</u></b><br />
 </p>
-<ul><li> Ядро OpenSCADA: 3:14:0 =&gt; <b>3:15:0</b></li></ul>
-<dl><dd> (<a href="#Upd8ControlObjProp">Реалізація властивостей Об'єктів Контролю</a>, <a href="#Upd8ControlObjACL">Реалізація користувацького ACL до вузлів контролю</a>, <a href="#Upd8InitCon">Реалізація ініціативних підключень</a>, <a href="#Upd8ExpProjMan">Розширення менеджменту проєктів</a>, <a href="#Upd8MessTrFix">Переклад Повідомлень — виправлення концептуальних змін попередніх оновлень</a>)</dd></dl>
-<ul><li> Підсистеми "Транспорти" OpenSCADA: 20 =&gt; <b>21</b></li>
+<ul><li> OpenSCADA Core: 3:14:0 =&gt; <b>3:15:0</b></li></ul>
+<dl><dd> (<a href="#Upd8ControlObjProp">Implementing properties of the Control Objects</a>, <a href="#Upd8ControlObjACL">Implementing the custom ACLs to the control nodes</a>, <a href="#Upd8InitCon">Implementing initiative connections</a>, <a href="#Upd8ExpProjMan">Expanding the project management</a>, <a href="#Upd8MessTrFix">Messages Translation — fixes of the conceptual changes of the previous updates</a>)</dd></dl>
+<ul><li> OpenSCADA "Transports" subsystem: 20 =&gt; <b>21</b></li>
 <li> DAQ.DAQGate: 2.13 =&gt; <b>2.14</b></li>
 <li> DAQ.JavaLikeCalc: 5.6 =&gt; <b>5.7</b></li>
 <li> Archive.FSArch: 3.8 =&gt; <b>3.9</b></li>
 <li> Transport.SSL: 4.5 =&gt; <b style="color: red">5.1</b></li></ul>
-<dl><dd> (<a href="#Upd8SSLSockAddrResolv">Уніфікація і заміщення вирішення адрес різними способами</a>)</dd></dl>
+<dl><dd> (<a href="#Upd8SSLSockAddrResolv">Unification and overriding the address resolving in different ways</a>)</dd></dl>
 <ul><li> Transport.Sockets: 4.8 =&gt; <b style="color: red">5.0</b></li></ul>
-<dl><dd> (<a href="#Upd8SSLSockAddrResolv">Уніфікація і заміщення вирішення адрес різними способами</a>)</dd></dl>
+<dl><dd> (<a href="#Upd8SSLSockAddrResolv">Unification and overriding the address resolving in different ways</a>)</dd></dl>
 <ul><li> Protocol.OPC_UA: 2.2 =&gt; <b>2.3</b></li></ul>
-<dl><dd> (<a href="#Upd8OPC_UA">Правильна автентифікація із контролем доступу</a>)</dd></dl>
+<dl><dd> (<a href="#Upd8OPC_UA">True authentication with control the permission</a>)</dd></dl>
 <ul><li> Protocol.HTTP: 3.8 =&gt; <b>3.9</b></li>
 <li> UI.QTCfg: 6.0 =&gt; <b>6.1</b></li>
 <li> UI.VCAEngine: 7.13 =&gt; <b>7.16</b></li>
 <li> UI.Vision: 9.1 =&gt; <b>9.4</b></li>
 <li> UI.WebUser: 1.6 =&gt; <b style="color: red">2.0</b></li></ul>
-<dl><dd> (<a href="#Upd8WebUserExt">Розширення підтримкою прямого запису</a>)</dd></dl>
+<dl><dd> (<a href="#Upd8WebUserExt">Expanding for support direct writing</a>)</dd></dl>
 <ul><li> UI.WebVision: 6.9 =&gt; <b>6.13</b></li>
-<li> UI.WebCfgD: 2.6 =&gt; <b>2.7</b></li>
+<li> UI.WebCfgD: 2.6 =&gt; <b>2.8</b></li>
 <li> LibsDB.OscadaLibs.base: 2.2 =&gt; <b>2.3</b></li></ul>
 <dl><dd><ul><li> initRemCntr: <b style="color: red">1.1</b></li>
 <li> fileServerHTTP: 1.0 =&gt; <b>1.2</b></li></ul></dd></dl>
@@ -436,7 +436,7 @@
 <li> mbBase: 1.2 =&gt; <b>1.3</b></li></ul></dd></dl>
 <ul><li> LibsDB.vcaBase.Main</li></ul>
 <dl><dd><ul><li> storeHouse: 1.4 =&gt; <b style="color: red">2.1</b></li></ul>
-<dl><dd> (<a href="#Upd8StoreHouse">Додано вкладення файлів і попередній перегляд зображень</a>)</dd></dl>
+<dl><dd> (<a href="#Upd8StoreHouse">Added file inclusion and image preview</a>)</dd></dl>
 <ul><li> grph_panel: 1.5 =&gt; <b>1.6</b></li>
 <li> doc_panel: 1.2 =&gt; <b>1.3</b></li>
 <li> userManager: 1.6 =&gt; <b>1.7</b></li></ul></dd></dl>
@@ -453,9 +453,9 @@
 <ul><li> Система:
 <ul><li> TCntrNode:
 <ul><li> нові функції <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>;</li>
-<li> переведення із статичного із деяким вдосконаленням і адаптацією до ACL із сумісністю прямих правил для функцій інтерфейсу керування: <i>ctrMkNode()</i>, <i>ctrMkNode2()</i>, <i>_ctrMkNode()</i>, <i>ctrChkNode()</i>;</li>
-<li> нові функції інтерфейсу керування для ACL: <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>;</li>
-<li> <i>_ctrMkNode()</i> перемкнено у режим без виключення за відсутності контейнерних вузлів, просто не створювати і повертати NULL.</li></ul></li>
+<li> переведення із статичного із деяким вдосконаленням і адаптацією до ACL із сумісністю прямих правил для функцій інтерфейсу керування: <i>ctrMkNode()</i>, <i>ctrChkNode()</i>;</li>
+<li> нове визначення-макрос інтерфейсу керування для ACL: <i>ctrMkNode3()</i> як посилання на <i>ctrMkNode()</i> із автоматичним аргументом переривання NULL, <i>ctrChkNode2()</i> як посилання на <i>ctrChkNode()</i>;</li>
+<li> <i>ctrMkNode()</i> перемкнено у режим без виключення за відсутності контейнерних вузлів, просто не створювати і повертати NULL.</li></ul></li>
 <li> TFld: <i>cntrCmdMake()</i> додано аргументом <i>cntrO</i> для зв'язування із Вузлом Контролю, і весь код адаптовано до цього.</li>
 <li> TConfig: <i>cntrCmdMake()</i> і <i>cntrCmdProc()</i> додано аргументом <i>cntrO</i> для зв'язування із Вузлом Контролю, і весь код адаптовано до цього.</li></ul></li>
 <li> Транспорти: TTransportS: <i>cntrCmdPrm()</i> додано аргументом <i>cntrO</i> для зв'язування із Вузлом Контролю, і весь код адаптовано до цього.</li>
@@ -536,7 +536,7 @@
 <i>!!!!:Зміни</i>:
 </p>
 <ul><li> Система: Тип змінних обмеження "limUserFile_SZ", "limUserIts_N" змінено у беззнакове.
-<ul><li> TCntrNode: переведення зі статичного із перейменуванням деяких аргументів: <i>ctrMkNode()</i>, <i>ctrMkNode2()</i>, <i>_ctrMkNode()</i>, <i>ctrChkNode()</i>. Зміна прототипу функції <i>objPropSet()</i> у аргументі "val".</li>
+<ul><li> TCntrNode: переведення зі статичного із перейменуванням деяких аргументів: <i>ctrMkNode()</i>, <i>ctrChkNode()</i>. Переведення <i>ctrMkNode2()</i> у визначення-макрос із автоматичним аргументом переривання NULL. Поєднання <i>_ctrMkNode()</i> до <i>ctrMkNode()</i>. Зміна прототипу функції <i>objPropSet()</i> у аргументі "val".</li>
 <li> TVal: Переведення у константу для <i>fld()</i>.</li>
 <li> TFld: До <i>cntrCmdMake()</i> додано аргумент "cntrO" із перейменуванням деяких аргументів.</li>
 <li> TConfig: До <i>cntrCmdMake()</i> і <i>cntrCmdProc()</i> додано аргумент "cntrO" із перейменуванням деяких аргументів.</li></ul></li>
@@ -551,7 +551,7 @@
 <li> TCfg,TVal: Новий уніфікований метод <i>isTransl()</i>.</li>
 <li> TVal: Нові функції: <i>noTransl()</i>, <i>setNoTransl()</i>.</li>
 <li> TValue: Нова функція <i>setNoTransl()</i>.</li>
-<li> TCntrNode: Нові функції: <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>, <i>property()</i>, <i>propertyClrGrp()</i>. Додання функції Користувацького API <i>property()</i>.</li>
+<li> TCntrNode: Нові функції: <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>property()</i>, <i>propertyClrGrp()'</i>; і нові визначення: <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>. Додання функції Користувацького API <i>property()</i>.</li>
 <li> Доповнення параметром обмеження "limObjDscr_SZ" для конфігураційних полів опису (DESCR).</li>
 <li> Додання функції <i>str2time()</i> із розбором людського часу від <i>time2str()</i>, яку також доповнено аргументом "inParts".</li>
 <li> Додання нових функцій Користувацького API із представлення системних у просторі користувача: <i>time2str()</i>, <i>cpct2str()</i>, <i>str2time()</i>.</li>
@@ -2372,5 +2372,5 @@ FIX: Розширення вкладки "Переклади" та виправ�
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/uk">Documents/Release_0.9/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3012</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/uk">Documents/Release_0.9/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3018</td></tr></table></body>
 </html>

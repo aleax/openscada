@@ -42,7 +42,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"2.7.0"
+#define MOD_VER		"2.8.1"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides the WEB-based configurator of OpenSCADA. The technologies are used: XHTML, CSS and JavaScript.")
 #define LICENSE		"GPL2"
@@ -97,7 +97,7 @@ TWEB::TWEB( string name ) : TUI(MOD_ID)
     gdFTUseFontConfig(1);
 #endif
 
-    //Massages not for compile but for indexing by gettext
+    //Massages not for compile but for indexing by gettext and followed replacing in WebCfgDVCA.{html,js}
 #if 0
     char mess[][100] = {
 	_("Manual"), _("About"), _("Drag to resize the Menu"),
@@ -111,6 +111,7 @@ TWEB::TWEB( string name ) : TUI(MOD_ID)
 	_("Add row"), _("Insert row"), _("Delete row"), _("Up row"), _("Down row"),
 	_("There is no container for editing."), _("Adding an item to the node '%1'."), _("Item '%1' already exists."),
 	_("Are you sure you want to remove the node '%1'?"),
+	_("Are you sure you want to remove the nodes: %1 ?"),
 	_("Copy is impossible."), _("Selected"), _("Move node '%1' to '%2'."), _("Copy node '%1' to '%2'."), _("Node '%1' already present. Continue?"),
 	_("Element type:", "ID:"), _("Name:"), _("Ok"), _("Close"), _("Yes"), _("No"),
 	_("Page loaded."),
@@ -119,6 +120,9 @@ TWEB::TWEB( string name ) : TUI(MOD_ID)
 	_("Setting an image"),
 	_("Adding a node"),
 	_("Moving or copying the node"),
+	_("... and yet %1 nodes"),
+	_("Send the command to other selected nodes: %1 ?"),
+	_("Sending the same command to %1 ..."),
     };
 #endif
 }
@@ -378,7 +382,7 @@ void TWEB::HTTP_POST( const string &url, string &page, vector<string> &vars, con
     string wp_com = (cntEl!=ses.prm.end()) ? cntEl->second : "";
     //Attributes set
     if(wp_com == "com") {
-	XMLNode req(""); req.load(ses.content); req.setAttr("path", ses.url)->setAttr("primaryCmd", "1");
+	XMLNode req(""); req.load(ses.content); req.setAttr("path", ses.url)->setAttr("primaryCmd", (req.name()!="get")?"1":"");
 	mod->cntrIfCmd(req, ses.user);
 	page = pgCreator(iprt, req.save(XMLNode::XMLHeader|XMLNode::BinShield), "200 OK", "Content-Type: text/xml;charset=UTF-8");
     }

@@ -10915,7 +10915,7 @@ Data model of the representative Logical Controller can contain both the generat
 The aggregated data in DAQ.GAQGate can be lifted to up, or used in derivative DAQ objects, or whether directly on custom frames, or in future on a Dynamic Frame, which scheduled to implement; and without any additional action you will get notification about violations on the hosts.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.1.0
+Version: 1.1.1
 License: GPLv2','Шаблон опрацювання вхідних ініціативних підключень розширює попередній шаблон опрацювання ініціативних підключень щодо асоційованих вихідних транспортів повним представлення даних віддалених хостів OpenSCADA на деякому агрегувальному сервері, чим завершуючи концепцію збору даних у пасивному режимі та ініціативного підключення.
 
 Шаблон загалом здійснює:
@@ -10943,7 +10943,7 @@ License: GPLv2','Шаблон опрацювання вхідних ініціа
 Агреговані дані у DAQ.GAQGate можуть бути підняті на гору, або використані у похідних DAQ об''єктах, або прямо на користувацьких кадрах, або у майбутньому на Динамічному Кадрі, який заплановано до реалізації; та без жодних додаткових дій ви отримаєте сповіщення про порушення на хостах.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.1.0
+Версія: 1.1.1
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 function prmAdd(req, path, pId, pNm, pTp, pSrc, pLogLnk) {
 	req.childAdd("add").setAttr("path",path+"/%2fbr%2fprm_").setAttr("id",pId).setText(pNm);
@@ -11003,7 +11003,7 @@ else {
 				delete prcCon[stNm];
 			}
 		}
-		if(rez.toInt() || noAccess[stNm] != null) { oTrO.start(false); continue; }
+		if(rez.toInt() || !req.childGet(0).text().length || noAccess[stNm] != null) { oTrO.start(false); continue; }
 
 		stSrcKey = rand(999).toString();
 		isSrcInited = isHostReqPresent = false;
@@ -20551,12 +20551,12 @@ INSERT INTO tmplib_LowDevLib VALUES('1W','1-Wire','1-Дріт','One Wire sensors
 Supported 1Wire devices: DS1820, DS1820/DS18S20/DS1920 (not tested), DS1822 (not tested), DS2413, DS2408, DS2450, DS2438.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.1.1','Сенсори Одно Дротової шини реалізуються 1Дротовими адаптерами DS9097, DS9097U (DS2480B) на шині RS232 і чипом DS2482-100 на шині I2C. Підтримується пряме і паразитне живлення для температурних сенсорів.
+Version: 2.1.2','Сенсори Одно Дротової шини реалізуються 1Дротовими адаптерами DS9097, DS9097U (DS2480B) на шині RS232 і чипом DS2482-100 на шині I2C. Підтримується пряме і паразитне живлення для температурних сенсорів.
 
 Підтримуються 1Дротові пристрої: DS1820, DS1820/DS18S20/DS1920 (не перевірено), DS1822 (не перевірено), DS2413, DS2408, DS2450, DS2438.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.1.1
+Версія: 2.1.2
 Ліцензія: GPLv2',30,0,'JavaLikeCalc.JavaScript
 //EVAL setting in parameter attributes of missing devices
 //  dP - parameter object
@@ -20564,43 +20564,6 @@ function setEVAL(dP) {
 	aLs = dP.nodeList("a_");
 	for(iA = 0; iA < aLs.length; iA++)
 		if(!dP[aLs[iA]].isCfg()) dP[aLs[iA]].set(EVAL, 0, 0, true);
-}
-
-//Reseting for driver and the bus
-function reset() {
-	if(adapter == 0) {			//DS9097
-		tr.addr(tr.addr().parse(0,":")+":9600:8N1"); tr.start(true);
-		rez = tr.messIO(SYS.strFromCharCode(0xF0));
-		tr.addr(tr.addr().parse(0,":")+":115200:8N1"); tr.timings("100:2-0"); tr.start(true);
-		tr.messIO("");
-		return rez.length && rez.charCodeAt(0) != 0xF0;
-	}
-	else if(adapter == 1) {	//DS9097U (DS2480B)
-		req = (isData?SYS.strFromCharCode(0xE3):"") +
-					SYS.strFromCharCode(0xC5);	//CMD_COMM(0x81) | FUNCTSEL_RESET(0x40) | SPEEDSEL_FLEX(0x04)
-		isData = false;
-		resp = tr.messIO(req);
-		return (resp.charCodeAt(0)&0x03) == 0x01;	//RB_PRESENCE
-	}
-	else if(adapter == 2) {	//DS2482-100
-		//Device reset
-		tr.messIO(SYS.strFromCharCode(addr,0xF0), 0, 0);
-		while((tVl=tr.messIO(SYS.strFromCharCode(addr),0,1)).length && (tVl.charCodeAt(0)&0x01)) ;
-
-		//Configuration:
-		// E1: APU
-		// 69: APU, 1WS (doesn''t work often)
-		tr.messIO(SYS.strFromCharCode(addr,0xD2,0xE1), 0, 0);
-
-		//Wire reset
-		tr.messIO(SYS.strFromCharCode(addr,0xB4), 0, 0);
-		SYS.sleep(1e-3);
-		while((tVl=tr.messIO(SYS.strFromCharCode(addr),0,1)).length && (tVl.charCodeAt(0)&0x01)) ;
-
-		//True at response presence and !1WB and PPD
-		return (tVl.length && !(tVl.charCodeAt(0)&0x01) && (tVl.charCodeAt(0)&0x02)) ? true : false;
-	}
-	return false;
 }
 
 //Generic IO with the bus
@@ -20689,6 +20652,47 @@ function io(mess, bits) {
 	}
 
 	return rez;
+}
+
+//Reseting for driver and the bus
+function reset(first) {
+	if(adapter == 0) {			//DS9097
+		tr.addr(tr.addr().parse(0,":")+":9600:8N1"); tr.start(true);
+		rez = tr.messIO(SYS.strFromCharCode(0xF0));
+		tr.addr(tr.addr().parse(0,":")+":115200:8N1"); tr.timings("100:2-0"); tr.start(true);
+		tr.messIO("");
+		return rez.length && rez.charCodeAt(0) != 0xF0;
+	}
+	else if(adapter == 1) {	//DS9097U (DS2480B)
+		req = (isData?SYS.strFromCharCode(0xE3):"") +
+					SYS.strFromCharCode(0xC5);	//CMD_COMM(0x81) | FUNCTSEL_RESET(0x40) | SPEEDSEL_FLEX(0x04)
+		isData = false;
+		resp = tr.messIO(req);
+		return (resp.charCodeAt(0)&0x03) == 0x01;	//RB_PRESENCE
+	}
+	else if(adapter == 2) {	//DS2482-100
+		//Device reset
+		if(first == true) {
+			tr.messIO(SYS.strFromCharCode(addr,0xF0), 0, 0);
+			while((tVl=tr.messIO(SYS.strFromCharCode(addr),0,1)).length && (tVl.charCodeAt(0)&0x01)) ;
+
+			//Configuration:
+			// E1: APU
+			// 78: 1WS - doesn''t support by most devices
+			// B4: SPU - cleared at the first 1Wire action, then must be set in io()
+			// 69: APU|1WS
+			tr.messIO(SYS.strFromCharCode(addr,0xD2,0xE1), 0, 0);
+		}
+
+		//Wire reset
+		tr.messIO(SYS.strFromCharCode(addr,0xB4), 0, 0);
+		//SYS.sleep(1e-3);
+		while((tVl=tr.messIO(SYS.strFromCharCode(addr),0,1)).length && (tVl.charCodeAt(0)&0x01)) ;
+
+		//True at response presence and !1WB and PPD
+		return (tVl.length && !(tVl.charCodeAt(0)&0x01) && (tVl.charCodeAt(0)&0x02)) ? true : false;
+	}
+	return false;
 }
 
 //Bus scanning for detection all devices here
@@ -20781,6 +20785,7 @@ else {
 	//Try DS2480 of DS9097U
 	if(adapter < 0)	{
 		if(transport.indexOf("/dev/i2c") >= 0) {
+			tr.timings("100:0.05-0");	//the symbol timeout in 50us of the 1Wire time slot
 			if(!tr.start(true))
 				tErr = "2:"+tr("Error starting the transport ''%1''.").replace("%1",transport);
 			else if(addr < 24 || addr > 27)
@@ -20814,11 +20819,12 @@ else {
 		tmResc_ = tmResc;
 		tmSc = SYS.time();
 		// Check for power
-		if(!reset() ||
+		if(!reset(true) ||
 		 	io((req=SYS.strFromCharCode(0xCC))) != req ||
 			io((req=SYS.strFromCharCode(0xB4))) != req ||
 			!(resp=io(SYS.strFromCharCode(1),1)).length) power = null;
 		else power = resp.charCodeAt(0);
+
 		// Scan for allowed devices on the bus.
 		sn = new Array(0, 0, 0, 0, 0, 0, 0, 0);
 		for(devID = "start", lstDiscr = 0; devID.length && lstDiscr >= 0; ) {
@@ -21149,7 +21155,7 @@ else {
 	}
 }
 
-f_err = tErr;','',1742151232);
+f_err = tErr;','',1743749567);
 CREATE TABLE IF NOT EXISTS 'Security_user' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"PASS" TEXT DEFAULT '' ,"LANG" TEXT DEFAULT '' ,"PICTURE" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
 INSERT INTO Security_user VALUES('RemCntr','','','$1$RemCntr$zHNN3UJtPPDtt4oUCPcyS1','','');
 CREATE TABLE IF NOT EXISTS 'Security_grp' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"USERS" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));

@@ -2963,7 +2963,7 @@ Where:
 </p>
 <ul><li> <i>string getArhDoc( int nDoc)</i> — text of the archive document to "nDoc" depth (0-{aSize-1}).</li></ul>
 <p><br />
-Deprecated, but supported, the API is represented by a group of functions directly in the module of the VCA engine. Calling these functions from the widget procedure can be done directly by the identifier, since their namespace is defined in the context of the widget procedures.
+Deprecated but supported API is represented by a group of functions directly in the module of the VCA Engine. Calling these functions from the widget procedure can be done directly by the identifier with the "<b>vca</b>" prefix since their namespace is defined in the execution context of the widget procedures.
 </p><p><b>Widgets list (WdgList)</b><br />
 <i>Description:</i> Returns a list of the widgets, in the widgets container, or the child list. If set <i>pg</i> then returns the pages list for projects and sessions.<br />
 <i>Parameters:</i>
@@ -3532,8 +3532,8 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <li> State of the element in the runtime session's mode; for information: modification, the periodic processing period, "Processing", spent time on execution of the subtree and item, into the <a href="../Program_manual.html#Config" title="Special:MyLanguage/Documents/Program manual">debug mode</a>, "Opened"; for control: "Opened", "Processing".</li>
 <li> Identifier, type, root, path, name, description and icon of the element.</li>
 <li> Periodic processing in milliseconds — for common control of the periodic processing of any element including ones who have not any calculation procedure, but that value can be used in the cascade for child elements. There reserved the special values:
-<ul><li> <b>0</b> — if you want the session period processing;</li>
-<li> <b>-1</b> — if you want to use the parent widget/page/project processing period in the cascade;</li>
+<ul><li> <b>0</b> — you want periodic processing with the session period;</li>
+<li> <b>-1</b> — you want to use processing period of the parent widget/page/project in the cascade;</li>
 <li> <b>-2</b> — for disable the periodic processing in whole.</li></ul></li>
 <li> Command — clear the widget changes.</li>
 <li> Command — lower down the widget changes to its parent.</li></ul>
@@ -3546,5 +3546,5 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/en">Modules/VCAEngine/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3012</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/en">Modules/VCAEngine/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3018</td></tr></table></body>
 </html>
