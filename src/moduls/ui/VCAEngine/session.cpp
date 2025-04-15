@@ -2305,15 +2305,14 @@ void SessWdg::calc( bool first, bool last, int pos )
 			sprc_path = TSYS::strSepParse(sprc, 0, ':', &t_off);
 			if(sprc_ev == sev_ev && (sprc_path == "*" || sprc_path == sev_path)) {
 			    sprc_path = TSYS::strSepParse(sprc, 0, ':', &t_off);
-			    string sev = addr();
-			    if(sev_path.size()) sev = (sev_path.find("/ses_") == 0) ? sev_path : sev+sev_path;
-			    ownerSess()->uiCmd(sprc_path, TSYS::strSepParse(sprc,0,':',&t_off), sev);
+			    ownerSess()->uiCmd(sprc_path, TSYS::strSepParse(sprc,0,':',&t_off),
+				(sev_path.find("/ses_") == 0) ? sev_path : addr()+sev_path);
 			    evProc = true;
 			}
 		    }
 		    if(!evProc) {
 			if(!isPg) sevup += sev_ev + ":/" + id() + sev_path + "\n";
-			else sevup += sev_ev + ":" + (TSYS::pathLev(sev_path,0).compare(0,4,"ses_")?addr():"") + sev_path + "\n";
+			else sevup += sev_ev + ":" + ((sev_path.find("/ses_") == 0)?"":addr()) + sev_path + "\n";
 		    }
 		}
 		// Put left events
@@ -2323,8 +2322,10 @@ void SessWdg::calc( bool first, bool last, int pos )
 		    if(!isPg) owner->eventAdd(sevup);
 		    else {
 			// ... to source Widget/Page of opening this one Page
-			if((sev_path=attrAt("pgOpenSrc").at().getS()).size())
-			    ((AutoHD<SessWdg>)mod->nodeAt(sev_path)).at().eventAdd(sevup);
+			if((sev_path=attrAt("pgOpenSrc").at().getS()).size()) {
+			    AutoHD<SessWdg> swdg = ownerSess()->nodeAt(sev_path, 1, 0, 0, true);
+			    if(!swdg.freeStat()) swdg.at().eventAdd(sevup);
+			}
 			// ... to the upper page
 			vector<string> lst = ownerSess()->openList();
 			string prev;

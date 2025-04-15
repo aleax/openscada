@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.AMRDevs file: da_FlowTEC.cpp
 /***************************************************************************
- *   Copyright (C) 2010-2022 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2010-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -135,26 +135,23 @@ void FlowTEC::getVals( )
 
 bool FlowTEC::cntrCmdProc( XMLNode *opt )
 {
-    //> Get page info
-    if(opt->name() == "info")
-    {
-	mPrm->ctrMkNode("fld",opt,-1,"/prm/cfg/DEV_ADDR",EVAL_STR,RWRWR_,"root",SDAQ_ID,3,"tp","dec","min","1","max","255");
-	mPrm->ctrMkNode("fld",opt,-1,"/prm/cfg/Thread",_("Thread number"),RWRWR_,"root",SDAQ_ID,3,"tp","dec","min","1","max","3");
-	mPrm->ctrMkNode("fld",opt,-1,"/prm/cfg/FirmWareVer",_("Firmware version"),RWRWR_,"root",SDAQ_ID,1,"tp","dec");
+    //Get page info
+    if(opt->name() == "info") {
+	mPrm->ctrMkNode3("fld",opt,-1,"/prm/cfg/DEV_ADDR",EVAL_STR,SEC_RD|SEC_WR, "tp","dec", "min","1", "max","255");
+	mPrm->ctrMkNode3("fld",opt,-1,"/prm/cfg/Thread",_("Thread number"),SEC_RD|SEC_WR, "tp","dec", "min","1", "max","3");
+	mPrm->ctrMkNode3("fld",opt,-1,"/prm/cfg/FirmWareVer",_("Firmware version"),SEC_RD|SEC_WR, "tp","dec");
 	return true;
     }
 
-    //> Process command to page
+    //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/prm/cfg/Thread")
-    {
-	if(mPrm->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(mPrm->extPrmGet("Thread"));
-	if(mPrm->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	mPrm->extPrmSet("Thread",opt->text());
+    if(a_path == "/prm/cfg/Thread") {
+	if(mPrm->ctrChkNode2(opt,"get",SEC_RD))	opt->setText(mPrm->extPrmGet("Thread"));
+	if(mPrm->ctrChkNode2(opt,"set",SEC_WR))	mPrm->extPrmSet("Thread",opt->text());
     }
-    else if(a_path == "/prm/cfg/FirmWareVer")
-    {
-	if(mPrm->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(mPrm->extPrmGet("FirmwareVer"));
-	if(mPrm->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	mPrm->extPrmSet("FirmwareVer",opt->text());
+    else if(a_path == "/prm/cfg/FirmWareVer") {
+	if(mPrm->ctrChkNode2(opt,"get",SEC_RD))	opt->setText(mPrm->extPrmGet("FirmwareVer"));
+	if(mPrm->ctrChkNode2(opt,"set",SEC_WR))	mPrm->extPrmSet("FirmwareVer",opt->text());
     }
     else return false;
 

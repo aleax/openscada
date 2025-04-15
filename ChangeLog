@@ -1,3 +1,25 @@
+2025-04-15 Roman (stable)
+- !!!:vcaBase.wlb_Main: Added by a widget "dynFrame" with initial implementation the Dynamic Frame.
+- !:SYS.TCntrNode: Adding the definition ctrChkNode3() as a link to ctrChkNode() with specific permition.
+	Adding the function nodeDocSnthHgl() with rules of the syntax highlight for the tag "DOC: {local}|{remote}"
+	    in the description fields.
+    TError: Adding error codes for Transport Protocols: Prt_Unknown(40), Prt_ErrCommon(41), Prt_ErrParams(42).
+    TMess: Some improving the message "In the field you set time both ...".
+    TArrayObj: Updating description of the User API functions slice(), splice(), sum() with the default values.
+- !!:FIX:{DAQ,Protocol}.ModBus: Adaptation to throws in messProtIO() for notification the errors and appending
+    by the errors in the Protocol part: TError::Prt_Unknown, TError::Prt_ErrParams (with separate counting).
+    DAQ: Appending the status by a counter of errors of the protocol parameters for detection the hidden errors.
+- UI.{VCAEngine,Vision}: Moving in the size-depth field of the Control Interface of the Diagnostic tab
+    to the editable combobox with the digital number and human text multiplier, based on the new function
+    time2str() and str2time().
+- !!!!:FIX:DAQ: Finishing the DAQ subsystem moving under ACL with exclusive using ctrMkNode3()
+	and ctrChkNode{2,3}(), also in modules: =Tmpl=, AMRDevs, BFN, BlockCalc, Comedi, DAQGate, DCON, DiamondBoards,
+	GPIO, ICP_DAS, JavaLikeCalc, LogicLev, MMS, ModBus, OPC_UA, SMH2Gi, SNMP, Siemens, SoundCard, System.
+    !!:JavaLikeCalc: Adaptation to ACL for Function Libraries.
+- FIX:VCAEngine: The code of sending the not processed events to a page who opened the source page
+    moved to connection without the session ID and with checking the source node presence.
+
+
 2025-04-06 Roman (stable)
 - FIX:LibsDB.OscadaLibs: tmplib_LowDevLib.1W: Adding tr.timings("100:0.05-0"); to force
 	the symbol timeout in 50us of the 1Wire time slot, than speed up the communication.
@@ -9,7 +31,7 @@
     for the error result with the error code.
 - FIX:UI.VCAEngine: Moving uiCmd() to direct address in absolute form for don't lock source Widget at whole.
     Some improving help's text of the configuration field "Periodic processing".
-??R??- FIX:UI.Vision: Fixing the ElFigure primitive for correct points moving in the chained figures
+- FIX:UI.Vision: Fixing the ElFigure primitive for correct points moving in the chained figures
     at the middle points after the edge one.
 - !!:FIX:UI.WebCfgD: Implementing of selection the group nodes with holding Control or Shift in the navigation tree
 	and the group operations for deletion and setting.
@@ -45,7 +67,7 @@
     for preventing flooding to the table of any translated messages and not.
 - DB: Renaming the message "The node is not stored." to "The node has no storage.".
 - !!!:DAQ:
-    !!: Adaption to ACL for: DAQ-Templates and their configuration, DAQ-Attributes, DAQ.DAQGate.
+    !!: Adaptation to ACL for: DAQ-Templates and their configuration, DAQ-Attributes, DAQ.DAQGate.
     Parameter templates allowed in setting empty names for their translation clearing
 	in the dynamic translation mode.
     !:FIX:ModBus,OPC_UA,Siemens: Adding of encoding the attributes ID of the standard parameter type,
@@ -129,7 +151,7 @@
     due to it wrongly processed on old systems.
 - !!!!:FIX:SYS,DAQ: Implementing the custom ACLs to the control nodes by:
 	- TCntrNode: new functions nodeAccess(), nodeLoadACL(), nodeLoadACLSnthHgl();
-	- TCntrNode: moving from static with some improving and adaption to ACL with compatibility
+	- TCntrNode: moving from static with some improving and adaptation to ACL with compatibility
 	    of the direct rules for the functions of the control interface:
 	    ctrMkNode(), ctrMkNode2(), _ctrMkNode(), ctrChkNode();
 	- TCntrNode: new functions of the control interface for ACL: ctrMkNode3(), ctrChkNode2();
@@ -157,7 +179,7 @@
 	- libOPC_UA: all data requests by reqData() appended in <req> by an attribute "sesTokId" with session
 	    identifier here and for accessing the user;
 	- appending a configuration field "Anonymous user" for representing the anonymous authentication.
-    FIX: Adaption to the dynamic translation in data requests.
+    FIX: Adaptation to the dynamic translation in data requests.
     FIX: Fixing description of the "Security policies" field.
 
 
@@ -629,7 +651,7 @@
 - !!!!:FIX:DB: In function TTable::fieldSQLDel() fixed for true checking the function success.
 - !!!!:FIX:Transports,DAQ.BFN,UI.VCAEngine: Adapted for checking the TBDS::dataDel() success result to prevent hangs here on RO storages.
 - FIX:DAQ.OPC_UA.libOPC_UA: Restored in building with OpenSSL < 1.0.
-- FIX:UI.Vision: Fixed in QMdiSubWindow mapping to QSignalMapper with adaption to Qt5 at least,
+- FIX:UI.Vision: Fixed in QMdiSubWindow mapping to QSignalMapper with adaptation to Qt5 at least,
     so removed mappedObject() as a completely spare one.
 
 
@@ -665,7 +687,7 @@
 - FIX:DB.SQLite: Prevented in removing the "*-journal" files before the DB enabling, since there can be several
     processes-services who open the file and create journal, especially at reopen.
 - FIX:DAQ.{GPIO,AMRDevs}: Restored in their work after the DAQ sources moving to fixing table names
-    with changing the function TTypeParam::DB() prototype and before their adaption.
+    with changing the function TTypeParam::DB() prototype and before their adaptation.
 - !!:DAQ.OPC_UA: Appended by support the asynchronous writing like to DAQ.ModBus.
 - UI: The function TUIS::mimeGet() appended of the mime "application/vnd.oasis.opendocument.text" for ODT.
 - UI.{Vision,WebVision}: The view "Text Edit" of the FormEl primitive appended by adaptive text labels visibility
@@ -1003,23 +1025,23 @@
 - !!!:acinclude.m4: The AutoConf macro AX_LIB_Qt improved in MOC and RCC detection for Qt5, by the package variable "host_bins"
 	    of Qt5Core primarily, than preventing the global MOC and RCC problems in their switching for Qt versions.
 	Some messages improved.
-	Prepared also for further adaption to Qt6.
+	Prepared also for further adaptation to Qt6.
     !!!:configure.ac: Appended by checking Qt5WebEngineWidgets and Qt5MultimediaWidgets for support in UI.Vision.
 	!!: Appended by checking the declarations-functions clock_nanosleep, pthread_rwlock_timedwrlock, newlocale
 	    with improving the LibIntl detection, for very pure environments of MIPS with UCLibC.
 	Appended by checking the header pthread.h.
 	Some messages improved.
-	Prepared also for further adaption to Qt6.
+	Prepared also for further adaptation to Qt6.
 - data/{debian,debian_mod}/control: Appended by the dependency variants qtwebengine5-dev and qtmultimedia5-dev.
 - SYS: ResRW::resRequestW() and ResRW::resRequestR() appended of using the timed version at the definition
 	HAVE_DECL_PTHREAD_RWLOCK_TIMEDWRLOCK.
     TSYS::atime2str(),SYS.strftime(): appended of using the localized data at the definition HAVE_DECL_NEWLOCALE.
     TSYS::sysSleep(),TSYS::taskSleep(): appended of using the clocked sleep at the definition HAVE_DECL_CLOCK_NANOSLEEP.
     TMess,TModule: The HAVE_LIBINTL_H checking replaced by "#if HAVE_LIBINTL_H", that is checking for 1.
-- !!!!:FIX:UI.Vision: Adaption to Qt WebEngineWidgets instead WebKit and checking the playing moved to a QTimer
+- !!!!:FIX:UI.Vision: Adaptation to Qt WebEngineWidgets instead WebKit and checking the playing moved to a QTimer
 	at the period STD_WAIT_TM(5) seconds for: updating the size and position attributes,
 	    stopping the playing in cache and rolling;
-    !!!!: Adaption to Qt MultimediaWidgets instead Phonon and appending for alarms notifying in runtime.
+    !!!!: Adaptation to Qt MultimediaWidgets instead Phonon and appending for alarms notifying in runtime.
 
 
 2023-08-30 Roman (stable)
@@ -1450,7 +1472,7 @@
 - LibsDB.vcaBase: wlb_Main.storeHouse: The filters appended by separated clearance also at the class change.
 - SYS: The definitions SEC_XT, SEC_WR, SEC_RD moved from the file tsecurity.h to tcntrnode.h and used there also.
     ctrChkNode() cleaned for the argument "warn" due to the response attribute "force" is deprecated.
-    TFunction::operator=() finished in adaption to the IO name translation.
+    TFunction::operator=() finished in adaptation to the IO name translation.
 - FIX:DB: Absence the flag TFld::TransltText means as the translation complete missing for that field.
 - DAQ.{ModBus,LogicLev,OPC_UA,Siemens}: TMdPrm::loadIO() cleaned from the spare argument.
 - !!!!:{DAQ,Protocol}.ModBus: Appended by the option "e" for the register endian switch to LE for generic and BE for strings.
@@ -2103,7 +2125,7 @@
 - !!:SYS,data/ModelsDB/{AGLKS/oscada_AGLKS.xml,Boiler/oscada_Boiler.xml}:
 	The configuration parameter "Lang2CodeBase" renamed to "LangBase" with support "Lang2CodeBase" up to the 1.0 release.
     !!: TMess::lang2Code() and TMess::lang2CodeBase() renamed to TMess::langCode() and TMess::langCodeBase() respectively
-	for starting the adaption to the language code more than 2 symbols, for what TMess::langCodeBase() was adapted already.
+	for starting the adaptation to the language code more than 2 symbols, for what TMess::langCodeBase() was adapted already.
 - !:SYS: TConfig::objFunc() adapted to passing the language through the argument "user_lang" renamed from "user".
     !: The User API function TConfig::cfg() adapted to postranslation of the system translation of the translatable strings.
 - SYS: Appending the new error code TError::Tr_ErrResponse and TError::Tr_ErrDevice for more specific transport errors,
@@ -2460,7 +2482,7 @@
     FIX: Completely prevented of the missing parameters naming also after those copy.
 - DAQ.System: The Disk SMART attribute's name appended by the code, for unknown parameters mostly.
 - UI.QTStarter: Prevented of the project list updating for the inactive window.
-- !!!:UI.VCAEngine: The module finished in missed adaption to the new behaviour of the TCntrNode removing flags
+- !!!:UI.VCAEngine: The module finished in missed adaptation to the new behaviour of the TCntrNode removing flags
 	with declaration and using the specific flag Widget::NodeRemove_NoDelMark.
     !!!: The Widget copy operation appended by copying the used widget resources (the Image type now only), and in that way there performed:
 	- the Widget objects' function resourceGet() appended by an argument <noParent> and set for the "constant" qualifier;
@@ -2517,7 +2539,7 @@
     !!: wlb_Main.ElCadr: Adapted for the user action messages forming by the new DAQ-function messSet()
 	with the unified category structure for transferring between OpenSCADA stations of different levels.
     !: wlb_doc.docUsersSet: Initially adapted to the new DAQ-transferred category structure.
-- !!!!:SYS,*: Generic adaption to sublevels {Main}[0...9] of the main message levels [0...7].
+- !!!!:SYS,*: Generic adaptation to sublevels {Main}[0...9] of the main message levels [0...7].
     !!:XMLNode: Appended by the new saving option BinShield(0x400) for controllable shield the binary symbols [\x0-\x8\xB-\xC\x0E-\x1F],
 	what is significant for the WebBrowsers.
     !: The common encoding function strEncode() and the User API one
@@ -3112,7 +3134,7 @@
     - CLIENT: significant unification in passing service variables (like to "EndPoint", "SecChnId", ...) to prevent them doubling
 	and the sequences processing moved all to the end serialization function messIO();
     - CLIENT: moving the main service request "OPN" under the messages processing due to the renewals sending inward the Publish activity;
-    - CLIENT: adaption the secure messages for work with the mixed input buffer.
+    - CLIENT: adaptation the secure messages for work with the mixed input buffer.
     - the function curTime() appended by an argument of the clock source specifying with using the function clock_gettime();
     - fixing "POOL" word on "POLL".
 - UI.WebVision: The view LineEdit of the primitive FormEl set to update at the configuration change 'cfg'.
@@ -3524,7 +3546,7 @@
 - !!!!:Transports.{.,*}: The timeouts setting function setTimings() of the output transports expanded in
 	the default timeouts difference for different protocols, by the argument "isDef".
     The output transports expanded for a mark of the transport as Network one, by the function isNetwork(), in the User API also.
-- !!!!:Archive.FSArch: Adaption to the ID size of the value archive more than 20 symbols,
+- !!!!:Archive.FSArch: Adaptation to the ID size of the value archive more than 20 symbols,
     when its 14 extra symbols are stored in the reserve part (renamed to "archive_add") of the header and extra more in the filename.
 - !!:DAQ.{LogicLev,ModBus,Siemens}: Appended for termination long time executed templates at the parameter disable,
     using new functions TValFunc::isCalc() and TSYS::taskSendSIGALRM().
@@ -3707,7 +3729,7 @@
 - DOC: The document "AGREEMENT ON TECHNICAL SUPPORT OF THE "OpenSCADA" SOFTWARE" version 2 finished and appended to the offline documentation.
 - !!!!:SYS,UI.QTStarter: OpenSCADA starting with a module as the GUI in the main thread significantly refactored for:
     - early registration the GUI module in the main thread directly by that module itself and in postEnable() function;
-    - adaption the function perSYSCall() to use for update the GUI module in the main thread, its splash mostly,
+    - adaptation the function perSYSCall() to use for update the GUI module in the main thread, its splash mostly,
 	after a module starting and stopping, the configuration loading (for switch to the starting splash), before the modules starting;
     - enabling the messages dynamic display for the main thread execution mode;
     - unification of the splash display for the both modes.
@@ -5498,7 +5520,7 @@
 - DAQ.JavaLikeCalc: The function String.toInt() of the user API set to the base "10" by default.
     The user API expanded by functions {Boolean,Integer,Real}.{toReal,toInt}().
 - !!!:UI.{QTStarter,QTCfg,Vision}: Size of icons and sub-fonts made adaptive from the main-system font real size, for:
-    the title font, toolbars' icons, the navigation tree's icons; by the new function icoSize() and in way of the adaption to Android.
+    the title font, toolbars' icons, the navigation tree's icons; by the new function icoSize() and in way of the adaptation to Android.
     !!:Force switching to the style QPlastiqueStyle() (Qt4) or QCommonStyle() (Qt5) was removed by presence of OpenSCADA control of the look and feels.
     Moving dialogs to the centre of the screen was added for Android.
 - !:UI.QTCfg: The images "ok.png" and "identity.png" removed and replaced. The fitting mechanism of the scalable items was made faster.
@@ -5804,7 +5826,7 @@
 
 
 2017-10-11 Roman (stable)
-- SYS,DAQ.{MMS.libMMS,OPC_UA.libOPC_UA}: After adaption to build for OpenWrt and with uCLibC, resourcesAllow true checking some changed but it has yet problems with Automake 1.9.
+- SYS,DAQ.{MMS.libMMS,OPC_UA.libOPC_UA}: After adaptation to build for OpenWrt and with uCLibC, resourcesAllow true checking some changed but it has yet problems with Automake 1.9.
 - FIX:SYS.Mess: {mLang2CodeBase,mLang2Code} moved under the data resource. Strings' encoding disabled for language "C" and the encoding "ASCII".
 - FIX:SYS.Security: Fixed for crash on try login at not initiated empty password with its hashing support.
     Functions crypt_r() and crypt() processing was added.
@@ -5812,7 +5834,7 @@
 
 
 2017-10-06 Roman (stable)
-- SYS: In way of adaption to build for OpenWrt and with uCLibC there was made:
+- SYS: In way of adaptation to build for OpenWrt and with uCLibC there was made:
     - resourcesAllow true checking for build without the resources (folders "data" and "doc"), mostly by problems at "automake" here execution;
     - librt checking changed from the function clock_gettime() to clock_nanosleep();
     - for libcrypt checking there used function "crypt";
@@ -5893,7 +5915,7 @@
 - FIX:DB.Model.AGLKS.vca: Signal objects KM101 name translation was also fixed.
 - !!!!:SYS,DB.*,DAQ.{BFN,BlockCalc,JavaLikeCalc,LogicLev,ModBus},Protocol.{ModBus,OPC_UA,UserProtocol},UI.VCAEngine:
     The flag TCfg::TransltText was moved to TFld::TransltText and used instead TFld::NoStrTransl also which removed.
-- !!!!:FIX:SYS,*: The dynamic messages translation mostly finished and expanded after gettext adaption to the dynamic messages translation:
+- !!!!:FIX:SYS,*: The dynamic messages translation mostly finished and expanded after gettext adaptation to the dynamic messages translation:
     !!: Gettext translation was expanded by language selection different from system one into functions
 	TMess::I18N(), TMess::I18Ns() and their moving to not static ones, TModule::I18N().
     !!:*,UI.VCAEngine: Functions set of the dynamic translation was expanded for complex translation by pointed language and user next; by functions:
@@ -9991,7 +10013,7 @@
     "Timeouted function calculation ..." by the time update lag.
 - !!:SYS: To task create function added control and freeing for finished but the object present and not detached tasks.
     For prevent some errors like to "Task '...' is already present!".
-- !!!:UI.WebVision: Update period time calculation is rewrote for provide more responsibility and adaption to real network
+- !!!:UI.WebVision: Update period time calculation is rewrote for provide more responsibility and adaptation to real network
     channel properties.
 
 

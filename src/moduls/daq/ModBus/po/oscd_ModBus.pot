@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-08 17:34+0200\n"
+"POT-Creation-Date: 2025-04-15 19:43+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -126,7 +126,7 @@ msgid "Wrote %g registers, %g coils. "
 msgstr ""
 
 #, c-format
-msgid "Errors of connection %g, of response %g. "
+msgid "Errors of connection %g, of response %g, of protocol parameters %g. "
 msgstr ""
 
 #, c-format

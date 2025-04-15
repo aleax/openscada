@@ -2906,36 +2906,36 @@ void Func::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TFunction::cntrCmdProc(opt);
-	ctrMkNode("oscada_cntr",opt,-1,"/",_("Function: ")+name(),/*owner().DB().empty()?R_R_R_:*/RWRWR_,"root",SDAQ_ID,1,
-	    "doc","User_API|Documents/User_API");
+	ctrMkNode3("oscada_cntr",opt,-1,"/",_("Function: ")+name(),R_R_R_, "doc","User_API|Documents/User_API");
 	if(owner().DB().size())
-	    ctrMkNode("fld",opt,-1,"/func/st/timestamp",_("Date of modification"),R_R_R_,"root",SDAQ_ID,1,"tp","time");
+	    ctrMkNode3("fld",opt,-1,"/func/st/timestamp",_("Date of modification"),R_R_R_, "tp","time");
 	if(startStat())
-	    ctrMkNode("fld",opt,-1,"/func/st/compileSt",_("Compilation state"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-	ctrMkNode("fld",opt,-1,"/func/cfg/NAME",_("Name"),owner().DB().empty()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,"tp","str","len",i2s(limObjNm_SZ).c_str());
-	ctrMkNode("fld",opt,-1,"/func/cfg/DESCR",_("Description"),owner().DB().empty()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-	    "tp","str","cols","100","rows","5");
-	ctrMkNode("fld",opt,-1,"/func/cfg/START",_("To start"),RWRWR_,"root",SDAQ_ID,1,"tp","bool");
-	ctrMkNode("fld",opt,-1,"/func/cfg/MAXCALCTM",_("Maximum calculation time, seconds"),RWRWR_,"root",SDAQ_ID,3,
-	    "tp","dec","min","0","max","3600");
-	if(ctrMkNode("area",opt,-1,"/io",_("Program"))) {
-	    if(ctrMkNode("table",opt,-1,"/io/io",_("IO"),RWRWR_,"root",SDAQ_ID,1,"s_com","add,ins,move,del")) {
-		ctrMkNode("list",opt,-1,"/io/io/0",_("Identifier"),RWRWR_,"root",SDAQ_ID,1,"tp","str");
-		ctrMkNode("list",opt,-1,"/io/io/1",_("Name"),RWRWR_,"root",SDAQ_ID,2,"tp","str",
+	    ctrMkNode3("fld",opt,-1,"/func/st/compileSt",_("Compilation state"),R_R_R_, "tp","str");
+	ctrMkNode3("fld",opt,-1,"/func/cfg/NAME",_("Name"),owner().DB().empty()?R_R_R_:RWRWR_,
+	    "tp","str", "len",i2s(limObjNm_SZ).c_str());
+	ctrMkNode3("fld",opt,-1,"/func/cfg/DESCR",_("Description"),owner().DB().empty()?R_R_R_:RWRWR_,
+	    "tp","str", "cols","100", "rows","5");
+	ctrMkNode3("fld",opt,-1,"/func/cfg/START",_("To start"),SEC_RD|SEC_WR, "tp","bool");
+	ctrMkNode3("fld",opt,-1,"/func/cfg/MAXCALCTM",_("Maximum calculation time, seconds"),SEC_RD|SEC_WR,
+	    "tp","dec", "min","0", "max","3600");
+	if(ctrMkNode3("area",opt,-1,"/io",_("Program"),SEC_RD)) {
+	    if(ctrMkNode3("table",opt,-1,"/io/io",_("IO"),SEC_RD|SEC_WR,"s_com","add,ins,move,del")) {
+		ctrMkNode3("list",opt,-1,"/io/io/0",_("Identifier"),SEC_RD|SEC_WR, "tp","str");
+		ctrMkNode3("list",opt,-1,"/io/io/1",_("Name"),SEC_RD|SEC_WR, "tp","str",
 		    "help",_("The name's rows after the first one treat as help."));
-		ctrMkNode("list",opt,-1,"/io/io/2",_("Type"),RWRWR_,"root",SDAQ_ID,5,"tp","dec","idm","1","dest","select",
+		ctrMkNode3("list",opt,-1,"/io/io/2",_("Type"),SEC_RD|SEC_WR, "tp","dec", "idm","1", "dest","select",
 		    "sel_id",TSYS::strMess("%d;%d;%d;%d;%d;%d;%d;%d",
 			IO::Real,IO::Integer,IO::Boolean,IO::String,IO::String|(IO::TransltText<<8),IO::String|(IO::FullText<<8),IO::String|((IO::FullText|IO::TransltText)<<8),IO::Object).c_str(),
 		    "sel_list",_("Real;Integer;Boolean;String;String (translate);Text;Text (translate);Object"));
-		ctrMkNode("list",opt,-1,"/io/io/3",_("Mode"),RWRWR_,"root",SDAQ_ID,5,"tp","dec","idm","1","dest","select",
+		ctrMkNode3("list",opt,-1,"/io/io/3",_("Mode"),SEC_RD|SEC_WR, "tp","dec", "idm","1", "dest","select",
 		    "sel_id",TSYS::strMess("%d;%d;%d",IO::Default,IO::Output,IO::Return).c_str(),
 		    "sel_list",_("Input;Output;Return"));
-		ctrMkNode("list",opt,-1,"/io/io/4",_("Hidden"),RWRWR_,"root",SDAQ_ID,1,"tp","bool");
-		ctrMkNode("list",opt,-1,"/io/io/5",_("Default"),RWRWR_,"root",SDAQ_ID,1,"tp","str");
+		ctrMkNode3("list",opt,-1,"/io/io/4",_("Hidden"),SEC_RD|SEC_WR, "tp","bool");
+		ctrMkNode3("list",opt,-1,"/io/io/5",_("Default"),SEC_RD|SEC_WR, "tp","str");
 	    }
 	    if(!owner().DB().empty() && progTr())
-		ctrMkNode("fld",opt,-1,"/io/prog_tr",_(cfg("PR_TR").fld().descr()),RWRW__,"root",SDAQ_ID,1,"tp","bool");
-	    ctrMkNode("fld",opt,-1,"/io/prog",_(cfg("FORMULA").fld().descr()),RWRW__,"root",SDAQ_ID,3,"tp","str","rows","10","SnthHgl","1");
+		ctrMkNode3("fld",opt,-1,"/io/prog_tr",_(cfg("PR_TR").fld().descr()),SEC_RD|SEC_WR, "tp","bool");
+	    ctrMkNode3("fld",opt,-1,"/io/prog",_(cfg("FORMULA").fld().descr()),SEC_RD|SEC_WR, "tp","str", "rows","10", "SnthHgl","1");
 	}
 	if(opt->childSize() && ctrId(opt->childGet(0),"/exec/io",true))
 	    for(int iIO = 0; iIO < ioSize(); iIO++)
@@ -2943,8 +2943,8 @@ void Func::cntrCmdProc( XMLNode *opt )
 		    string nprm = trD(io(iIO)->name());
 		    int nOff = 0; string nprm1 = TSYS::strLine(nprm, 0, &nOff);
 
-		    XMLNode *nd = ctrMkNode("fld", opt, -1, ("/exec/io/"+io(iIO)->id()).c_str(), nprm1,
-						((io(iIO)->flg()&IO::Return)?R_R_R_:RWRW__), "root", grp);
+		    XMLNode *nd = ctrMkNode3("fld",opt,-1,("/exec/io/"+io(iIO)->id()).c_str(),nprm1,
+						SEC_RD|((io(iIO)->flg()&IO::Return)?0:SEC_WR));
 		    if(nd && nOff < (int)nprm.size()) nd->setAttr("help",nprm.substr(nOff));
 		}
 	return;
@@ -2952,34 +2952,34 @@ void Func::cntrCmdProc( XMLNode *opt )
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/func/st/timestamp" && ctrChkNode(opt)) opt->setText(i2s(timeStamp()));
-    else if(a_path == "/func/st/compileSt" && ctrChkNode(opt))
+    if(a_path == "/func/st/timestamp" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) opt->setText(i2s(timeStamp()));
+    else if(a_path == "/func/st/compileSt" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD))
 	opt->setText(TSYS::strMess(_("Size source %s, bytecode %s; Registers totally %d, constants %d, internal functions' %d; Functions external %d, internal %d."),
 	    TSYS::cpct2str(prog().size()).c_str(),TSYS::cpct2str(prg.size()).c_str(),mRegs.size(),cntrCnst,cntrInFRegs,mFncs.size(),cntrInF));
     else if(a_path == "/func/cfg/NAME") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(trD(name()));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setName(trDSet(name(),opt->text()));
+	if(ctrChkNode3(opt,"get",RWRWR_,SEC_RD)) opt->setText(trD(name()));
+	if(ctrChkNode3(opt,"set",RWRWR_,SEC_WR)) setName(trDSet(name(),opt->text()));
     }
     else if(a_path == "/func/cfg/DESCR") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(trD(descr()));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setDescr(trDSet(descr(),opt->text()));
+	if(ctrChkNode3(opt,"get",RWRWR_,SEC_RD)) opt->setText(trD(descr()));
+	if(ctrChkNode3(opt,"set",RWRWR_,SEC_WR)) setDescr(trDSet(descr(),opt->text()));
     }
     else if(a_path == "/func/cfg/START") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(toStart()?"1":"0");
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setToStart(s2i(opt->text()));
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(toStart()?"1":"0");
+	if(ctrChkNode2(opt,"set",SEC_WR)) setToStart(s2i(opt->text()));
     }
     else if(a_path == "/func/cfg/MAXCALCTM") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(i2s(maxCalcTm()));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setMaxCalcTm(s2i(opt->text()));
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(i2s(maxCalcTm()));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setMaxCalcTm(s2i(opt->text()));
     }
     else if(a_path == "/io/io") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
-	    XMLNode *nId	= ctrMkNode("list",opt,-1,"/io/io/0","",RWRWR_,"root",SDAQ_ID);
-	    XMLNode *nNm	= ctrMkNode("list",opt,-1,"/io/io/1","",RWRWR_,"root",SDAQ_ID);
-	    XMLNode *nType	= ctrMkNode("list",opt,-1,"/io/io/2","",RWRWR_,"root",SDAQ_ID);
-	    XMLNode *nMode	= ctrMkNode("list",opt,-1,"/io/io/3","",RWRWR_,"root",SDAQ_ID);
-	    XMLNode *nHide	= ctrMkNode("list",opt,-1,"/io/io/4","",RWRWR_,"root",SDAQ_ID);
-	    XMLNode *nDef	= ctrMkNode("list",opt,-1,"/io/io/5","",RWRWR_,"root",SDAQ_ID);
+	if(ctrChkNode2(opt,"get",SEC_RD)) {
+	    XMLNode *nId	= ctrMkNode3("list",opt,-1,"/io/io/0","",SEC_RD|SEC_WR);
+	    XMLNode *nNm	= ctrMkNode3("list",opt,-1,"/io/io/1","",SEC_RD|SEC_WR);
+	    XMLNode *nType	= ctrMkNode3("list",opt,-1,"/io/io/2","",SEC_RD|SEC_WR);
+	    XMLNode *nMode	= ctrMkNode3("list",opt,-1,"/io/io/3","",SEC_RD|SEC_WR);
+	    XMLNode *nHide	= ctrMkNode3("list",opt,-1,"/io/io/4","",SEC_RD|SEC_WR);
+	    XMLNode *nDef	= ctrMkNode3("list",opt,-1,"/io/io/5","",SEC_RD|SEC_WR);
 	    for(int id = 0; id < ioSize(); id++) {
 		if(nId)   nId->childAdd("el")->setText(io(id)->id());
 		if(nNm)   nNm->childAdd("el")->setText(trD(io(id)->name()));
@@ -2989,7 +2989,7 @@ void Func::cntrCmdProc( XMLNode *opt )
 		if(nDef)  nDef->childAdd("el")->setText(io(id)->def());
 	    }
 	}
-	if(ctrChkNode(opt,"add",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"add",SEC_WR)) {
 	    IO *ioPrev = ioSize() ? io(ioSize()-1) : NULL;
 	    if(ioPrev) {
 		string ioID = TSYS::strLabEnum(ioPrev->id());
@@ -2997,7 +2997,7 @@ void Func::cntrCmdProc( XMLNode *opt )
 		ioAdd(new IO(ioID.c_str(),TSYS::strLabEnum(ioPrev->name()).c_str(),ioPrev->type(),ioPrev->flg()&(~SysAttr)));
 	    } else ioAdd(new IO("new",trDSet("",_("New IO")),IO::Real,IO::Default));
 	}
-	if(ctrChkNode(opt,"ins",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"ins",SEC_WR)) {
 	    int row = s2i(opt->attr("row"));
 	    IO *ioPrev = row ? io(row-1) : NULL;
 	    if(ioPrev) {
@@ -3006,9 +3006,9 @@ void Func::cntrCmdProc( XMLNode *opt )
 		ioIns(new IO(ioID.c_str(),TSYS::strLabEnum(ioPrev->name()).c_str(),ioPrev->type(),ioPrev->flg()&(~SysAttr)), row);
 	    } else ioIns(new IO("new",trDSet("",_("New IO")),IO::Real,IO::Default), row);
 	}
-	if(ctrChkNode(opt,"del",RWRWR_,"root",SDAQ_ID,SEC_WR))	ioDel(s2i(opt->attr("row")));
-	if(ctrChkNode(opt,"move",RWRWR_,"root",SDAQ_ID,SEC_WR))	ioMove(s2i(opt->attr("row")), s2i(opt->attr("to")));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"del",SEC_WR)) ioDel(s2i(opt->attr("row")));
+	if(ctrChkNode2(opt,"move",SEC_WR)) ioMove(s2i(opt->attr("row")), s2i(opt->attr("to")));
+	if(ctrChkNode2(opt,"set",SEC_WR)) {
 	    int row = s2i(opt->attr("row"));
 	    int col = s2i(opt->attr("col"));
 	    if((col == 0 || col == 1) && !opt->text().size())
@@ -3028,13 +3028,13 @@ void Func::cntrCmdProc( XMLNode *opt )
 	}
     }
     else if(a_path == "/io/prog_tr") {
-	if(ctrChkNode(opt,"get",RWRW__,"root",SDAQ_ID,SEC_RD))	opt->setText(i2s(progTr()));
-	if(ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR))	setProgTr(s2i(opt->text()));
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(i2s(progTr()));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setProgTr(s2i(opt->text()));
     }
     else if(a_path == "/io/prog") {
-	if(ctrChkNode(opt,"get",RWRW__,"root",SDAQ_ID,SEC_RD))	opt->setText(prog());
-	if(ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR))	setProg(opt->text());
-	if(ctrChkNode(opt,"SnthHgl",RWRW__,"root",SDAQ_ID,SEC_RD)) mod->compileFuncSnthHgl("JavaScript", *opt);
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(prog());
+	if(ctrChkNode2(opt,"set",SEC_WR)) setProg(opt->text());
+	if(ctrChkNode2(opt,"SnthHgl",SEC_RD)) mod->compileFuncSnthHgl("JavaScript", *opt);
     }
     else TFunction::cntrCmdProc(opt);
 }

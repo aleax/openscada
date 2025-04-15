@@ -37,7 +37,7 @@
 #define MOD_NAME	trS("MMS(IEC-9506)")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"1.4.15"
+#define MOD_VER		"1.4.20"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("MMS(IEC-9506) client implementation.")
 #define LICENSE		"GPL2"
@@ -497,11 +497,11 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 	    "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID, "help",TMess::labTaskPrior().c_str());
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/SYNCPER",EVAL_STR,RWRWR_,"root",SDAQ_ID, "help",_("Zero for disable periodic sync."));
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SYNCPER",EVAL_STR,SEC_RD|SEC_WR, "help",_("Zero for disable periodic sync."));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
 	return;
     }
 
@@ -654,7 +654,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
-	ctrMkNode2("fld",opt,-1,"/prm/cfg/VAR_LS",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,"SnthHgl","1","help",
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/VAR_LS",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR), "SnthHgl","1", "help",
 	    _("Attributes configuration list. List must be written by lines in format: \"{MMS_domain}/{MMS_var}[:{opt}[:{tp}[:{id}[:{name}]]]]\".\n"
 	      "Where:\n"
 	      "  {MMS_domain} - MMS domain or '*' for global.\n"
@@ -673,12 +673,13 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	      "  {id} - force attribute ID.\n"
 	      "  {name} - force attribute name."));
 	if(!owner().startStat() || owner().connOK())
-	    ctrMkNode("fld",opt,-1,"/prm/cfg/SEL_VAR",_("Variable append"),enableStat()?0:RWRW__,"root",SDAQ_ID,2,"dest","select","select","/prm/cfg/SEL_VAR_lst");
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/SEL_VAR",_("Variable append"),enableStat()?0:RWRW__,
+		"dest","select", "select","/prm/cfg/SEL_VAR_lst");
 	return;
     }
 
     //Process command to page
-    if(a_path == "/prm/cfg/VAR_LS" && ctrChkNode(opt,"SnthHgl",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+    if(a_path == "/prm/cfg/VAR_LS" && ctrChkNode2(opt,"SnthHgl",SEC_RD)) {
 	opt->childAdd("rule")->setAttr("expr","^#[^\n]*")->setAttr("color","gray")->setAttr("font_italic","1");
 	opt->childAdd("rule")->setAttr("expr","^[^:]+($|:[^:]*($|:[^:]*($|:[^:]+($|:.+))))")->setAttr("color","green")->
 	    childAdd("rule")->setAttr("expr","^[^:]+($|:[^:]*($|:[^:]*))")->setAttr("color","darkorange")->
@@ -686,8 +687,8 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 		    childAdd("rule")->setAttr("expr","^[^:]+")->setAttr("color","blue");
     }
     else if(a_path == "/prm/cfg/SEL_VAR") {
-	if(ctrChkNode(opt,"get",RWRW__,"root",SDAQ_ID,SEC_RD))	opt->setText(TBDS::genPrmGet(owner().nodePath()+"selVAR","",opt->attr("user")));
-	if(ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode3(opt,"get",RWRW__,SEC_RD)) opt->setText(TBDS::genPrmGet(owner().nodePath()+"selVAR","",opt->attr("user")));
+	if(ctrChkNode3(opt,"set",RWRW__,SEC_WR)) {
 	    if(TSYS::pathLev(opt->text(),1).size()) {
 		string vLs = varList(), vS;
 		for(int off = 0; (vS=TSYS::strLine(vLs,0,&off)).size(); )
@@ -698,7 +699,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	    TBDS::genPrmSet(owner().nodePath()+"selVAR",TSYS::pathLev(opt->text(),0),opt->attr("user"));
 	}
     }
-    else if(a_path == "/prm/cfg/SEL_VAR_lst" && ctrChkNode(opt)) {
+    else if(a_path == "/prm/cfg/SEL_VAR_lst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	string	selVAR = TSYS::pathLev(TBDS::genPrmGet(owner().nodePath()+"selVAR","",opt->attr("user")), 0);
 	string	lst = owner().getNameList(selVAR), lstEl;
 	opt->childAdd("el")->setText(selVAR.empty()?"*":"");

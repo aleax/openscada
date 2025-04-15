@@ -1070,7 +1070,7 @@ string TMess::labMessCat( )
 
 string TMess::labTime( )
 {
-    return _("In the field you set time both with the real number and the natural text multiplier also translated and in base language:\n"
+    return _("In the field you set time interval both with the real number and the natural text multiplier also translated and in base language:\n"
 	     "- day, days (*86400)    - one and multiple days;\n"
 	     "- hour, hours (*3600)   - one and multiple hours;\n"
 	     "- minute, minutes (*60) - one and multiple minutes;\n"

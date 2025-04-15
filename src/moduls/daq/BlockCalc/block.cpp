@@ -393,10 +393,10 @@ void Block::cntrCmdProc( XMLNode *opt )
     if(a_path.find("/serv/") == 0) {
 	if(a_path == "/serv/attr") {
 	    if(!enable() || !func()) throw TError(nodePath(), _("Block disabled or error."));
-	    if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD) )
+	    if(ctrChkNode3(opt,"get",RWRWR_,SEC_RD))
 		for(int iA = 0; iA < ioSize(); iA++)
 		    opt->childAdd("a")->setAttr("id",func()->io(iA)->id())->setText(getS(iA));
-	    if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	    if(ctrChkNode3(opt,"set",RWRWR_,SEC_WR))
 		for(unsigned iA = 0; iA < opt->childSize(); iA++) {
 		    int io_id = -1;
 		    if(opt->childGet(iA)->name() != "a" || (io_id=ioId(opt->childGet(iA)->attr("id"))) < 0) continue;
@@ -410,26 +410,26 @@ void Block::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TCntrNode::cntrCmdProc(opt);
-	ctrMkNode("oscada_cntr",opt,-1,"/",_("Block: ")+id(),RWRWR_,"root",SDAQ_ID);
-	if(ctrMkNode("area",opt,-1,"/blck",_("Block"))) {
-	    if(owner().enableStat() && ctrMkNode("area",opt,-1,"/blck/st",_("State"))) {
-		ctrMkNode("fld",opt,-1,"/blck/st/en",_("Enabled"),RWRWR_,"root",SDAQ_ID,1,"tp","bool");
+	ctrMkNode3("oscada_cntr",opt,-1,"/",_("Block: ")+id(),SEC_RD|SEC_WR);
+	if(ctrMkNode3("area",opt,-1,"/blck",_("Block"),SEC_RD)) {
+	    if(owner().enableStat() && ctrMkNode3("area",opt,-1,"/blck/st",_("State"),SEC_RD)) {
+		ctrMkNode3("fld",opt,-1,"/blck/st/en",_("Enabled"),SEC_RD|SEC_WR, "tp","bool");
 		if(owner().startStat())
-		    ctrMkNode("fld",opt,-1,"/blck/st/prc",_("Process"),RWRWR_,"root",SDAQ_ID,1,"tp","bool");
+		    ctrMkNode3("fld",opt,-1,"/blck/st/prc",_("Process"),SEC_RD|SEC_WR, "tp","bool");
 	    }
-	    if(ctrMkNode("area",opt,-1,"/blck/cfg",_("Configuration"))) {
-		TConfig::cntrCmdMake(this,opt,"/blck/cfg",0,"root",SDAQ_ID,RWRWR_);
-		ctrMkNode("fld",opt,-1,"/blck/cfg/PRIOR",EVAL_STR,RWRWR_,"root",SDAQ_ID,3,"dest","sel_ed","select","/blck/cfg/blks",
+	    if(ctrMkNode3("area",opt,-1,"/blck/cfg",_("Configuration"),SEC_RD)) {
+		TConfig::cntrCmdMake(this,opt,"/blck/cfg",0,"","",SEC_RD|SEC_WR);
+		ctrMkNode3("fld",opt,-1,"/blck/cfg/PRIOR",EVAL_STR,SEC_RD|SEC_WR, "dest","sel_ed", "select","/blck/cfg/blks",
 		    "help",_("Priority block(s) calculate before this block. Blocks list is separated by symbol ';'."));
-		ctrMkNode("fld",opt,-1,"/blck/cfg/FUNC",EVAL_STR,func()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,"dest","sel_ed","select","/blck/cfg/fncs");
-		ctrMkNode("comm",opt,-1,"/blck/cfg/func_lnk",_("Go to function"),wFunc().empty()?0:RWRW__,"root",SDAQ_ID,1,"tp","lnk");
+		ctrMkNode3("fld",opt,-1,"/blck/cfg/FUNC",EVAL_STR,SEC_RD|(func()?0:SEC_WR), "dest","sel_ed", "select","/blck/cfg/fncs");
+		ctrMkNode3("comm",opt,-1,"/blck/cfg/func_lnk",_("Go to function"),wFunc().empty()?0:RWRW__, "tp","lnk");
 	    }
 	}
 	if(enable()) {
-	    if(ctrMkNode("area",opt,-1,"/lio",_("IO"))) {
-		ctrMkNode("area",opt,-1,"/lio/show",_("Show"));
-		ctrMkNode("fld",opt,-1,"/lio/show/hide",_("Hidden"),RWRWR_,"root",SDAQ_ID,1,"tp","bool");
-		if(ctrMkNode("area",opt,-1,"/lio/io",_("IO"))) {
+	    if(ctrMkNode3("area",opt,-1,"/lio",_("IO"),SEC_RD)) {
+		if(ctrMkNode3("area",opt,-1,"/lio/show",_("Show"),SEC_RD))
+		    ctrMkNode3("fld",opt,-1,"/lio/show/hide",_("Hidden"),SEC_RD|SEC_WR, "tp","bool");
+		if(ctrMkNode3("area",opt,-1,"/lio/io",_("IO"),SEC_RD)) {
 		    vector<string> list;
 		    ioList(list);
 		    for(unsigned i_io = 0; i_io < list.size(); i_io++) {
@@ -443,15 +443,15 @@ void Block::cntrCmdProc( XMLNode *opt )
 			    case IO::Boolean:	tip = "bool";	break;
 			    case IO::Object:	tip = "str";	break;
 			}
-			ctrMkNode("fld",opt,-1,(string("/lio/io/")+list[i_io]).c_str(),
-				func()->io(id)->name().c_str(),linkActive(id)?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp",tip);
+			ctrMkNode3("fld",opt,-1,(string("/lio/io/")+list[i_io]).c_str(),
+				func()->io(id)->name().c_str(),SEC_RD|(linkActive(id)?0:SEC_WR), "tp",tip);
 		    }
 		}
 	    }
-	    if(ctrMkNode("area",opt,-1,"/lnk",_("Links"))) {
-		ctrMkNode("area",opt,-1,"/lnk/show",_("Show"));
-		ctrMkNode("fld",opt,-1,"/lnk/show/hide",_("Hidden"),RWRWR_,"root",SDAQ_ID,1,"tp","bool");
-		if(ctrMkNode("area",opt,-1,"/lnk/io",_("IO"))) {
+	    if(ctrMkNode3("area",opt,-1,"/lnk",_("Links"),SEC_RD)) {
+		if(ctrMkNode3("area",opt,-1,"/lnk/show",_("Show"),SEC_RD))
+		    ctrMkNode3("fld",opt,-1,"/lnk/show/hide",_("Hidden"),SEC_RD|SEC_WR, "tp","bool");
+		if(ctrMkNode3("area",opt,-1,"/lnk/io",_("IO"),SEC_RD)) {
 		    vector<string> list;
 		    ioList(list);
 		    // Put IO links
@@ -461,10 +461,10 @@ void Block::cntrCmdProc( XMLNode *opt )
 			if(ioHide(id) && !s2i(TBDS::genPrmGet(owner().nodePath()+"showHide",DEF_showHide,opt->attr("user")))) continue;
 
 			// Add link's type
-			ctrMkNode("fld",opt,-1,(string("/lnk/io/1|")+list[i_io]).c_str(),
-			    func()->io(id)->name().c_str(),RWRWR_,"root",SDAQ_ID,3,"tp","dec","dest","select","select",(ioFlg(id)&(IO::Output|IO::Return))?"/lnk/otp":"/lnk/itp");
+			ctrMkNode3("fld",opt,-1,(string("/lnk/io/1|")+list[i_io]).c_str(),
+			    func()->io(id)->name().c_str(),SEC_RD|SEC_WR, "tp","dec", "dest","select", "select",(ioFlg(id)&(IO::Output|IO::Return))?"/lnk/otp":"/lnk/itp");
 			if(mLnk[id].tp != FREE)
-			    ctrMkNode("fld",opt,-1,(string("/lnk/io/2|")+list[i_io]).c_str(),"",RWRWR_,"root",SDAQ_ID,3,"tp","str","dest","sel_ed","select",(string("/lnk/io/3|")+list[i_io]).c_str());
+			    ctrMkNode3("fld",opt,-1,(string("/lnk/io/2|")+list[i_io]).c_str(),"",SEC_RD|SEC_WR, "tp","str", "dest","sel_ed", "select",(string("/lnk/io/3|")+list[i_io]).c_str());
 		    }
 		}
 	    }
@@ -473,14 +473,14 @@ void Block::cntrCmdProc( XMLNode *opt )
     }
     //Process command to page
     if(a_path == "/blck/st/en") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(enable()?"1":"0");
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setEnable(s2i(opt->text()));
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(enable()?"1":"0");
+	if(ctrChkNode2(opt,"set",SEC_WR)) setEnable(s2i(opt->text()));
     }
     else if(a_path == "/blck/st/prc") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(process()?"1":"0");
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setProcess(s2i(opt->text()));
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(process()?"1":"0");
+	if(ctrChkNode2(opt,"set",SEC_WR)) setProcess(s2i(opt->text()));
     }
-    else if(a_path == "/blck/cfg/blks" && ctrChkNode(opt)) {
+    else if(a_path == "/blck/cfg/blks" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> list;
 	owner().blkList(list);
 	opt->childAdd("el")->setText("");
@@ -489,16 +489,16 @@ void Block::cntrCmdProc( XMLNode *opt )
 		opt->childAdd("el")->setText((prior().size()?prior()+";":"")+list[iB]);
     }
     else if(a_path == "/blck/cfg/FUNC") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) {
 	    opt->setText(wFunc());
 	    try{ if(dynamic_cast<TFunction*>(&SYS->nodeAt(wFunc(),0,'.').at())) opt->setText(opt->text()+" (+)"); }
 	    catch(TError&) { }
 	}
-	if(!func() && ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) setWFunc(TSYS::strParse(opt->text(),0," "));
+	if(!func() && ctrChkNode2(opt,"set",SEC_WR)) setWFunc(TSYS::strParse(opt->text(),0," "));
     }
-    else if(a_path == "/blck/cfg/func_lnk" && ctrChkNode(opt,"get",R_R___,"root",SDAQ_ID,SEC_RD))
+    else if(a_path == "/blck/cfg/func_lnk" && ctrChkNode3(opt,"get",RWRW__,SEC_RD))
 	opt->setText(TSYS::sepstr2path(wFunc(),'.'));
-    else if(a_path == "/blck/cfg/fncs" && ctrChkNode(opt)) {
+    else if(a_path == "/blck/cfg/fncs" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> list;
 	int c_lv = 0;
 	string c_path = "", c_el;
@@ -512,19 +512,19 @@ void Block::cntrCmdProc( XMLNode *opt )
 	for(unsigned iA = 0; iA < list.size(); iA++)
 	    opt->childAdd("el")->setText(c_path+list[iA]);
     }
-    else if(a_path.compare(0,9,"/blck/cfg") == 0) TConfig::cntrCmdProc(this, opt, TSYS::pathLev(a_path,2), "root", SDAQ_ID, RWRWR_);
+    else if(a_path.find("/blck/cfg") == 0) TConfig::cntrCmdProc(this, opt, TSYS::pathLev(a_path,2), "", "", -1);
     else if((a_path == "/lio/show/hide" || a_path == "/lnk/show/hide") && enable()) {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(TBDS::genPrmGet(owner().nodePath()+"showHide",DEF_showHide,opt->attr("user")));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	TBDS::genPrmSet(owner().nodePath()+"showHide",opt->text(),opt->attr("user"));
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(TBDS::genPrmGet(owner().nodePath()+"showHide",DEF_showHide,opt->attr("user")));
+	if(ctrChkNode2(opt,"set",SEC_WR)) TBDS::genPrmSet(owner().nodePath()+"showHide",opt->text(),opt->attr("user"));
     }
     else if(a_path.find("/lio/io") == 0 && enable()) {
 	int id = ioId(TSYS::pathLev(a_path,2));
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))
+	if(ctrChkNode2(opt,"get",SEC_RD))
 	    opt->setText((ioType(id)==IO::Real) ? r2s(getR(id),6) : getS(id));
-	if(!linkActive(id) && ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) { setS(id,opt->text()); modif(); }
+	if(!linkActive(id) && ctrChkNode2(opt,"set",SEC_WR)) { setS(id,opt->text()); modif(); }
     }
     else if(a_path.find("/lnk/io") == 0 && enable()) {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) {
 	    vector<string> list;
 	    char lev = TSYS::pathLev(a_path,2)[0];
 	    int id   = ioId(TSYS::pathLev(a_path,2).substr(2));
@@ -598,7 +598,7 @@ void Block::cntrCmdProc( XMLNode *opt )
 		    }
 	    }
 	}
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"set",SEC_WR)) {
 	    char lev = TSYS::pathLev(a_path,2)[0];
 	    int id = ioId(TSYS::pathLev(a_path,2).substr(2));
 	    if(lev == '1')	setLink(id, SET, (Block::LnkT)s2i(opt->text()));
@@ -606,13 +606,13 @@ void Block::cntrCmdProc( XMLNode *opt )
 	    modif();
 	}
     }
-    else if(a_path == "/lnk/itp" && enable() && ctrChkNode(opt)) {
+    else if(a_path == "/lnk/itp" && enable() && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	opt->childAdd("el")->setAttr("id",i2s(Block::FREE))->setText(_("Free"));
 	opt->childAdd("el")->setAttr("id",i2s(Block::I_LOC))->setText(_("Local"));
 	opt->childAdd("el")->setAttr("id",i2s(Block::I_GLB))->setText(_("Global"));
 	opt->childAdd("el")->setAttr("id",i2s(Block::I_PRM))->setText(_("Parameter"));
     }
-    else if(a_path == "/lnk/otp" && enable() && ctrChkNode(opt)) {
+    else if(a_path == "/lnk/otp" && enable() && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	opt->childAdd("el")->setAttr("id",i2s(Block::FREE))->setText(_("Free"));
 	opt->childAdd("el")->setAttr("id",i2s(Block::O_LOC))->setText(_("Local out"));
 	opt->childAdd("el")->setAttr("id",i2s(Block::O_GLB))->setText(_("Global out"));

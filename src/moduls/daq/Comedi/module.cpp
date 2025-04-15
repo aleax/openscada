@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.Comedi file: module.cpp
 /***************************************************************************
- *   Copyright (C) 2012-2024 by Roman Savochenko                           *
+ *   Copyright (C) 2012-2025 by Roman Savochenko                           *
  *   roman@oscada.org                                                      *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -37,7 +37,7 @@
 #define MOD_NAME	trS("DAQ boards by Comedi")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"1.0.25"
+#define MOD_VER		"1.0.30"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("ISA, PCI, PCMCIA, USB DAQ boards collection by Comedi(http://www.comedi.org).")
 #define LICENSE		"GPL2"
@@ -193,8 +193,8 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,RWRWR_,"root",SDAQ_ID,4,
-	    "tp","str","dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|SEC_WR,
+	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
 	return;
     }
     //Process command to page
@@ -455,14 +455,15 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/prm/cfg/ADDR",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,
-	    2,"dest","sel_ed","select","/prm/cfg/devLst");
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/ADDR",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR),
+	    "dest","sel_ed", "select","/prm/cfg/devLst");
 	ctrRemoveNode(opt,"/prm/cfg/PRMS");
 	// Configuration page: ranges
 	ResAlloc res(dev_res,true);
 	comedi_t *tmpDevH = comedi_open(cfg("ADDR").getS().c_str());
-	if(tmpDevH && ctrMkNode("area",opt,-1,"/cfg",_("Configuration"))) {
-	    ctrMkNode("fld",opt,-1,"/cfg/aiTm",_("Analog input settle timeout (us)"),enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,"tp","dec","min","0","max","1000000");
+	if(tmpDevH && ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD|SEC_WR)) {
+	    ctrMkNode3("fld",opt,-1,"/cfg/aiTm",_("Analog input settle timeout (us)"),SEC_RD|(enableStat()?0:SEC_WR),
+		"tp","dec", "min","0", "max","1000000");
 
 	    int cfgIts = 0;
 	    for(int iSDev = 0; iSDev < comedi_get_n_subdevices(tmpDevH); iSDev++) {
@@ -477,8 +478,8 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 			comedi_range *rng = comedi_get_range(tmpDevH, iSDev, (rChnSpec?i_cn:0), iRng);
 			rngNmLs += TSYS::strMess("[%g, %g]",rng->min, rng->max)+";";
 		    }
-		    ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/chn%d_%d",iSDev,i_cn).c_str(),TSYS::strMess(_("Channel %d.%d range"),iSDev,i_cn).c_str(),
-			enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,4,"dest","select","tp","dec","sel_id",rngIdLs.c_str(),"sel_list",rngNmLs.c_str());
+		    ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/chn%d_%d",iSDev,i_cn).c_str(),TSYS::strMess(_("Channel %d.%d range"),iSDev,i_cn).c_str(),
+			SEC_RD|(enableStat()?0:SEC_WR), "dest","select", "tp","dec", "sel_id",rngIdLs.c_str(), "sel_list",rngNmLs.c_str());
 		    cfgIts++;
 		}
 	    }
@@ -489,9 +490,9 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     }
 
     //Process command to page
-    if(a_path == "/prm/cfg/ADDR" && ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR) && enableStat())
+    if(a_path == "/prm/cfg/ADDR" && ctrChkNode2(opt,"set",SEC_WR) && enableStat())
 	throw TError(nodePath(), "Parameter is enabled.");
-    else if(a_path == "/prm/cfg/devLst" && ctrChkNode(opt)) {
+    else if(a_path == "/prm/cfg/devLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	DIR *IdDir = opendir("/dev");
 	if(IdDir) {
 	    dirent  *scan_rez = NULL,
@@ -507,12 +508,12 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	}
     }
     else if(a_path == "/cfg/aiTm") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(i2s(s2i(modPrm("aiTm"))));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setModPrm("aiTm",opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(i2s(s2i(modPrm("aiTm"))));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setModPrm("aiTm",opt->text());
     }
-    else if(a_path.compare(0,8,"/cfg/chn") == 0) {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(i2s(s2i(modPrm("rng."+a_path.substr(8)))));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setModPrm("rng."+a_path.substr(8),opt->text());
+    else if(a_path.find("/cfg/chn") == 0) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(i2s(s2i(modPrm("rng."+a_path.substr(8)))));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setModPrm("rng."+a_path.substr(8),opt->text());
     }
     else TParamContr::cntrCmdProc(opt);
 }

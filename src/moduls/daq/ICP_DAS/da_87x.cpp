@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.ICP_DAS file: da_87x.cpp
 /***************************************************************************
- *   Copyright (C) 2012-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2012-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -110,13 +110,13 @@ void da_87x::enable( TMdPrm *p, vector<string> &als )
 	    chnId = "cvct"; chnNm = _("Cold-Junction Compensation(CJC) temperature");
 	    p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Real,TFld::NoWrite)); als.push_back(chnId);
 	}
-	for(int i_i = 0; i_i < (ePrm->dev.AI&0xFF); i_i++) {
-	    chnId = TSYS::strMess("ai%d",i_i); chnNm = TSYS::strMess(_("Input %d"),i_i);
+	for(int iI = 0; iI < (ePrm->dev.AI&0xFF); iI++) {
+	    chnId = TSYS::strMess("ai%d",iI); chnNm = TSYS::strMess(_("Input %d"),iI);
 	    p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Real,TFld::NoWrite)); als.push_back(chnId);
-	    //p->pEl.fldAdd(new TFld(TSYS::strMess("ha%d",i_i).c_str(),TSYS::strMess(_("H/A %d"),i_i).c_str(),TFld::Boolean,TVal::DirWrite));
-	    //als.push_back(TSYS::strMess("ha%d",i_i));
-	    //p->pEl.fldAdd(new TFld(TSYS::strMess("la%d",i_i).c_str(),TSYS::strMess(_("L/A %d"),i_i).c_str(),TFld::Boolean,TVal::DirWrite));
-	    //als.push_back(TSYS::strMess("la%d",i_i));
+	    //p->pEl.fldAdd(new TFld(TSYS::strMess("ha%d",iI).c_str(),TSYS::strMess(_("H/A %d"),iI).c_str(),TFld::Boolean,TVal::DirWrite));
+	    //als.push_back(TSYS::strMess("ha%d",iI));
+	    //p->pEl.fldAdd(new TFld(TSYS::strMess("la%d",iI).c_str(),TSYS::strMess(_("L/A %d"),iI).c_str(),TFld::Boolean,TVal::DirWrite));
+	    //als.push_back(TSYS::strMess("la%d",iI));
 	}
     }
 
@@ -127,27 +127,27 @@ void da_87x::enable( TMdPrm *p, vector<string> &als )
     }
 
     //DI and DO processing
-    for(unsigned i_ch = 0; i_ch < ((ePrm->dev.DI&0xFF)+(ePrm->dev.DO&0xFF)); i_ch++) {
+    for(unsigned iCh = 0; iCh < ((ePrm->dev.DI&0xFF)+(ePrm->dev.DO&0xFF)); iCh++) {
 	// Reverse configuration load
-	p->dInOutRev[i_ch] = s2i(p->modPrm("dIORev"+i2s(i_ch)));
+	p->dInOutRev[iCh] = s2i(p->modPrm("dIORev"+i2s(iCh)));
 
 	// Attributes create
-	if(i_ch < (ePrm->dev.DI&0xFF))
-	    for(int i_i = 0; i_i < 8; i_i++) {
-		chnId = TSYS::strMess("di%d_%d",i_ch,i_i); chnNm = TSYS::strMess(_("Digital input %d.%d"),i_ch,i_i);
+	if(iCh < (ePrm->dev.DI&0xFF))
+	    for(int iI = 0; iI < 8; iI++) {
+		chnId = TSYS::strMess("di%d_%d",iCh,iI); chnNm = TSYS::strMess(_("Digital input %d.%d"),iCh,iI);
 		p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TFld::NoWrite)); als.push_back(chnId);
 	    }
 	else
-	    for(int i_o = 0; i_o < 8; i_o++) {
-		chnId = TSYS::strMess("do%d_%d",i_ch-(ePrm->dev.DI&0xFF),i_o);
-		chnNm = TSYS::strMess(_("Digital out %d.%d"),i_ch-(ePrm->dev.DI&0xFF),i_o);
+	    for(int iO = 0; iO < 8; iO++) {
+		chnId = TSYS::strMess("do%d_%d",iCh-(ePrm->dev.DI&0xFF),iO);
+		chnNm = TSYS::strMess(_("Digital out %d.%d"),iCh-(ePrm->dev.DI&0xFF),iO);
 		p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TVal::DirWrite)); als.push_back(chnId);
 	    }
     }
 
     //Counters processing
-    for(unsigned i_c = 0; i_c < ePrm->dev.CNTR; i_c++) {
-	chnId = TSYS::strMess("cntr%d",i_c); chnNm = TSYS::strMess(_("Counter %d"),i_c);
+    for(unsigned iC = 0; iC < ePrm->dev.CNTR; iC++) {
+	chnId = TSYS::strMess("cntr%d",iC); chnNm = TSYS::strMess(_("Counter %d"),iC);
 	p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Real,TFld::NoWrite)); als.push_back(chnId);
     }
 
@@ -184,9 +184,9 @@ void da_87x::getVal( TMdPrm *p )
 	rez = p->owner().serReq(TSYS::strMess("~%02X31%02X",(int)((p->owner().bus()==0)?0:p->modAddr),(int)(10*p->wTm)), p->modSlot, CRC);
 
     //AO back processing ($AA8N)
-    for(unsigned i_v = 0; i_v < ePrm->dev.AO; i_v++) {
-	if(!rez.empty()) rez = p->owner().serReq(TSYS::strMess("$%02X8%d",(int)((p->owner().bus()==0)?0:p->modAddr),i_v), p->modSlot, CRC);
-	p->vlAt(TSYS::strMess("ao%d",i_v)).at().setR((rez.size() != 10 || rez[0]!='!') ? EVAL_REAL : s2r(rez.data()+3), 0, true);
+    for(unsigned iV = 0; iV < ePrm->dev.AO; iV++) {
+	if(!rez.empty()) rez = p->owner().serReq(TSYS::strMess("$%02X8%d",(int)((p->owner().bus()==0)?0:p->modAddr),iV), p->modSlot, CRC);
+	p->vlAt(TSYS::strMess("ao%d",iV)).at().setR((rez.size() != 10 || rez[0]!='!') ? EVAL_REAL : s2r(rez.data()+3), 0, true);
     }
 
     //AI processing
@@ -226,22 +226,22 @@ void da_87x::getVal( TMdPrm *p )
 	else rez = "";
 
 	// DO
-	for(unsigned i_ch = 0; i_ch < DOsz; i_ch++)
+	for(unsigned iCh = 0; iCh < DOsz; iCh++)
 	    for(unsigned i_d = 0; i_d < 8; i_d++)
-		p->vlAt(TSYS::strMess("do%d_%d",i_ch,i_d)).at().setB(isDOErr ? EVAL_BOOL :
-		    (((ePrm->doVal>>(i_ch*8))^p->dInOutRev[(ePrm->dev.DI&0xFF)+i_ch])>>i_d)&1, 0, true);
+		p->vlAt(TSYS::strMess("do%d_%d",iCh,i_d)).at().setB(isDOErr ? EVAL_BOOL :
+		    (((ePrm->doVal>>(iCh*8))^p->dInOutRev[(ePrm->dev.DI&0xFF)+iCh])>>i_d)&1, 0, true);
 
 	// DI
-	for(unsigned i_ch = 0; i_ch < DIsz; i_ch++)
+	for(unsigned iCh = 0; iCh < DIsz; iCh++)
 	    for(unsigned i_d = 0; i_d < 8; i_d++)
-		p->vlAt(TSYS::strMess("di%d_%d",i_ch,i_d)).at().setB(isDIErr ? EVAL_BOOL :
-		    (((diVal>>(i_ch*8))^p->dInOutRev[i_ch])>>i_d)&1, 0, true);
+		p->vlAt(TSYS::strMess("di%d_%d",iCh,i_d)).at().setB(isDIErr ? EVAL_BOOL :
+		    (((diVal>>(iCh*8))^p->dInOutRev[iCh])>>i_d)&1, 0, true);
     }
 
     //Counters processing (#AAN)
-    for(unsigned i_c = 0; i_c < ePrm->dev.CNTR; i_c++) {
-	if(!rez.empty()) rez = p->owner().serReq(TSYS::strMess("#%02X%d",(int)((p->owner().bus()==0)?0:p->modAddr),i_c), p->modSlot, CRC);
-	p->vlAt(TSYS::strMess("cntr%d",i_c)).at().setR((rez.size() != 8 || rez[0] != '!') ? EVAL_INT : atoi(rez.data()+3), 0, true);
+    for(unsigned iC = 0; iC < ePrm->dev.CNTR; iC++) {
+	if(!rez.empty()) rez = p->owner().serReq(TSYS::strMess("#%02X%d",(int)((p->owner().bus()==0)?0:p->modAddr),iC), p->modSlot, CRC);
+	p->vlAt(TSYS::strMess("cntr%d",iC)).at().setR((rez.size() != 8 || rez[0] != '!') ? EVAL_INT : atoi(rez.data()+3), 0, true);
     }
 
     p->acqErr.setVal(rez.empty()?_("10:Request to module error."):"");
@@ -265,12 +265,12 @@ void da_87x::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &pvl
 
 	//> Create previous value
 	int hvl = 0, lvl = 0;
-	for(int i_v = 7; i_v >= 0; i_v--)
+	for(int iV = 7; iV >= 0; iV--)
 	{
 	    hvl = hvl << 1;
 	    lvl = lvl << 1;
-	    if(p->vlAt(TSYS::strMess("ha%d",i_v)).at().getB() == true)	hvl |= 1;
-	    if(p->vlAt(TSYS::strMess("la%d",i_v)).at().getB() == true)	lvl |= 1;
+	    if(p->vlAt(TSYS::strMess("ha%d",iV)).at().getB() == true)	hvl |= 1;
+	    if(p->vlAt(TSYS::strMess("la%d",iV)).at().getB() == true)	lvl |= 1;
 	}
 
 	rez = p->owner().serReq(TSYS::strMess("@%02XL%02X%02X",(p->owner().bus()==0)?0:p->modAddr,lvl,hvl), p->modSlot, CRC);
@@ -278,7 +278,7 @@ void da_87x::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &pvl
     }*/
 
     //AO processing, #AAN(Data)
-    if(vo.name().compare(0,2,"ao") == 0 && ePrm->dev.AO) {
+    if(vo.name().find("ao") == 0 && ePrm->dev.AO) {
 	string cmd = TSYS::strMess("#%02X%d%+07.3f",(int)((p->owner().bus()==0)?0:p->modAddr),atoi(vo.name().c_str()+2),vl.getR());
 
 	repAO:
@@ -293,20 +293,20 @@ void da_87x::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &pvl
     }
 
     //DO processing
-    if(vo.name().compare(0,2,"do") == 0 && ePrm->dev.DO) {
+    if(vo.name().find("do") == 0 && ePrm->dev.DO) {
 	uint32_t tvl = ePrm->doVal;
-	int i_ch = 0, i_p = 0;
-	if(sscanf(vo.name().c_str(),"do%d_%d",&i_ch,&i_p) != 2) return;
-	if((int)vl.getB()^((p->dInOutRev[(ePrm->dev.DI&0xFF)+i_ch]>>i_p)&1))	tvl |= 1<<((i_ch*8)+i_p);
-	else tvl &= ~(1<<((i_ch*8)+i_p));
-	/*for(int i_ch = (ePrm->dev.DO&0xFF)-1; i_ch >= 0; i_ch--)
+	int iCh = 0, iP = 0;
+	if(sscanf(vo.name().c_str(),"do%d_%d",&iCh,&iP) != 2) return;
+	if((int)vl.getB()^((p->dInOutRev[(ePrm->dev.DI&0xFF)+iCh]>>iP)&1))	tvl |= 1<<((iCh*8)+iP);
+	else tvl &= ~(1<<((iCh*8)+iP));
+	/*for(int iCh = (ePrm->dev.DO&0xFF)-1; iCh >= 0; iCh--)
 	{
-	    for(int i_o = 7; i_o >= 0; i_o--)
+	    for(int iO = 7; iO >= 0; iO--)
 	    {
 		tvl = tvl << 1;
-		if(p->vlAt(TSYS::strMess("do%d_%d",i_ch,i_o)).at().getB(0, true)) tvl |= 1;
+		if(p->vlAt(TSYS::strMess("do%d_%d",iCh,iO)).at().getB(0, true)) tvl |= 1;
 	    }
-	    tvl ^= p->dInOutRev[(ePrm->dev.DI&0xFF)+i_ch];
+	    tvl ^= p->dInOutRev[(ePrm->dev.DI&0xFF)+iCh];
 	}*/
 
 	string cmd;
@@ -360,70 +360,70 @@ bool da_87x::cntrCmdProc( TMdPrm *p, XMLNode *opt )
     bool CRC = s2i(p->modPrm("CRC","0"));
 
     if(opt->name() == "info") {
-	p->ctrMkNode("fld",opt,-1,"/prm/cfg/modCRC",_("CRC control"),RWRWR_,"root",SDAQ_ID,1,"tp","bool");
+	p->ctrMkNode3("fld",opt,-1,"/prm/cfg/modCRC",_("CRC control"),SEC_RD|SEC_WR, "tp","bool");
 	//Generic "I-87xxx" and AI CNTR channels processing limit set configuration
 	if(p->modTp.getS() == "I-87xxx") {
-	    p->ctrMkNode("fld",opt,-1,"/prm/cfg/modAI",_("AI number"),p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-		"tp","dec","min","-1","max","32");
-	    if(!devOrig.AI) p->ctrMkNode("fld",opt,-1,"/prm/cfg/modAItp","",p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,4,
-		"tp","dec","dest","select","sel_id","0;1","sel_list","#AA;$AA3,#AA");
+	    p->ctrMkNode3("fld",opt,-1,"/prm/cfg/modAI",_("AI number"),SEC_RD|(p->enableStat()?0:SEC_WR),
+		"tp","dec", "min","-1", "max","32");
+	    if(!devOrig.AI) p->ctrMkNode3("fld",opt,-1,"/prm/cfg/modAItp","",SEC_RD|(p->enableStat()?0:SEC_WR),
+		"tp","dec", "dest","select", "sel_id","0;1", "sel_list","#AA;$AA3,#AA");
 	}
 	if(p->modTp.getS() == "I-87xxx" || devOrig.AO)
-	    p->ctrMkNode("fld",opt,-1,"/prm/cfg/modAO",_("AO number, #AAN(Data)"),p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-		"tp","dec","min","-1","max",devOrig.AO?i2s(devOrig.AO).c_str():"10");
+	    p->ctrMkNode3("fld",opt,-1,"/prm/cfg/modAO",_("AO number, #AAN(Data)"),SEC_RD|(p->enableStat()?0:SEC_WR),
+		"tp","dec", "min","-1", "max",devOrig.AO?i2s(devOrig.AO).c_str():"10");
 	if(p->modTp.getS() == "I-87xxx") {
-	    p->ctrMkNode("fld",opt,-1,"/prm/cfg/modDI",_("DI number (ports x8)"),p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-		"tp","dec","min","-1","max","4");
-	    p->ctrMkNode("fld",opt,-1,"/prm/cfg/modDItp","",p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,4,
-		"tp","dec","dest","select","sel_id","0;1","sel_list","@AA;@AADI");
+	    p->ctrMkNode3("fld",opt,-1,"/prm/cfg/modDI",_("DI number (ports x8)"),SEC_RD|(p->enableStat()?0:SEC_WR),
+		"tp","dec", "min","-1", "max","4");
+	    p->ctrMkNode3("fld",opt,-1,"/prm/cfg/modDItp","",SEC_RD|(p->enableStat()?0:SEC_WR),
+		"tp","dec", "dest","select", "sel_id","0;1", "sel_list","@AA;@AADI");
 	}
 	if(p->modTp.getS() == "I-87xxx") {
-	    p->ctrMkNode("fld",opt,-1,"/prm/cfg/modDO",_("DO number (ports x8)"),p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-		"tp","dec","min","-1","max","4");
-	    p->ctrMkNode("fld",opt,-1,"/prm/cfg/modDOtp","",p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,4,
-		"tp","dec","dest","select","sel_id","0;1","sel_list","@AA(Data);@AADODD");
+	    p->ctrMkNode3("fld",opt,-1,"/prm/cfg/modDO",_("DO number (ports x8)"),SEC_RD|(p->enableStat()?0:SEC_WR),
+		"tp","dec", "min","-1", "max","4");
+	    p->ctrMkNode3("fld",opt,-1,"/prm/cfg/modDOtp","",SEC_RD|(p->enableStat()?0:SEC_WR),
+		"tp","dec", "dest","select", "sel_id","0;1", "sel_list","@AA(Data);@AADODD");
 	}
 	if(p->modTp.getS() == "I-87xxx" || devOrig.CNTR)
-	    p->ctrMkNode("fld",opt,-1,"/prm/cfg/modCNTR",_("Counters number, #AAN"),p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-		"tp","dec","min","-1","max",devOrig.CNTR?i2s(devOrig.CNTR).c_str():"32");
+	    p->ctrMkNode3("fld",opt,-1,"/prm/cfg/modCNTR",_("Counters number, #AAN"),SEC_RD|(p->enableStat()?0:SEC_WR),
+		"tp","dec", "min","-1", "max",devOrig.CNTR?i2s(devOrig.CNTR).c_str():"32");
 
 	//AI processing
-	if(ePrm && ePrm->dev.AI && p->owner().startStat() && p->ctrMkNode("area",opt,-1,"/cfg",_("Configuration")))
-	    for(int i_v = 0; i_v < (ePrm->dev.AI&0xFF); i_v++) {
-		XMLNode *tnd = p->ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/inTp%d",i_v).c_str(),TSYS::strMess(_("Input %d type"),i_v).c_str(),RWRWR_,"root",SDAQ_ID,1,"tp","dec");
+	if(ePrm && ePrm->dev.AI && p->owner().startStat() && p->ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD))
+	    for(int iV = 0; iV < (ePrm->dev.AI&0xFF); iV++) {
+		XMLNode *tnd = p->ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/inTp%d",iV).c_str(),TSYS::strMess(_("Input %d type"),iV).c_str(),SEC_RD|SEC_WR, "tp","dec");
 		if(ePrm->dev.aiTypes.size()) tnd->setAttr("dest","select")->
 		    setAttr("sel_id","-1;"+TSYS::strParse(ePrm->dev.aiTypes,0,"\n"))->
 		    setAttr("sel_list",_("Error;")+TSYS::strParse(ePrm->dev.aiTypes,1,"\n"));
 	    }
 	//AO and watchdog processing
-	if(ePrm && ePrm->dev.AO && p->ctrMkNode("area",opt,-1,"/cfg",_("Configuration"))) {
-	    p->ctrMkNode("fld",opt,-1,"/cfg/wTm",_("Host watchdog timeout, seconds"),RWRWR_,"root",SDAQ_ID,3,"tp","real","min","0","max","25.5");
-	    if(p->owner().startStat() && p->ctrMkNode("area",opt,-1,"/cfg/mod",_("Module"))) {
-		p->ctrMkNode("fld",opt,-1,"/cfg/mod/wSt",_("Host watchdog status"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		p->ctrMkNode("fld",opt,-1,"/cfg/mod/vPon",_("Power on values"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		p->ctrMkNode("comm",opt,-1,"/cfg/mod/vPonSet",_("Set power on values from current"),RWRW__,"root",SDAQ_ID);
-		p->ctrMkNode("fld",opt,-1,"/cfg/mod/vSf",_("Safe values"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		p->ctrMkNode("comm",opt,-1,"/cfg/mod/vSfSet",_("Set safe values from current"),RWRW__,"root",SDAQ_ID);
+	if(ePrm && ePrm->dev.AO && p->ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD)) {
+	    p->ctrMkNode3("fld",opt,-1,"/cfg/wTm",_("Host watchdog timeout, seconds"),SEC_RD|SEC_WR, "tp","real", "min","0", "max","25.5");
+	    if(p->owner().startStat() && p->ctrMkNode3("area",opt,-1,"/cfg/mod",_("Module"),SEC_RD)) {
+		p->ctrMkNode3("fld",opt,-1,"/cfg/mod/wSt",_("Host watchdog status"),SEC_RD, "tp","str");
+		p->ctrMkNode3("fld",opt,-1,"/cfg/mod/vPon",_("Power on values"),SEC_RD, "tp","str");
+		p->ctrMkNode3("comm",opt,-1,"/cfg/mod/vPonSet",_("Set power on values from current"),RWRW__);
+		p->ctrMkNode3("fld",opt,-1,"/cfg/mod/vSf",_("Safe values"),SEC_RD, "tp","str");
+		p->ctrMkNode3("comm",opt,-1,"/cfg/mod/vSfSet",_("Set safe values from current"),RWRW__);
 	    }
 	}
 	//DI and DO processing
-	if((dev.DI || dev.DO) && p->ctrMkNode("area",opt,-1,"/cfg",_("Configuration"))) {
-	    for(unsigned i_ch = 0; i_ch < ((dev.DI&0xFF)+(dev.DO&0xFF)); i_ch++)
-		for(unsigned i_n = 0; i_n < 8; i_n++)
-		    p->ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/nRevs%d_%d",i_ch,i_n).c_str(), (i_n==0) ?
-			((i_ch < (dev.DI&0xFF)) ? TSYS::strMess(_("DI %d reverse"),i_ch).c_str() :
-						  TSYS::strMess(_("DO %d reverse"),i_ch-(dev.DI&0xFF)).c_str()) : "",
-			p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp","bool");
+	if((dev.DI || dev.DO) && p->ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD)) {
+	    for(unsigned iCh = 0; iCh < ((dev.DI&0xFF)+(dev.DO&0xFF)); iCh++)
+		for(unsigned iN = 0; iN < 8; iN++)
+		    p->ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/nRevs%d_%d",iCh,iN).c_str(), (iN==0) ?
+			((iCh < (dev.DI&0xFF)) ? TSYS::strMess(_("DI %d reverse"),iCh).c_str() :
+						 TSYS::strMess(_("DO %d reverse"),iCh-(dev.DI&0xFF)).c_str()) : "",
+			SEC_RD|(p->enableStat()?0:SEC_WR), "tp","bool");
 	}
 	//DO watchdog processing
-	if(ePrm && ePrm->dev.DO && (ePrm->dev.DO>>8) == 0 && p->ctrMkNode("area",opt,-1,"/cfg",_("Configuration"))) {
-	    p->ctrMkNode("fld",opt,-1,"/cfg/wTm",_("Host watchdog timeout, seconds"),RWRWR_,"root",SDAQ_ID,3,"tp","real","min","0","max","25.5");
-	    if(p->owner().startStat() && p->ctrMkNode("area",opt,-1,"/cfg/mod",_("Module"))) {
-		p->ctrMkNode("fld",opt,-1,"/cfg/mod/wSt",_("Host watchdog status"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		p->ctrMkNode("fld",opt,-1,"/cfg/mod/vPon",_("Power on values"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		p->ctrMkNode("comm",opt,-1,"/cfg/mod/vPonSet",_("Set power on values from current"),RWRW__,"root",SDAQ_ID);
-		p->ctrMkNode("fld",opt,-1,"/cfg/mod/vSf",_("Safe values"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		p->ctrMkNode("comm",opt,-1,"/cfg/mod/vSfSet",_("Set safe values from current"),RWRW__,"root",SDAQ_ID);
+	if(ePrm && ePrm->dev.DO && (ePrm->dev.DO>>8) == 0 && p->ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD)) {
+	    p->ctrMkNode3("fld",opt,-1,"/cfg/wTm",_("Host watchdog timeout, seconds"),SEC_RD|SEC_WR, "tp","real", "min","0", "max","25.5");
+	    if(p->owner().startStat() && p->ctrMkNode3("area",opt,-1,"/cfg/mod",_("Module"),SEC_RD)) {
+		p->ctrMkNode3("fld",opt,-1,"/cfg/mod/wSt",_("Host watchdog status"),SEC_RD, "tp","str");
+		p->ctrMkNode3("fld",opt,-1,"/cfg/mod/vPon",_("Power on values"),SEC_RD, "tp","str");
+		p->ctrMkNode3("comm",opt,-1,"/cfg/mod/vPonSet",_("Set power on values from current"),RWRW__);
+		p->ctrMkNode3("fld",opt,-1,"/cfg/mod/vSf",_("Safe values"),SEC_RD, "tp","str");
+		p->ctrMkNode3("comm",opt,-1,"/cfg/mod/vSfSet",_("Set safe values from current"),RWRW__);
 	    }
 	}
 	return true;
@@ -437,29 +437,29 @@ bool da_87x::cntrCmdProc( TMdPrm *p, XMLNode *opt )
 	 isDO = isD && ePrm && ePrm->dev.DO && (ePrm->dev.DO>>8) == 0;
     // Generic "I-87xxx" and AI CNTR channels processing limit set configuration
     if(a_path == "/prm/cfg/modCRC") {
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(p->modPrm("CRC","0"));
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	p->setModPrm("CRC",opt->text());
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText(p->modPrm("CRC","0"));
+	if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setModPrm("CRC",opt->text());
     }
-    else if(a_path.compare(0,12,"/prm/cfg/mod") == 0) {
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))
+    else if(a_path.find("/prm/cfg/mod") == 0) {
+	if(p->ctrChkNode2(opt,"get",SEC_RD))
 	    opt->setText(p->modPrm(a_path.substr(9),(p->modTp.getS()=="I-87xxx")?"0":"-1"));
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	p->setModPrm(a_path.substr(9),opt->text());
+	if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setModPrm(a_path.substr(9),opt->text());
     }
     // AI processing
-    else if(isAI && p->owner().startStat() && a_path.compare(0,9,"/cfg/inTp") == 0) {
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {	//$AA8Ci
+    else if(isAI && p->owner().startStat() && a_path.find("/cfg/inTp") == 0) {
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) {	//$AA8Ci
 	    rez = p->owner().serReq(TSYS::strMess("$%02X8C%01X",(int)((p->owner().bus()==0)?0:p->modAddr),s2i(a_path.substr(9))), p->modSlot, CRC);
 	    opt->setText((rez.size()!=8||rez[0]!='!') ? "-1" : i2s(strtol(rez.data()+6,NULL,16)));
 	}
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	//$AA7CiRrr
+	if(p->ctrChkNode2(opt,"set",SEC_WR))	//$AA7CiRrr
 	    p->owner().serReq(TSYS::strMess("$%02X7C%dR%02X",(int)((p->owner().bus()==0)?0:p->modAddr),s2i(a_path.substr(9)),s2i(opt->text())), p->modSlot, CRC);
     }
     // AO and watchdog processing
     else if(isAO && a_path == "/cfg/wTm") {
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText(r2s(p->wTm));
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) p->setModPrm("wTm",r2s(p->wTm = s2r(opt->text())));
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText(r2s(p->wTm));
+	if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setModPrm("wTm",r2s(p->wTm = s2r(opt->text())));
     }
-    else if(isAO && p->owner().startStat() && a_path == "/cfg/mod/wSt" && p->ctrChkNode(opt)) {
+    else if(isAO && p->owner().startStat() && a_path == "/cfg/mod/wSt" && p->ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	string wSt;
 
 	//  ~AA0
@@ -476,47 +476,47 @@ bool da_87x::cntrCmdProc( TMdPrm *p, XMLNode *opt )
 	}
 	opt->setText(wSt);
     }
-    else if(isAO && p->owner().startStat() && a_path == "/cfg/mod/vPon" && p->ctrChkNode(opt)) {
+    else if(isAO && p->owner().startStat() && a_path == "/cfg/mod/vPon" && p->ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	string cnt;
-	for(unsigned i_c = 0; i_c < dev.AO; i_c++) {
+	for(unsigned iC = 0; iC < dev.AO; iC++) {
 	    //  $AA7N
-	    rez = p->owner().serReq(TSYS::strMess("$%02X7%d",(int)((p->owner().bus()==0)?0:p->modAddr),i_c), p->modSlot, CRC);
+	    rez = p->owner().serReq(TSYS::strMess("$%02X7%d",(int)((p->owner().bus()==0)?0:p->modAddr),iC), p->modSlot, CRC);
 	    if(rez.size() != 10 || rez[0] != '!') { cnt = _("Error"); break; }
 	    cnt = cnt + (rez.data()+3) + " ";
 	}
 	opt->setText(cnt);
     }
-    else if(isAO && p->owner().startStat() && a_path == "/cfg/mod/vPonSet" && p->ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR))
-	for(unsigned i_c = 0; i_c < dev.AO; i_c++)	// $AA4N
-	    p->owner().serReq(TSYS::strMess("$%02X4%d",(int)((p->owner().bus()==0)?0:p->modAddr),i_c), p->modSlot, CRC);
-    else if(isAO && p->owner().startStat() && a_path == "/cfg/mod/vSf" && p->ctrChkNode(opt)) {
+    else if(isAO && p->owner().startStat() && a_path == "/cfg/mod/vPonSet" && p->ctrChkNode3(opt,"set",RWRW__,SEC_WR))
+	for(unsigned iC = 0; iC < dev.AO; iC++)	// $AA4N
+	    p->owner().serReq(TSYS::strMess("$%02X4%d",(int)((p->owner().bus()==0)?0:p->modAddr),iC), p->modSlot, CRC);
+    else if(isAO && p->owner().startStat() && a_path == "/cfg/mod/vSf" && p->ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	string cnt;
-	for(unsigned i_c = 0; i_c < dev.AO; i_c++) {
+	for(unsigned iC = 0; iC < dev.AO; iC++) {
 	    //  ~AA4N
-	    rez = p->owner().serReq(TSYS::strMess("~%02X4%d",(int)((p->owner().bus()==0)?0:p->modAddr),i_c), p->modSlot, CRC);
+	    rez = p->owner().serReq(TSYS::strMess("~%02X4%d",(int)((p->owner().bus()==0)?0:p->modAddr),iC), p->modSlot, CRC);
 	    if(rez.size() != 10 || rez[0] != '!') { cnt = _("Error"); break; }
 	    cnt = cnt + (rez.data()+3) + " ";
 	}
 	opt->setText(cnt);
     }
-    else if(isAO && p->owner().startStat() && a_path == "/cfg/mod/vSfSet" && p->ctrChkNode(opt,"seet",RWRW__,"root",SDAQ_ID,SEC_WR))
-	for(unsigned i_c = 0; i_c < dev.AO; i_c++)	// ~AA5N
-	    p->owner().serReq(TSYS::strMess("~%02X5%d",(int)((p->owner().bus()==0)?0:p->modAddr),i_c), p->modSlot, CRC);
+    else if(isAO && p->owner().startStat() && a_path == "/cfg/mod/vSfSet" && p->ctrChkNode3(opt,"set",RWRW__,SEC_WR))
+	for(unsigned iC = 0; iC < dev.AO; iC++)	// ~AA5N
+	    p->owner().serReq(TSYS::strMess("~%02X5%d",(int)((p->owner().bus()==0)?0:p->modAddr),iC), p->modSlot, CRC);
     // DI and DO reverse processing
-    else if(isD && a_path.compare(0,10,"/cfg/nRevs") == 0) {
-	int i_ch = 0, i_n = 0;
-	sscanf(a_path.c_str(), "/cfg/nRevs%d_%d", &i_ch, &i_n);
-	int chVl = s2i(p->modPrm("dIORev"+i2s(i_ch)));
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText((chVl&(1<<i_n))?"1":"0");
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
-	    p->setModPrm("dIORev"+i2s(i_ch), i2s(s2i(opt->text()) ? (chVl|(1<<i_n)) : (chVl & ~(1<<i_n))));
+    else if(isD && a_path.find("/cfg/nRevs") == 0) {
+	int iCh = 0, iN = 0;
+	sscanf(a_path.c_str(), "/cfg/nRevs%d_%d", &iCh, &iN);
+	int chVl = s2i(p->modPrm("dIORev"+i2s(iCh)));
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText((chVl&(1<<iN))?"1":"0");
+	if(p->ctrChkNode2(opt,"set",SEC_WR))
+	    p->setModPrm("dIORev"+i2s(iCh), i2s(s2i(opt->text()) ? (chVl|(1<<iN)) : (chVl & ~(1<<iN))));
     }
     //  DO and watchdog processing
     else if(isDO && a_path == "/cfg/wTm") {
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText(r2s(p->wTm));
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) p->setModPrm("wTm",r2s(p->wTm = s2r(opt->text())));
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText(r2s(p->wTm));
+	if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setModPrm("wTm",r2s(p->wTm = s2r(opt->text())));
     }
-    else if(isDO && p->owner().startStat() && a_path == "/cfg/mod/wSt" && p->ctrChkNode(opt)) {
+    else if(isDO && p->owner().startStat() && a_path == "/cfg/mod/wSt" && p->ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	string wSt;
 
 	//   ~AA0
@@ -533,32 +533,32 @@ bool da_87x::cntrCmdProc( TMdPrm *p, XMLNode *opt )
 	}
 	opt->setText(wSt);
     }
-    else if(isDO && p->owner().startStat() && a_path == "/cfg/mod/vPon" && p->ctrChkNode(opt)) {
+    else if(isDO && p->owner().startStat() && a_path == "/cfg/mod/vPon" && p->ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	//   ~AA4P
 	rez = p->owner().serReq(TSYS::strMess("~%02X4P",(int)((p->owner().bus()==0)?0:p->modAddr)), p->modSlot, CRC);
 	if(rez.size() < 7 || rez[0] != '!') opt->setText(_("Error"));
 	else {
 	    string cnt;
 	    uint32_t vl = strtol(rez.data()+3,NULL,16);
-	    for(unsigned i_o = 0; i_o < (dev.DO&0xFF)*8; i_o++) cnt += ((vl>>i_o)&0x01)?"1 ":"0 ";
+	    for(unsigned iO = 0; iO < (dev.DO&0xFF)*8; iO++) cnt += ((vl>>iO)&0x01)?"1 ":"0 ";
 	    opt->setText(cnt);
 	}
     }
-    else if(isDO && p->owner().startStat() && a_path == "/cfg/mod/vPonSet" && p->ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR))
+    else if(isDO && p->owner().startStat() && a_path == "/cfg/mod/vPonSet" && p->ctrChkNode3(opt,"set",RWRW__,SEC_WR))
 	//   ~AA5P
 	p->owner().serReq(TSYS::strMess("~%02X5P",(int)((p->owner().bus()==0)?0:p->modAddr)), p->modSlot, CRC);
-    else if(isDO && p->owner().startStat() && a_path == "/cfg/mod/vSf" && p->ctrChkNode(opt)) {
+    else if(isDO && p->owner().startStat() && a_path == "/cfg/mod/vSf" && p->ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	//   ~AA4S
 	rez = p->owner().serReq(TSYS::strMess("~%02X4S",(int)((p->owner().bus()==0)?0:p->modAddr)), p->modSlot, CRC);
 	if(rez.size() < 7 || rez[0] != '!') opt->setText(_("Error"));
 	else {
 	    string cnt;
 	    int vl = strtol(rez.data()+3,NULL,16);
-	    for(unsigned i_o = 0; i_o < (dev.DO&0xFF)*8; i_o++) cnt += ((vl>>i_o)&0x01)?"1 ":"0 ";
+	    for(unsigned iO = 0; iO < (dev.DO&0xFF)*8; iO++) cnt += ((vl>>iO)&0x01)?"1 ":"0 ";
 	    opt->setText(cnt);
 	}
     }
-    else if(isDO && p->owner().startStat() && a_path == "/cfg/mod/vSfSet" && p->ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR))
+    else if(isDO && p->owner().startStat() && a_path == "/cfg/mod/vSfSet" && p->ctrChkNode3(opt,"set",RWRW__,SEC_WR))
 	//   ~AA5S
 	p->owner().serReq(TSYS::strMess("~%02X5S",(int)((p->owner().bus()==0)?0:p->modAddr)), p->modSlot, CRC);
     else return false;

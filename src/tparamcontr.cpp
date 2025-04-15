@@ -466,12 +466,12 @@ void TParamContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TValue::cntrCmdProc(opt);
-	ctrMkNode("oscada_cntr",opt,-1,"/",_("Parameter: ")+trD(name()),RWRWR_,"","");
-	ctrMkNode("branches",opt,-1,"/br","",R_R_R_);
-	if(ctrMkNode("area",opt,0,"/prm",_("Parameter"),R_R_R_)) {
-	    if(ctrMkNode("area",opt,-1,"/prm/st",_("State"),R_R_R_)) {
-		ctrMkNode("fld",opt,-1,"/prm/st/type",_("Type"),((!enableStat()&&owner().owner().tpPrmSize()>1)?RWRWR_:R_R_R_),"","",4,
-		    "tp","str","dest","select","select","/prm/tpLst",
+	ctrMkNode3("oscada_cntr",opt,-1,"/",_("Parameter: ")+trD(name()),RWRWR_);
+	ctrMkNode3("branches",opt,-1,"/br","",R_R_R_);
+	if(ctrMkNode3("area",opt,0,"/prm",_("Parameter"),R_R_R_)) {
+	    if(ctrMkNode3("area",opt,-1,"/prm/st",_("State"),R_R_R_)) {
+		ctrMkNode3("fld",opt,-1,"/prm/st/type",_("Type"),((!enableStat()&&owner().owner().tpPrmSize()>1)?RWRWR_:R_R_R_),
+		    "tp","str", "dest","select", "select","/prm/tpLst",
 		    "help",_("The type changing leads to lose some data of the specific configurations."));
 		/*if(!enableStat() && owner().owner().tpPrmSize() > 1)
 		    ctrMkNode("fld",opt,-1,"/prm/st/type",_("Type"),RWRWR_,"root",SDAQ_ID,4,"tp","str","dest","select","select","/prm/tpLst",
@@ -479,7 +479,7 @@ void TParamContr::cntrCmdProc( XMLNode *opt )
 		else ctrMkNode("fld",opt,-1,"/prm/st/type",_("Type"),R_R_R_,"root",SDAQ_ID,1,"tp","str");*/
 		if(owner().enableStat())
 		    ctrMkNode3("fld",opt,-1,"/prm/st/en",_("Enabled"),SEC_RD|SEC_WR, "tp","bool");
-		ctrMkNode("fld",opt,-1,"/prm/st/timestamp",_("Date of modification"),R_R_R_,"","",1, "tp","time");
+		ctrMkNode3("fld",opt,-1,"/prm/st/timestamp",_("Date of modification"),R_R_R_, "tp","time");
 	    }
 	    if(ctrMkNode3("area",opt,-1,"/prm/cfg",_("Configuration"),SEC_RD)) {
 		TConfig::cntrCmdMake(this,opt,"/prm/cfg",0,"","",SEC_RD|SEC_WR);
@@ -492,10 +492,10 @@ void TParamContr::cntrCmdProc( XMLNode *opt )
 	type().cntrCmdProc(this, opt);
 
 	if(mPrm >= 0) {
-	    ctrMkNode("grp",opt,-1,"/br/prm_",_("Parameter"),RWRWR_,"","",2, "idm",i2s(limObjNm_SZ).c_str(), "idSz",i2s(limObjID_SZ).c_str());
-	    if(ctrMkNode("area",opt,-1,"/iPrms",_("Inclusion"),R_R_R_)) {
-		ctrMkNode("fld",opt,-1,"/iPrms/nmb",_("Number"),R_R_R_,"","",1, "tp","str");
-		ctrMkNode("list",opt,-1,"/iPrms/prm",_("Parameters"),RWRWR_,"","",5,
+	    ctrMkNode3("grp",opt,-1,"/br/prm_",_("Parameter"),RWRWR_, "idm",i2s(limObjNm_SZ).c_str(), "idSz",i2s(limObjID_SZ).c_str());
+	    if(ctrMkNode3("area",opt,-1,"/iPrms",_("Inclusion"),R_R_R_)) {
+		ctrMkNode3("fld",opt,-1,"/iPrms/nmb",_("Number"),R_R_R_, "tp","str");
+		ctrMkNode3("list",opt,-1,"/iPrms/prm",_("Parameters"),RWRWR_,
 		    "tp","br", "idm",i2s(limObjNm_SZ).c_str(), "s_com","add,del", "br_pref","prm_", "idSz",i2s(limObjID_SZ).c_str());
 	    }
 	}
@@ -504,8 +504,8 @@ void TParamContr::cntrCmdProc( XMLNode *opt )
     }
     //Process command to page
     if(a_path == "/prm/st/type") {
-	if(ctrChkNode(opt,"get",RWRWR_,"","",SEC_RD)) opt->setText(type().name);
-	if(ctrChkNode(opt,"set",RWRWR_,"","",SEC_WR)) setType(opt->text());
+	if(ctrChkNode3(opt,"get",RWRWR_,SEC_RD)) opt->setText(type().name);
+	if(ctrChkNode3(opt,"set",RWRWR_,SEC_WR)) setType(opt->text());
     }
     else if(a_path == "/prm/st/en") {
 	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(enableStat()?"1":"0");
@@ -514,8 +514,8 @@ void TParamContr::cntrCmdProc( XMLNode *opt )
 	    else s2i(opt->text()) ? enable() : disable();
 	}
     }
-    else if(a_path == "/prm/st/timestamp" && ctrChkNode(opt,"get")) opt->setText(i2s(timeStamp()));
-    else if(mPrm >= 0 && a_path == "/iPrms/nmb" && ctrChkNode(opt,"get")) {
+    else if(a_path == "/prm/st/timestamp" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) opt->setText(i2s(timeStamp()));
+    else if(mPrm >= 0 && a_path == "/iPrms/nmb" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> c_list;
 	list(c_list);
 	unsigned eC = 0;
@@ -524,7 +524,7 @@ void TParamContr::cntrCmdProc( XMLNode *opt )
 	opt->setText(TSYS::strMess(_("All: %d; Enabled: %d"),c_list.size(),eC));
     }
     else if((a_path == "/br/prm_" || a_path == "/iPrms/prm")) {
-	if(ctrChkNode(opt,"get",RWRWR_,"","",SEC_RD)) {
+	if(ctrChkNode3(opt,"get",RWRWR_,SEC_RD)) {
 	    vector<string> c_list;
 	    list(c_list);
 	    for(unsigned iA = 0; iA < c_list.size(); iA++) {
@@ -535,13 +535,13 @@ void TParamContr::cntrCmdProc( XMLNode *opt )
 		cN->setName("el")->setAttr("path","")->setAttr("rez","")->setAttr("recurs","")->setText("");
 	    }
 	}
-	if(ctrChkNode(opt,"add",RWRWR_,"","",SEC_WR)) { opt->setAttr("id", add(opt->attr("id"))); at(opt->attr("id")).at().setName(opt->text()); }
-	if(ctrChkNode(opt,"del",RWRWR_,"","",SEC_WR)) del(opt->attr("id"), NodeRemove);
+	if(ctrChkNode3(opt,"add",RWRWR_,SEC_WR)) { opt->setAttr("id", add(opt->attr("id"))); at(opt->attr("id")).at().setName(opt->text()); }
+	if(ctrChkNode3(opt,"del",RWRWR_,SEC_WR)) del(opt->attr("id"), NodeRemove);
     }
     else if(type().cntrCmdProc(this, opt)) /* Process OK */;
     else if(a_path == "/prm/cfg/DESCR" && ctrChkNode2(opt,"SnthHgl",SEC_RD)) nodeLoadACLSnthHgl(*opt);
     else if(a_path.find("/prm/cfg") == 0) TConfig::cntrCmdProc(this, opt, TSYS::pathLev(a_path,2), "", "", -1);
-    else if(a_path == "/prm/tmplList" && ctrChkNode(opt,"get",R_R_R_)) {
+    else if(a_path == "/prm/tmplList" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	opt->childAdd("el")->setText("");
 	vector<string> lls, ls;
 	SYS->daq().at().tmplLibList(lls);
@@ -551,7 +551,7 @@ void TParamContr::cntrCmdProc( XMLNode *opt )
 		opt->childAdd("el")->setText(lls[iL]+"."+ls[iT]);
 	}
     }
-    else if(a_path == "/prm/tpLst" && ctrChkNode(opt,"get",R_R_R_))
+    else if(a_path == "/prm/tpLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD))
 	for(unsigned iTp = 0; iTp < owner().owner().tpPrmSize(); iTp++)
 	    opt->childAdd("el")->setAttr("id",owner().owner().tpPrmAt(iTp).name)->setText(owner().owner().tpPrmAt(iTp).descr);
     else TValue::cntrCmdProc(opt);

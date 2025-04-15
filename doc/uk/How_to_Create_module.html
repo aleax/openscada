@@ -11,13 +11,13 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="uk">Документація/Як/Створити модуль</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="uk"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Documents%2FHow+to%2FCreate+module&amp;action=page&amp;filter=&amp;language=uk" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Documents/How_to/Create_module" title="Documents/How to/Create module">Documents/How to/Create module</a> and the translation is 100% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/How_to_Create_module.html" title="Documents/How to/Create module (100% translated)">English</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../ru/How_to_Create_module.html" title="Документация/Как/Создать модуль (8% translated)">mRussian</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">Українська</span></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="uk"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Documents%2FHow+to%2FCreate+module&amp;action=page&amp;filter=&amp;language=uk" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Documents/How_to/Create_module" title="Documents/How to/Create module">Documents/How to/Create module</a> and the translation is 90% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/How_to_Create_module.html" title="Documents/How to/Create module (100% translated)">English</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../ru/How_to_Create_module.html" title="Документация/Как/Создать модуль (3% translated)">mRussian</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">Українська</span></div></div>
 <div style="float:right; border:1px solid gray; width:300px; padding:2px; margin-left: 10pt; margin-bottom: 10pt;">
 <ul><li> <b>Автор:</b> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Роман Савоченко</a></li>
 <li> <b>Спонсорування, повної ревізії на 1.8 <span title="людино-днів, 1ЛД — 10 годин">ЛД<sup style="color: blue">[!]</sup></span>:</b> SINGE SOFTWARE</li>
 <li> <b>Початково створено:</b> у <a class="external text" href="http://wiki.oscada.org/HomePageUk/Doc/ModuleBuild" rel="nofollow noreferrer noopener" target="_blank">старій Wiki</a> </li></ul>
 </div>
-<p>Цей посібник покликано допомогти у створені модулів для OpenSCADA. Створення модуля може знадобитися у випадку бажання додати підтримку нового джерела даних або іншого розширення до OpenSCADA. Оскільки OpenSCADA є гранично модульною то всі інтерфейси взаємодії із зовнішнім середовищем здійснюється за посередництвом розширення модулями типів:
+<p>Цей посібник первинно покликано допомогти у створені модулів для OpenSCADA. Створення модуля може знадобитися за бажання додати підтримку нового джерела даних або іншого розширення до OpenSCADA. Оскільки OpenSCADA є гранично модульною, то всі інтерфейси взаємодії із зовнішнім середовищем здійснюється за посередництвом розширення модулями типів:
 </p>
 <ul><li> бази даних;</li>
 <li> комунікаційні інтерфейси, транспорти;</li>
@@ -26,29 +26,38 @@
 <li> архіви-історія (повідомлень та значень);</li>
 <li> інтерфейси користувача (GUI, TUI, WebGUI, speach, signal ...);</li>
 <li> додаткові модулі, спеціальні.</li></ul>
-<p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> Для створення модулів до OpenSCADA необхідні знання програмування на мові C/C++, складальної системи <a class="external text" href="http://en.wikipedia.org/wiki/GNU_build_system" rel="nofollow noreferrer noopener" target="_blank">AutoTools</a>, а також базові знання ОС Linux та використовуваного дистрибутиву Linux.
-</p><p>Для подальшого розміщення розробленого модуля до <a class="external text" href="http://oscada.org/websvn/listing.php?repname=OpenSCADA" rel="nofollow noreferrer noopener" target="_blank">репозиторію дерева вихідних текстів OpenSCADA</a> ви маєте виконати наступне та дотримуватися наступних вимог:
+<p>Але оскільки транспортні інтерфейси, реалізовані модулями, дозволяють зв'язуватися із різними пристроями на них, то цей документ розширено <a href="#Internal">короткою інструкцією</a> з посиланнями щодо створення внутрішніх Функцій, DAQ-Шаблонів, UI-Віджетів, а також оформлення Бібліотек із ними для розташування і публікації у <a href="Libs_Main.html" title="Special:MyLanguage/Libs/Main">офіційній колекції бібліотек OpenSCADA</a>.
 </p>
-<ul><li> бути правовласником або автором коду цього модуля та розповсюджувати його за вільною ліцензією, віддаючи перевагу GPL;</li>
-<li> приготувати та зберігати код модуля як архів окремої теки модуля будь якої з підсистем OpenSCADA із вимогам до вмісту:
-<ul><li> вихідні тексти модуля на початку кожного файлу мають включати коректну інформацію прав копіювання, бути написаними та відформатованими згідно до якоїсь системи де перевагу треба надавати <a href="API.html#CodeDesign" title="Special:MyLanguage/Documents/API">стилю форматуванню основних модулів OpenSCADA</a>;</li>
-<li> файли локалізації модулів також мають бути коректними, актуальними та відповідно відформатованими.</li></ul></li>
-<li> написати коротку інформаційну сторінку модуля для розташування її на <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Modules" title="Special:MyLanguage/Modules">OpenSCADA Wiki</a> таким-же чином, як і інші модулів поряд;</li>
-<li> для розташування цього модуля написати прямий запит у темі форуму "<a class="external text" href="http://oscada.org/ua/forum/topics/rozrobka_openscada/" rel="nofollow noreferrer noopener" target="_blank">Розробка OpenSCADA</a>", включаючи доказ працездатності від розробника OpenSCADA або коротке демонстраційним відео.</li></ul>
 <div class="toc" id="toc"><div id="toctitle"><h2>Contents</h2></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#.D0.A1.D1.82.D0.B2.D0.BE.D1.80.D0.B5.D0.BD.D0.BD.D1.8F_.D0.9D.D0.BE.D0.B2.D0.BE.D0.B3.D0.BE_.D0.9C.D0.BE.D0.B4.D1.83.D0.BB.D1.8F"><span class="tocnumber">1</span> <span class="toctext">Створення Нового Модуля</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#.D0.A1.D1.82.D0.B2.D0.BE.D1.80.D0.B5.D0.BD.D0.BD.D1.8F_.D0.BD.D0.BE.D0.B2.D0.BE.D0.B3.D0.BE_.D0.9C.D0.BE.D0.B4.D1.83.D0.BB.D1.8F"><span class="tocnumber">1</span> <span class="toctext">Створення нового Модуля</span></a>
 <ul>
 <li class="toclevel-2 tocsection-2"><a href="#.D0.A1.D1.82.D0.B2.D0.BE.D1.80.D0.B5.D0.BD.D0.BD.D1.8F_.D1.83_.D0.B4.D0.B5.D1.80.D0.B5.D0.B2.D1.96_.D0.B2.D0.B8.D1.85.D1.96.D0.B4.D0.BD.D0.B8.D1.85_.D1.82.D0.B5.D0.BA.D1.81.D1.82.D1.96.D0.B2_.D0.BF.D1.80.D0.BE.D1.94.D0.BA.D1.82.D1.83_OpenSCADA"><span class="tocnumber">1.1</span> <span class="toctext">Створення у дереві вихідних текстів проєкту OpenSCADA</span></a></li>
 <li class="toclevel-2 tocsection-3"><a href="#.D0.A1.D1.82.D0.B2.D0.BE.D1.80.D0.B5.D0.BD.D0.BD.D1.8F_.D0.B7.D0.BE.D0.B2.D0.BD.D1.96.D1.88.D0.BD.D1.8C.D0.BE.D0.B3.D0.BE_.D0.BC.D0.BE.D0.B4.D1.83.D0.BB.D1.8F_.D0.B4.D0.BE_OpenSCADA"><span class="tocnumber">1.2</span> <span class="toctext">Створення зовнішнього модуля до OpenSCADA</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#API_.D0.BC.D0.BE.D0.B4.D1.83.D0.BB.D1.8F"><span class="tocnumber">1.3</span> <span class="toctext">API модуля</span></a></li>
 </ul>
 </li>
-<li class="toclevel-1 tocsection-4"><a href="#API_.D0.BC.D0.BE.D0.B4.D1.83.D0.BB.D1.8F"><span class="tocnumber">2</span> <span class="toctext">API модуля</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#.D0.A1.D1.82.D0.B2.D0.BE.D1.80.D0.B5.D0.BD.D0.BD.D1.8F_.D0.BD.D0.BE.D0.B2.D0.B8.D1.85_.D0.92.D0.BD.D1.83.D1.82.D1.80.D1.96.D1.88.D0.BD.D1.96.D1.85_.D0.95.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82.D1.96.D0.B2_.D1.96_.D0.91.D1.96.D0.B1.D0.BB.D1.96.D0.BE.D1.82.D0.B5.D0.BA_.D1.96.D0.B7_.D0.BD.D0.B8.D0.BC.D0.B8"><span class="tocnumber">2</span> <span class="toctext"><span>Створення нових Внутрішніх Елементів і Бібліотек із ними</span></span></a>
+<ul>
+<li class="toclevel-2 tocsection-6"><a href="#JavaLikeCalc_Functions"><span class="tocnumber">2.1</span> <span class="toctext">JavaLikeCalc Functions</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#DAQ-Templates"><span class="tocnumber">2.2</span> <span class="toctext">DAQ-Templates</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#UI-Widgets"><span class="tocnumber">2.3</span> <span class="toctext">UI-Widgets</span></a></li>
+</ul>
+</li>
 </ul>
 </div>
 
-<h2><span class="mw-headline" id=".D0.A1.D1.82.D0.B2.D0.BE.D1.80.D0.B5.D0.BD.D0.BD.D1.8F_.D0.9D.D0.BE.D0.B2.D0.BE.D0.B3.D0.BE_.D0.9C.D0.BE.D0.B4.D1.83.D0.BB.D1.8F"><span class="mw-headline-number">1</span> Створення Нового Модуля</span></h2>
+<h2><span class="mw-headline" id=".D0.A1.D1.82.D0.B2.D0.BE.D1.80.D0.B5.D0.BD.D0.BD.D1.8F_.D0.BD.D0.BE.D0.B2.D0.BE.D0.B3.D0.BE_.D0.9C.D0.BE.D0.B4.D1.83.D0.BB.D1.8F"><span class="mw-headline-number">1</span> Створення нового Модуля</span></h2>
+<p>Для подальшого розміщення розробленого модуля до <a class="external text" href="http://oscada.org/websvn/listing.php?repname=OpenSCADA" rel="nofollow noreferrer noopener" target="_blank">репозиторію дерева вихідних текстів OpenSCADA</a>, маєте виконати наступне і дотримуватися вимог:
+</p>
+<ul><li> бути правовласником або автором коду і розповсюджувати його за вільною ліцензією, віддаючи перевагу GPL;</li>
+<li> приготувати і зберігати код модуля як архів окремої теки модуля будь якої з підсистем OpenSCADA із вимогами до вмісту:
+<ul><li> вихідні тексти модуля на початку кожного файлу мають включати коректну інформацію прав копіювання, бути написаними і відформатованими згідно до якоїсь системи де перевагу треба надавати <a href="API.html#CodeDesign" title="Special:MyLanguage/Documents/API">стилю форматуванню основних модулів OpenSCADA</a>;</li>
+<li> файли локалізації модулів також мають бути коректними, актуальними та відповідно відформатованими.</li></ul></li>
+<li> написати коротку інформаційну сторінку модуля для розташування її на <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Modules" title="Special:MyLanguage/Modules">OpenSCADA Wiki</a> таким-же чином, як і інші модулів поряд;</li>
+<li> для розташування цього модуля написати прямий запит у темі форуму "<a class="external text" href="http://oscada.org/ua/forum/topics/rozrobka_openscada/" rel="nofollow noreferrer noopener" target="_blank">Розробка OpenSCADA</a>", включаючи доказ працездатності від розробника OpenSCADA або коротке демонстраційне відео.</li></ul>
 <p>Модулі в OpenSCADA представляють із себе поділювані бібліотеки, які підключаються до ядра OpenSCADA динамічно при запуску або під час функціювання програми. Багато модулів у процесі функціювання можуть бути відключені, підключені та оновлені із <a href="Program_manual.html#CfgModSched" title="Special:MyLanguage/Documents/Program manual">менеджера модулів</a>. Модулі також можуть бути вбудовані-включені до ядра OpenSCADA під час складання за посередництвом аргументу <b>--enable-{ModName}=incl</b> до скрипту конфігурації <b>configure</b>, про що можна дізнатися із <a href="How_to_Build_from_source.html" title="Special:MyLanguage/Documents/How to/Build from source">посібника по збірці</a>. Модулі OpenSCADA можуть бути семи типів згідно присутнім <a href="Program_manual.html#Modularity" title="Special:MyLanguage/Documents/Program manual">модульним підсистемам</a>. Наразі модулі до OpenSCADA пишуться на мові програмування "<b>C++</b>", хоча у подальшому можлива поява біндінгів на інші мови.
+</p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> Для створення модулів до OpenSCADA необхідні знання програмування на мові C/C++, складальної системи <a class="external text" href="http://en.wikipedia.org/wiki/GNU_build_system" rel="nofollow noreferrer noopener" target="_blank">AutoTools</a>, а також базові знання ОС Linux та використовуваного дистрибутиву Linux.
 </p><p>У дереві вихідних текстів, у гілці кожної підсистеми, для спрощення створення нових модулів передбачено теку "=Tmpl=" із шаблоном модуля відповідної підсистеми. Розробник нового модуля може взяти цю теку та скопіювати її з ім'ям свого нового модуля, хоча він також завжди може використати у якості зразка будь який реальний функціонуючий модуль якщо його новий близький за структурою. Передбачено можливість створення модулів у дереві вихідних текстів проєкту OpenSCADA або як незалежного проєкту зовнішнього модуля до OpenSCADA.
 </p>
 <h3><span class="mw-headline" id=".D0.A1.D1.82.D0.B2.D0.BE.D1.80.D0.B5.D0.BD.D0.BD.D1.8F_.D1.83_.D0.B4.D0.B5.D1.80.D0.B5.D0.B2.D1.96_.D0.B2.D0.B8.D1.85.D1.96.D0.B4.D0.BD.D0.B8.D1.85_.D1.82.D0.B5.D0.BA.D1.81.D1.82.D1.96.D0.B2_.D0.BF.D1.80.D0.BE.D1.94.D0.BA.D1.82.D1.83_OpenSCADA"><span class="mw-headline-number">1.1</span> Створення у дереві вихідних текстів проєкту OpenSCADA</span></h3>
@@ -181,7 +190,7 @@ AX_MOD_Special_EN(NewMod, [disable or enable[=incl] compilation module Special.N
 <dd>6. Встановити пакет розробки OpenSCADA "openscada-dev" або "openscada-devel" — у зв'язку з тим, що модуль зовнішній та вихідні файли OpenSCADA потрібні лише на першому етапі його створення, то необхідно встановлювати пакет розробки OpenSCADA, який містить заголовні файли та бібліотеки.</dd>
 <dd>7. Тепер новий модуль можна скласти, після формування складальної системи:
 <dl><dd> <span style="border: solid gray 1px; padding: 1px; font-family: monospace; font-size: 1.2em; white-space: nowrap;">autoreconf -if; ./configure; make</span></dd></dl></dd></dl>
-<h2><span class="mw-headline" id="API_.D0.BC.D0.BE.D0.B4.D1.83.D0.BB.D1.8F"><span class="mw-headline-number">2</span> API модуля</span></h2>
+<h3><span class="mw-headline" id="API_.D0.BC.D0.BE.D0.B4.D1.83.D0.BB.D1.8F"><span class="mw-headline-number">1.3</span> API модуля</span></h3>
 <p>API OpenSCADA для розробника OpenSCADA та модулів до неї описано у відповідному документі "<a href="API.html" title="Special:MyLanguage/Documents/API">API OpenSCADA</a>", який завжди має бути під рукою при розробці для OpenSCADA. В цьому ж документі наголос здійснено на детальному роз'яснені основних моментів модульного API.
 </p><p>Модулі в OpenSCADA реалізуються як поділювані бібліотеки та одна така бібліотека може містити багато модулів підсистем OpenSCADA, фактично виступаючи як контейнер. Такі контейнери також можуть бути включені-вбудовані до Бібліотеки Ядра OpenSCADA якщо ви будуєте дуже компактні рішення.
 </p><p>Першим кроком підключення поділюваних бібліотек (SO — Поділювані Об'єкти) є підключення функцій ініціалізації. Такі функції мають бути визначені як звичайні "C" функції для запобігання спотворенню їх назв. Зазвичай це здійснюється наступним чином:
@@ -276,37 +285,37 @@ AX_MOD_Special_EN(NewMod, [disable or enable[=incl] compilation module Special.N
 <li> <i>void setSQLVal( TCfg &amp;cf, const string &amp;vl, bool tr = false );</i> — розбір SQL-значення <i>vl</i> для перекладу <i>tr</i> та із записом до <i>cf</i>.</li></ul>
 </td></tr>
 <tr>
-<th> API модулів підсистеми "Транспорти"
+<th> API of the modules of the "Transports" subsystem
 </th></tr>
 <tr>
-<td> Забезпечує OpenSCADA комунікаціями через інтерфейс, часто це мережі які реалізуються цим модулем.
+<td> Provides OpenSCADA communications through the interface, often it is the network one which is implemented by the module.
 </td></tr>
 <tr>
-<td> <b><a href="API.html#TTypeTransport" title="Special:MyLanguage/Documents/API">TTypeTransport</a>-&gt;<a href="API.html#TModule" title="Special:MyLanguage/Documents/API">TModule</a></b> — кореневий об'єкт модуля підсистеми "Транспорти":
-<ul><li> <i>virtual bool isNetwork( );</i> — ознака реалізації мережі цим модулем.</li>
-<li> <i>virtual string outAddrHelp( );</i> — допомога із формату адреси вихідного транспорту.</li>
-<li> <i>virtual TTransportIn *In( const string &amp;id, const string &amp;stor );</i> — викликається модулем за відкриття або створення нового об'єкту вхідного транспорту із ідентифікатором <i>id</i> та сховком <i>stor</i>.</li>
-<li> <i>virtual TTransportOut *Out( const string &amp;name, const string &amp;stor );</i> — викликається модулем за відкриття або створення нового об'єкту вихідного транспорту із ідентифікатором <i>id</i> та сховком <i>stor</i>.</li></ul>
+<td><b><a href="API.html#TTypeTransport" title="Special:MyLanguage/Documents/API">TTypeTransport</a>-&gt;<a href="API.html#TModule" title="Special:MyLanguage/Documents/API">TModule</a></b> — the root module object of the "Transports" subsystem:
+<ul><li> <i>virtual bool isNetwork( );</i> — the sign of network implementation by this module.</li>
+<li> <i>virtual string outAddrHelp( );</i> — address format help of the output transports.</li>
+<li> <i>virtual TTransportIn *In( const string &amp;id, const string &amp;stor );</i> — called when a new input transport object is opened or created by this module with the identifier <i>id</i> and the storage <i>stor</i>.</li>
+<li> <i>virtual TTransportOut *Out( const string &amp;name, const string &amp;stor );</i> — called when a new output transport object is opened or created by this module with the identifier <i>id</i> and the storage <i>stor</i>.</li></ul>
 </td></tr>
 <tr>
-<td><b><a href="API.html#TTransportIn" title="Special:MyLanguage/Documents/API">TTransportIn</a></b> — об'єкт вхідного транспорту:
-<ul><li> <i>virtual unsigned keepAliveReqs( );</i> — максимум запитів "Збереження Життя".</li>
-<li> <i>virtual unsigned keepAliveTm( );</i> — час "Збереження Життя".</li>
-<li> <i>virtual string getStatus( );</i> — отримання статусу транспорту.</li>
-<li> <i>virtual void start( );</i> — запуск транспорту.</li>
-<li> <i>virtual void stop( );</i> — зупинка транспорту.</li>
-<li> <i>virtual int writeTo( const string &amp;sender, const string &amp;data );</i> — надсилання даних <i>data</i> назад відправнику <i>sender</i>. <a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> Переважно застаріле та заміщене режимом опитування <a href="API.html#TProtocolIn" title="Special:MyLanguage/Documents/API">вхідного транспортного протоколу</a>, Початково реалізується у транспортах із підтримкою ініціативного відправлення, не лише за запитом.</li></ul>
+<td><b><a href="API.html#TTransportIn" title="Special:MyLanguage/Documents/API">TTransportIn</a></b> — the input transport object:
+<ul><li> <i>virtual unsigned keepAliveReqs( );</i> — maximum Keep Alive requests.</li>
+<li> <i>virtual unsigned keepAliveTm( );</i> — keep Alive time.</li>
+<li> <i>virtual string getStatus( );</i> — getting the status of the transport.</li>
+<li> <i>virtual void start( );</i> — starting the transport.</li>
+<li> <i>virtual void stop( );</i> — stopping the transport.</li>
+<li> <i>virtual int writeTo( const string &amp;sender, const string &amp;data );</i> — sending <i>data</i> backward to the <i>sender</i>.</li></ul>
 </td></tr>
 <tr>
-<td><b><a href="API.html#TTransportOut" title="Special:MyLanguage/Documents/API">TTransportOut</a></b> — об'єкт вихідного транспорту:
-<ul><li> <i>virtual string timings( );</i> — таймаути транспорту.</li>
-<li> <i>virtual unsigned short attempts( );</i> — спроб підключення.</li>
-<li> <i>virtual string getStatus( );</i> — отримання статусу транспорту.</li>
-<li> <i>virtual void setTimings( const string &amp;vl, bool isDef = false );</i> — встановлення таймаутів транспорту, як типове за <i>isDef</i>.</li>
-<li> <i>virtual void setAttempts( unsigned short vl );</i> — встановлення спроб підключення.</li>
-<li> <i>virtual void start( int time = 0 );</i> — запуск транспорту із таймаутом підключення <i>time</i>. Із запуском вихідного транспорту встановлюється підключення до віддаленої станції для інтерфейсів які передбачають підключення. На цей час можуть виникати помилки якщо підключення неможливе та транспорт має повернутися до стану зупинки.</li>
-<li> <i>virtual void stop( );</i> — зупинка транспорту.</li>
-<li> <i>virtual int messIO( const char *oBuf, int oLen, char *iBuf = NULL, int iLen = 0, int time = 0 );</i> — відправка даних через транспорт. Таймаут очікування <i>time</i> підключення в мілісекундах. Негативне значення <i>time</i> вимикає режим транспорту запит/відповідь для незалежного читання/запису до буферу ВВ, із таймаутом читання <i>time</i> у абсолютному значені.</li></ul>
+<td><b><a href="API.html#TTransportOut" title="Special:MyLanguage/Documents/API">TTransportOut</a></b> — the output transport object:
+<ul><li> <i>virtual string timings( );</i> — transport timeouts.</li>
+<li> <i>virtual unsigned short attempts( );</i> — connection attempts.</li>
+<li> <i>virtual string getStatus( );</i> — getting the status of the transport.</li>
+<li> <i>virtual void setTimings( const string &amp;vl, bool isDef = false );</i> — setting the transport timeouts, as default one for <i>isDef</i>.</li>
+<li> <i>virtual void setAttempts( unsigned short vl );</i> — setting the connection attempts.</li>
+<li> <i>virtual void start( int time = 0 );</i> — starting the transport with the connection timeout <i>time</i>. When you start the output transport the actual connection to the remote station is established for the interfaces that works by the connection. At this time the errors can occur if the connection is impossible and the transport should return to the stopped state.</li>
+<li> <i>virtual void stop( );</i> — stopping the transport. </li>
+<li> <i>virtual int messIO( const char *oBuf, int oLen, char *iBuf = NULL, int iLen = 0, int time = 0 );</i> — sending of the data over the transport. The waiting timeout <i>time</i> of the connection in milliseconds. The <i>time</i> in negative disables the transport's request/respond mode and allows for the independently reading/writing to a buffer IO, with the reading timeout <i>time</i> in absolute.</li></ul>
 </td></tr>
 <tr>
 <th> API модулів підсистеми "Транспортні протоколи"
@@ -492,6 +501,32 @@ AX_MOD_Special_EN(NewMod, [disable or enable[=incl] compilation module Special.N
   <span class="n">mess_debug</span><span class="p">(...);</span>
 <span class="cp">#endif</span>
 </pre></div>
+<p><br />
+</p>
+<h2><span class="mw-headline" id=".D0.A1.D1.82.D0.B2.D0.BE.D1.80.D0.B5.D0.BD.D0.BD.D1.8F_.D0.BD.D0.BE.D0.B2.D0.B8.D1.85_.D0.92.D0.BD.D1.83.D1.82.D1.80.D1.96.D1.88.D0.BD.D1.96.D1.85_.D0.95.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82.D1.96.D0.B2_.D1.96_.D0.91.D1.96.D0.B1.D0.BB.D1.96.D0.BE.D1.82.D0.B5.D0.BA_.D1.96.D0.B7_.D0.BD.D0.B8.D0.BC.D0.B8"><span class="mw-headline-number">2</span> <span id="Internal" title="#Internal">Створення нових Внутрішніх Елементів і Бібліотек із ними</span></span></h2>
+<p>Для подальшого розміщення бібліотеки розробленого внутрішнього коду до <a class="external text" href="http://oscada.org/websvn/listing.php?repname=OpenSCADA" rel="nofollow noreferrer noopener" target="_blank">репозиторію дерева вихідних текстів OpenSCADA</a>, маєте виконати наступне і дотримуватися вимог:
+</p>
+<ul><li> бути правовласником або автором коду і розповсюджувати його за вільною ліцензією, віддаючи перевагу GPL;</li>
+<li> створити окреме експортне сховище у файлі <a href="Program_manual.html#CfgDB" title="Special:MyLanguage/Documents/Program manual">модуля БД SQLite</a> і бібліотеку у ньому (залежно від Елементу), куди розташувати ваші Елементи; якщо-ж це нова бібліотека, то назвати її відповідним чином, із описом як зазначено нижче;</li>
+<li> приготувати внутрішній код із вимогами до вмісту:</li></ul>
+<dl><dd><ul><li> Функції, DAQ-Шаблони, UI-Віджети, а також їх бібліотека, мають бути написані міжнародною мовою і у полі опису містити сам опис, та загальну інформацію із правами копіювання у кінці:</li></ul></dd></dl>
+<pre style="margin-left: 30px">
+Author: Name Family &lt;nick@email.org&gt;
+Total complexity: N.N HD
+Version: N.N.N
+License: GPLvN
+</pre>
+<dl><dd><ul><li> вихідні тексти Функцій, DAQ-Шаблонів, UI-Віджетів мають бути написаними і відформатованими згідно до якоїсь системи, де перевагу треба надавати <a href="API.html#CodeDesign" title="Special:MyLanguage/Documents/API">стилю форматуванню основних модулів OpenSCADA</a>, не мають містити локалізованих текстів, а лише тексти міжнародною мовою із обгортанням функцією перекладу <i>tr()</i>;</li>
+<li> ІД та ім'я ВВ мають також бути міжнародною мовою;</li>
+<li> усі зазначені тексти можуть перекладатися локальною мовою автора, або і декількома на його розсуд, та на <a href="Program_manual.html#ConfigTr" title="Special:MyLanguage/Documents/Program manual">сторінці "Переклади"</a>.</li></ul></dd></dl>
+<ul><li> написати коротку інформаційну сторінку для нової бібліотеки, або частину до існуючої, для розташування її на <a href="Libs_Main.html" title="Special:MyLanguage/Libs/Main">OpenSCADA Wiki</a> таким-же чином, як і інші бібліотеки поряд; у інформаційному полі в кінці опису нової бібліотеки додати поле для переходу на цю документацію у якості контекстної:</li></ul>
+<pre style="margin-left: 30px">
+DOC: Libs_MyLib|Libs/MyLib
+</pre>
+<ul><li> для розташування бібліотеки написати прямий запит у темі форуму "<a class="external text" href="http://oscada.org/ua/forum/topics/rozrobka_openscada/" rel="nofollow noreferrer noopener" target="_blank">Розробка OpenSCADA</a>", включаючи доказ працездатності від розробника OpenSCADA або коротке демонстраційне відео.</li></ul>
+<h3><span class="mw-headline" id="JavaLikeCalc_Functions"><span class="mw-headline-number">2.1</span> JavaLikeCalc Functions</span></h3>
+<h3><span class="mw-headline" id="DAQ-Templates"><span class="mw-headline-number">2.2</span> DAQ-Templates</span></h3>
+<h3><span class="mw-headline" id="UI-Widgets"><span class="mw-headline-number">2.3</span> UI-Widgets</span></h3>
 
 
 

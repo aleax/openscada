@@ -310,7 +310,7 @@ LibProjProp::LibProjProp( VisDevelop *parent ) :
     dlg_lay->setContentsMargins(9, 9, 9, 9);
     dlg_lay->setSpacing(6);
 
-    lab = new QLabel(_("Time:"), tab_w);
+    lab = new QLabel(_("Time and depth:"), tab_w);
     lab->setSizePolicy(QSizePolicy(QSizePolicy::Fixed,QSizePolicy::Preferred));
     dlg_lay->addWidget(lab, 0, 0);
     messTime = new LineEdit(tab_w, LineEdit::DateTime, false, false);
@@ -318,21 +318,17 @@ LibProjProp::LibProjProp( VisDevelop *parent ) :
     messTime->setObjectName("/mess/tm");
     connect(messTime, SIGNAL(apply()), this, SLOT(isModify()));
     dlg_lay->addWidget(messTime, 0, 1, 1, 1);
+    messSize = new LineEdit(tab_w, LineEdit::Combo, false, false);
+
+    messSize->setObjectName("/mess/size");
+    connect(messSize, SIGNAL(apply()), this, SLOT(isModify()));
+    dlg_lay->addWidget(messSize, 0, 2, 1, 1);
     if(!ico_t.load(TUIS::icoGet("reload",NULL,true).c_str())) ico_t.load(":/images/reload.png");
     rldPushBt = new QPushButton(QPixmap::fromImage(ico_t), _("Refresh"), tab_w);
     rldPushBt->setSizePolicy(QSizePolicy(QSizePolicy::Fixed,QSizePolicy::Preferred));
     rldPushBt->setObjectName("/mess/rld");
     connect(rldPushBt, SIGNAL(released()), this, SLOT(isModify()));
-    dlg_lay->addWidget(rldPushBt, 0, 2, 1, 1);
-
-    lab = new QLabel(_("Size:"), tab_w);
-    lab->setSizePolicy(QSizePolicy(QSizePolicy::Fixed,QSizePolicy::Preferred));
-    dlg_lay->addWidget(lab, 1, 0);
-    messSize = new LineEdit(tab_w, LineEdit::Integer, false, false);
-    messSize->setCfg("1:1000:1:: s");
-    messSize->setObjectName("/mess/size");
-    connect(messSize, SIGNAL(apply()), this, SLOT(isModify()));
-    dlg_lay->addWidget(messSize, 1, 1, 1, 2);
+    dlg_lay->addWidget(rldPushBt, 0, 3, 1, 1);
 
     messTable = new QTableWidget(0, 5, tab_w);
     messTable->setItemDelegate(new TableDelegate);
@@ -341,7 +337,7 @@ LibProjProp::LibProjProp( VisDevelop *parent ) :
     messTable->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     messTable->setMinimumHeight(150);
     messTable->setHorizontalHeaderLabels(QStringList() << _("Time") << _("mcsec") << _("Category") << _("Level") << _("Message"));
-    dlg_lay->addWidget(messTable, 2, 0, 1, 3);
+    dlg_lay->addWidget(messTable, 1, 0, 1, 4);
 
     QStatusBar *status = new QStatusBar(this);
     tab_lay->addWidget(status);
@@ -696,6 +692,8 @@ void LibProjProp::showDlg( const string &iit, bool reload )
 	messTime->setEnabled(gnd && s2i(gnd->attr("acs"))&SEC_WR);
 	// Size
 	if((gnd=TCntrNode::ctrId(root,messSize->objectName().toStdString(),true))) {
+	    messSize->setCfg(TRegExp(";","g").replace(gnd->attr("sel_list"),"\n").c_str());
+	    messSize->setToolTip(gnd->attr("help").c_str());
 	    req.clear()->setAttr("path", ed_it+"/"+TSYS::strEncode(messSize->objectName().toStdString(),TSYS::PathEl));
 	    if(!owner()->cntrIfCmd(req)) messSize->setValue(req.text().c_str());
 	}

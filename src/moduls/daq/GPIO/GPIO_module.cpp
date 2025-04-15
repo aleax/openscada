@@ -1,7 +1,7 @@
 
 //OpenSCADA system module DAQ.GPIO file: GPIO_module.cpp
 /***************************************************************************
- *   Copyright (C) 2016-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2016-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -38,7 +38,7 @@
 #define MOD_NAME	"GPIO"
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.2.9"
+#define MOD_VER		"2.2.15"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("GPIO different single board PCs: Broadcom BCM 2835 and more (Raspberry Pi, ...), SUNXI AllWinner H2 and more (Orange Pi Zero, ...).")
 #define LICENSE		"GPL2"
@@ -268,19 +268,19 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     //Get the page information
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
-	ctrMkNode("grp",opt,-1,"/br/fnc_",_("Function"),R_R_R_,"root",SDAQ_ID,1,"idm","1");
-	ctrMkNode("list",opt,-1,"/prm/st/func",_("Functions"),R_R_R_,"root",SDAQ_ID,3,"tp","br","idm","1","br_pref","fnc_");
-	ctrRemoveNode(opt, "/prm/cfg/MOD_PRMS");
-	if(ctrMkNode("area",opt,-1,"/cfg",_("Configuration"))) {
+	ctrMkNode3("grp",opt,-1,"/br/fnc_",_("Function"),R_R_R_, "idm","1");
+	ctrMkNode3("list",opt,-1,"/prm/st/func",_("Functions"),R_R_R_, "tp","br", "idm","1", "br_pref","fnc_");
+	ctrRemoveNode(opt,"/prm/cfg/MOD_PRMS");
+	if(ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD)) {
 	    vector<string> ls;
 	    elem().fldList(ls);
 	    for(unsigned iL = 0; iL < ls.size(); iL++) {
 		if(ls[iL].compare(0,4,"gpio") != 0) continue;
 		string pin = ls[iL].substr(4);
-		ctrMkNode("fld", opt, -1, ("/cfg/mode_"+pin).c_str(), TSYS::strMess(_("GPIO '%s' output and reverse"),pin.c_str()).c_str(),
-		    enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID, 4, "tp","dec", "dest","select",
+		ctrMkNode3("fld",opt,-1,("/cfg/mode_"+pin).c_str(),TSYS::strMess(_("GPIO '%s' output and reverse"),pin.c_str()).c_str(),
+		    SEC_RD|(enableStat()?0:SEC_WR), "tp","dec", "dest","select",
 		    "sel_id","0;1;2;3;4", "sel_list",_("Disabled;Input;Input (pull up);Input (pull down);Output"));
-		ctrMkNode("fld", opt, -1, ("/cfg/rev_"+pin).c_str(), "", enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID, 1, "tp","bool");
+		ctrMkNode3("fld",opt,-1,("/cfg/rev_"+pin).c_str(),"",SEC_RD|(enableStat()?0:SEC_WR), "tp","bool");
 	    }
 	}
 	
@@ -289,21 +289,21 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 
     //Process commands to the page
     string a_path = opt->attr("path");
-    if((a_path == "/br/fnc_" || a_path == "/prm/st/func") && ctrChkNode(opt)) {
+    if((a_path == "/br/fnc_" || a_path == "/prm/st/func") && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> ls;
 	fList(ls);
 	for(unsigned iF = 0; iF < ls.size(); iF++)
 	    opt->childAdd("el")->setAttr("id",ls[iF])->setText(fAt(ls[iF]).at().name());
     }
-    else if(a_path.compare(0,10,"/cfg/mode_") == 0) {
+    else if(a_path.find("/cfg/mode_") == 0) {
 	string pin = a_path.substr(10);
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(modPrm("GPIOmode"+pin,"0"));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setModPrm("GPIOmode"+pin, opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(modPrm("GPIOmode"+pin,"0"));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setModPrm("GPIOmode"+pin, opt->text());
     }
-    else if(a_path.compare(0,9,"/cfg/rev_") == 0) {
+    else if(a_path.find("/cfg/rev_") == 0) {
 	string pin = a_path.substr(9);
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(modPrm("GPIOrev"+pin));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setModPrm("GPIOrev"+pin, opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(modPrm("GPIOrev"+pin));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setModPrm("GPIOrev"+pin, opt->text());
     }
     else TParamContr::cntrCmdProc(opt);
 }

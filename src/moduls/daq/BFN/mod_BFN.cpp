@@ -36,7 +36,7 @@
 #define MOD_NAME	trS("BFN module")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"0.6.34"
+#define MOD_VER		"0.6.40"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Support Big Farm Net (BFN) modules for Viper CT/BAS and other from \"Big Dutchman\" (http://www.bigdutchman.com).")
 #define LICENSE		"GPL2"
@@ -192,17 +192,17 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TTypeDAQ::cntrCmdProc(opt);
-	if(ctrMkNode("area",opt,1,"/symbs",_("Symbols"))) {
-	    ctrMkNode("fld",opt,-1,"/symbs/db",_("Storage"),RWRWR_,"root",SDAQ_ID,4,
-		"tp","str","dest","select","select","/db/list","help",TMess::labStor().c_str());
-	    if(ctrMkNode("table",opt,-1,"/symbs/codes",_("Codes"),RWRWR_,"root",SDAQ_ID,2,"s_com","add,del","key","id")) {
-		ctrMkNode("list",opt,-1,"/symbs/codes/id",_("Identifier"),RWRWR_,"root",SDAQ_ID,1,"tp","dec");
-		ctrMkNode("list",opt,-1,"/symbs/codes/text",_("Text"),RWRWR_,"root",SDAQ_ID,1,"tp","str");
+	if(ctrMkNode3("area",opt,1,"/symbs",_("Symbols"),SEC_RD)) {
+	    ctrMkNode3("fld",opt,-1,"/symbs/db",_("Storage"),SEC_RD|SEC_WR,
+		"tp","str", "dest","select", "select","/db/list", "help",TMess::labStor().c_str());
+	    if(ctrMkNode3("table",opt,-1,"/symbs/codes",_("Codes"),SEC_RD|SEC_WR,"s_com","add,del","key","id")) {
+		ctrMkNode3("list",opt,-1,"/symbs/codes/id",_("Identifier"),SEC_RD|SEC_WR, "tp","dec");
+		ctrMkNode3("list",opt,-1,"/symbs/codes/text",_("Text"),SEC_RD|SEC_WR, "tp","str");
 	    }
-	    if(ctrMkNode("table",opt,-1,"/symbs/alrms",_("Alarms"),RWRWR_,"root",SDAQ_ID,2,"s_com","add,del","key","id")) {
-		ctrMkNode("list",opt,-1,"/symbs/alrms/id",_("Identifier"),RWRWR_,"root",SDAQ_ID,1,"tp","dec");
-		ctrMkNode("list",opt,-1,"/symbs/alrms/code",_("Code"),RWRWR_,"root",SDAQ_ID,1,"tp","dec");
-		ctrMkNode("list",opt,-1,"/symbs/alrms/text",_("Text"),RWRWR_,"root",SDAQ_ID,1,"tp","str");
+	    if(ctrMkNode3("table",opt,-1,"/symbs/alrms",_("Alarms"),SEC_RD|SEC_WR,"s_com","add,del","key","id")) {
+		ctrMkNode3("list",opt,-1,"/symbs/alrms/id",_("Identifier"),SEC_RD|SEC_WR, "tp","dec");
+		ctrMkNode3("list",opt,-1,"/symbs/alrms/code",_("Code"),SEC_RD|SEC_WR, "tp","dec");
+		ctrMkNode3("list",opt,-1,"/symbs/alrms/text",_("Text"),SEC_RD|SEC_WR, "tp","str");
 	    }
 	}
 	return;
@@ -211,14 +211,14 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
     //Process command to page
     string a_path = opt->attr("path");
     if(a_path == "/symbs/db") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(symbDB());
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setSymbDB(opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(symbDB());
+	if(ctrChkNode2(opt,"set",SEC_WR)) setSymbDB(opt->text());
     }
     else if(a_path == "/symbs/codes") {
 	MtxAlloc res(mSymbRes, true);
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
-	    XMLNode *n_id	= ctrMkNode("list",opt,-1,"/symbs/codes/id","",RWRWR_,"root",SDAQ_ID);
-	    XMLNode *n_text	= ctrMkNode("list",opt,-1,"/symbs/codes/text","",RWRWR_,"root",SDAQ_ID);
+	if(ctrChkNode2(opt,"get",SEC_RD)) {
+	    XMLNode *n_id	= ctrMkNode3("list",opt,-1,"/symbs/codes/id","",SEC_RD|SEC_WR);
+	    XMLNode *n_text	= ctrMkNode3("list",opt,-1,"/symbs/codes/text","",SEC_RD|SEC_WR);
 
 	    for(map<unsigned,string>::iterator is = mSymbCode.begin(); is != mSymbCode.end(); is++) {
 		if(n_id)	n_id->childAdd("el")->setText(u2s(is->first));
@@ -226,13 +226,13 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
 	    }
 	    return;
 	}
-	if(ctrChkNode(opt,"add",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"add",SEC_WR)) {
 	    if(!mSymbCode.size()) mSymbCode[1] = _("New symbol for code");
 	    else mSymbCode[mSymbCode.rbegin()->first+1] = _("New symbol for code");
 	}
-	if(ctrChkNode(opt,"del",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	if(ctrChkNode2(opt,"del",SEC_WR))
 	    mSymbCode.erase(s2i(opt->attr("key_id")));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"set",SEC_WR)) {
 	    if(opt->attr("col") == "id") {
 		mSymbCode[s2i(opt->text())] = mSymbCode[s2i(opt->attr("key_id"))];
 		mSymbCode.erase(s2i(opt->attr("key_id")));
@@ -243,10 +243,10 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
     }
     else if(a_path == "/symbs/alrms") {
 	MtxAlloc res(mSymbRes, true);
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
-	    XMLNode *n_id	= ctrMkNode("list",opt,-1,"/symbs/alrms/id","",RWRWR_,"root",SDAQ_ID);
-	    XMLNode *n_code	= ctrMkNode("list",opt,-1,"/symbs/alrms/code","",RWRWR_,"root",SDAQ_ID);
-	    XMLNode *n_text	= ctrMkNode("list",opt,-1,"/symbs/alrms/text","",RWRWR_,"root",SDAQ_ID);
+	if(ctrChkNode2(opt,"get",SEC_RD)) {
+	    XMLNode *n_id	= ctrMkNode3("list",opt,-1,"/symbs/alrms/id","",SEC_RD|SEC_WR);
+	    XMLNode *n_code	= ctrMkNode3("list",opt,-1,"/symbs/alrms/code","",SEC_RD|SEC_WR);
+	    XMLNode *n_text	= ctrMkNode3("list",opt,-1,"/symbs/alrms/text","",SEC_RD|SEC_WR);
 
 	    for(map<unsigned,AlrmSymb>::iterator is = mSymbAlrm.begin(); is != mSymbAlrm.end(); is++) {
 		if(n_id)	n_id->childAdd("el")->setText(u2s(is->first));
@@ -255,13 +255,13 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
 	    }
 	    return;
 	}
-	if(ctrChkNode(opt,"add",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"add",SEC_WR)) {
 	    if(!mSymbAlrm.size()) mSymbAlrm[0] = AlrmSymb(_("New symbol for alarm"),0);
 	    else mSymbAlrm[mSymbAlrm.rbegin()->first+1] = AlrmSymb(_("New symbol for alarm"),0);
 	}
-	if(ctrChkNode(opt,"del",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	if(ctrChkNode2(opt,"del",SEC_WR))
 	    mSymbAlrm.erase(s2i(opt->attr("key_id")));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"set",SEC_WR)) {
 	    if(opt->attr("col") == "id") {
 		mSymbAlrm[s2i(opt->text())] = mSymbAlrm[s2i(opt->attr("key_id"))];
 		mSymbAlrm.erase(s2i(opt->attr("key_id")));
@@ -604,20 +604,20 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,4,
-	    "tp","str","dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,"tp","str","dest","select","select","/cntr/cfg/trLst");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/USER",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PASS",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
+	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR), "tp","str", "dest","select", "select","/cntr/cfg/trLst");
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/USER",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PASS",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR));
 	//ctrMkNode("fld",opt,-1,"/cntr/cfg/HOUSE",EVAL_STR,RWRWR_,"root",SDAQ_ID,3,"tp","str","dest","sel_ed","select","/cntr/cfg/houseLst");
 	return;
     }
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/cntr/cfg/PASS" && ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))
+    if(a_path == "/cntr/cfg/PASS" && ctrChkNode2(opt,"get",SEC_RD))
 	opt->setText(string(cfg("PASS").getS().size(),'*'));
-    else if(a_path == "/cntr/cfg/trLst" && ctrChkNode(opt)) {
+    else if(a_path == "/cntr/cfg/trLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> sls;
 	SYS->transport().at().outTrList(sls);
 	for(unsigned i_s = 0; i_s < sls.size(); i_s++)

@@ -58,7 +58,7 @@ class Lib : public TCntrNode, public TConfig
 	string fullDB( bool qTop = false ) const { return DB(qTop)+'.'+tbl(); }
 
 	void setName( const string &inm )	{ cfg("NAME").setS(inm); }
-	void setDescr( const string &idscr )	{ cfg("DESCR").setS(idscr); }
+	void setDescr( const string &idscr )	{ cfg("DESCR").setS(idscr); nodeLoadACL(idscr); }
 	void setStart( bool val );
 	void setDB( const string &vl, bool qTop = false ) { setStorage(mDB, vl, qTop); if(!qTop) modifG(); }
 	void setFullDB( const string &idb );

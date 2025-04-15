@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.System file: da_ups.cpp
 /***************************************************************************
- *   Copyright (C) 2014-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2014-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -242,20 +242,20 @@ string UPS::reqUPS( const string &addr, const string &req, const string &debCat 
 bool UPS::cntrCmdProc( TMdPrm *p, XMLNode *opt )
 {
     if(opt->name() == "info") {
-	p->ctrMkNode("fld",opt,-1,"/prm/cfg/user",_("User"),RWRWR_,"root",SDAQ_ID,1,"tp","str");
-	p->ctrMkNode("fld",opt,-1,"/prm/cfg/pass",_("Password"),RWRWR_,"root",SDAQ_ID,1,"tp","str");
+	p->ctrMkNode3("fld",opt,-1,"/prm/cfg/user",_("User"),SEC_RD|SEC_WR, "tp","str");
+	p->ctrMkNode3("fld",opt,-1,"/prm/cfg/pass",_("Password"),SEC_RD|SEC_WR, "tp","str");
 	return true;
     }
 
     //Process command to page
     string a_path = opt->attr("path");
     if(a_path == "/prm/cfg/user") {
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(p->addPrm("USER"));
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	p->setAddPrm("USER", opt->text());
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText(p->addPrm("USER"));
+	if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setAddPrm("USER", opt->text());
     }
     else if(a_path == "/prm/cfg/pass") {
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(string(p->addPrm("PASS").size(),'*'));
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	p->setAddPrm("PASS", opt->text());
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText(string(p->addPrm("PASS").size(),'*'));
+	if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setAddPrm("PASS", opt->text());
     }
     else return false;
 

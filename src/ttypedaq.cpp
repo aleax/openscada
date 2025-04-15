@@ -154,27 +154,27 @@ void TTypeDAQ::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TModule::cntrCmdProc(opt);
-	ctrMkNode("grp",opt,-1,"/br/cntr_",_("Controller"),RWRWR_,"root",SDAQ_ID,2,"idm",i2s(limObjNm_SZ).c_str(),"idSz",i2s(limObjID_SZ).c_str());
-	if(ctrMkNode("area",opt,0,"/tctr",_("Controllers"))) {
-	    ctrMkNode("fld",opt,-1,"/tctr/nmb",_("Number"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-	    ctrMkNode("list",opt,-1,"/tctr/ctr",_("Controllers"),RWRWR_,"root",SDAQ_ID,5,
-		"tp","br","idm",i2s(limObjNm_SZ).c_str(),"s_com","add,del","br_pref","cntr_","idSz",i2s(limObjID_SZ).c_str());
+	ctrMkNode3("grp",opt,-1,"/br/cntr_",_("Controller"),RWRWR_, "idm",i2s(limObjNm_SZ).c_str(), "idSz",i2s(limObjID_SZ).c_str());
+	if(ctrMkNode3("area",opt,0,"/tctr",_("Controllers"),R_R_R_)) {
+	    ctrMkNode3("fld",opt,-1,"/tctr/nmb",_("Number"),R_R_R_, "tp","str");
+	    ctrMkNode3("list",opt,-1,"/tctr/ctr",_("Controllers"),RWRWR_,
+		"tp","br", "idm",i2s(limObjNm_SZ).c_str(), "s_com","add,del", "br_pref","cntr_", "idSz",i2s(limObjID_SZ).c_str());
 	}
 	return;
     }
     //Process command to page
     string a_path = opt->attr("path");
     if(a_path == "/br/cntr_" || a_path == "/tctr/ctr") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+	if(ctrChkNode3(opt,"get",RWRWR_,SEC_RD)) {
 	    vector<string> c_list;
 	    list(c_list);
 	    for(unsigned iA = 0; iA < c_list.size(); iA++)
 		opt->childAdd("el")->setAttr("id",c_list[iA])->setText(trD(at(c_list[iA]).at().name()));
 	}
-	if(ctrChkNode(opt,"add",RWRWR_,"root",SDAQ_ID,SEC_WR))	{ opt->setAttr("id", add(opt->attr("id"))); at(opt->attr("id")).at().setName(opt->text()); }
-	if(ctrChkNode(opt,"del",RWRWR_,"root",SDAQ_ID,SEC_WR))	chldDel(mCntr, opt->attr("id"), -1, NodeRemove);
+	if(ctrChkNode3(opt,"add",RWRWR_,SEC_WR)) { opt->setAttr("id", add(opt->attr("id"))); at(opt->attr("id")).at().setName(opt->text()); }
+	if(ctrChkNode3(opt,"del",RWRWR_,SEC_WR)) chldDel(mCntr, opt->attr("id"), -1, NodeRemove);
     }
-    else if(a_path == "/tctr/nmb" && ctrChkNode(opt)) {
+    else if(a_path == "/tctr/nmb" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> c_list;
 	list(c_list);
 	unsigned enCnt = 0, stCnt = 0;

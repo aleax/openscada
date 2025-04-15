@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-01-13 16:07+0200\n"
+"POT-Creation-Date: 2025-04-15 19:47+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1006,13 +1006,10 @@ msgstr ""
 msgid "Diagnostics"
 msgstr ""
 
-msgid "Time:"
+msgid "Time and depth:"
 msgstr ""
 
 msgid "Refresh"
-msgstr ""
-
-msgid "Size:"
 msgstr ""
 
 msgid "Time"
@@ -2123,6 +2120,9 @@ msgid "Selecting a font"
 msgstr ""
 
 msgid "Font:"
+msgstr ""
+
+msgid "Size:"
 msgstr ""
 
 msgid "Bold"

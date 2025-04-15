@@ -109,8 +109,8 @@ TMdContr::TMdContr(string name_c, const string &daq_db, TElem *cfgelem) :
 	mMerge(cfg("FRAG_MERGE").getBd()), mMltWr(cfg("WR_MULTI").getBd()), mAsynchWr(cfg("WR_ASYNCH").getBd()),
 	mOmitRdCyclForWr(cfg("WR_OMIT_CYCL_RD").getId()), reqTm(cfg("TM_REQ").getId()), restTm(cfg("TM_REST").getId()),
 	connTry(cfg("REQ_TRY").getId()),
-	mPer(1e9), prcSt(false), callSt(false), endrunReq(false), alSt(-1),
-	tmDelay(0), numRReg(0), numRRegIn(0), numRCoil(0), numRCoilIn(0), numWReg(0), numWCoil(0), numErrCon(0), numErrResp(0)
+	mPer(1e9), prcSt(false), callSt(false), endrunReq(false), alSt(-1), tmDelay(0),
+	numRReg(0), numRRegIn(0), numRCoil(0), numRCoilIn(0), numWReg(0), numWCoil(0), numErrCon(0), numErrResp(0), numErrPrtPrm(0)
 {
     //????[v1.0] Remove
     cfg("PRM_BD").setS("ModBusPrm_"+id());
@@ -162,7 +162,8 @@ string TMdContr::getStatus( )
 	    val += TSYS::strMess(_("Read %g(%g) registers, %g(%g) coils. "),
 				    (double)numRReg, (double)numRRegIn, (double)numRCoil, (double)numRCoilIn);
 	    val += TSYS::strMess(_("Wrote %g registers, %g coils. "), (double)numWReg, (double)numWCoil);
-	    val += TSYS::strMess(_("Errors of connection %g, of response %g. "), (double)numErrCon, (double)numErrResp);
+	    val += TSYS::strMess(_("Errors of connection %g, of response %g, of protocol parameters %g. "),
+				(double)numErrCon, (double)numErrResp, (double)numErrPrtPrm);
 	}
 	if(mAsynchWr || asynchWrs.size()) val += TSYS::strMess(_("To write %d. "), asynchWrs.size());
     }
@@ -199,7 +200,7 @@ void TMdContr::start_( )
     if(prcSt) return;
 
     //Clear statistic
-    numRReg = numRRegIn = numRCoil = numRCoilIn = numWReg = numWCoil = numErrCon = numErrResp = 0;
+    numRReg = numRRegIn = numRCoil = numRCoilIn = numWReg = numWCoil = numErrCon = numErrResp = numErrPrtPrm = 0;
     tmDelay = 0;
 
     //Start the gathering data task
@@ -677,6 +678,8 @@ bool TMdContr::setValC( char val, int addr, MtxString &err )
 
 string TMdContr::modBusReq( string &pdu )
 {
+    string rez;
+
     AutoHD<TTransportOut> tr = SYS->transport().at().outAt(addr());
 		//SYS->transport().at().at(TSYS::strParse(addr(),0,".")).at().outAt(TSYS::strParse(addr(),1,"."));
 
@@ -688,17 +691,20 @@ string TMdContr::modBusReq( string &pdu )
 	setAttr("debugCat", (messLev()==TMess::Debug) ? nodePath() : string(""))->
 	setText(pdu);
 
-    tr.at().messProtIO(req, "ModBus");
-
-    if(!req.attr("err").empty()) {
-	if(s2i(req.attr("err")) == TError::Tr_ErrDevice) numErrCon++;
-	else numErrResp++;
-	if(messLev() >= TMess::Error) mess_err(nodePath().c_str(), "%s", req.attr("err").c_str());
-	return req.attr("err");
+    try {
+	tr.at().messProtIO(req, "ModBus");
+	if(req.attr("err").size()) throw TError(nodePath(),req.attr("err"));
+	pdu = req.text();
     }
-    pdu = req.text();
+    catch(TError &err) {
+	if(s2i(err.mess) == TError::Tr_ErrDevice)	numErrCon++;
+	else if(s2i(err.mess) == TError::Prt_ErrParams)	numErrPrtPrm++;
+	else numErrResp++;
+	if(messLev() >= TMess::Error) mess_err(nodePath().c_str(), "%s", err.mess.c_str());
+	rez = err.mess;
+    }
 
-    return "";
+    return rez;
 }
 
 void TMdContr::redntDataUpdate( )
@@ -978,29 +984,29 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,RWRWR_,"root",SDAQ_ID,1,
+	ctrMkNode3("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Manual restart of the enabled controller object causes the force reformation of the acquisition blocks.\n"
 		    "Restart to apply the removed PLC links in run."));
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PROT",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PROT",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
 	string outHelp, tVl;
 	if((tVl=TSYS::strParse(addr(),1,".")).size() && tVl.find(STR_IN_PREF) != 0 &&
 		SYS->transport().at().modPresent((tVl=TSYS::strParse(addr(),0,"."))))
 	    outHelp = SYS->transport().at().at(tVl).at().outAddrHelp();
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,RWRWR_,"root",SDAQ_ID,4,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,SEC_RD|SEC_WR,
 	    "tp","str", "dest","sel_ed", "select","/cntr/cfg/trLst",
 	    "help",(TMess::labStdOutTrs()+(outHelp.size()?"\n\n"+outHelp+"\n\n"+_("Default port of the ModuBus/TCP is 502!")+"\n":"")).c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/NODE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/MAX_BLKSZ",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,/*startStat()?R_R_R_:*/RWRWR_,"root",SDAQ_ID,4,
-	    "tp","str","dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/FRAG_MERGE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/NODE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/MAX_BLKSZ",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|SEC_WR,
+	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/FRAG_MERGE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 	    "help",_("Merge non-adjacent fragments of registers for request in a single block.\n"
 		    "WARNING! Some devices do not support the passing query of wrong registers in one block."));
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/TM_REQ",EVAL_STR,RWRWR_,"root",SDAQ_ID,1,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/TM_REQ",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Individual connection timeout for the device polled by this task.\n"
 		    "For zero value, the total connection timeout is used from the used output transport."));
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/WR_OMIT_CYCL_RD",EVAL_STR,RWRWR_,"root",SDAQ_ID,1,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/WR_OMIT_CYCL_RD",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Can be useful for PLC which applying the changes not fast "
 		     "and they are processed in some significant time depending on the PLC load.\n"
 		     "So, the cycles value then specifies count of the omitting read cycles "
@@ -1010,7 +1016,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/cntr/st/runSt" && ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR) && s2i(opt->text()) && enableStat()) {
+    if(a_path == "/cntr/st/runSt" && ctrChkNode2(opt,"set",SEC_WR) && s2i(opt->text()) && enableStat()) {
 	// Asynchronous writings buffer clean up
 	aWrRes.lock(); asynchWrs.clear(); aWrRes.unlock();
 
@@ -1033,7 +1039,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	// Now same starting
 	start();
     }
-    else if(a_path == "/cntr/cfg/trLst" && ctrChkNode(opt)) {
+    else if(a_path == "/cntr/cfg/trLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	int cLv = 0;
 	string	cPath = "", cEl, pAddr = TSYS::strParse(addr(), 0, ":");
 	vector<string> list;
@@ -1537,8 +1543,8 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
 	if(isStd())
-	    ctrMkNode("fld",opt,-1,"/prm/cfg/ATTR_LS",EVAL_STR,(owner().startStat()&&enableStat())?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-		"rows","8","SnthHgl","1",
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/ATTR_LS",EVAL_STR,SEC_RD|((owner().startStat()&&enableStat())?0:SEC_WR),
+		"rows","8", "SnthHgl","1",
 		"help",_("Attributes configuration list. List must be written by lines in the form \"{dt}:{numb}[:{flg}[:{id}[:{name}]]]\".\n"
 		    "Where:\n"
 		    "  dt - ModBus data type (R-register[3,6(16)], C-coil[1,5(15)], RI-input register[4], CI-input coil[2]);\n"
@@ -1560,14 +1566,14 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 		    "  \"R_b10:25:r:rBit:Reg bit\", \"R_b:25.10:r:rBit:Reg bit\" - get the bit 10 from the register 25;\n"
 		    "  \"R_s:15,20:r:str:Reg blk\" - get string (registers block) from the register 15 and the size 20."));
 	if(isLogic()) {
-	    ctrMkNode("fld",opt,-1,"/prm/cfg/TMPL",EVAL_STR,RWRW__,"root",SDAQ_ID,3,"tp","str","dest","select","select","/prm/tmplList");
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/TMPL",EVAL_STR,RWRW__, "tp","str", "dest","select", "select","/prm/tmplList");
 	    if(enableStat() && lCtx->func())	lCtx->cntrCmdProc(opt);
 	}
 	return;
     }
     //Process command to page
     string a_path = opt->attr("path");
-    if(isStd() && a_path == "/prm/cfg/ATTR_LS" && ctrChkNode(opt,"SnthHgl",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+    if(isStd() && a_path == "/prm/cfg/ATTR_LS" && ctrChkNode2(opt,"SnthHgl",SEC_RD)) {
 	opt->childAdd("rule")->setAttr("expr","^#[^\n]*")->setAttr("color","gray")->setAttr("font_italic","1");
 	opt->childAdd("rule")->setAttr("expr","^(CI?|RI?_b1[0-5]|RI?_b[0-9]?|RI?_i[248]?|RI?_u[24]?|RI?_[fd]|RI?_s[^:]*|RI?)")->setAttr("color","darkorange");
 	XMLNode *g0 = opt->childAdd("rule")->setAttr("expr","(?<=:).*");
@@ -1582,7 +1588,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	//opt->childAdd("rule")->setAttr("expr",":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)")->setAttr("color","blue");
 	//opt->childAdd("rule")->setAttr("expr","\\:")->setAttr("color","blue");
     }
-    else if(isLogic() && a_path == "/prm/cfg/TMPL" && ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR)) {
+    else if(isLogic() && a_path == "/prm/cfg/TMPL" && ctrChkNode3(opt,"set",RWRW__,SEC_WR)) {
 	cfg("TMPL").setS(opt->text());
 	disable();
 	modif();

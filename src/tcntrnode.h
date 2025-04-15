@@ -63,6 +63,8 @@ using __gnu_cxx::hash_map;
     ctrMkNode(n_nd, nd, pos, path, dscr, mode_perm, "", "", 20, ##__VA_ARGS__, NULL)
 #define ctrChkNode2(nd, cmd, mode) \
     ctrChkNode(nd, cmd, -1, "", "", mode)
+#define ctrChkNode3(nd, cmd, perm, mode) \
+    ctrChkNode(nd, cmd, perm, "", "", mode)
 
 using std::string;
 using std::vector;
@@ -129,6 +131,8 @@ class TCntrNode
     protected:
 	//Methods
 	virtual void cntrCmdProc( XMLNode *req );
+
+	void nodeDocSnthHgl( XMLNode &shgl );
 
     //* Resource section *
     public:

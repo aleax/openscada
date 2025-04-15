@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.ICP_DAS file: ICP_module.cpp
 /***************************************************************************
- *   Copyright (C) 2010-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2010-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -39,7 +39,7 @@ extern "C"
 #define MOD_NAME	trS("ICP DAS hardware")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"1.9.14"
+#define MOD_VER		"1.9.20"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides implementation for 'ICP DAS' hardware support.\
  Includes main I-87xxx DCON modules, I-8xxx fast modules and boards on ISA bus.")
@@ -421,22 +421,22 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
 	ctrRemoveNode(opt,"/cntr/cfg/LP_PRMS");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-	    "dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/BUS",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
+	    "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/BUS",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
 	if(mBus < 0) ctrRemoveNode(opt,"/cntr/cfg/TR_OSCD");
-	else ctrMkNode("fld",opt,-1,"/cntr/cfg/TR_OSCD",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,"dest","select","select","/cntr/cfg/trLst");
+	else ctrMkNode3("fld",opt,-1,"/cntr/cfg/TR_OSCD",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "dest","select", "select","/cntr/cfg/trLst");
 	if(mBus <= 0 || trOscd() != TrIcpDasNm) ctrRemoveNode(opt,"/cntr/cfg/BAUD");
 	if(mBus < 0) ctrRemoveNode(opt,"/cntr/cfg/REQ_TRY");
-	if(mBus == 0 && ctrMkNode("area",opt,-1,"/LPcfg","LinPAC"))
-	    ctrMkNode("fld",opt,-1,"/LPcfg/wTm",_("Watchdog timeout, seconds"),startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,
-		"tp","real","help",_("Set to zero for the watchdog disable."));
+	if(mBus == 0 && ctrMkNode3("area",opt,-1,"/LPcfg","LinPAC",SEC_RD))
+	    ctrMkNode3("fld",opt,-1,"/LPcfg/wTm",_("Watchdog timeout, seconds"),SEC_RD|(startStat()?0:SEC_WR),
+		"tp","real", "help",_("Set to zero for the watchdog disable."));
 	return;
     }
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/cntr/cfg/trLst" && ctrChkNode(opt)) {
+    if(a_path == "/cntr/cfg/trLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> sls;
 	opt->childAdd("el")->setText(TrIcpDasNm);
 	SYS->transport().at().outTrList(sls);
@@ -444,8 +444,8 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	    opt->childAdd("el")->setText(sls[i_s]);
     }
     else if(mBus == 0 && a_path == "/LPcfg/wTm") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(prmLP("wTm"));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setPrmLP("wTm",opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(prmLP("wTm"));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setPrmLP("wTm",opt->text());
     }
     else TController::cntrCmdProc(opt);
 }
@@ -641,19 +641,19 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
 	ctrRemoveNode(opt,"/prm/cfg/MOD_PRMS");
-	ctrMkNode("fld",opt,-1,"/prm/cfg/MOD_TP",EVAL_STR,(enableStat()?R_R_R_:RWRWR_),"root",SDAQ_ID,2,
-	    "dest","select","select","/prm/cfg/modLst");
-	ctrMkNode("fld",opt,-1,"/prm/cfg/MOD_SLOT",EVAL_STR,(enableStat()?R_R_R_:RWRWR_),"root",SDAQ_ID);
-	ctrMkNode("fld",opt,-1,"/prm/cfg/MOD_ADDR",EVAL_STR,(enableStat()?R_R_R_:RWRWR_),"root",SDAQ_ID);
-	if(owner().mBus != 0) ctrRemoveNode(opt, "/prm/cfg/MOD_SLOT");
-	if(owner().mBus <= 0) ctrRemoveNode(opt, "/prm/cfg/MOD_ADDR");
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/MOD_TP",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR),
+	    "dest","select", "select","/prm/cfg/modLst");
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/MOD_SLOT",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/MOD_ADDR",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR));
+	if(owner().mBus != 0) ctrRemoveNode(opt,"/prm/cfg/MOD_SLOT");
+	if(owner().mBus <= 0) ctrRemoveNode(opt,"/prm/cfg/MOD_ADDR");
 	if(da) da->cntrCmdProc(this,opt);
 	return;
     }
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/prm/cfg/modLst" && ctrChkNode(opt)) {
+    if(a_path == "/prm/cfg/modLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> tid, tnm;
 	mod->daTpList(this, tid, &tnm);
 	opt->childAdd("el")->setAttr("id","-")->setText(_("<No select>"));

@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.SoundCard file: sound.cpp
 /***************************************************************************
- *   Copyright (C) 2008-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2008-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -35,7 +35,7 @@
 #define MOD_NAME	trS("Sound card")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"0.8.13"
+#define MOD_VER		"0.8.15"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides an access to the sound card.")
 #define LICENSE		"GPL2"
@@ -145,9 +145,9 @@ int TMdContr::channelAllow( )
     if(card() == "<default>" && Pa_GetDefaultInputDevice() >= 0)
 	chann = fmin(sizeof(curTm)/sizeof(time_t), Pa_GetDeviceInfo(Pa_GetDefaultInputDevice())->maxInputChannels);
     else
-	for(int i_d = 0; i_d < Pa_GetDeviceCount(); i_d++)
-	    if(card() == Pa_GetDeviceInfo(i_d)->name) {
-		chann = fmin(sizeof(curTm)/sizeof(time_t), Pa_GetDeviceInfo(i_d)->maxInputChannels);
+	for(int iD = 0; iD < Pa_GetDeviceCount(); iD++)
+	    if(card() == Pa_GetDeviceInfo(iD)->name) {
+		chann = fmin(sizeof(curTm)/sizeof(time_t), Pa_GetDeviceInfo(iD)->maxInputChannels);
 		break;
 	    }
 
@@ -163,9 +163,9 @@ string TMdContr::sampleRates( )
 
     if(card() == "<default>")	iParam.device = Pa_GetDefaultInputDevice();
     else
-	for(int i_d = 0; i_d < Pa_GetDeviceCount(); i_d++)
-	    if(Pa_GetDeviceInfo(i_d)->maxInputChannels && card() == Pa_GetDeviceInfo(i_d)->name)
-	    { iParam.device = i_d; break; }
+	for(int iD = 0; iD < Pa_GetDeviceCount(); iD++)
+	    if(Pa_GetDeviceInfo(iD)->maxInputChannels && card() == Pa_GetDeviceInfo(iD)->name)
+	    { iParam.device = iD; break; }
     if(iParam.device < 0) return rez;
     iParam.channelCount = fmin(sizeof(curTm)/sizeof(time_t), Pa_GetDeviceInfo(iParam.device)->maxInputChannels);
     iParam.sampleFormat = mSmplType;
@@ -213,9 +213,9 @@ void TMdContr::start_( )
 
     if(card() == "<default>") iParam.device = Pa_GetDefaultInputDevice();
     else
-	for(int i_d = 0; i_d < Pa_GetDeviceCount(); i_d++)
-	    if(Pa_GetDeviceInfo(i_d)->maxInputChannels && card() == Pa_GetDeviceInfo(i_d)->name)
-	    { iParam.device = i_d; break; }
+	for(int iD = 0; iD < Pa_GetDeviceCount(); iD++)
+	    if(Pa_GetDeviceInfo(iD)->maxInputChannels && card() == Pa_GetDeviceInfo(iD)->name)
+	    { iParam.device = iD; break; }
     if(iParam.device < 0) throw TError(nodePath().c_str(),_("Error of the selected device '%s' or default device is not available."),card().c_str());
     if(!numChan) throw TError(nodePath(), _("No channel is set up for acquisition."));
     if(!smplSize) throw TError(nodePath(), _("Error setting sample type."));
@@ -360,21 +360,19 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/CARD",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,
-	    2,"dest","select","select","/cntr/cfg/lsDEVS");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SMPL_RATE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,
-	    2,"dest","sel_ed","sel_list",sampleRates().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SMPL_TYPE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/CARD",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "dest","select", "select","/cntr/cfg/lsDEVS");
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SMPL_RATE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "dest","sel_ed", "sel_list",sampleRates().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SMPL_TYPE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
 	return;
     }
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/cntr/cfg/lsDEVS" && ctrChkNode(opt)) {
-	for(int i_d = 0; i_d < Pa_GetDeviceCount(); i_d++)
-	    if(Pa_GetDeviceInfo(i_d)->maxInputChannels)
-		opt->childAdd("el")->setText(Pa_GetDeviceInfo(i_d)->name);
+    if(a_path == "/cntr/cfg/lsDEVS" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
+	for(int iD = 0; iD < Pa_GetDeviceCount(); iD++)
+	    if(Pa_GetDeviceInfo(iD)->maxInputChannels)
+		opt->childAdd("el")->setText(Pa_GetDeviceInfo(iD)->name);
     }
     else TController::cntrCmdProc(opt);
 }
@@ -442,13 +440,13 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/prm/cfg/CHANNEL",EVAL_STR,RWRWR_,"root",SDAQ_ID,2,"dest","select","select","/prm/cfg/lst_CHANNEL");
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/CHANNEL",EVAL_STR,SEC_RD|SEC_WR, "dest","select", "select","/prm/cfg/lst_CHANNEL");
 	return;
     }
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/prm/cfg/lst_CHANNEL" && ctrChkNode(opt))
+    if(a_path == "/prm/cfg/lst_CHANNEL" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD))
 	for(int i_c = 0; i_c < owner().channelAllow(); i_c++)
 	    opt->childAdd("el")->setText(i2s(i_c));
     else TParamContr::cntrCmdProc(opt);

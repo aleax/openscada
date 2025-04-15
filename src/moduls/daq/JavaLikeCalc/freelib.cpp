@@ -163,78 +163,80 @@ void Lib::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TCntrNode::cntrCmdProc(opt);
-	XMLNode *nd = ctrMkNode("oscada_cntr",opt,-1,"/",_("Library of the functions: ")+id(),RWRWR_,"root",SDAQ_ID);
+	XMLNode *nd = ctrMkNode3("oscada_cntr",opt,-1,"/",_("Library of the functions: ")+id(),RWRWR_);
 	if(nd)	nd->setAttr("doc", TUIS::docKeyGet(descr()));
-	if(ctrMkNode("branches",opt,-1,"/br","",R_R_R_))
-	    ctrMkNode("grp",opt,-1,"/br/fnc_",_("Function"),RWRWR_,"root",SDAQ_ID,2,"idm",i2s(limObjNm_SZ).c_str(),"idSz",i2s(limObjID_SZ).c_str());
-	if(ctrMkNode("area",opt,-1,"/lib",_("Library"))) {
-	    if(ctrMkNode("area",opt,-1,"/lib/st",_("State"))) {
-		ctrMkNode("fld",opt,-1,"/lib/st/st",_("Accessible"),RWRWR_,"root",SDAQ_ID,1,"tp","bool");
+	if(ctrMkNode3("branches",opt,-1,"/br","",R_R_R_))
+	    ctrMkNode3("grp",opt,-1,"/br/fnc_",_("Function"),RWRWR_, "idm",i2s(limObjNm_SZ).c_str(), "idSz",i2s(limObjID_SZ).c_str());
+	if(ctrMkNode3("area",opt,-1,"/lib",_("Library"),R_R_R_)) {
+	    if(ctrMkNode3("area",opt,-1,"/lib/st",_("State"),R_R_R_)) {
+		ctrMkNode3("fld",opt,-1,"/lib/st/st",_("Accessible"),RWRWR_, "tp","bool");
 		if(DB().size()) {
 		    if(isStdStorAddr())
-			ctrMkNode("fld",opt,-1,"/lib/st/db",_("Storage"),RWRWR_,"root",SDAQ_ID,4,
-			    "tp","str","dest","select","select","/db/list","help",TMess::labStor().c_str());
-		    else ctrMkNode("fld",opt,-1,"/lib/st/db",_("Library DB"),RWRWR_,"root",SDAQ_ID,4,
-			    "tp","str","dest","sel_ed","select",("/db/tblList:flb_"+id()).c_str(),
+			ctrMkNode3("fld",opt,-1,"/lib/st/db",_("Storage"),SEC_RD|SEC_WR,
+			    "tp","str", "dest","select", "select","/db/list", "help",TMess::labStor().c_str());
+		    else ctrMkNode3("fld",opt,-1,"/lib/st/db",_("Library DB"),SEC_RD|SEC_WR,
+			    "tp","str", "dest","sel_ed", "select",("/db/tblList:flb_"+id()).c_str(),
 			    "help",TSYS::strMess(_("Storage address in the format \"{DB module}.{DB name}.{Table name}\".\nTo use %s, set '%s.{Table name}'."),
 					TMess::labStorFromCode(DB_GEN).c_str(),DB_GEN).c_str());
 		    if(DB(true).size())
-			ctrMkNode("comm",opt,-1,"/lib/st/removeFromDB",TSYS::strMess(_("Remove from '%s'"),
-			    TMess::labStorFromCode(DB(true)).c_str()).c_str(),RWRW__,"root",SDAQ_ID,1,"help",TMess::labStorRem(mDB).c_str());
-		    ctrMkNode("fld",opt,-1,"/lib/st/timestamp",_("Date of modification"),R_R_R_,"root",SDAQ_ID,1,"tp","time");
+			ctrMkNode3("comm",opt,-1,"/lib/st/removeFromDB",TSYS::strMess(_("Remove from '%s'"),
+			    TMess::labStorFromCode(DB(true)).c_str()).c_str(),RWRW__, "help",TMess::labStorRem(mDB).c_str());
+		    ctrMkNode3("fld",opt,-1,"/lib/st/timestamp",_("Date of modification"),R_R_R_, "tp","time");
 		}
 	    }
-	    if(ctrMkNode("area",opt,-1,"/lib/cfg",_("Configuration"))) {
-		ctrMkNode("fld",opt,-1,"/lib/cfg/ID",_("Identifier"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		ctrMkNode("fld",opt,-1,"/lib/cfg/NAME",_("Name"),DB().empty()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,"tp","str","len",i2s(limObjNm_SZ).c_str());
-		ctrMkNode("fld",opt,-1,"/lib/cfg/DESCR",_("Description"),DB().empty()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,"tp","str","cols","100","rows","5");
+	    if(ctrMkNode3("area",opt,-1,"/lib/cfg",_("Configuration"),SEC_RD)) {
+		ctrMkNode3("fld",opt,-1,"/lib/cfg/ID",_("Identifier"),SEC_RD, "tp","str");
+		ctrMkNode3("fld",opt,-1,"/lib/cfg/NAME",_("Name"),SEC_RD|(DB().empty()?0:SEC_WR), "tp","str", "len",i2s(limObjNm_SZ).c_str());
+		ctrMkNode3("fld",opt,-1,"/lib/cfg/DESCR",_("Description"),SEC_RD|(DB().empty()?0:SEC_WR),
+		    "tp","str", "cols","100", "rows","5", "SnthHgl","1");
 	    }
 	}
-	if(ctrMkNode("area",opt,-1,"/func",_("Functions")))
-	    ctrMkNode("list",opt,-1,"/func/func",_("Functions"),RWRWR_,"root",SDAQ_ID,5,
-		"tp","br","idm",i2s(limObjNm_SZ).c_str(),"s_com","add,del","br_pref","fnc_","idSz",i2s(limObjID_SZ).c_str());
+	if(ctrMkNode3("area",opt,-1,"/func",_("Functions"),R_R_R_))
+	    ctrMkNode3("list",opt,-1,"/func/func",_("Functions"),RWRWR_,
+		"tp","br", "idm",i2s(limObjNm_SZ).c_str(), "s_com","add,del", "br_pref","fnc_", "idSz",i2s(limObjID_SZ).c_str());
 	return;
     }
 
     //Process command to page
     string a_path = opt->attr("path");
     if(a_path == "/lib/st/st") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(startStat() ? "1" : "0");
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setStart(s2i(opt->text()));
+	if(ctrChkNode3(opt,"get",RWRWR_,SEC_RD)) opt->setText(startStat() ? "1" : "0");
+	if(ctrChkNode3(opt,"set",RWRWR_,SEC_WR)) setStart(s2i(opt->text()));
     }
     else if(a_path == "/lib/st/db" && DB().size()) {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(isStdStorAddr()?DB():fullDB());
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	isStdStorAddr() ? setDB(opt->text()) : setFullDB(opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(isStdStorAddr()?DB():fullDB());
+	if(ctrChkNode2(opt,"set",SEC_WR)) isStdStorAddr() ? setDB(opt->text()) : setFullDB(opt->text());
     }
-    else if(a_path == "/lib/st/removeFromDB" && ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR))
+    else if(a_path == "/lib/st/removeFromDB" && ctrChkNode3(opt,"set",RWRW__,SEC_WR))
 	postDisable(NodeRemoveOnlyStor);
-    else if(a_path == "/lib/st/timestamp" && ctrChkNode(opt)) {
+    else if(a_path == "/lib/st/timestamp" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> tls;
 	list(tls);
 	time_t maxTm = 0;
 	for(size_t iT = 0; iT < tls.size(); iT++) maxTm = vmax(maxTm, at(tls[iT]).at().timeStamp());
 	opt->setText(i2s(maxTm));
     }
-    else if(a_path == "/lib/cfg/ID" && ctrChkNode(opt))		opt->setText(id());
+    else if(a_path == "/lib/cfg/ID" && ctrChkNode2(opt,"get",SEC_RD))	opt->setText(id());
     else if(a_path == "/lib/cfg/NAME") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(trD(name()));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setName(trDSet(name(),opt->text()));
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(trD(name()));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setName(trDSet(name(),opt->text()));
     }
     else if(a_path == "/lib/cfg/DESCR") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(trD(descr()));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setDescr(trDSet(descr(),opt->text()));
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(trD(descr()));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setDescr(trDSet(descr(),opt->text()));
+	if(ctrChkNode2(opt,"SnthHgl",SEC_RD)) { nodeLoadACLSnthHgl(*opt); nodeDocSnthHgl(*opt); }
     }
     else if(a_path == "/br/fnc_" || a_path == "/func/func") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+	if(ctrChkNode3(opt,"get",RWRWR_,SEC_RD)) {
 	    vector<string> lst;
 	    list(lst);
 	    for(unsigned iF = 0; iF < lst.size(); iF++)
 		opt->childAdd("el")->setAttr("id",lst[iF])->setText(trD(at(lst[iF]).at().name()));
 	}
-	if(ctrChkNode(opt,"add",RWRWR_,"root",SDAQ_ID,SEC_WR))	add(TSYS::strEncode(opt->attr("id"),TSYS::oscdID).c_str(),opt->text().c_str());
-	if(ctrChkNode(opt,"del",RWRWR_,"root",SDAQ_ID,SEC_WR))	chldDel(mFnc,opt->attr("id"), -1, NodeRemove);
+	if(ctrChkNode3(opt,"add",RWRWR_,SEC_WR)) add(TSYS::strEncode(opt->attr("id"),TSYS::oscdID).c_str(),opt->text().c_str());
+	if(ctrChkNode3(opt,"del",RWRWR_,SEC_WR)) chldDel(mFnc,opt->attr("id"), -1, NodeRemove);
     }
-    else if(a_path == "/func/ls_lib" && ctrChkNode(opt)) {
+    else if(a_path == "/func/ls_lib" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> lst;
 	opt->childAdd("el")->setAttr("id","")->setText("");
 	mod->lbList(lst);

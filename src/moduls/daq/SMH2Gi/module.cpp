@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.SMH2Gi file: module.cpp
 /***************************************************************************
- *   Copyright (C) 2012-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2012-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -42,7 +42,7 @@
 #define MOD_NAME	trS("Segnetics SMH2Gi and SMH4")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"1.1.19"
+#define MOD_VER		"1.1.25"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Data acquisition and control by Segnetics SMH2Gi and SMH4 hardware interfaces and modules.")
 #define LICENSE		"GPL2"
@@ -178,18 +178,18 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TTypeDAQ::cntrCmdProc(opt);
-	if(ctrMkNode("area",opt,0,"/prm","SMH2Gi"))
-	    ctrMkNode("fld",opt,-1,"/prm/dirMRC",_("MR/MC devices *.ini files directry"),RWRWR_,"root",SDAQ_ID,3,
-		"tp","str","dest","sel_ed","select","/prm/dirMRCList");
+	if(ctrMkNode3("area",opt,0,"/prm","SMH2Gi",SEC_RD))
+	    ctrMkNode3("fld",opt,-1,"/prm/dirMRC",_("MR/MC devices *.ini files directry"),SEC_RD|SEC_WR,
+		"tp","str", "dest","sel_ed", "select","/prm/dirMRCList");
 	return;
     }
     //Process command to page
     string a_path = opt->attr("path");
     if(a_path == "/prm/dirMRC") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(MRCDirDevs());
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setMRCDirDevs(opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(MRCDirDevs());
+	if(ctrChkNode2(opt,"set",SEC_WR)) setMRCDirDevs(opt->text());
     }
-    else if(a_path == "/prm/dirMRCList" && ctrChkNode(opt))	TSYS::ctrListFS(opt, MRCDirDevs());
+    else if(a_path == "/prm/dirMRCList" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) TSYS::ctrListFS(opt, MRCDirDevs());
     else TTypeDAQ::cntrCmdProc(opt);
 }
 
@@ -316,7 +316,7 @@ string TMdContr::modBusReq( string &pdu, bool MC, bool broadCast )
 	mbap += crc;
 
 	//Send request
-	for(int i_tr = 0; i_tr < connTry; i_tr++) {
+	for(int iTr = 0; iTr < connTry; iTr++) {
 	    if(messLev() == TMess::Debug)
 		mess_debug_(nodePath().c_str(), _("ModBUS REQ -> '%s': %s"), tro.at().id().c_str(), TSYS::strDecode(mbap,TSYS::Bin," ").c_str());
 	    int resp_len = tro.at().messIO(mbap.data(), mbap.size(), (broadCast?NULL:buf), sizeof(buf));
@@ -408,22 +408,21 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,4,
-		  "tp","str","dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SHM_VARS",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,"dest","sel_ed","select","/cntr/cfg/fileShmL");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/MC_DEV",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,"dest","sel_ed","select","/cntr/cfg/devMCLs");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/MR_DEV",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,"dest","sel_ed","select","/cntr/cfg/devMRLs");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/MC_DEV_RGPIO",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,
-	    "help",_("Set <0 for disable the reset."));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
+		  "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SHM_VARS",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR), "dest","sel_ed", "select","/cntr/cfg/fileShmL");
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/MC_DEV",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR), "dest","sel_ed", "select","/cntr/cfg/devMCLs");
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/MR_DEV",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR), "dest","sel_ed", "select","/cntr/cfg/devMRLs");
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/MC_DEV_RGPIO",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR), "help",_("Set <0 for disable the reset."));
 	return;
     }
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/cntr/cfg/fileShmL" && ctrChkNode(opt))	TSYS::ctrListFS(opt, cfg("SHM_VARS").getS(), "srv;");
-    else if(a_path == "/cntr/cfg/devMCLs" && ctrChkNode(opt))	TSYS::ctrListFS(opt, cfg("MC_DEV").getS(), "<chrdev>;");
-    else if(a_path == "/cntr/cfg/devMRLs" && ctrChkNode(opt))	TSYS::ctrListFS(opt, cfg("MR_DEV").getS(), "<chrdev>;");
+    if(a_path == "/cntr/cfg/fileShmL" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) TSYS::ctrListFS(opt, cfg("SHM_VARS").getS(), "srv;");
+    else if(a_path == "/cntr/cfg/devMCLs" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) TSYS::ctrListFS(opt, cfg("MC_DEV").getS(), "<chrdev>;");
+    else if(a_path == "/cntr/cfg/devMRLs" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) TSYS::ctrListFS(opt, cfg("MR_DEV").getS(), "<chrdev>;");
     else TController::cntrCmdProc(opt);
 }
 
@@ -714,7 +713,7 @@ bool SHMParam::cntrCmdProc( TParamContr *p, XMLNode *opt )
 {
     //Get page info
     if(opt->name() == "info") {
-	p->ctrMkNode("fld",opt,-1,"/prm/cfg/VAR_LS",EVAL_STR,(p->enableStat()?R_R_R_:RWRWR_),"root",SDAQ_ID);
+	p->ctrMkNode3("fld",opt,-1,"/prm/cfg/VAR_LS",EVAL_STR,SEC_RD|(p->enableStat()?0:SEC_WR));
 	return true;
     }
     //Process command to page
@@ -838,8 +837,8 @@ void MRCParam::sendTune( TParamContr *ip )
     int modSlot = p->cfg("MOD_SLOT").getI();
     string pdu, tune, rezReq;
 
-    for(int i_t = 0; true; i_t++) {
-	string tits = TSYS::strMess("tune%d",i_t);
+    for(int iT = 0; true; iT++) {
+	string tits = TSYS::strMess("tune%d",iT);
 	map<string, string>::iterator tit = ePrm->dev.sects["common"].find(tits);
 	if(tit == ePrm->dev.sects["common"].end()) break;
 	int regVal = s2i(p->modPrm(tits,TSYS::strParse(tit->second,5,"#")));
@@ -1063,14 +1062,14 @@ bool MRCParam::cntrCmdProc( TParamContr *ip, XMLNode *opt )
 
     //Get page info
     if(opt->name() == "info") {
-	p->ctrMkNode("fld",opt,-1,"/prm/cfg/MOD_TP",EVAL_STR,(p->enableStat()?R_R_R_:RWRWR_),"root",SDAQ_ID,2,
-	    "dest","select","select","/prm/cfg/modLst");
-	p->ctrMkNode("fld",opt,-1,"/prm/cfg/MOD_SLOT",EVAL_STR,(p->enableStat()?R_R_R_:RWRWR_),"root",SDAQ_ID,1,
+	p->ctrMkNode3("fld",opt,-1,"/prm/cfg/MOD_TP",EVAL_STR,SEC_RD|(p->enableStat()?0:SEC_WR),
+	    "dest","select", "select","/prm/cfg/modLst");
+	p->ctrMkNode3("fld",opt,-1,"/prm/cfg/MOD_SLOT",EVAL_STR,SEC_RD|(p->enableStat()?0:SEC_WR),
 	    "help",_("-1  - for MC;\n0-7 - for MR."));
-	if(dMRC.HardID && p->ctrMkNode("area",opt,-1,"/cfg",_("Configuration"))) {
+	if(dMRC.HardID && p->ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD)) {
 	    //Tune configuration
-	    for(int i_t = 0, i_ain = 0; true; i_t++) {
-		string tits = TSYS::strMess("tune%d",i_t);
+	    for(int iT = 0, iAIn = 0; true; iT++) {
+		string tits = TSYS::strMess("tune%d",iT);
 		map<string, string>::iterator tit = dMRC.sects["common"].find(tits);
 		if(tit == dMRC.sects["common"].end()) break;
 		string tp = TSYS::strParse(tit->second,1,"#"),
@@ -1087,39 +1086,40 @@ bool MRCParam::cntrCmdProc( TParamContr *ip, XMLNode *opt )
 			    tpVal = mod->MRCdevs[-1].sects["Types"][TSYS::strMess("Type%d",i_aTp)];
 			    if(!tpVal.size()) break;
 			    tpLs += tpVal+";";
-			    if(mod->MRCdevs[-1].sects[tpVal][TSYS::strMess("3WIRE%d",i_ain)].size()) tpLs += tpVal+" (3WIRE);";
-			    if(mod->MRCdevs[-1].sects[tpVal][TSYS::strMess("4WIRE%d",i_ain)].size()) tpLs += tpVal+" (4WIRE);";
+			    if(mod->MRCdevs[-1].sects[tpVal][TSYS::strMess("3WIRE%d",iAIn)].size()) tpLs += tpVal+" (3WIRE);";
+			    if(mod->MRCdevs[-1].sects[tpVal][TSYS::strMess("4WIRE%d",iAIn)].size()) tpLs += tpVal+" (4WIRE);";
 			}
-			p->ctrMkNode("fld",opt,-1,("/cfg/"+tits+"-"+i2s(i_ain)).c_str(),TSYS::strMess("AI %d",i_ain).c_str(),(!p->enableStat() && view != "sys")?RWRWR_:R_R_R_,
-			    "root",SDAQ_ID,4,"tp","str","help",help.c_str(),"dest","select","sel_list",tpLs.c_str());
-			i_ain++;
-			i_t += 3;
+			p->ctrMkNode3("fld",opt,-1,("/cfg/"+tits+"-"+i2s(iAIn)).c_str(),TSYS::strMess("AI %d",iAIn).c_str(),
+				SEC_RD|((p->enableStat() || view == "sys")?0:SEC_WR),
+				"tp","str", "help",help.c_str(), "dest","select", "sel_list",tpLs.c_str());
+			iAIn++;
+			iT += 3;
 		    }
 		    else
-			p->ctrMkNode("fld",opt,-1,("/cfg/"+tits).c_str(),nm.c_str(),(!p->enableStat() && view != "sys")?RWRWR_:R_R_R_,
-			    "root",SDAQ_ID,4,"tp","dec","min",vMin.c_str(),"max",vMax.c_str(),"help",help.c_str());
+			p->ctrMkNode3("fld",opt,-1,("/cfg/"+tits).c_str(),nm.c_str(),SEC_RD|((p->enableStat() || view == "sys")?0:SEC_WR),
+			    "tp","dec", "min",vMin.c_str(), "max",vMax.c_str(),"help",help.c_str());
 		}
 		else if(tp == "intbit")
-		    for(int i_tb = 0; i_tb < 16; i_tb++) {
-			string titbs = TSYS::strMess("tune%d-%d",i_t,i_tb);
+		    for(int iTb = 0; iTb < 16; iTb++) {
+			string titbs = TSYS::strMess("tune%d-%d",iT,iTb);
 			map<string, string>::iterator titb = dMRC.sects["common"].find(titbs);
 			if(titb == dMRC.sects["common"].end()) break;
 			string bnm = nm+": "+TSYS::strParse(titb->second,1,"#"),
 			    bhelp = TSYS::strParse(titb->second,2,"#");
-			p->ctrMkNode("fld",opt,-1,("/cfg/"+titbs).c_str(),bnm.c_str(),(!p->enableStat() && view != "sys")?RWRWR_:R_R_R_,
-			    "root",SDAQ_ID,2,"tp","bool","help",bhelp.c_str());
+			p->ctrMkNode3("fld",opt,-1,("/cfg/"+titbs).c_str(),bnm.c_str(),SEC_RD|((p->enableStat() || view == "sys")?0:SEC_WR),
+			    "tp","bool", "help",bhelp.c_str());
 		    }
 	    }
 	    //Digital signals revers configuration
-	    XMLNode *tReq = p->ctrMkNode("area",opt,-1,"/cfg/digRev",_("Digital signals reverse"));
+	    XMLNode *tReq = p->ctrMkNode3("area",opt,-1,"/cfg/digRev",_("Digital signals reverse"),SEC_RD);
 	    for(map<string, DevMRCFeature::SVal>::iterator itv = dMRC.vars.begin(); tReq && itv != dMRC.vars.end(); itv++) {
 		int dN = (itv->first.size()>3) ? atoi(itv->first.c_str()+3) : -1;
-		if(itv->first.compare(0,3,"din") == 0)
-		    p->ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/digRev/DI%d",dN).c_str(),TSYS::strMess(_("DI %d"),dN).c_str(),
-			p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp","bool");
-		else if(itv->first.compare(0,3,"dou") == 0)
-		    p->ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/digRev/DO%d",dN).c_str(),TSYS::strMess(_("DO %d"),dN).c_str(),
-			p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp","bool");
+		if(itv->first.find("din") == 0)
+		    p->ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/digRev/DI%d",dN).c_str(),TSYS::strMess(_("DI %d"),dN).c_str(),
+			SEC_RD|(p->enableStat()?0:SEC_WR), "tp","bool");
+		else if(itv->first.find("dou") == 0)
+		    p->ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/digRev/DO%d",dN).c_str(),TSYS::strMess(_("DO %d"),dN).c_str(),
+			SEC_RD|(p->enableStat()?0:SEC_WR), "tp","bool");
 	    }
 	    if(tReq && !tReq->childSize()) tReq->parent()->childDel(tReq);
 	}
@@ -1127,7 +1127,7 @@ bool MRCParam::cntrCmdProc( TParamContr *ip, XMLNode *opt )
     }
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/prm/cfg/modLst" && p->ctrChkNode(opt)) {
+    if(a_path == "/prm/cfg/modLst" && p->ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	opt->childAdd("el")->setAttr("id","0")->setText(_("<No select>"));
 	for(map<int, DevMRCFeature>::iterator i_d = mod->MRCdevs.begin(); i_d != mod->MRCdevs.end(); i_d++) {
 	    if(!i_d->second.HardID) continue;
@@ -1135,36 +1135,36 @@ bool MRCParam::cntrCmdProc( TParamContr *ip, XMLNode *opt )
 	}
     }
     else if(a_path.compare(0,9,"/cfg/tune") == 0) {
-	int i_t = -1, i_tb = -1;
-	sscanf(a_path.c_str(),"/cfg/tune%d-%d",&i_t,&i_tb);
-	string tits = TSYS::strMess("tune%d",i_t);
+	int iT = -1, iTb = -1;
+	sscanf(a_path.c_str(),"/cfg/tune%d-%d",&iT,&iTb);
+	string tits = TSYS::strMess("tune%d",iT);
 	map<string, string>::iterator tit = dMRC.sects["common"].find(tits);
 	string tp = TSYS::strParse(tit->second,1,"#"),
 	    view = TSYS::strParse(tit->second,2,"#");
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) {
 	    if(view == "ain") opt->setText(p->modPrm(tits+"val",mod->MRCdevs[-1].sects["Types"]["Type0"]));
 	    else {
 		opt->setText(TSYS::strParse(tit->second,5,"#"));
 		if(view != "sys") opt->setText(p->modPrm(tits,opt->text()));
-		if(i_tb >= 0) opt->setText(((s2i(opt->text())>>i_tb)&1)?"1":"0");
+		if(iTb >= 0) opt->setText(((s2i(opt->text())>>iTb)&1)?"1":"0");
 	    }
 	}
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR) && view != "sys") {
+	if(p->ctrChkNode2(opt,"set",SEC_WR) && view != "sys") {
 	    if(view == "ain") {
 		p->setModPrm(tits+"val",opt->text());
 		// Set tunes registers from config ain_tunes.ini
 		char buf[31];
 		int nWr = 2;
 		sscanf(opt->text().c_str(),"%30s (%dWIRE)",buf,&nWr);
-		string cfgStream = TSYS::strEncode(mod->MRCdevs[-1].sects[buf][TSYS::strMess("%dWIRE%d",nWr,i_tb)], TSYS::Bin);
+		string cfgStream = TSYS::strEncode(mod->MRCdevs[-1].sects[buf][TSYS::strMess("%dWIRE%d",nWr,iTb)], TSYS::Bin);
 		if(cfgStream.size() >= 8)
-		    for(int i_air = 0; i_air < 4; i_air++)
-			p->setModPrm("tune"+i2s(i_t+i_air),i2s((cfgStream[i_air*2]<<8)|cfgStream[i_air*2+1]));
+		    for(int iAIr = 0; iAIr < 4; iAIr++)
+			p->setModPrm("tune"+i2s(iT+iAIr),i2s((cfgStream[iAIr*2]<<8)|cfgStream[iAIr*2+1]));
 	    }
-	    else if(i_tb < 0) p->setModPrm(tits, opt->text());
+	    else if(iTb < 0) p->setModPrm(tits, opt->text());
 	    else {
 		int cur_val = s2i(p->modPrm(tits, TSYS::strParse(tit->second,5,"#")));
-		if(s2i(opt->text())) cur_val |= 1<<i_tb; else cur_val &= ~(1<<i_tb);
+		if(s2i(opt->text())) cur_val |= 1<<iTb; else cur_val &= ~(1<<iTb);
 		p->setModPrm(tits, i2s(cur_val));
 	    }
 	}
@@ -1172,15 +1172,15 @@ bool MRCParam::cntrCmdProc( TParamContr *ip, XMLNode *opt )
     else if(a_path.compare(0,14,"/cfg/digRev/DI") == 0) {
 	int dN = atoi(a_path.c_str()+14);
 	int dVl = s2i(p->modPrm("DIRev"));
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText((dVl&(1<<dN))?"1":"0");
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText((dVl&(1<<dN))?"1":"0");
+	if(p->ctrChkNode2(opt,"set",SEC_WR))
 	    p->setModPrm("DIRev", i2s(s2i(opt->text()) ? (dVl|(1<<dN)) : (dVl & ~(1<<dN))));
     }
     else if(a_path.compare(0,14,"/cfg/digRev/DO") == 0) {
 	int dN = atoi(a_path.c_str()+14);
 	int dVl = s2i(p->modPrm("DORev"));
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText((dVl&(1<<dN))?"1":"0");
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText((dVl&(1<<dN))?"1":"0");
+	if(p->ctrChkNode2(opt,"set",SEC_WR))
 	    p->setModPrm("DORev", i2s(s2i(opt->text()) ? (dVl|(1<<dN)) : (dVl & ~(1<<dN))));
     }
     else return false;
