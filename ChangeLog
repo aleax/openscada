@@ -1,3 +1,8 @@
+2025-04-21 Roman (stable)
+- FIX:SYS.TMess: setUTF8() improved in true processing UTF-codes that are coded in three and more bytes of UTF-8.
+    UTF symbol type in getUTF8() and setUTF8() changed from int32_t to uint32_t.
+
+
 2025-04-15 Roman (stable)
 - !!!:vcaBase.wlb_Main: Added by a widget "dynFrame" with initial implementation the Dynamic Frame.
 - !:SYS.TCntrNode: Adding the definition ctrChkNode3() as a link to ctrChkNode() with specific permition.

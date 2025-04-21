@@ -1085,7 +1085,7 @@ string TMess::labTimeSel( )
     return _("1 second;10 seconds;30 seconds;1 minute;10 minutes;30 minutes;1 hour;12 hours;1 day;10 days");
 }
 
-int TMess::getUTF8( const string &str, int off, int32_t *symb )
+int TMess::getUTF8( const string &str, int off, uint32_t *symb )
 {
     if(off < 0 || off >= (int)str.size())	return 0;
     if(!isUTF8() || !(str[off]&0x80)) {
@@ -1105,12 +1105,12 @@ int TMess::getUTF8( const string &str, int off, int32_t *symb )
     return len;
 }
 
-string TMess::setUTF8( int32_t symb )
+string TMess::setUTF8( uint32_t symb )
 {
     string rez;
     if(symb < 0x80) rez += (char)symb;
     else for(int iCh = 5, iSt = -1; iCh >= 0; iCh--) {
-	if(iSt < iCh && (symb>>(iCh*6))) iSt = iCh;
+	if(iSt < iCh && (symb>>((iCh-1)*6+(7-iCh)))) iSt = iCh;
 	if(iCh == iSt) rez += (char)((0xFF<<(7-iCh))|(symb>>(iCh*6)));
 	else if(iCh < iSt) rez += (char)(0x80|(0x3F&(symb>>(iCh*6))));
     }

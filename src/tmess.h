@@ -197,8 +197,8 @@ class TMess
 	static string labTime( );
 	static string labTimeSel( );
 
-	int getUTF8( const string &str, int off = 0, int32_t *symb = NULL );
-	static string setUTF8( int32_t symb );
+	int getUTF8( const string &str, int off = 0, uint32_t *symb = NULL );
+	static string setUTF8( uint32_t symb );
 
     private:
 	//Data

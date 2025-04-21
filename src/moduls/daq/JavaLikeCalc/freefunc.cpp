@@ -1429,7 +1429,7 @@ TVariant Func::oFuncCall( TVariant &vl, const string &prop, vector<TVariant> &pr
 		    if(n < 0 || n >= (int)s.size())	return (int64_t)EVAL_INT;
 		    if(tp == "utf-8") {
 			int l;
-			int32_t symb;
+			uint32_t symb;
 			if((l=Mess->getUTF8(s,n,&symb))) n += l; else n += 1;
 			prms[0].setI(n); prms[0].setModify();
 			return l ? (int64_t)symb : (int64_t)EVAL_INT;
