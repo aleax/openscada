@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebCfgD 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-05-29 09:11+0300\n"
+"POT-Creation-Date: 2025-04-06 09:23+0300\n"
 "PO-Revision-Date: 2008-12-15 15:28+0200\n"
 "Last-Translator: Irina Popkova <irischkapopkova@yandex.ru>\n"
 "Language-Team: <de@li.org>\n"
@@ -140,6 +140,9 @@ msgstr "Artikel '%1' existiert bereits."
 msgid "Are you sure you want to remove the node '%1'?"
 msgstr "Möchten Sie den Knoten '%1' wirklich entfernen?"
 
+msgid "Are you sure you want to remove the nodes: %1 ?"
+msgstr "Sind Sie sicher, dass Sie die Knoten: %1 ?"
+
 msgid "Copy is impossible."
 msgstr "Kopierung ist unmöglich."
 
@@ -191,6 +194,15 @@ msgstr "Hinzufügen eines Knotens"
 msgid "Moving or copying the node"
 msgstr "Verschieben oder Kopieren des Knotens"
 
+msgid "... and yet %1 nodes"
+msgstr "... und dennoch %1 Knoten"
+
+msgid "Send the command to other selected nodes: %1 ?"
+msgstr "Senden Sie den Befehl an andere ausgewählte Knoten: %1?"
+
+msgid "Sending the same command to %1 ..."
+msgstr "Sende den gleichen Befehl an %1 ..."
+
 msgid "Name: "
 msgstr "Name: "
 
@@ -230,3 +242,4 @@ msgstr "Optionen des Moduls"
 
 msgid "Go to the configuration of the remote stations list"
 msgstr "Wechseln Sie zur Konfiguration der Liste der entfernten Stationen"
+

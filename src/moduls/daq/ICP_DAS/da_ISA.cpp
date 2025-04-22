@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.ICP_DAS file: da_ISA.cpp
 /***************************************************************************
- *   Copyright (C) 2012-2022 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2012-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -137,15 +137,15 @@ void da_ISA::enable( TMdPrm *p, vector<string> &als )
     //DIO processing
     if(ePrm->dev.DIO) {
 	int directDIO = s2i(p->modPrm("DirectDIO"));
-	for(unsigned i_ch = 0; i_ch < ePrm->dev.DIO; i_ch++) {
-	    p->dInOutRev[i_ch] = s2i(p->modPrm("dIORev"+i2s(i_ch)));
+	for(unsigned iCh = 0; iCh < ePrm->dev.DIO; iCh++) {
+	    p->dInOutRev[iCh] = s2i(p->modPrm("dIORev"+i2s(iCh)));
 	    // Set board configuration
 	    ixisa_reg_t reg;
-	    reg.value = (directDIO&(1<<i_ch)) ? 0x80 : 0x9b;
-	    if((directDIO&(1<<i_ch)) && modType(p,p->modTp.getS()) == "DIO-24") reg.value = 0x89;
+	    reg.value = (directDIO&(1<<iCh)) ? 0x80 : 0x9b;
+	    if((directDIO&(1<<iCh)) && modType(p,p->modTp.getS()) == "DIO-24") reg.value = 0x89;
 
 	    if(ePrm->dev.DIO == 1) reg.id = IXISA_CR;
-	    else switch(i_ch) {
+	    else switch(iCh) {
 		case 0: reg.id = IXISA_CN0CR;   break;
 		case 1: reg.id = IXISA_CN1CR;   break;
 		case 2: reg.id = IXISA_CN2CR;   break;
@@ -156,15 +156,15 @@ void da_ISA::enable( TMdPrm *p, vector<string> &als )
 	    ioctl(ePrm->devFd, IXISA_WRITE_REG, &reg);
 
 	    //Attributes create
-	    if((directDIO>>i_ch)&1)
-		for(int i_o = 0; i_o < 24; i_o++) {
-		    chnId = TSYS::strMess("o%d_%d",i_ch,i_o); chnNm = TSYS::strMess(_("Digital out %d.%d"),i_ch,i_o);
+	    if((directDIO>>iCh)&1)
+		for(int iO = 0; iO < 24; iO++) {
+		    chnId = TSYS::strMess("o%d_%d",iCh,iO); chnNm = TSYS::strMess(_("Digital out %d.%d"),iCh,iO);
 		    p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TVal::DirWrite));
 		    als.push_back(chnId);
 		}
 	    else
-		for(int i_i = 0; i_i < 24; i_i++) {
-		    chnId = TSYS::strMess("i%d_%d",i_ch,i_i); chnNm = TSYS::strMess(_("Digital input %d.%d"),i_ch,i_i);
+		for(int iI = 0; iI < 24; iI++) {
+		    chnId = TSYS::strMess("i%d_%d",iCh,iI); chnNm = TSYS::strMess(_("Digital input %d.%d"),iCh,iI);
 		    p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TFld::NoWrite));
 		    als.push_back(chnId);
 		}
@@ -172,20 +172,20 @@ void da_ISA::enable( TMdPrm *p, vector<string> &als )
     }
 
     //DI and DO processing
-    for(unsigned i_ch = 0; i_ch < ((ePrm->dev.DI&0xFF)+(ePrm->dev.DO&0xFF)); i_ch++) {
+    for(unsigned iCh = 0; iCh < ((ePrm->dev.DI&0xFF)+(ePrm->dev.DO&0xFF)); iCh++) {
 	// Reverse configuration load
-	p->dInOutRev[i_ch] = s2i(p->modPrm("dIORev"+i2s(i_ch)));
+	p->dInOutRev[iCh] = s2i(p->modPrm("dIORev"+i2s(iCh)));
 
 	// Attributes create
-	if(i_ch < (ePrm->dev.DI&0xFF))
-	    for(int i_i = 0; i_i < 8; i_i++) {
-		chnId = TSYS::strMess("i%d_%d",i_ch,i_i); chnNm = TSYS::strMess(_("Digital input %d.%d"),i_ch,i_i);
+	if(iCh < (ePrm->dev.DI&0xFF))
+	    for(int iI = 0; iI < 8; iI++) {
+		chnId = TSYS::strMess("i%d_%d",iCh,iI); chnNm = TSYS::strMess(_("Digital input %d.%d"),iCh,iI);
 		p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TFld::NoWrite));
 		als.push_back(chnId);
 	    }
 	else
-	    for(int i_o = 0; i_o < 8; i_o++) {
-		chnId = TSYS::strMess("o%d_%d",i_ch-(ePrm->dev.DI&0xFF),i_o); chnNm = TSYS::strMess(_("Digital out %d.%d"),i_ch-(ePrm->dev.DI&0xFF),i_o);
+	    for(int iO = 0; iO < 8; iO++) {
+		chnId = TSYS::strMess("o%d_%d",iCh-(ePrm->dev.DI&0xFF),iO); chnNm = TSYS::strMess(_("Digital out %d.%d"),iCh-(ePrm->dev.DI&0xFF),iO);
 		p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TVal::DirWrite));
 		als.push_back(chnId);
 	    }
@@ -242,13 +242,13 @@ void da_ISA::getVal( TMdPrm *p )
     //DIO processing
     if(ePrm->dev.DIO) {
 	int directDIO = s2i(p->modPrm("DirectDIO"));
-	for(unsigned i_ch = 0; i_ch < ePrm->dev.DIO; i_ch++)
-	    for(int i_p = 0; i_p < 3; i_p++) {
+	for(unsigned iCh = 0; iCh < ePrm->dev.DIO; iCh++)
+	    for(int iP = 0; iP < 3; iP++) {
 		ixisa_reg_t data;
-		switch(i_p) {
+		switch(iP) {
 		    case 0:	//Port A
 			if(ePrm->dev.DIO == 1) data.id = IXISA_PA;
-			else switch(i_ch) {
+			else switch(iCh) {
 			    case 0: data.id = IXISA_CN0PA;	break;
 			    case 1: data.id = IXISA_CN1PA;	break;
 			    case 2: data.id = IXISA_CN2PA;	break;
@@ -259,7 +259,7 @@ void da_ISA::getVal( TMdPrm *p )
 			break;
 		    case 1:	//Port B
 			if(ePrm->dev.DIO == 1) data.id = IXISA_PB;
-			else switch(i_ch) {
+			else switch(iCh) {
 			    case 0: data.id = IXISA_CN0PB;	break;
 			    case 1: data.id = IXISA_CN1PB;	break;
 			    case 2: data.id = IXISA_CN2PB;	break;
@@ -270,7 +270,7 @@ void da_ISA::getVal( TMdPrm *p )
 			break;
 		    case 2:	//Port C
 			if(ePrm->dev.DIO == 1) data.id = IXISA_PC;
-			else switch(i_ch) {
+			else switch(iCh) {
 			    case 0: data.id = IXISA_CN0PC;	break;
 			    case 1: data.id = IXISA_CN1PC;	break;
 			    case 2: data.id = IXISA_CN2PC;	break;
@@ -281,21 +281,21 @@ void da_ISA::getVal( TMdPrm *p )
 			break;
 		}
 		int rez = ioctl(ePrm->devFd, IXISA_READ_REG, &data);
-		if((directDIO>>i_ch)&1)
-		    for(int i_o = 0; i_o < 8; i_o++)
-			p->vlAt(TSYS::strMess("o%d_%d",i_ch,i_p*8+i_o)).at().setB(rez?EVAL_BOOL:(((p->dInOutRev[i_ch]>>(i_p*8))^data.value)>>i_o)&1, 0, true);
+		if((directDIO>>iCh)&1)
+		    for(int iO = 0; iO < 8; iO++)
+			p->vlAt(TSYS::strMess("o%d_%d",iCh,iP*8+iO)).at().setB(rez?EVAL_BOOL:(((p->dInOutRev[iCh]>>(iP*8))^data.value)>>iO)&1, 0, true);
 		else
-		    for(int i_i = 0; i_i < 8; i_i++)
-			p->vlAt(TSYS::strMess("i%d_%d",i_ch,i_p*8+i_i)).at().setB(rez?EVAL_BOOL:(((p->dInOutRev[i_ch]>>(i_p*8))^data.value)>>i_i)&1, 0, true);
+		    for(int iI = 0; iI < 8; iI++)
+			p->vlAt(TSYS::strMess("i%d_%d",iCh,iP*8+iI)).at().setB(rez?EVAL_BOOL:(((p->dInOutRev[iCh]>>(iP*8))^data.value)>>iI)&1, 0, true);
 	    }
     }
 
     //DI processing
-    for(int i_ch = 0; i_ch < (ePrm->dev.DI&0xFF); i_ch++) {
+    for(int iCh = 0; iCh < (ePrm->dev.DI&0xFF); iCh++) {
 	ixisa_reg_t data;
 	switch(ePrm->dev.DI>>8) {
 	    case 0:		//IXISA_DI_A(N)
-		switch(i_ch) {
+		switch(iCh) {
 		    case 0: data.id = IXISA_DI_A;	break;
 		    case 1: data.id = IXISA_DI_B;	break;
 		    case 2: data.id = IXISA_DI_C;	break;
@@ -308,20 +308,20 @@ void da_ISA::getVal( TMdPrm *p )
 		break;
 	    case 1:		//1-IXISA_DIL(H)
 		if((ePrm->dev.DI&0xFF) == 1) data.id = IXISA_DI;
-		else switch(i_ch) {
+		else switch(iCh) {
 		    case 0: data.id = IXISA_DIL;	break;
 		    case 1: data.id = IXISA_DIH;	break;
 		}
 		break;
 	    case 2:		//2-IXISA_DIO_A(N)
 		if(modType(p,p->modTp.getS()) == "ISO-730")
-		    switch(i_ch) {
+		    switch(iCh) {
 			case 0: data.id = IXISA_IDIO_A;	break;
 			case 1: data.id = IXISA_IDIO_B;	break;
 			case 2: data.id = IXISA_DIO_A;	break;
 			case 3: data.id = IXISA_DIO_B;	break;
 		    }
-		else switch(i_ch) {
+		else switch(iCh) {
 		    case 0: data.id = IXISA_DIO_A;	break;
 		    case 1: data.id = IXISA_DIO_B;	break;
 		    case 2: data.id = IXISA_DIO_C;	break;
@@ -330,8 +330,8 @@ void da_ISA::getVal( TMdPrm *p )
 		break;
 	}
 	int rez = ioctl(ePrm->devFd, IXISA_READ_REG, &data);
-	for(int i_i = 0; i_i < 8; i_i++)
-	    p->vlAt(TSYS::strMess("i%d_%d",i_ch,i_i)).at().setB(rez?EVAL_BOOL:((p->dInOutRev[i_ch]^data.value)>>i_i)&1, 0, true);
+	for(int iI = 0; iI < 8; iI++)
+	    p->vlAt(TSYS::strMess("i%d_%d",iCh,iI)).at().setB(rez?EVAL_BOOL:((p->dInOutRev[iCh]^data.value)>>iI)&1, 0, true);
     }
 }
 
@@ -344,11 +344,11 @@ void da_ISA::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &pvl
 
     //AO processing
     if(vo.name().compare(0,2,"ao") == 0 && ePrm->dev.AO) {
-	int i_ch = atoi(vo.name().c_str()+2);
+	int iCh = atoi(vo.name().c_str()+2);
 	ixisa_reg_t reg;
 
 	if(ePrm->dev.AO == 1)	reg.id = IXISA_AO;
-	else switch(i_ch) {
+	else switch(iCh) {
 	    case 0:	reg.id = IXISA_AO0;	break;
 	    case 1:	reg.id = IXISA_AO1;	break;
 	    case 2:	reg.id = IXISA_AO2;	break;
@@ -364,14 +364,14 @@ void da_ISA::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &pvl
 
     //DIO processing
     if(vo.name().compare(0,1,"o") == 0 && ePrm->dev.DIO) {
-	int i_ch = 0, i_p = 0;
-	if(sscanf(vo.name().c_str(),"o%d_%d",&i_ch,&i_p) != 2) return;
-	i_p = i_p/8;
+	int iCh = 0, iP = 0;
+	if(sscanf(vo.name().c_str(),"o%d_%d",&iCh,&iP) != 2) return;
+	iP = iP/8;
 	ixisa_reg_t data;
-	switch(i_p) {
+	switch(iP) {
 	    case 0:	//Port A
 		if(ePrm->dev.DIO == 1)	data.id = IXISA_PA;
-		else switch(i_ch) {
+		else switch(iCh) {
 		    case 0: data.id = IXISA_CN0PA;	break;
 		    case 1: data.id = IXISA_CN1PA;	break;
 		    case 2: data.id = IXISA_CN2PA;	break;
@@ -382,7 +382,7 @@ void da_ISA::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &pvl
 		break;
 	    case 1:	//Port B
 		if(ePrm->dev.DIO == 1)	data.id = IXISA_PB;
-		else switch(i_ch) {
+		else switch(iCh) {
 		    case 0: data.id = IXISA_CN0PB;	break;
 		    case 1: data.id = IXISA_CN1PB;	break;
 		    case 2: data.id = IXISA_CN2PB;	break;
@@ -393,7 +393,7 @@ void da_ISA::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &pvl
 		break;
 	    case 2:	//Port C
 		if(ePrm->dev.DIO == 1)	data.id = IXISA_PC;
-		else switch(i_ch) {
+		else switch(iCh) {
 		    case 0: data.id = IXISA_CN0PC;	break;
 		    case 1: data.id = IXISA_CN1PC;	break;
 		    case 2: data.id = IXISA_CN2PC;	break;
@@ -404,23 +404,23 @@ void da_ISA::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &pvl
 		break;
 	}
 	data.value = 0;
-	for(int i_o = 7; i_o >= 0; i_o--) {
+	for(int iO = 7; iO >= 0; iO--) {
 	    data.value = data.value << 1;
-	    if(p->vlAt(TSYS::strMess("o%d_%d",i_ch,i_p*8+i_o)).at().getB(0, true)) data.value |= 1;
+	    if(p->vlAt(TSYS::strMess("o%d_%d",iCh,iP*8+iO)).at().getB(0, true)) data.value |= 1;
 	}
-	data.value ^= (p->dInOutRev[i_ch]>>(i_p*8))&0xFF;
+	data.value ^= (p->dInOutRev[iCh]>>(iP*8))&0xFF;
 	ioctl(ePrm->devFd, IXISA_WRITE_REG, &data);
     }
 
     //DO processing
     if(vo.name().compare(0,1,"o") == 0 && ePrm->dev.DO) {
-	int i_ch = 0, i_p = 0;
-	if(sscanf(vo.name().c_str(),"o%d_%d",&i_ch,&i_p) != 2) return;
+	int iCh = 0, iP = 0;
+	if(sscanf(vo.name().c_str(),"o%d_%d",&iCh,&iP) != 2) return;
 	ixisa_reg_t data;
 
 	switch(ePrm->dev.DI>>8) {
 	    case 0:		//IXISA_DO_A(N)
-		switch(i_ch) {
+		switch(iCh) {
 		    case 0: data.id = IXISA_DO_A;	break;
 		    case 1: data.id = IXISA_DO_B;	break;
 		    case 2: data.id = IXISA_DO_C;	break;
@@ -433,20 +433,20 @@ void da_ISA::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &pvl
 		break;
 	    case 1:		//1-IXISA_DOL(H)
 		if((ePrm->dev.DI&0xFF) == 1)	data.id = IXISA_DO;
-		else switch(i_ch) {
+		else switch(iCh) {
 		    case 0: data.id = IXISA_DOL;	break;
 		    case 1: data.id = IXISA_DOH;	break;
 		}
 		break;
 		case 2:		//2-IXISA_DIO_A(N)
 		if(modType(p,p->modTp.getS()) == "ISO-730")
-		    switch(i_ch) {
+		    switch(iCh) {
 			case 0: data.id = IXISA_IDIO_A;	break;
 			case 1: data.id = IXISA_IDIO_B;	break;
 			case 2: data.id = IXISA_DIO_A;	break;
 			case 3: data.id = IXISA_DIO_B;	break;
 		    }
-		else switch(i_ch) {
+		else switch(iCh) {
 		    case 0: data.id = IXISA_DIO_A;	break;
 		    case 1: data.id = IXISA_DIO_B;	break;
 		    case 2: data.id = IXISA_DIO_C;	break;
@@ -455,11 +455,11 @@ void da_ISA::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &pvl
 		break;
 	}
 	data.value = 0;
-	for(int i_o = 7; i_o >= 0; i_o--) {
+	for(int iO = 7; iO >= 0; iO--) {
 	    data.value = data.value << 1;
-	    if(p->vlAt(TSYS::strMess("o%d_%d",i_ch,i_o)).at().getB(0, true)) data.value |= 1;
+	    if(p->vlAt(TSYS::strMess("o%d_%d",iCh,iO)).at().getB(0, true)) data.value |= 1;
 	}
-	data.value ^= p->dInOutRev[i_ch+(ePrm->dev.DI&0xFF)];
+	data.value ^= p->dInOutRev[iCh+(ePrm->dev.DI&0xFF)];
 	ioctl(ePrm->devFd, IXISA_WRITE_REG, &data);
     }
 }
@@ -469,34 +469,34 @@ bool da_ISA::cntrCmdProc( TMdPrm *p, XMLNode *opt )
     DevFeature dev = devs[modType(p,p->modTp.getS())];
 
     if(opt->name() == "info") {
-	if((dev.AI || dev.DIO || dev.DI || dev.DO) && p->ctrMkNode("area",opt,-1,"/cfg",_("Configuration"))) {
+	if((dev.AI || dev.DIO || dev.DI || dev.DO) && p->ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD)) {
 	    // AI processing
 	    if(dev.AI) {
-		p->ctrMkNode("fld",opt,-1,"/cfg/aiTm",_("Analog input settle timeout (us)"),p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-		    "tp","dec","min","0","max","1000000");
-		for(unsigned i_ch = 0; i_ch < (dev.AI&0xFF); i_ch++)
-		    p->ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/aiG%d",i_ch).c_str(),TSYS::strMess(_("AI %d gain"),i_ch).c_str(),
-			p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,"tp","dec","min","0","max","100");
+		p->ctrMkNode3("fld",opt,-1,"/cfg/aiTm",_("Analog input settle timeout (us)"),SEC_RD|(p->enableStat()?0:SEC_WR),
+		    "tp","dec", "min","0", "max","1000000");
+		for(unsigned iCh = 0; iCh < (dev.AI&0xFF); iCh++)
+		    p->ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/aiG%d",iCh).c_str(),TSYS::strMess(_("AI %d gain"),iCh).c_str(),
+			SEC_RD|(p->enableStat()?0:SEC_WR), "tp","dec", "min","0", "max","100");
 	    }
 
 	    // DIO processing
-	    for(unsigned i_ch = 0; i_ch < dev.DIO; i_ch++) {
-		p->ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/chnOut%d",i_ch).c_str(),TSYS::strMess(_("Channel %d out"),i_ch).c_str(),
-		    p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp","bool");
-		for(unsigned i_n = 0; i_n < 24; i_n++)
-		    p->ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/nRevs%d_%d",i_ch,i_n).c_str(),
-			(i_n==0)?TSYS::strMess(_("IO %d reverse"),i_ch).c_str():"",
-			p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp","bool");
+	    for(unsigned iCh = 0; iCh < dev.DIO; iCh++) {
+		p->ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/chnOut%d",iCh).c_str(),TSYS::strMess(_("Channel %d out"),iCh).c_str(),
+		    SEC_RD|(p->enableStat()?0:SEC_WR), "tp","bool");
+		for(unsigned iN = 0; iN < 24; iN++)
+		    p->ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/nRevs%d_%d",iCh,iN).c_str(),
+			(iN==0)?TSYS::strMess(_("IO %d reverse"),iCh).c_str():"",
+			SEC_RD|(p->enableStat()?0:SEC_WR), "tp","bool");
 	    }
 
 	    // DI and DO processing
 	    if(dev.DI || dev.DO) {
-		for(unsigned i_ch = 0; i_ch < ((dev.DI&0xFF)+(dev.DO&0xFF)); i_ch++)
-		    for(unsigned i_n = 0; i_n < 8; i_n++)
-			p->ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/nRevs%d_%d",i_ch,i_n).c_str(), (i_n==0) ?
-			    ((i_ch < (dev.DI&0xFF)) ? TSYS::strMess(_("DI %d reverse"),i_ch).c_str() :
-						      TSYS::strMess(_("DO %d reverse"),i_ch-(dev.DI&0xFF)).c_str()) : "",
-			    p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp","bool");
+		for(unsigned iCh = 0; iCh < ((dev.DI&0xFF)+(dev.DO&0xFF)); iCh++)
+		    for(unsigned iN = 0; iN < 8; iN++)
+			p->ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/nRevs%d_%d",iCh,iN).c_str(), (iN==0) ?
+			    ((iCh < (dev.DI&0xFF)) ? TSYS::strMess(_("DI %d reverse"),iCh).c_str() :
+						      TSYS::strMess(_("DO %d reverse"),iCh-(dev.DI&0xFF)).c_str()) : "",
+			    SEC_RD|(p->enableStat()?0:SEC_WR), "tp","bool");
 	    }
 	}
 	return true;
@@ -506,12 +506,12 @@ bool da_ISA::cntrCmdProc( TMdPrm *p, XMLNode *opt )
     // AI processing
     if(dev.AI) {
 	if(a_path == "/cfg/aiTm") {
-	    if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText(i2s(s2i(p->modPrm("aiTm","200"))));
-	    if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) p->setModPrm("aiTm",opt->text());
+	    if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText(i2s(s2i(p->modPrm("aiTm","200"))));
+	    if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setModPrm("aiTm",opt->text());
 	}
 	else if(a_path.compare(0,8,"/cfg/aiG") == 0) {
-	    if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText(i2s(s2i(p->modPrm("aiGain."+a_path.substr(8)))));
-	    if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) p->setModPrm("aiGain."+a_path.substr(8),opt->text());
+	    if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText(i2s(s2i(p->modPrm("aiGain."+a_path.substr(8)))));
+	    if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setModPrm("aiGain."+a_path.substr(8),opt->text());
 	}
 	else return false;
     }
@@ -519,18 +519,18 @@ bool da_ISA::cntrCmdProc( TMdPrm *p, XMLNode *opt )
     else if(dev.DIO || dev.DI || dev.DO) {
 	if(a_path.compare(0,11,"/cfg/chnOut") == 0) {
 	    int rout = atoi(a_path.c_str()+11);
-	    if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText(s2i(p->modPrm("DirectDIO"))&(1<<rout)?"1":"0");
-	    if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	    if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText(s2i(p->modPrm("DirectDIO"))&(1<<rout)?"1":"0");
+	    if(p->ctrChkNode2(opt,"set",SEC_WR))
 		p->setModPrm("DirectDIO",i2s(s2i(opt->text()) ? s2i(p->modPrm("DirectDIO")) | (1<<rout) :
 								s2i(p->modPrm("DirectDIO")) & ~(1<<rout)));
 	}
 	else if(a_path.compare(0,10,"/cfg/nRevs") == 0) {
-	    int i_ch = 0, i_n = 0;
-	    sscanf(a_path.c_str(),"/cfg/nRevs%d_%d",&i_ch,&i_n);
-	    int chVl = s2i(p->modPrm("dIORev"+i2s(i_ch)));
-	    if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText((chVl&(1<<i_n))?"1":"0");
-	    if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
-		p->setModPrm("dIORev"+i2s(i_ch), i2s(s2i(opt->text()) ? (chVl|(1<<i_n)) : (chVl & ~(1<<i_n))));
+	    int iCh = 0, iN = 0;
+	    sscanf(a_path.c_str(),"/cfg/nRevs%d_%d",&iCh,&iN);
+	    int chVl = s2i(p->modPrm("dIORev"+i2s(iCh)));
+	    if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText((chVl&(1<<iN))?"1":"0");
+	    if(p->ctrChkNode2(opt,"set",SEC_WR))
+		p->setModPrm("dIORev"+i2s(iCh), i2s(s2i(opt->text()) ? (chVl|(1<<iN)) : (chVl & ~(1<<iN))));
 	}
 	else return false;
     }

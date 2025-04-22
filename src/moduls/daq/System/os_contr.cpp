@@ -52,7 +52,7 @@
 #define MOD_NAME	trS("System DA")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"3.3.4"
+#define MOD_VER		"3.3.5"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides data acquisition from Operation System. Supported OS Linux data sources: CPU, Memory,\
  Sensors, Disk SMART, Disk Statistic, File System, Network, Power, UPS, Up Time etc.")
@@ -304,9 +304,9 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
 	ctrRemoveNode(opt,"/cntr/cfg/PERIOD");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-	    "dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
+	    "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
 	return;
     }
     TController::cntrCmdProc(opt);
@@ -516,8 +516,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	if(mDA) mDA->init(this, true);
 	TParamContr::cntrCmdProc(opt);
 	ctrRemoveNode(opt,"/prm/cfg/ADD_PRMS");
-	ctrMkNode("fld",opt,-1,"/prm/cfg/TYPE",EVAL_STR,RWRWR_,"root",SDAQ_ID,3,
-	    "tp","str", "dest","select", "select","/prm/cfg/lsTYPE");
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/TYPE",EVAL_STR,SEC_RD|SEC_WR, "tp","str", "dest","select", "select","/prm/cfg/lsTYPE");
 	if(mDA) mDA->cntrCmdProc(this, opt);
 	return;
     }
@@ -525,7 +524,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     //Process command to page
     string a_path = opt->attr("path");
     if(mDA && mDA->cntrCmdProc(this,opt)) ;
-    else if(a_path == "/prm/cfg/lsTYPE" && ctrChkNode(opt)) {
+    else if(a_path == "/prm/cfg/lsTYPE" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> list;
 	mod->daList(list);
 	for(unsigned iLs = 0; iLs < list.size(); iLs++)

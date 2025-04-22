@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.AMRDevs file: da_Ergomera.cpp
 /***************************************************************************
- *   Copyright (C) 2010-2022 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2010-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -232,11 +232,10 @@ void Ergomera::getVals( )
 
 bool Ergomera::cntrCmdProc( XMLNode *opt )
 {
-    // Get page info
-    if(opt->name() == "info")
-    {
-	mPrm->ctrMkNode("fld",opt,-1,"/prm/cfg/DEV_ADDR",EVAL_STR,RWRWR_,"root",SDAQ_ID,3,"tp","dec","min","1","max","65535");
-	mPrm->ctrMkNode("fld",opt,-1,"/prm/cfg/attrs",_("Attributes list"),RWRWR_,"root",SDAQ_ID,4,"tp","str","cols","100","rows","4",
+    //Get page info
+    if(opt->name() == "info") {
+	mPrm->ctrMkNode3("fld",opt,-1,"/prm/cfg/DEV_ADDR",EVAL_STR,SEC_RD|SEC_WR, "tp","dec", "min","1", "max","65535");
+	mPrm->ctrMkNode3("fld",opt,-1,"/prm/cfg/attrs",_("Attributes list"),SEC_RD|SEC_WR, "tp","str", "cols","100", "rows","4",
 	    "help",_("Attributes configuration list. List must be written by lines in format: [dt:numb:id:name]\n"
 		    "Where:\n"
 		    "  dt - data type: I-integer(16),LI-long integer(32),F-float;\n"
@@ -247,21 +246,19 @@ bool Ergomera::cntrCmdProc( XMLNode *opt )
 		    "  'I:0x300:var:Variable' - integer access;\n"
 		    "  'F:200:float:Float' - get float from registers 200 and 201;\n"
 		    "  'LI:300:int32:Int32' - get int32 from registers 300 and 301."));
-	mPrm->ctrMkNode("fld",opt,-1,"/prm/cfg/FragMerge",_("Registers' fragments merge"),RWRWR_,"root",SDAQ_ID,1,"tp","bool");
+	mPrm->ctrMkNode3("fld",opt,-1,"/prm/cfg/FragMerge",_("Registers' fragments merge"),SEC_RD|SEC_WR, "tp","bool");
 	return true;
     }
 
-    // Process command to page
+    //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/prm/cfg/attrs")
-    {
-	if(mPrm->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(mPrm->extPrmGet("Attrs",true));
-	if(mPrm->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	mPrm->extPrmSet("Attrs",opt->text(),true);
+    if(a_path == "/prm/cfg/attrs") {
+	if(mPrm->ctrChkNode2(opt,"get",SEC_RD))	opt->setText(mPrm->extPrmGet("Attrs",true));
+	if(mPrm->ctrChkNode2(opt,"set",SEC_WR))	mPrm->extPrmSet("Attrs",opt->text(),true);
     }
-    else if(a_path == "/prm/cfg/FragMerge")
-    {
-	if(mPrm->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(mPrm->extPrmGet("FragMerge"));
-	if(mPrm->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	mPrm->extPrmSet("FragMerge",opt->text());
+    else if(a_path == "/prm/cfg/FragMerge") {
+	if(mPrm->ctrChkNode2(opt,"get",SEC_RD))	opt->setText(mPrm->extPrmGet("FragMerge"));
+	if(mPrm->ctrChkNode2(opt,"set",SEC_WR))	mPrm->extPrmSet("FragMerge",opt->text());
     }
     else return false;
 

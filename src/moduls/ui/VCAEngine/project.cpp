@@ -660,8 +660,9 @@ void Project::cntrCmdProc( XMLNode *opt )
 	    }
 	}
 	if(ctrMkNode("area",opt,-1,"/mess",_("Diagnostics"))) {
-	    ctrMkNode("fld",opt,-1,"/mess/tm",_("Time"),RWRW__,"root",SUI_ID,1,"tp","time");
-	    ctrMkNode("fld",opt,-1,"/mess/size",_("Size, seconds"),RWRW__,"root",SUI_ID,1,"tp","dec");
+	    ctrMkNode("fld",opt,-1,"/mess/tm",_("Time and depth"),RWRW__,"root",SUI_ID,1,"tp","time");
+	    ctrMkNode2("fld",opt,-1,"/mess/size","",RWRW__,"root",SUI_ID, "tp","str", "len","10",
+		"dest","sel_ed", "sel_list",TMess::labTimeSel().c_str(), "help",TMess::labTime().c_str());
 	    if(ctrMkNode("table",opt,-1,"/mess/mess",_("Messages"),R_R___,"root",SUI_ID)) {
 		ctrMkNode("list",opt,-1,"/mess/mess/0",_("Time"),R_R___,"root",SUI_ID,1,"tp","time");
 		ctrMkNode("list",opt,-1,"/mess/mess/0a",_("mcsec"),R_R___,"root",SUI_ID,1,"tp","dec");
@@ -903,9 +904,9 @@ void Project::cntrCmdProc( XMLNode *opt )
     }
     else if(a_path == "/mess/size") {
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SUI_ID,SEC_RD))
-	    opt->setText(TBDS::genPrmGet(mod->nodePath()+"messSize",DEF_messSize,opt->attr("user")));
+	    opt->setText(TSYS::time2str(s2i(TBDS::genPrmGet(mod->nodePath()+"messSize",DEF_messSize,opt->attr("user"))),false));
 	if(ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR))
-	    TBDS::genPrmSet(mod->nodePath()+"messSize",opt->text(),opt->attr("user"));
+	    TBDS::genPrmSet(mod->nodePath()+"messSize",i2s(TSYS::str2time(opt->text(),false)),opt->attr("user"));
     }
     else if(a_path == "/mess/mess" && ctrChkNode(opt,"get",R_R___,"root",SUI_ID)) {
 	vector<TMess::SRec> rec;

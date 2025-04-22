@@ -98,7 +98,7 @@ class Session : public TCntrNode
 	void openReg( const string &id );
 	bool openUnreg( const string &id );
 
-	void uiCmd( const string &com, const string &prm, AutoHD<SessWdg> src = NULL );
+	void uiCmd( const string &com, const string &prm, const string &src = "" );
 
 	string sessAttr( const string &idw, const string &id, bool onlyAllow = false );
 	void sessAttrSet( const string &idw, const string &id, const string &val );

@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Модули/OPC UA</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FOPC+UA&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/OPC_UA" title="Modules/OPC UA">Modules/OPC UA</a> and the translation is 97% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/OPC_UA.html" title="Modules/OPC UA (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/OPC_UA.html" title="Модулі/OPC UA (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FOPC+UA&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/OPC_UA" title="Modules/OPC UA">Modules/OPC UA</a> and the translation is 96% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/OPC_UA.html" title="Modules/OPC UA (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/OPC_UA.html" title="Модулі/OPC UA (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -135,7 +135,7 @@
 <li class="toclevel-3 tocsection-15"><a href="#.D0.9E.D1.88.D0.B8.D0.B1.D0.BA.D0.B0_OPC_.28OPCError.29"><span class="tocnumber">4.1.4</span> <span class="toctext">Ошибка OPC (OPCError)</span></a></li>
 <li class="toclevel-3 tocsection-16"><a href="#XML-.D1.82.D0.B5.D0.B3_.28XML_N.29"><span class="tocnumber">4.1.5</span> <span class="toctext">XML-тег (XML_N)</span></a></li>
 <li class="toclevel-3 tocsection-17"><a href="#.D0.9E.D0.B1.D1.8A.D0.B5.D0.BA.D1.82_.D1.83.D0.B7.D0.BB.D0.B0_OPC-UA_.28NodeId.29"><span class="tocnumber">4.1.6</span> <span class="toctext">Объект узла OPC-UA (NodeId)</span></a></li>
-<li class="toclevel-3 tocsection-18"><a href="#.D0.9A.D0.BE.D1.80.D0.BD.D0.B5.D0.B2.D0.BE.D0.B9_.D0.BE.D0.B1.D1.8A.D0.B5.D0.BA.D1.82_.D0.BF.D1.80.D0.BE.D1.82.D0.BE.D0.BA.D0.BE.D0.BB.D0.B0_OPC-UA_.28UA.29"><span class="tocnumber">4.1.7</span> <span class="toctext">Корневой объект протокола OPC-UA (UA)</span></a>
+<li class="toclevel-3 tocsection-18"><a href="#Root_object_of_the_OPC-UA_protocol_.28UA.29"><span class="tocnumber">4.1.7</span> <span class="toctext">Root object of the OPC-UA protocol (UA)</span></a>
 <ul>
 <li class="toclevel-4 tocsection-19"><a href="#.D0.92.D0.BA.D0.BB.D1.8E.D1.87.D0.B5.D0.BD.D0.BD.D1.8B.D0.B9_.D0.BE.D0.B1.D1.8A.D0.B5.D0.BA.D1.82_.D0.BF.D0.B0.D1.80.D0.B0.D0.BC.D0.B5.D1.82.D1.80.D0.BE.D0.B2_.D0.B1.D0.B5.D0.B7.D0.BE.D0.BF.D0.B0.D1.81.D0.BD.D0.BE.D1.81.D1.82.D0.B8_.28SecuritySetting.29"><span class="tocnumber">4.1.7.1</span> <span class="toctext">Включенный объект параметров безопасности (SecuritySetting)</span></a></li>
 </ul>
@@ -503,50 +503,49 @@
 <li> <i>void setStrVal( const string &amp;str, Type tp = String );</i> — String value setting to <i>str</i> with type <i>tp</i>.</li>
 <li> <i>static NodeId fromAddr( const string &amp;strAddr, bool strictStr = false, int *off = NULL );</i> — Node's object forming from the address <i>strAddr</i>, as a strict string <i>strictStr</i> and with the address parsing end in <i>off</i>.</li>
 <li> <i>string toAddr( ) const;</i> — Node's object address getting.</li></ul>
-<h4><span class="mw-headline" id=".D0.9A.D0.BE.D1.80.D0.BD.D0.B5.D0.B2.D0.BE.D0.B9_.D0.BE.D0.B1.D1.8A.D0.B5.D0.BA.D1.82_.D0.BF.D1.80.D0.BE.D1.82.D0.BE.D0.BA.D0.BE.D0.BB.D0.B0_OPC-UA_.28UA.29"><span class="mw-headline-number">4.1.7</span> Корневой объект протокола OPC-UA (UA)</span></h4>
-<p><b>Публичные методы:</b>
+<h4><span class="mw-headline" id="Root_object_of_the_OPC-UA_protocol_.28UA.29"><span class="mw-headline-number">4.1.7</span> Root object of the OPC-UA protocol (UA)</span></h4>
+<p><b>Public methods:</b>
 </p>
-<ul><li> <i>virtual string lang2CodeSYS( );</i> — Двух-символьный код языка окружения.</li>
-<li> <i>virtual void debugMess( const string &amp;mess )</i> — Размещение отладочных сообщений.</li>
-<li> <i>virtual uint32_t rcvBufSz( );</i> — Размер буфера приёмника, больше 8192.</li>
-<li> <i>virtual uint32_t sndBufSz( );</i> — Размер буфера передатчика, больше 8192.</li>
-<li> <i>virtual uint32_t msgMaxSz( );</i> — Максимальный размер сообщения, 0 для отсутствия ограничения.</li>
-<li> <i>virtual uint32_t chunkMaxCnt( );</i> — Максимальное количество кусков, 0 для отсутствия ограничения.</li>
-<li> <i>static string iErr( const string &amp;buf, int &amp;off );</i> — Чтение ошибки из потока <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static const char *iVal( const string &amp;buf, int &amp;off, char vSz );</i> — Чтение значения размером <i>vSz</i> из потока <i>buf</i> по смещению <i>off</i>, как участок данных.</li>
-<li> <i>static int64_t iN( const string &amp;rb, int &amp;off, char vSz );</i> — Чтение знакового целого размером <i>vSz</i> (1, 2, 4, 8) из потока <i>rb</i> по смещению <i>off</i>.</li>
-<li> <i>static uint64_t iNu( const string &amp;rb, int &amp;off, char vSz );</i> — Чтение беззнакового целого размером <i>vSz</i> (1, 2, 4, 8) из потока <i>rb</i> по смещению <i>off</i>.</li>
-<li> <i>static double iR( const string &amp;rb, int &amp;off, char vSz = 4 );</i> — Чтение вещественного размером <i>vSz</i> (4, 8) из потока <i>rb</i> по смещению <i>off</i>.</li>
-<li> <i>static string iS( const string &amp;buf, int &amp;off );</i> — Чтение строки из потока <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static string iSl( const string &amp;buf, int &amp;off, string *locale = NULL );</i> — Чтение локализованной <i>locale</i> строки из потока <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static string iSqlf( const string &amp;buf, int &amp;off, uint16_t *nsIdx = NULL );</i> — Чтение строки с квалификатором <i>nsIdx</i> из потока <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static int64_t iTm( const string &amp;buf, int &amp;off );</i> — Чтение времени из потока <i>buf</i> по смещению <i>off</i>, с преобразованием в эпоху UNIX.</li>
-<li> <i>static NodeId iNodeId( const string &amp;buf, int &amp;off );</i> — Чтение идентификатора узла из потока <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static string iVariant( const string &amp;buf, int &amp;off, uint8_t *tp = NULL );</i> — Чтение типа вариант из потока <i>buf</i> по смещению <i>off</i>, возвращает вариант в строковом виде для типа <i>tp</i>.</li>
-<li> <i>static void iDataValue( const string &amp;buf, int &amp;off, XML_N &amp;nVal );</i> — Чтение комплексного значения (структура DataValue) в <i>nVal</i> из потока <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static void oN( string &amp;buf, int64_t val, char sz, int off = -1 );</i> — Запись знакового целого <i>val</i> размером <i>sz</i> (1, 2, 4, 8) в поток <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static void oNu( string &amp;buf, uint64_t val, char sz, int off = -1 );</i> — Запись беззнакового целого <i>val</i> размером <i>sz</i> (1, 2, 4, 8) в поток <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static void oR( string &amp;buf, double val, char sz = 4 );</i> — Запись вещественного <i>val</i> размером <i>sz</i> (4, 8) в поток <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static void oS( string &amp;buf, const string &amp;val, int off = -1 );</i> — Запись строки <i>val</i> в поток <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static void oSl( string &amp;buf, const string &amp;val, const string &amp;locale = "" );</i> — Запись локализованной <i>locale</i> строки <i>val</i> в поток <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static void oSqlf( string &amp;buf, const string &amp;val, uint16_t nsIdx = 0 );</i> — Запись строки <i>val</i> с квалификатором <i>nsIdx</i> в поток <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static void oTm( string &amp;buf, int64_t val );</i> — Запись времени <i>val</i> (в эпохе UNIX) в поток <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static void oNodeId( string &amp;buf, const NodeId &amp;val );</i> — Запись идентификатора узла <i>val</i> в поток <i>buf</i> по смещению <i>off</i>.</li>
-<li> <i>static void oRef( string &amp;buf, uint32_t resMask, const NodeId &amp;nodeId, const NodeId &amp;refTypeId, bool isForward, const string &amp;name, uint32_t nodeClass, const NodeId &amp;typeDef );</i> — Запись в поток <i>buf</i> описателя обзора (структура ReferenceDescription) для маски результата <i>resMask</i>, узла <i>nodeId</i>, типа ссылки <i>refTypeId</i>, направления <i>isForward</i>, имени <i>name</i>, класса узла <i>nodeClass</i>, типа определения <i>typeDef</i>.</li>
-<li> <i>void oDataValue( string &amp;buf, uint8_t eMsk, const string &amp;vl, uint8_t vEMsk = 0, int64_t srcTmStmp = 0 );</i> — Запись комплексного значения (структура DataValue) в поток <i>buf</i> для маски кодирования <i>eMsk</i>, значения <i>vl</i>, маски значения <i>vEMsk</i>, времени источника <i>srcTmStmp</i>.</li>
-<li> <i>static string randBytes( int num );</i> — Генерация потока случайных данных в количестве <i>num</i>.</li>
-<li> <i>static string certPEM2DER( const string &amp;certPem );</i> — Преобразование сертификата из формата PEM <i>certPem</i> в формат DER.</li>
-<li> <i>static string certDER2PEM( const string &amp;certDer );</i> — Преобразование сертификата из формата DER <i>certDer</i> в формат PEM.</li>
-<li> <i>static string certThumbprint( const string &amp;certPem );</i> — Получение подписи из сертификата PEM <i>certPem</i>.</li>
-<li> <i>static string asymmetricEncrypt( const string &amp;mess, const string &amp;certPem, const string &amp;secPolicy );</i> — асимметричное кодирование потока сообщения <i>mess</i> сертификатом <i>certPem</i> (открытым ключом) для политики <i>secPolicy</i>.</li>
-<li> <i>static string asymmetricDecrypt( const string &amp;mess, const string &amp;pvKeyPem, const string &amp;secPolicy );</i> — Асимметричное декодирование потока сообщения <i>mess</i> ключом <i>pvKeyPem</i> для политики <i>secPolicy</i>.</li>
-<li> <i>static bool asymmetricVerify( const string &amp;mess, const string &amp;sign, const string &amp;certPem );</i> — Асимметричная верификация подписи <i>sign</i> сообщения <i>mess</i> сертификатом <i>certPem</i>.</li>
-<li> <i>static string asymmetricSign( const string &amp;mess, const string &amp;pvPem );</i> — Получение асимметричной подписи закрытым ключом сертификата <i>pvPem</i> для сообщения <i>mess</i>.</li>
-<li> <i>static int asymmetricKeyLength( const string &amp;keyCertPem );</i> — Получение длины ключа сертификата <i>keyCertPem</i>.</li>
-<li> <i>static string deriveKey( const string &amp;secret, const string &amp;seed, int keyLen );</i> — Извлечение ключа размером <i>keyLen</i> из секрета <i>secret</i> и <i>seed</i>.</li>
-<li> <i>static string symmetricEncrypt( const string &amp;mess, const string &amp;keySet, const string &amp;secPolicy );</i> — Симметричное шифрование потока сообщения <i>mess</i> ключом <i>keySet</i> для политики <i>secPolicy</i>.</li>
-<li> <i>static string symmetricDecrypt( const string &amp;mess, const string &amp;keySet, const string &amp;secPolicy );</i> — Асимметричное дешифрование потока сообщения <i>mess</i> ключом <i>keySet</i> для политики <i>secPolicy</i>.</li>
-<li> <i>static string symmetricSign( const string &amp;mess, const string &amp;keySet, const string &amp;secPolicy );</i> — Получение симметричной подписи ключом <i>keySet</i> для сообщения <i>mess</i> и политики <i>secPolicy</i>.</li></ul>
+<ul><li> <i>virtual string lang2CodeSYS( );</i> — Two-symbol language code of the environment.</li>
+<li> <i>virtual void debugMess( const string &amp;mess )</i> — Debug messages placing.</li>
+<li> <i>virtual uint32_t rcvBufSz( );</i> — Receiver buffer size, great for 8192.</li>
+<li> <i>virtual uint32_t sndBufSz( );</i> — Transmitter buffer size, great for 8192.</li>
+<li> <i>virtual uint32_t msgMaxSz( );</i> — Maximum message size, 0 for unlimited.</li>
+<li> <i>virtual uint32_t chunkMaxCnt( );</i> — Maximum chunks counter, 0 for unlimited.</li>
+<li> <i>static string iErr( const string &amp;buf, int &amp;off );</i> — Error reading from the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static const char *iVal( const string &amp;buf, int &amp;off, char vSz );</i> — Value in size <i>vSz</i> reading from the stream <i>buf</i> by the offset <i>off</i>, as a data part.</li>
+<li> <i>static int64_t iN( const string &amp;rb, int &amp;off, char vSz );</i> — Value of signed integer in size <i>vSz</i> (1, 2, 4, 8) reading from the stream <i>rb</i> by the offset <i>off</i>.</li>
+<li> <i>static uint64_t iNu( const string &amp;rb, int &amp;off, char vSz );</i> — Value of unsigned integer in size <i>vSz</i> (1, 2, 4, 8) reading from the stream <i>rb</i> by the offset <i>off</i>.</li>
+<li> <i>static double iR( const string &amp;rb, int &amp;off, char vSz = 4 );</i> — Value of real in size <i>vSz</i> (4, 8) reading from the stream <i>rb</i> by the offset <i>off</i>.</li>
+<li> <i>static string iS( const string &amp;buf, int &amp;off );</i> — String reading from the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static string iSl( const string &amp;buf, int &amp;off, string *locale = NULL );</i> — Localized <i>locale</i> string reading from the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static string iSqlf( const string &amp;buf, int &amp;off, uint16_t *nsIdx = NULL );</i> — String with the qualify <i>nsIdx</i> reading from the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static int64_t iTm( const string &amp;buf, int &amp;off );</i> — Time reading from the stream <i>buf</i> by the offset <i>off</i>, with conversion it to the UNIX epoch.</li>
+<li> <i>static NodeId iNodeId( const string &amp;buf, int &amp;off );</i> — Node identifier reading from the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static string iVariant( const string &amp;buf, int &amp;off, uint8_t *tp = NULL );</i> — Variant type reading from the stream <i>buf</i> by the offset <i>off</i>, returns the variant in string representing of type <i>tp</i>.</li>
+<li> <i>static void iDataValue( const string &amp;buf, int &amp;off, XML_N &amp;nVal );</i> — Complex value (structure DataValue) reading to <i>nVal</i> from the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static void oN( string &amp;buf, int64_t val, char sz, int off = -1 );</i> — Value of signed integer <i>val</i> in size <i>sz</i> (1, 2, 4, 8) writing to the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static void oNu( string &amp;buf, uint64_t val, char sz, int off = -1 );</i> — Value of unsigned integer <i>val</i> in size <i>sz</i> (1, 2, 4, 8) writing to the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static void oR( string &amp;buf, double val, char sz = 4 );</i> — Value of real <i>val</i> in size <i>sz</i> (4, 8) writing to the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static void oS( string &amp;buf, const string &amp;val, int off = -1 );</i> — String <i>val</i> writing to the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static void oSl( string &amp;buf, const string &amp;val, const string &amp;locale = "" );</i> — Localized <i>locale</i> string <i>val</i> writing to the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static void oSqlf( string &amp;buf, const string &amp;val, uint16_t nsIdx = 0 );</i> — String <i>val</i> with the qualify <i>nsIdx</i> writing to the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static void oTm( string &amp;buf, int64_t val );</i> — Time <i>val</i> (in the UNIX epoch) writing to the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static void oNodeId( string &amp;buf, const NodeId &amp;val );</i> — Node identifier <i>val</i> writing to the stream <i>buf</i> by the offset <i>off</i>.</li>
+<li> <i>static void oRef( string &amp;buf, uint32_t resMask, const NodeId &amp;nodeId, const NodeId &amp;refTypeId, bool isForward, const string &amp;name, uint32_t nodeClass, const NodeId &amp;typeDef );</i> — Writing to the stream <i>buf</i> of browsing description (structure ReferenceDescription) for the result mask <i>resMask</i>, the node <i>nodeId</i>, the reference type <i>refTypeId</i>, the forward direction <i>isForward</i>, the name <i>name</i>, the node class <i>nodeClass</i>, the definition type <i>typeDef</i>.</li>
+<li> <i>void oDataValue( string &amp;buf, uint8_t eMsk, const string &amp;vl, uint8_t vEMsk = 0, int64_t srcTmStmp = 0 );</i> — Complex value (structure DataValue) writing to the stream <i>buf</i> for the encoding mask <i>eMsk</i>, the value <i>vl</i>, the value mask <i>vEMsk</i>, the source time <i>srcTmStmp</i>.</li>
+<li> <i>static string randBytes( int num );</i> — Random data stream generation in the number <i>num</i>.</li>
+<li> <i>static string certPEM2DER( const string &amp;certPem );</i> — Certificate conversion from PEM <i>certPem</i> to DER form.</li>
+<li> <i>static string certDER2PEM( const string &amp;certDer );</i> — Certificate conversion from DER <i>certDer</i> to PEM form.</li>
+<li> <i>static string certThumbprint( const string &amp;certPem );</i> — Sign getting from the certificate PEM <i>certPem</i>.</li>
+<li> <i>static string asymmetricEncrypt( const string &amp;mess, const string &amp;certPem, const string &amp;secPolicy );</i> — Asymmetric encryption of the message <i>mess</i> stream by the certificate <i>certPem</i> (by the open key) for the policy <i>secPolicy</i>.</li>
+<li> <i>static string asymmetricDecrypt( const string &amp;mess, const string &amp;pvKeyPem, const string &amp;secPolicy );</i> — Asymmetric decryption of the message <i>mess</i> stream by the key <i>pvKeyPem</i> for the certificate <i>secPolicy</i>.</li>
+<li> <i>static bool asymmetricVerify( const string &amp;mess, const string &amp;sign, const string &amp;certPem );</i> — Asymmetric verifying of the <i>sign</i> of the message <i>mess</i> by the certificate <i>certPem</i>.</li>
+<li> <i>static string asymmetricSign( const string &amp;mess, const string &amp;pvPem );</i> — Asymmetric subscription getting by the private key of the certificate <i>pvPem</i> for the message <i>mess</i>.</li>
+<li> <i>static int asymmetricKeyLength( const string &amp;keyCertPem );</i> — Key length getting of the certificate <i>keyCertPem</i>.</li>
+<li> <i>static string deriveKey( const string &amp;secret, const string &amp;seed, int keyLen );</i> — Key of the length <i>keyLen</i> derive from the <i>secret</i> and the <i>seed</i>.</li>
+<li> <i>static string symmetricCrypt( const string &amp;mess, const string &amp;keySet, const string &amp;secPolicy, bool encrypt );</i> — Symmetric encryption at <i>encrypt</i> or decryption of the message <i>mess</i> stream by the key <i>keySet</i> for the policy <i>secPolicy</i>.</li>
+<li> <i>static string symmetricSign( const string &amp;mess, const string &amp;keySet, const string &amp;secPolicy );</i> — Symmetric sign by key <i>keySet</i> getting for the message <i>mess</i> and the policy <i>secPolicy</i>.</li></ul>
 <h5><span class="mw-headline" id=".D0.92.D0.BA.D0.BB.D1.8E.D1.87.D0.B5.D0.BD.D0.BD.D1.8B.D0.B9_.D0.BE.D0.B1.D1.8A.D0.B5.D0.BA.D1.82_.D0.BF.D0.B0.D1.80.D0.B0.D0.BC.D0.B5.D1.82.D1.80.D0.BE.D0.B2_.D0.B1.D0.B5.D0.B7.D0.BE.D0.BF.D0.B0.D1.81.D0.BD.D0.BE.D1.81.D1.82.D0.B8_.28SecuritySetting.29"><span class="mw-headline-number">4.1.7.1</span> Включенный объект параметров безопасности (SecuritySetting)</span></h5>
 <p><b>Публичные данные:</b>
 </p>
@@ -695,15 +694,16 @@
 </p>
 <ul><li> <i>Sess( const string &amp;name, double tInact );</i> — Конструктор объекта Сеанса с именем <i>name</i> и таймаутом неактивности <i>tInact</i>.</li>
 <li> <i>bool isSecCnlActive( EP *ep );</i> — Возвращает состояние активности Канала Безопасности, связанного с сеансом.</li></ul>
-<p><b>Публичные атрибуты:</b>
+<p><b>Public attributes:</b>
 </p>
-<ul><li> <i>string name, inPrtId;</i> — имя и идентификатор входного протокола;</li>
-<li> <i>uint32_t secCnl;</i> — канал безопасности, связанный с сеансом;</li>
-<li> <i>double tInact;</i> — время неактивности;</li>
-<li> <i>int64_t tAccess;</i> — время доступа;</li>
-<li> <i>string servNonce;</i> — случайная последовательность сервера;</li>
-<li> <i>map&lt;string, ContPoint&gt; cntPnts;</i> — точки продолжения запроса обзора;</li>
-<li> <i>deque&lt;string&gt; publishReqs;</i> — перечень запросов публикации.</li></ul>
+<ul><li> <i>string name, inPrtId;</i> — name and input protocol identifier;</li>
+<li> <i>string idPolicyId, user;</i> — the policy identifier and user of the authentication;</li>
+<li> <i>uint32_t secCnl;</i> — security channel, linked the session;</li>
+<li> <i>double tInact;</i> — inactivity time;</li>
+<li> <i>int64_t tAccess;</i> — access time;</li>
+<li> <i>string servNonce;</i> — random sequence of the server;</li>
+<li> <i>map&lt;string, ContPoint&gt; cntPnts;</i> — browse's continuation points;</li>
+<li> <i>deque&lt;string&gt; publishReqs;</i> — publish requests list.</li></ul>
 <h5><span class="mw-headline" id=".D0.A2.D0.BE.D1.87.D0.BA.D0.B0_.D0.BF.D1.80.D0.BE.D0.B4.D0.BE.D0.BB.D0.B6.D0.B5.D0.BD.D0.B8.D1.8F_.D0.BE.D0.B1.D0.B7.D0.BE.D1.80.D0.B0_.D0.A1.D0.B5.D0.B0.D0.BD.D1.81.D0.B0_.D0.A1.D0.B5.D1.80.D0.B2.D0.B5.D1.80.D0.B0_.28Server::Sess::ContPoint.29"><span class="mw-headline-number">4.3.2.1</span> Точка продолжения обзора Сеанса Сервера (Server::Sess::ContPoint)</span></h5>
 <p><b>Публичные методы:</b>
 </p>
@@ -971,5 +971,5 @@
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/OPC_UA/ru">Modules/OPC_UA/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/OPC_UA/ru">Modules/OPC_UA/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
 </html>

@@ -559,8 +559,8 @@ Types (levels) of messages (enum — TMess::Type):
 <li> <i>bool translItRemTrs( const string &amp;base, const string &amp;srcFltr = "" );</i> — Removing the BASE message <i>base</i> from the individual messages table "Trs" and only for matched sources to <i>srcFltr</i>.</li>
 <li> <i>string trCtx( const string &amp;user_lang = mess_TrModifMark, bool *hold = NULL );</i> — Getting (by default) and registering(no empty)/clearing(empty) the translation context <i>user_lang</i> bound to the call pthread. <i>hold</i> can be pointed to detect the context already registered and do not clear that.</li>
 <li> <i>static string labStorFromCode( const string &amp;code ); static string labStor( ); static string labStorRem( const string &amp;cnt ); static string labSecCRON( ); static string labSecCRONsel( ); static string labTaskPrior( ); static string labStdOutTrs( ); static string labMessCat( ); static string labTime( ); static string labTimeSel( );</i> — Common help labels.</li>
-<li> <i>int getUTF8( const string &amp;str, int off = 0, int32_t *symb = NULL );</i> — Get and parse a UTF-8 symbol.</li>
-<li> <i>static string setUTF8( int32_t symb );</i> — Set, form and return a UTF-8 symbol from their code <i>symb</i>.</li></ul>
+<li> <i>int getUTF8( const string &amp;str, int off = 0, uint32_t *symb = NULL );</i> — Get and parse a UTF-8 symbol.</li>
+<li> <i>static string setUTF8( uint32_t symb );</i> — Set, form and return a UTF-8 symbol from their code <i>symb</i>.</li></ul>
 <h3><span class="mw-headline" id="Object_subsystem_.28TSubSYS.29"><span class="mw-headline-number">2.3</span> <span id="TSubSYS" title="#TSubSYS">Object subsystem (TSubSYS)</span></span></h3>
 <table class="wikitable">
 
@@ -1709,7 +1709,7 @@ Stages of the new Associated Output Transports processing (enum — TTransportIn
 <li> <i>void setDB( const string &amp;vl, bool qTop = false );</i> — Setting of the transport's storage address, <i>qTop</i> for the storage queue top.</li>
 <li> <i>virtual void start( );</i> — Start of the transport.</li>
 <li> <i>virtual void stop( );</i> — Stop of the transport.</li>
-<li> <i>virtual int writeTo( const string &amp;sender, const string &amp;data );</i> — Sending <i>data</i> backward to the <i>sender</i>. <a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="files/At.png" width="22" /></a> Deprecated mostly and replaced by the polling mode of the <a href="API.html#TProtocolIn" title="Special:MyLanguage/Documents/API">input transport protocol</a>, Initially implemented in transports with support of the initiative sending, not only at a request.</li>
+<li> <i>virtual int writeTo( const string &amp;sender, const string &amp;data );</i> — Sending <i>data</i> backward to the <i>sender</i>.</li>
 <li> <i>vector&lt;AutoHD&lt;TTransportOut&gt; &gt; associateTrs( bool checkForCleanDisabled = false );</i> — The associated output transports massive, created by the input transport for typical requests to the connection initiator. Set <i>checkForCleanDisabled</i> for prior checking and clean up disabled ones.</li>
 <li> <i>AutoHD&lt;TTransportOut&gt; associateTr( const string &amp;id );</i> — Getting the associated output transport at that connection ID.</li>
 <li> <i>TTypeTransport &amp;owner( ) const;</i> — Transport's type – the owner of the input transport.</li></ul>
@@ -4037,7 +4037,8 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <dl><dd> Control Interface links (definition):</dd></dl>
 <ul><li> <i>ctrMkNode2(n_nd, nd, pos, path, dscr, perm, owner, group, ...)</i></li></ul>
 <dl><dd> <i>ctrMkNode3(n_nd, nd, pos, path, dscr, mode_perm, ...)</i> — links to <i>ctrMkNode()</i> with appending the last termination NULL argument;</dd></dl>
-<ul><li> <i>ctrChkNode2(nd, cmd, mode)</i> — link to <i>ctrChkNode()</i>.</li></ul>
+<ul><li> <i>ctrChkNode2(nd, cmd, mode)</i></li></ul>
+<dl><dd> <i>ctrChkNode3(nd, cmd, perm, mode)</i> — link to <i>ctrChkNode()</i>.</dd></dl>
 <p>Dynamic node's flags (enum TCntrNode::Flag):
 </p>
 <ul><li> <i>TCntrNode::DoDisable</i> — switching-off (0);</li>
@@ -4072,7 +4073,7 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <li> <i>static XMLNode *ctrId( XMLNode *inf, const string &amp;n_id, bool noex = false );</i> — Getting the XML node by the attribute's value "id" <i>n_id</i>. XML requests of the node by the full path to it are supported (node1/node2/node3).</li>
 <li> <i>XMLNode *ctrMkNode( const char *n_nd, XMLNode *nd, int pos, const char *path, const string &amp;dscr, int perm = RWRWRW, const char *owner = "root", const char *group = "root", int n_attr = 0, ... );</i> — Adding the control element to the page. It is possible to specify the set of additional attributes in the number of <i>n_attr</i> as follows: "<b>{attribute1},{values1}, {attribute2},{values2},...</b>" or by zero pointer at the end of the pair sequence (automatically for the definitions <b>ctrMkNode2()</b> and <b>ctrMkNode3()</b>). The attributes <i>owner</i> and <i>group</i> can be in empty string (as in the definition <b>ctrMkNode3()</b>) and <i>perm</i> in -1 for their taking from the <b>nodeAccess()</b> function. The <i>perm</i> attribute also can be both in whole permition form like to <b>RWRWRW</b> or in access bits <b>SEC_RD|SEC_WR</b> for specifying the access mask of the field to the generic node permition.</li>
 <li> <i>bool ctrRemoveNode( XMLNode *nd, const char *path );</i> — Removing the control element <i>path</i> from the page <i>nd</i>.</li>
-<li> <i>bool ctrChkNode( XMLNode *nd, const char *cmd = "get", int perm = R_R_R_, const char *owner = "root", const char *group = "root", char mode = SEC_RD );</i> — Checking for getting the dynamic command <i>cmd</i> and for the existence of rights to its execution. The attributes <i>owner</i> and <i>group</i> can be in empty string and <i>perm</i> in -1 (as in the definition <b>ctrChkNode2()</b>) for their taking from the <b>nodeAccess()</b> function.</li>
+<li> <i>bool ctrChkNode( XMLNode *nd, const char *cmd = "get", int perm = R_R_R_, const char *owner = "root", const char *group = "root", char mode = SEC_RD );</i> — Checking for getting the dynamic command <i>cmd</i> and for the existence of rights to its execution. The attributes <i>owner</i> and <i>group</i> can be in empty string and <i>perm</i> in -1 (as in the definition <b>ctrChkNode2()</b> and <b>ctrChkNode3()</b> with specific <i>perm</i>) for their taking from the <b>nodeAccess()</b> function.</li>
 <li> <i>ResMtx &amp;dataRes( );</i> — Mutex for using resources of the node in common purpose.</li>
 <li> <i>virtual const char *nodeName( ) const;</i> — Node's name.</li>
 <li> <i>virtual const char *nodeNameSYSM( ) const;</i> — System message's location entry name, to place it to the system's message text by function "mess_sys" and "err_sys". Empty value, by default, to pass the node.</li>
@@ -4114,6 +4115,7 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <p><b>Protected methods:</b>
 </p>
 <ul><li> <i>virtual void cntrCmdProc( XMLNode *req );</i> — Function of requests' processing of the control interface. It must be redefined by the child.</li>
+<li> <i>void nodeDocSnthHgl( XMLNode &amp;shgl );</i> — Rules of the syntax highlight for the tag "<b>DOC: {local}|{remote}</b>" in the description fields.</li>
 <li> <i>void nodeEn( int flag = NodeNoFlg );</i> — Node's enabling.</li>
 <li> <i>void nodeDis( long tm = 0, int flag = NodeNoFlg );</i> — Disabling of the node with the flag transfer.</li>
 <li> <i>void nodeDelAll( );</i> — Clear all containers with child nodes.</li>
@@ -4282,6 +4284,9 @@ Error codes (enum — TError::Codes):
 <li> <i>TError::Tr_ErrResponse (13)</i> — transport level, response error;</li>
 <li> <i>TError::Tr_ErrDevice (14)</i> — transport level, device error;</li>
 <li> <i>TError::Tr_ErrUnknown (15)</i> — transport level, unknown error;</li>
+<li> <i>TError::Prt_Unknown (40)</i> — protocol level, unknown error;</li>
+<li> <i>TError::Prt_ErrCommon (41)</i> — protocol level, common error;</li>
+<li> <i>TError::Prt_ErrParams (42)</i> — protocol level, parameters error;</li>
 <li> <i>TError::DB_SQL_Connect (20)</i> — DB level, error the SQL-connection;</li>
 <li> <i>TError::DB_SQL_Query (21)</i> — DB level, error the SQL-query;</li>
 <li> <i>TError::DB_ReadOnly (23)</i> — DB in the Read Only mode;</li>
@@ -4849,7 +4854,7 @@ Error codes (enum — TError::Codes):
 <li> <i>virtual string getStatus( );</i> — getting the status of the transport.</li>
 <li> <i>virtual void start( );</i> — starting the transport.</li>
 <li> <i>virtual void stop( );</i> — stopping the transport.</li>
-<li> <i>virtual int writeTo( const string &amp;sender, const string &amp;data );</i> — sending <i>data</i> backward to the <i>sender</i>. <a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="files/At.png" width="22" /></a> Deprecated mostly and replaced by the polling mode of the <a href="API.html#TProtocolIn" title="Special:MyLanguage/Documents/API">input transport protocol</a>, Initially implemented in transports with support of the initiative sending, not only at a request.</li></ul>
+<li> <i>virtual int writeTo( const string &amp;sender, const string &amp;data );</i> — sending <i>data</i> backward to the <i>sender</i>.</li></ul>
 </td></tr>
 <tr>
 <td><b><a href="API.html#TTransportOut" title="Special:MyLanguage/Documents/API">TTransportOut</a></b> — the output transport object:
@@ -5028,5 +5033,5 @@ Error codes (enum — TError::Codes):
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/en">Documents/API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/en">Documents/API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
 </html>

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.Vision 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-01-13 16:07+0200\n"
+"POT-Creation-Date: 2025-04-15 19:47+0300\n"
 "PO-Revision-Date: 2011-07-19 21:48+0400\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: German <de@li.org>\n"
@@ -1129,14 +1129,11 @@ msgstr "Schreiben in den Stil im Ausführungskontext"
 msgid "Diagnostics"
 msgstr "Diagnostik"
 
-msgid "Time:"
-msgstr "Zeit:"
+msgid "Time and depth:"
+msgstr "Zeit und Tiefe:"
 
 msgid "Refresh"
 msgstr "Erfrischen"
-
-msgid "Size:"
-msgstr "Grösse:"
 
 msgid "Time"
 msgstr "Zeit"
@@ -2296,6 +2293,9 @@ msgstr "Auswählen einer Schriftart"
 
 msgid "Font:"
 msgstr "Schrift:"
+
+msgid "Size:"
+msgstr "Grösse:"
 
 msgid "Bold"
 msgstr "Fett"

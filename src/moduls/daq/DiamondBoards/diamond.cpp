@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.DiamondBoards file: diamond.cpp
 /***************************************************************************
- *   Copyright (C) 2005-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -36,7 +36,7 @@
 #define MOD_NAME	trS("Diamond DAQ boards")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.1.27"
+#define MOD_VER		"2.1.35"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides an access to \"Diamond Systems\" DAQ boards. Includes main support for all generic boards.")
 #define LICENSE		"GPL2"
@@ -241,12 +241,12 @@ void TMdContr::prmEn( const string &id, bool val )
 {
     ResAlloc res(enRes, true);
 
-    unsigned i_prm;
-    for(i_prm = 0; i_prm < pHd.size(); i_prm++)
-	if(pHd[i_prm].at().id() == id)	break;
+    unsigned iPrm;
+    for(iPrm = 0; iPrm < pHd.size(); iPrm++)
+	if(pHd[iPrm].at().id() == id)	break;
 
-    if(val && i_prm >= pHd.size()) pHd.push_back(at(id));
-    if(!val && i_prm < pHd.size()) pHd.erase(pHd.begin()+i_prm);
+    if(val && iPrm >= pHd.size()) pHd.push_back(at(id));
+    if(!val && iPrm < pHd.size()) pHd.erase(pHd.begin()+iPrm);
 }
 
 void *TMdContr::Task( void *icntr )
@@ -259,7 +259,7 @@ void *TMdContr::Task( void *icntr )
 		//Update controller's data
 		cntr.callSt = true;
 		ResAlloc res(cntr.enRes, false);
-		for(unsigned i_p = 0; i_p < cntr.pHd.size(); i_p++) cntr.pHd[i_p].at().getVals("", isStart, isStop);
+		for(unsigned iP = 0; iP < cntr.pHd.size(); iP++) cntr.pHd[iP].at().getVals("", isStart, isStop);
 		res.release();
 		cntr.callSt = false;
 	    }
@@ -284,9 +284,9 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld", opt, -1, "/cntr/cfg/SCHEDULE", EVAL_STR, startStat()?R_R_R_:RWRWR_, "root", SDAQ_ID, 4,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld", opt, -1, "/cntr/cfg/PRIOR", EVAL_STR, startStat()?R_R_R_:RWRWR_, "root", SDAQ_ID, 1, "help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
 	return;
     }
     //Process command to page
@@ -361,7 +361,7 @@ void TMdPrm::vlSet( TVal &vo, const TVariant &vl, const TVariant &pvl )
     ResAlloc res(devRes, true);
     BYTE rez = DE_NONE;
     string errRez;
-    if(vo.name().compare(0,2,"ao") == 0) {
+    if(vo.name().find("ao") == 0) {
 	int acnl = atoi(vo.name().c_str()+2);
 	int ao_cfg = vo.fld().reserve().size() ? strtol(vo.fld().reserve().c_str(),NULL,0) : -1;
 	if(ao_cfg > 0) {
@@ -378,12 +378,12 @@ void TMdPrm::vlSet( TVal &vo, const TVariant &vl, const TVariant &pvl )
 	if((rez=dscDAConvert(dscb,acnl,(int)(vmax(0,vmin(100,vl.getR()))*((1<<res)-1)/100))) != DE_NONE)
 	{ errRez = errDSC("dscDAConvert"); vo.setR(EVAL_REAL, 0, true); }
     }
-    else if(vo.name().compare(0,2,"do") == 0) {
-	int i_ch = 0, i_p = 0;
-	if(sscanf((vo.name().c_str()+2),"%d_%d",&i_ch,&i_p) != 2) return;
-	bool setVl = vl.getB()^((dInOutRev[(dev.DI&0xFF)+i_ch]>>i_p)&1);
-	if(mTP == DSC_IR104)	rez = dscSetRelay(dscb, (i_ch*i_p)+1, setVl);
-	else rez = dscDIOOutputBit(dscb, i_ch, i_p, setVl);
+    else if(vo.name().find("do") == 0) {
+	int iCh = 0, iP = 0;
+	if(sscanf((vo.name().c_str()+2),"%d_%d",&iCh,&iP) != 2) return;
+	bool setVl = vl.getB()^((dInOutRev[(dev.DI&0xFF)+iCh]>>iP)&1);
+	if(mTP == DSC_IR104)	rez = dscSetRelay(dscb, (iCh*iP)+1, setVl);
+	else rez = dscDIOOutputBit(dscb, iCh, iP, setVl);
 	if(rez != DE_NONE) { errRez = errDSC((mTP==DSC_IR104)?"dscSetRelay":"dscDIOOutputBit"); vo.setB(EVAL_BOOL, 0, true); }
     }
 
@@ -453,16 +453,16 @@ void TMdPrm::enable( )
 	BYTE cfgBytes[10];
 	memset(cfgBytes, 0, sizeof(cfgBytes));
 
-	for(unsigned i_ch = 0; i_ch < (dev.DIO&0xFF); i_ch++) {
-	    dInOutRev[i_ch] = s2i(modPrm("dIORev"+i2s(i_ch)));
-	    bool curDIOOut = directDIO&(1<<i_ch);
+	for(unsigned iCh = 0; iCh < (dev.DIO&0xFF); iCh++) {
+	    dInOutRev[iCh] = s2i(modPrm("dIORev"+i2s(iCh)));
+	    bool curDIOOut = directDIO&(1<<iCh);
 	    //Prepare specific board configuration
 	    switch(mTP) {
 		case DSC_RMM: case DSC_ATHENA: case DSC_NEPTUNE:
 		case DSC_DMM32: case DSC_DMM32X: 	//Use only mode 0
 		    cfgBytes[0] |= 0x80;
 		    if(!curDIOOut)
-			switch(i_ch) {
+			switch(iCh) {
 			    case 0:	cfgBytes[0] |= 0x10;	break;
 			    case 1:	cfgBytes[0] |= 0x02;	break;
 			    case 2:	cfgBytes[0] |= 0x09;	break;
@@ -472,7 +472,7 @@ void TMdPrm::enable( )
 		    cfgBytes[0] |= 0x80;
 		    cfgBytes[1] |= 0x80;
 		    if(!curDIOOut)
-			switch(i_ch) {
+			switch(iCh) {
 			    case 0:	cfgBytes[0] |= 0x10;	break;
 			    case 1:	cfgBytes[0] |= 0x02;	break;
 			    case 2:	cfgBytes[0] |= 0x09;	break;
@@ -483,11 +483,11 @@ void TMdPrm::enable( )
 		    break;
 		case DSC_GPIO11_DIO: case DSC_GPIO21:	break;	//No configure need
 		case DSC_HERCEBX:
-		    if(!curDIOOut)	cfgBytes[0] |= (1<<i_ch);
+		    if(!curDIOOut)	cfgBytes[0] |= (1<<iCh);
 		    break;
 		case DSC_HELIOS:
 		    cfgBytes[0] = 0;
-		    switch(i_ch) {
+		    switch(iCh) {
 			case 0:	if(!curDIOOut) cfgBytes[1] |= 0x10;	break;
 			case 1:	if(!curDIOOut) cfgBytes[1] |= 0x08;	break;
 			case 2:	if(!curDIOOut) cfgBytes[1] |= 0x03;	break;
@@ -506,15 +506,15 @@ void TMdPrm::enable( )
 		default: throw TError(nodePath().c_str(),_("Board's '%s' DIO configuration unsupported."),dev.name.c_str());
 	    }
 	    //Attributes create
-	    if((directDIO>>i_ch)&1)
-		for(int i_o = 0; i_o < 8; i_o++) {
-		    chnId = TSYS::strMess("do%d_%d",i_ch,i_o); chnNm = TSYS::strMess(_("Digital out %d.%d"),i_ch,i_o);
+	    if((directDIO>>iCh)&1)
+		for(int iO = 0; iO < 8; iO++) {
+		    chnId = TSYS::strMess("do%d_%d",iCh,iO); chnNm = TSYS::strMess(_("Digital out %d.%d"),iCh,iO);
 		    pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TVal::DirWrite|TVal::DirRead));
 		    als.push_back(chnId);
 		}
 	    else
-		for(int i_i = 0; i_i < 8; i_i++) {
-		    chnId = TSYS::strMess("di%d_%d",i_ch,i_i); chnNm = TSYS::strMess(_("Digital input %d.%d"),i_ch,i_i);
+		for(int iI = 0; iI < 8; iI++) {
+		    chnId = TSYS::strMess("di%d_%d",iCh,iI); chnNm = TSYS::strMess(_("Digital input %d.%d"),iCh,iI);
 		    pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TFld::NoWrite|TVal::DirRead));
 		    als.push_back(chnId);
 		}
@@ -524,33 +524,33 @@ void TMdPrm::enable( )
     }
 
     //DI and DO processing
-    for(unsigned i_ch = 0; i_ch < ((dev.DI&0xFF)+(dev.DO&0xFF)); i_ch++) {
+    for(unsigned iCh = 0; iCh < ((dev.DI&0xFF)+(dev.DO&0xFF)); iCh++) {
 	//Reverse configuration load
-	dInOutRev[i_ch] = s2i(modPrm("dIORev"+i2s(i_ch)));
+	dInOutRev[iCh] = s2i(modPrm("dIORev"+i2s(iCh)));
 
 	//Attributes create
-	if(i_ch < (dev.DI&0xFF))
-	    for(int i_i = 0; i_i < 8; i_i++) {
-		chnId = TSYS::strMess("di%d_%d",i_ch,i_i); chnNm = TSYS::strMess(_("Digital input %d.%d"),i_ch,i_i);
+	if(iCh < (dev.DI&0xFF))
+	    for(int iI = 0; iI < 8; iI++) {
+		chnId = TSYS::strMess("di%d_%d",iCh,iI); chnNm = TSYS::strMess(_("Digital input %d.%d"),iCh,iI);
 		pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TFld::NoWrite|TVal::DirRead));
 		als.push_back(chnId);
 	    }
 	else
-	    for(int i_o = 0; i_o < 8; i_o++) {
-		chnId = TSYS::strMess("do%d_%d",i_ch-(dev.DI&0xFF),i_o); chnNm = TSYS::strMess(_("Digital out %d.%d"),i_ch-(dev.DI&0xFF),i_o);
+	    for(int iO = 0; iO < 8; iO++) {
+		chnId = TSYS::strMess("do%d_%d",iCh-(dev.DI&0xFF),iO); chnNm = TSYS::strMess(_("Digital out %d.%d"),iCh-(dev.DI&0xFF),iO);
 		pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TVal::DirWrite|TVal::DirRead));
 		als.push_back(chnId);
 	    }
     }
 
     //Check for delete DAQ parameter's attributes
-    for(int i_p = 0; i_p < (int)pEl.fldSize(); i_p++) {
+    for(int iP = 0; iP < (int)pEl.fldSize(); iP++) {
 	unsigned i_l;
 	for(i_l = 0; i_l < als.size(); i_l++)
-	    if(pEl.fldAt(i_p).name() == als[i_l])
+	    if(pEl.fldAt(iP).name() == als[i_l])
 		break;
 	if(i_l >= als.size())
-	    try{ pEl.fldDel(i_p); i_p--; }
+	    try{ pEl.fldDel(iP); iP--; }
 	    catch(TError &err) { mess_warning(err.cat.c_str(),err.mess.c_str()); }
     }
 
@@ -782,7 +782,7 @@ void TMdPrm::getVals( const string &atr, bool start, bool stop )
     for(unsigned i_a = 0; i_a < als.size(); i_a++) {
 	AutoHD<TVal> val = vlAt(als[i_a]);
 
-	if(als[i_a].compare(0,2,"ai") == 0) {
+	if(als[i_a].find("ai") == 0) {
 	    if(dscs.op_type == OP_TYPE_INT)	continue;	//Processing generic for all analog inputs by interrupt mode
 	    dscadsettings.current_channel = atoi(als[i_a].c_str()+2);
 	    int aiCfg	= strtol(val.at().fld().reserve().c_str(), NULL, 0);
@@ -811,22 +811,22 @@ void TMdPrm::getVals( const string &atr, bool start, bool stop )
 		}
 	    }
 	}
-	else if(als[i_a].compare(0,2,"di") == 0 || als[i_a].compare(0,2,"do") == 0) {
-	    int i_ch = 0, i_p = 0;
-	    if(sscanf((als[i_a].c_str()+2),"%d_%d",&i_ch,&i_p) != 2) return;
+	else if(als[i_a].find("di") == 0 || als[i_a].find("do") == 0) {
+	    int iCh = 0, iP = 0;
+	    if(sscanf((als[i_a].c_str()+2),"%d_%d",&iCh,&iP) != 2) return;
 	    BYTE i_bt;
 
 	    if(mTP == DSC_IR104) {
-		if(als[i_a].compare(0,2,"di") == 0)
-		    rez = dscIR104OptoInput(dscb, (i_ch*i_p)+1, &i_bt);
-		else rez = dscIR104RelayInput(dscb, (i_ch*i_p)+1, &i_bt);
+		if(als[i_a].find("di") == 0)
+		    rez = dscIR104OptoInput(dscb, (iCh*iP)+1, &i_bt);
+		else rez = dscIR104RelayInput(dscb, (iCh*iP)+1, &i_bt);
 	    }
 	    else {
-		if(wPort != i_ch) { rez = dscDIOInputByte(dscb, i_ch, &wBt); wPort = i_ch; }
-		i_bt = (wBt>>i_p)&1;
+		if(wPort != iCh) { rez = dscDIOInputByte(dscb, iCh, &wBt); wPort = iCh; }
+		i_bt = (wBt>>iP)&1;
 	    }
 	    if(rez != DE_NONE)	{ errRez = errDSC((mTP==DSC_IR104)?"dscIR104OptoInput":"dscDIOInputBit"); val.at().setB(EVAL_BOOL, 0, true); }
-	    else val.at().setB((i_bt^(dInOutRev[i_ch]>>i_p))&1, 0, true);
+	    else val.at().setB((i_bt^(dInOutRev[iCh]>>iP))&1, 0, true);
 	}
     }
 
@@ -843,9 +843,9 @@ string TMdPrm::modPrm( const string &prm, const string &def )
 	string sobj = TSYS::strParse(prm,0,":"), sa = TSYS::strParse(prm,1,":");
 	if(!sa.size())  return (rez=prmNd.attr(prm)).empty()?def:rez;
 	//Internal node
-	for(unsigned i_n = 0; i_n < prmNd.childSize(); i_n++)
-	    if(prmNd.childGet(i_n)->name() == sobj)
-		return (rez=prmNd.childGet(i_n)->attr(sa)).empty()?def:rez;
+	for(unsigned iN = 0; iN < prmNd.childSize(); iN++)
+	    if(prmNd.childGet(iN)->name() == sobj)
+		return (rez=prmNd.childGet(iN)->attr(sa)).empty()?def:rez;
     } catch(...) { }
 
     return def;
@@ -861,11 +861,11 @@ void TMdPrm::setModPrm( const string &prm, const string &val )
     if(!sa.size()) prmNd.setAttr(prm,val);
     //Internal node
     else {
-	unsigned i_n;
-	for(i_n = 0; i_n < prmNd.childSize(); i_n++)
-	    if(prmNd.childGet(i_n)->name() == sobj)
-	    { prmNd.childGet(i_n)->setAttr(sa,val); break; }
-	if(i_n >= prmNd.childSize())
+	unsigned iN;
+	for(iN = 0; iN < prmNd.childSize(); iN++)
+	    if(prmNd.childGet(iN)->name() == sobj)
+	    { prmNd.childGet(iN)->setAttr(sa,val); break; }
+	if(iN >= prmNd.childSize())
 	    prmNd.childAdd(sobj)->setAttr(sa,val);
     }
 
@@ -883,108 +883,108 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
-	ctrMkNode("fld", opt, -1, "/prm/cfg/TP", EVAL_STR, enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID, 2,
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/TP",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR),
 	    "dest","select", "select","/prm/cfg/brdLst");
-	ctrMkNode("fld", opt, -1, "/prm/cfg/ADDR", EVAL_STR, enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID);
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/ADDR",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR));
 	if(tdev.AI&0xFF && tdev.AI&0xFF00) {
-	    ctrMkNode("fld", opt, -1, "/prm/cfg/INT", EVAL_STR, enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID);
-	    ctrMkNode("fld", opt, -1, "/prm/cfg/S_RATE", EVAL_STR, enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID);
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/INT",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR));
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/S_RATE",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR));
 	}
 	else {
 	    ctrRemoveNode(opt, "/prm/cfg/INT");
 	    ctrRemoveNode(opt, "/prm/cfg/S_RATE");
 	}
-	ctrMkNode("fld", opt, -1, "/prm/cfg/AI_VAL", EVAL_STR, enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID);
-	ctrMkNode("fld", opt, -1, "/prm/cfg/ASYNCH_RD", EVAL_STR, RWRWR_, "root", SDAQ_ID);
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/AI_VAL",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/ASYNCH_RD",EVAL_STR,SEC_RD|SEC_WR);
 	ctrRemoveNode(opt, "/prm/cfg/PRMS");
 	if(tdev.AI)
-	    ctrMkNode("fld", opt, -1, "/prm/cfg/modAI", _("AI numbers process"), enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID, 3,
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/modAI",_("AI numbers process"),SEC_RD|(enableStat()?0:SEC_WR),
 		"tp","dec", "min","0", "max",i2s(tdev.AI&0xFF).c_str());
 
 	// Configuration page: AI type, DIO direction and DIO inversion
-	if(tdev.name.size() && ctrMkNode("area",opt,-1,"/cfg",_("Configuration"))) {
+	if(tdev.name.size() && ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD)) {
 	    //AI processing
 	    if(tdev.AI&0xFF) {
 		if(tdev.AI&0xFF00)	//FIFO mode support
-		    ctrMkNode("fld", opt, -1, "/cfg/aiScInt", _("Analog inputs scan interval (us)"), enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID, 4, "tp","dec", "dest","select",
+		    ctrMkNode3("fld",opt,-1, "/cfg/aiScInt",_("Analog inputs scan interval (us)"),SEC_RD|(enableStat()?0:SEC_WR), "tp","dec", "dest","select",
 			"sel_id",TSYS::strMess("%d;%d;%d;%d;%d;%d",SCAN_INTERVAL_4,SCAN_INTERVAL_5,SCAN_INTERVAL_9,SCAN_INTERVAL_10,SCAN_INTERVAL_15,SCAN_INTERVAL_20).c_str(),
 			"sel_list","4;5;9;10;15;20");
 
-		for(int i_v = 0; i_v < vmin(s2i(modPrm("modAI",i2s(dev.AI&0xFF))), (tdev.AI&0xFF)); i_v++) {
-		    XMLNode *tnd = ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/inTp%d",i_v).c_str(),
-			    TSYS::strMess((i_v==0 && tdev.AI&0xFF00)?_("Input %d type (all inputs)"):_("Input %d type"),i_v).c_str(),
-			    enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp","hex");
-		    if(tdev.aiTypes.size()) tnd->setAttr("dest","select")->
+		for(int iV = 0; iV < vmin(s2i(modPrm("modAI",i2s(dev.AI&0xFF))), (tdev.AI&0xFF)); iV++) {
+		    XMLNode *tnd = ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/inTp%d",iV).c_str(),
+			    TSYS::strMess((iV==0 && tdev.AI&0xFF00)?_("Input %d type (all inputs)"):_("Input %d type"),iV).c_str(),
+			    SEC_RD|(enableStat()?0:SEC_WR), "tp","hex");
+		    if(tnd && tdev.aiTypes.size()) tnd->setAttr("dest","select")->
 			setAttr("sel_id",TSYS::strParse(tdev.aiTypes,0,"\n"))->
 			setAttr("sel_list",TSYS::strParse(tdev.aiTypes,1,"\n"));
 		    if(dscs.op_type == OP_TYPE_INT)	break;
 		}
 	    }
 	    //AO processing
-	    for(int i_v = 0; tdev.aoTypes.size() && i_v < (tdev.AO&0xFF); i_v++)
-		ctrMkNode("fld", opt, -1, TSYS::strMess("/cfg/outTp%d",i_v).c_str(),
-			TSYS::strMess(_("Output %d type"),i_v).c_str(), enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID,
-			4, "tp","hex", "dest","select", "sel_id",TSYS::strParse(tdev.aoTypes,0,"\n").c_str(),
-							"sel_list",TSYS::strParse(tdev.aoTypes,1,"\n").c_str());
+	    for(int iV = 0; tdev.aoTypes.size() && iV < (tdev.AO&0xFF); iV++)
+		ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/outTp%d",iV).c_str(),
+			TSYS::strMess(_("Output %d type"),iV).c_str(),SEC_RD|(enableStat()?0:SEC_WR), "tp","hex", "dest","select",
+			    "sel_id",TSYS::strParse(tdev.aoTypes,0,"\n").c_str(),
+			    "sel_list",TSYS::strParse(tdev.aoTypes,1,"\n").c_str());
 	    // DIO processing
-	    for(unsigned i_ch = 0; i_ch < (tdev.DIO&0xFF); i_ch++) {
-		ctrMkNode("fld", opt, -1, TSYS::strMess("/cfg/chnOut%d",i_ch).c_str(), TSYS::strMess(_("DIO %d: out"),i_ch).c_str(),
-		    enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID, 1, "tp","bool");
-		for(unsigned i_n = 0; i_n < 8; i_n++)
-		    ctrMkNode("fld", opt, -1, TSYS::strMess("/cfg/nRevs%d_%d",i_ch,i_n).c_str(),
-			(i_n==0)?TSYS::strMess(_("DIO %d: reverse"),i_ch).c_str():"",
-			enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID, 1, "tp","bool");
+	    for(unsigned iCh = 0; iCh < (tdev.DIO&0xFF); iCh++) {
+		ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/chnOut%d",iCh).c_str(),TSYS::strMess(_("DIO %d: out"),iCh).c_str(),
+		    SEC_RD|(enableStat()?0:SEC_WR), "tp","bool");
+		for(unsigned iN = 0; iN < 8; iN++)
+		    ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/nRevs%d_%d",iCh,iN).c_str(),
+			(iN==0)?TSYS::strMess(_("DIO %d: reverse"),iCh).c_str():"",
+			SEC_RD|(enableStat()?0:SEC_WR), "tp","bool");
 	    }
 	    // DI and DO processing
-	    for(unsigned i_ch = 0; i_ch < ((tdev.DI&0xFF)+(tdev.DO&0xFF)); i_ch++)
-		for(unsigned i_n = 0; i_n < 8; i_n++)
-		    ctrMkNode("fld", opt, -1, TSYS::strMess("/cfg/nRevs%d_%d",i_ch,i_n).c_str(), (i_n==0) ?
-			((i_ch < (tdev.DI&0xFF)) ? TSYS::strMess(_("DI %d reverse"),i_ch).c_str() :
-						   TSYS::strMess(_("DO %d reverse"),i_ch-(tdev.DI&0xFF)).c_str()) : "",
-			enableStat()?R_R_R_:RWRWR_, "root", SDAQ_ID, 1, "tp","bool");
+	    for(unsigned iCh = 0; iCh < ((tdev.DI&0xFF)+(tdev.DO&0xFF)); iCh++)
+		for(unsigned iN = 0; iN < 8; iN++)
+		    ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/nRevs%d_%d",iCh,iN).c_str(), (iN==0) ?
+			((iCh < (tdev.DI&0xFF)) ? TSYS::strMess(_("DI %d reverse"),iCh).c_str() :
+						  TSYS::strMess(_("DO %d reverse"),iCh-(tdev.DI&0xFF)).c_str()) : "",
+			SEC_RD|(enableStat()?0:SEC_WR), "tp","bool");
 	}
 	return;
     }
 
     //Process command to page
     // Generic AI CNTR channels processing limit set configuration
-    if(a_path.compare(0,12,"/prm/cfg/mod") == 0) {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(modPrm(a_path.substr(9), i2s(tdev.AI&0xFF)));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setModPrm(a_path.substr(9), opt->text());
+    if(a_path.find("/prm/cfg/mod") == 0) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(modPrm(a_path.substr(9), i2s(tdev.AI&0xFF)));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setModPrm(a_path.substr(9), opt->text());
     }
-    else if(a_path == "/prm/cfg/brdLst" && ctrChkNode(opt))
+    else if(a_path == "/prm/cfg/brdLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD))
 	for(map<int, DevFeature>::iterator id = mod->devs.begin(); id != mod->devs.end(); ++id)
 	    opt->childAdd("el")->setAttr("id", i2s(id->first))->setText(id->second.name);
     // AI processing
     else if(tdev.AI && a_path == "/cfg/aiScInt") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText(modPrm("AI_SCAN_INT","0"));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) setModPrm("AI_SCAN_INT", opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(modPrm("AI_SCAN_INT","0"));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setModPrm("AI_SCAN_INT", opt->text());
     }
-    else if(tdev.AI && a_path.compare(0,9,"/cfg/inTp") == 0) {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText(modPrm("AI_TP"+a_path.substr(9),"0x00"));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) setModPrm("AI_TP"+a_path.substr(9), opt->text());
+    else if(tdev.AI && a_path.find("/cfg/inTp") == 0) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(modPrm("AI_TP"+a_path.substr(9),"0x00"));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setModPrm("AI_TP"+a_path.substr(9), opt->text());
     }
     // AO processing
-    else if(tdev.AO && a_path.compare(0,10,"/cfg/outTp") == 0) {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText(modPrm("AO_TP"+a_path.substr(10),"0x00"));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) setModPrm("AO_TP"+a_path.substr(10), opt->text());
+    else if(tdev.AO && a_path.find("/cfg/outTp") == 0) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(modPrm("AO_TP"+a_path.substr(10),"0x00"));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setModPrm("AO_TP"+a_path.substr(10), opt->text());
     }
     //DIO, DI and DO processing
     else if(tdev.DIO || tdev.DI || tdev.DO) {
-	if(a_path.compare(0,11,"/cfg/chnOut") == 0) {
+	if(a_path.find("/cfg/chnOut") == 0) {
 	    int rout = atoi(a_path.c_str()+11);
-	    if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText(s2i(modPrm("DirectDIO"))&(1<<rout)?"1":"0");
-	    if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	    if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(s2i(modPrm("DirectDIO"))&(1<<rout)?"1":"0");
+	    if(ctrChkNode2(opt,"set",SEC_WR))
 		setModPrm("DirectDIO",i2s(s2i(opt->text()) ? s2i(modPrm("DirectDIO")) | (1<<rout) :
 							     s2i(modPrm("DirectDIO")) & ~(1<<rout)));
 	}
-	else if(a_path.compare(0,10,"/cfg/nRevs") == 0) {
-	    int i_ch = 0, i_n = 0;
-	    sscanf(a_path.c_str(),"/cfg/nRevs%d_%d",&i_ch,&i_n);
-	    int chVl = s2i(modPrm("dIORev"+i2s(i_ch)));
-	    if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText((chVl&(1<<i_n))?"1":"0");
-	    if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
-		setModPrm("dIORev"+i2s(i_ch), i2s(s2i(opt->text()) ? (chVl|(1<<i_n)) : (chVl & ~(1<<i_n))));
+	else if(a_path.find("/cfg/nRevs") == 0) {
+	    int iCh = 0, iN = 0;
+	    sscanf(a_path.c_str(),"/cfg/nRevs%d_%d",&iCh,&iN);
+	    int chVl = s2i(modPrm("dIORev"+i2s(iCh)));
+	    if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText((chVl&(1<<iN))?"1":"0");
+	    if(ctrChkNode2(opt,"set",SEC_WR))
+		setModPrm("dIORev"+i2s(iCh), i2s(s2i(opt->text()) ? (chVl|(1<<iN)) : (chVl & ~(1<<iN))));
 	}
 	else TParamContr::cntrCmdProc(opt);
     }
@@ -996,7 +996,7 @@ void TMdPrm::vlArchMake( TVal &val )
     TParamContr::vlArchMake(val);
 
     if(val.arch().freeStat()) return;
-    if(val.name().compare(0,2,"ai") == 0 && dscs.op_type == OP_TYPE_INT) {
+    if(val.name().find("ai") == 0 && dscs.op_type == OP_TYPE_INT) {
 	val.arch().at().setSrcMode(TVArchive::DAQAttr);
 	val.arch().at().setPeriod(1000000/dscaioint.conversion_rate);
     }

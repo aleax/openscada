@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.ModBus 2.4.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-08 17:34+0200\n"
+"POT-Creation-Date: 2025-04-15 19:43+0300\n"
 "PO-Revision-Date: 2007-10-29 10:21+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <uk@li.org>\n"
@@ -124,8 +124,8 @@ msgid "Wrote %g registers, %g coils. "
 msgstr "Записано %g регістрів, %g бітів. "
 
 #, c-format
-msgid "Errors of connection %g, of response %g. "
-msgstr "Помилок з'єднання %g, відповіді %g. "
+msgid "Errors of connection %g, of response %g, of protocol parameters %g. "
+msgstr "Помилок з'єднання %g, відповіді %g, параметрів протоколу %g. "
 
 #, c-format
 msgid "To write %d. "

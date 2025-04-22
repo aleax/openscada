@@ -162,7 +162,7 @@ void TValue::cntrCmdProc( XMLNode *opt )
     //Service commands process
     if(a_path == "/serv/attr") {	//Attributes access
 	vlList(vLs);
-	if(ctrChkNode(opt,"list",RWRWRW,"","",SEC_RD)) {	//Full info attributes list
+	if(ctrChkNode3(opt,"list",RWRWRW,SEC_RD)) {	//Full info attributes list
 	    AutoHD<TVal> attr;
 	    for(unsigned iEl = 0; iEl < vLs.size(); iEl++) {
 		attr = vlAt(vLs[iEl]);
@@ -175,7 +175,7 @@ void TValue::cntrCmdProc( XMLNode *opt )
 		    setAttr("names", trD(attr.at().fld().selNames()));
 	    }
 	}
-	if(ctrChkNode(opt,"get",RWRWRW,"","",SEC_RD)) {	//All attributes values
+	if(ctrChkNode3(opt,"get",RWRWRW,SEC_RD)) {	//All attributes values
 	    int64_t vtm;
 	    string svl;
 	    AutoHD<TVal> vl;
@@ -271,7 +271,7 @@ void TValue::cntrCmdProc( XMLNode *opt )
     // Info command process
     if(opt->name() == "info") {
 	TCntrNode::cntrCmdProc(opt);
-	ctrMkNode("oscada_cntr", opt, -1, "/", TSYS::strMess(_("Parameter: %s"),nodeName()), RWRWR_, "", "");
+	ctrMkNode3("oscada_cntr",opt,-1,"/",TSYS::strMess(_("Parameter: %s"),nodeName()),RWRWR_);
 	if(ctrMkNode3("area",opt,-1,"/val",_("Attributes"),SEC_RD)) {
 	    //  Add attributes list
 	    vlList(vLs);
@@ -355,7 +355,7 @@ void TValue::cntrCmdProc( XMLNode *opt )
 		for(unsigned iA = 0; iA < vLs2.size(); iA++) {
 		    if(!SYS->archive().at().at(vLs[iTa]).at().valAt(vLs2[iA]).at().startStat())	continue;
 		    string a_id = SYS->archive().at().at(vLs[iTa]).at().valAt(vLs2[iA]).at().workId();
-		    ctrMkNode("list",opt,-1,("/arch/arch/"+a_id).c_str(),a_id,RWRWR_,"root",SARH_ID,1,"tp","bool");
+		    ctrMkNode3("list",opt,-1,("/arch/arch/"+a_id).c_str(),a_id,SEC_RD|SEC_WR, "tp","bool");
 		}
 	    }
 	    // Fill table
@@ -930,14 +930,14 @@ void TVal::cntrCmdProc( XMLNode *opt )
     string a_path = opt->attr("path");
     //Service commands process
     if(a_path == "/serv/val") {		//Values access
-	if(ctrChkNode(opt,"info",RWRWRW,"root",SDAQ_ID,SEC_RD)) {	//Value's data information
+	if(ctrChkNode3(opt,"info",RWRWRW,SEC_RD)) {	//Value's data information
 	    if(!arch().freeStat()) arch().at().cntrCmdProc(opt);
 	    else {
 		opt->setAttr("end", "0")->setAttr("beg", "0")->setAttr("per", "0");
 		opt->setAttr("vtp", i2s(fld().type()));
 	    }
 	}
-	else if(ctrChkNode(opt,"get",RWRWRW,"root",SDAQ_ID,SEC_RD)) {	//Value's data request
+	else if(ctrChkNode3(opt,"get",RWRWRW,SEC_RD)) {	//Value's data request
 	    if(!s2ll(opt->attr("tm_grnd")) && opt->attr("arch").empty()) {
 		int64_t tm = s2ll(opt->attr("tm"));
 		opt->setText(getS(&tm));
@@ -946,7 +946,7 @@ void TVal::cntrCmdProc( XMLNode *opt )
 	    else if(!arch().freeStat()) arch().at().cntrCmdProc(opt);
 	    else throw err_sys(_("Attribute does not have an archive"));
 	}
-	else if(ctrChkNode(opt,"name",RWRWRW,"root",SDAQ_ID,SEC_RD)) {	//Archive name request
+	else if(ctrChkNode3(opt,"name",RWRWRW,SEC_RD)) {	//Archive name request
 	    if(owner().vlPresent("NAME") && owner().vlAt("NAME").at().getS().size())
 		opt->setText(owner().vlAt("NAME").at().getS()+"."+fld().descr());
 	    /*else if(owner().vlPresent("SHIFR") && owner().vlAt("SHIFR").at().getS().size())

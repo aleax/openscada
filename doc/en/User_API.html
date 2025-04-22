@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Documents/User API</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--high" href="../ru/User_API.html" title="Документация/API пользователя (79% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/User_API.html" title="Документація/API користувача (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--high" href="../ru/User_API.html" title="Документация/API пользователя (77% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/User_API.html" title="Документація/API користувача (100% translated)">Українська</a></div></div>
 <div style="float:right; border:1px solid gray; width:300px; padding:2px; margin-left: 10pt; margin-bottom: 10pt;">
 <ul><li> <b>Author:</b> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a><br />&nbsp;&nbsp;<font size="-2"><i>Maxim Lysenko (2012) — the page initial translation</i></font></li>
 <li> <b>Initially created:</b> in <a class="external text" href="http://wiki.oscada.org/HomePageEn/Doc/ProgrammManual" rel="nofollow noreferrer noopener" target="_blank">the old Wiki</a> </li></ul>
@@ -332,11 +332,11 @@ Where:
 <li> <i>Array reverse( );</i> — changes the order of the elements of the array. Returns the initial array with the changes.</li>
 <li> <i>ElTp shift( );</i> — shifts of the array to the top. The first element is removed and its value is returned.</li>
 <li> <i>int unshift( ElTp var, ... );</i> — shifts element(s) <i>var</i> to the array. The first element to the 0, second to the 1 and so on.</li>
-<li> <i>Array slice( int beg, int end );</i> — returns an array fragment from <i>beg</i> to <i>end</i> (exclude). If the value of beginning or end is negative, then the count is made from the end of the array. If the end is not specified, then the end is the end of the array.</li>
-<li> <i>Array splice( int beg, int remN, ElTp val1, ElTp val2, ... );</i> — inserts, deletes or replaces the elements of the array. Returns the removed elements array. Firstly it is made the removing of elements from the position <i>beg</i> and in the quantity of <i>remN</i>, and then the values <i>val1</i> are inserted and so on, beginning from the position <i>beg</i>.</li>
+<li> <i>Array slice( int beg, int end = {end} );</i> — returns an array fragment from <i>beg</i> to <i>end</i> (exclude). If the value of beginning or end is negative, then the count is made from the end of the array.</li>
+<li> <i>Array splice( int beg, int remN = {end}[, ElTp val1[, ElTp val2, ...]] );</i> — deletes the elements from <i>beg</i> in quantity <i>remN</i> and next inserts the elements <i>val1, val2, ...</i> to the array. Returns the removed elements' array.</li>
 <li> <i>int indexOf( ElTp var, int start = 0 );</i> — returns the array index of the required variable <i>var</i> in the original row from the position <i>start</i>. If the initial position is not specified then the search starts from the beginning. If the search variable is not found then "-1" is returned.</li>
 <li> <i>int lastIndexOf( ElTp var, int start = {end} );</i> — returns the array index of the required variable <i>var</i> in the original row from the position <i>start</i> when searching from the end. If the initial position is not specified then the search begins from the end. If the search variable is not found then "-1" is returned.</li>
-<li> <i>double sum(int beg, int end);</i> — sum of the array values part from the position <i>beg</i> to <i>end</i>, excluding.</li>
+<li> <i>double sum(int beg, int end = {end});</i> — sum of the array values part from the position <i>beg</i> to <i>end</i>, excluding.</li>
 <li> <i>Array sort( );</i> — sorts array elements in the lexicographical order.</li></ul>
 <h3><span class="mw-headline" id="RegExp_object"><span class="mw-headline-number">2.2</span> <span id="RegExp" title="#RegExp">RegExp object</span></span></h3>
 <p>Object of work with the regular expressions, based on the library PCRE. In the global search sets object attribute "lastIndex", which allows you to continue the searching at the next function call. In the case of an unsuccessful search the attribute "lastIndex" resets to zero.
@@ -1022,5 +1022,5 @@ vcaBase.db (<a class="external text" href="http://oscada.org/svn/trunk/OpenSCADA
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/User_API/en">Documents/User_API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/User_API/en">Documents/User_API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
 </html>

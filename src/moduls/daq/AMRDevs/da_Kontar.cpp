@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.AMRDevs file: da_Kontar.cpp
 /***************************************************************************
- *   Copyright (C) 2014-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2014-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -472,36 +472,36 @@ bool Kontar::cntrCmdProc( TParamContr *ip, XMLNode *opt )
     TMdPrm *p = (TMdPrm *)ip;
     tval *ePrm = (tval*)p->extPrms;
 
-    // Get page info
-    if(opt->name() == "info")
-    {
-	ip->ctrMkNode("fld",opt,0,"/prm/cfg/ADDR",EVAL_STR,ip->owner().startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,
-	    "dest","select","select","/prm/cfg/trLst");
-	ip->ctrMkNode("fld",opt,0,"/prm/cfg/M_PLC",EVAL_STR,RWRWR_,"root",SDAQ_ID,2,"dest","select","select","/prm/cfg/mPLCLst");
-	ip->ctrMkNode("fld",opt,0,"/prm/cfg/CNTR_NET_CFG",EVAL_STR,ip->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,
-	    "dest","sel_ed","select","/prm/cfg/fileList");
-	ip->ctrMkNode("fld",opt,0,"/prm/cfg/PLC",EVAL_STR,ip->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-	    "idm","1","dest","select","select","/prm/cfg/PLCList");
+    //Get page info
+    if(opt->name() == "info") {
+	ip->ctrMkNode3("fld",opt,0,"/prm/cfg/ADDR",EVAL_STR,SEC_RD|(ip->owner().startStat()?0:SEC_WR),
+	    "dest","select", "select","/prm/cfg/trLst");
+	ip->ctrMkNode3("fld",opt,0,"/prm/cfg/M_PLC",EVAL_STR,SEC_RD|SEC_WR, "dest","select", "select","/prm/cfg/mPLCLst");
+	ip->ctrMkNode3("fld",opt,0,"/prm/cfg/CNTR_NET_CFG",EVAL_STR,SEC_RD|(ip->enableStat()?0:SEC_WR),
+	    "dest","sel_ed", "select","/prm/cfg/fileList");
+	ip->ctrMkNode3("fld",opt,0,"/prm/cfg/PLC",EVAL_STR,SEC_RD|(ip->enableStat()?0:SEC_WR),
+	    "idm","1", "dest","select", "select","/prm/cfg/PLCList");
 	return true;
     }
 
     // Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/prm/cfg/trLst" && ip->ctrChkNode(opt,"get"))
+    if(a_path == "/prm/cfg/trLst" && ip->ctrChkNode3(opt,"get",R_R_R_,SEC_RD))
 	try {
 	    vector<string> sls;
 	    SYS->transport().at().at("Sockets").at().inList(sls);
 	    for(unsigned iS = 0; iS < sls.size(); iS++) opt->childAdd("el")->setText(sls[iS]);
 	} catch(TError &err) { }
-    else if(a_path == "/prm/cfg/mPLCLst" && ip->ctrChkNode(opt,"get"))
+    else if(a_path == "/prm/cfg/mPLCLst" && ip->ctrChkNode3(opt,"get",R_R_R_,SEC_RD))
 	try {
 	    vector<AutoHD<TTransportOut> > trsO = SYS->transport().at().at("Sockets").at().inAt(p->cfg("ADDR")).at().associateTrs();
 	    for(unsigned iT = 0; iT < trsO.size(); iT++)
 		if(trsO[iT].at().startStat() && trsO[iT].at().conPrm("initConID").getS().size())
 		    opt->childAdd("el")->setText(u2s(trsO[iT].at().conPrm("initConID").getI()));
 	} catch(TError &err) { }
-    else if(a_path == "/prm/cfg/fileList" && ip->ctrChkNode(opt,"get")) TSYS::ctrListFS(opt, ip->cfg("CNTR_NET_CFG"), "xml;");
-    else if(a_path == "/prm/cfg/PLCList" && ip->ctrChkNode(opt,"get")) {
+    else if(a_path == "/prm/cfg/fileList" && ip->ctrChkNode3(opt,"get",R_R_R_,SEC_RD))
+	TSYS::ctrListFS(opt, ip->cfg("CNTR_NET_CFG"), "xml;");
+    else if(a_path == "/prm/cfg/PLCList" && ip->ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	opt->childAdd("el")->setAttr("id","0")->setText(_("<No select>"));
 	XMLNode *nDev = NULL, *nId = NULL, *nNm = NULL;
 	MtxAlloc res(p->dataM, true);
@@ -511,10 +511,8 @@ bool Kontar::cntrCmdProc( TParamContr *ip, XMLNode *opt )
 	    opt->childAdd("el")->setAttr("id",nId->text())->setText(nNm?(nNm->text()+"("+nId->text()+")"):nId->text());
 	}
     }
-    else if(a_path == "/prm/cfg/CNTR_NET_CFG")
-    {
-	if(ip->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))
-	{
+    else if(a_path == "/prm/cfg/CNTR_NET_CFG") {
+	if(ip->ctrChkNode2(opt,"get",SEC_RD)) {
 	    opt->setText(ip->cfg("CNTR_NET_CFG"));
 	    string pNm;
 	    XMLNode *n = NULL;
@@ -523,7 +521,7 @@ bool Kontar::cntrCmdProc( TParamContr *ip, XMLNode *opt )
 	    if((n=ePrm->cfg.childGet("MasterDevice",0,true))) pNm += ":"+n->text();
 	    if(pNm.size()) opt->setText(opt->text()+" ("+pNm+")");
 	}
-	if(!ip->owner().startStat() && ip->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	if(!ip->owner().startStat() && ip->ctrChkNode2(opt,"set",SEC_WR))
 	    ip->cfg("CNTR_NET_CFG") = TSYS::strParse(opt->text(),0," ");
     }
     else return false;

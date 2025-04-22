@@ -11,13 +11,13 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Документация/Как/Создать модуль</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Documents%2FHow+to%2FCreate+module&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Documents/How_to/Create_module" title="Documents/How to/Create module">Documents/How to/Create module</a> and the translation is 8% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/How_to_Create_module.html" title="Documents/How to/Create module (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--stub">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/How_to_Create_module.html" title="Документація/Як/Створити модуль (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Documents%2FHow+to%2FCreate+module&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Documents/How_to/Create_module" title="Documents/How to/Create module">Documents/How to/Create module</a> and the translation is 3% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/How_to_Create_module.html" title="Documents/How to/Create module (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--stub">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/How_to_Create_module.html" title="Документація/Як/Створити модуль (100% translated)">Українська</a></div></div>
 <div style="float:right; border:1px solid gray; width:300px; padding:2px; margin-left: 10pt; margin-bottom: 10pt;">
-<ul><li> <b>Автор:</b> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Роман Савоченко</a></li>
-<li> <b>Спонсировано, полную ревизию на 1.8 <span title="человеко-дней, 1ЧД — 10 часов">ЧД<sup style="color: blue">[!]</sup></span>:</b> SINGE SOFTWARE</li>
-<li> <b>Изначально создано:</b> в <a class="external text" href="http://wiki.oscada.org/Doc/ModuleBuild" rel="nofollow noreferrer noopener" target="_blank">старой Wiki</a> </li></ul>
+<ul><li> <b>Author:</b> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a></li>
+<li> <b>Sponsored by, for complete revision on 1.8 <span title="human-days, 1 HD — 10 hours">HD<sup style="color: blue">[!]</sup></span>:</b> SINGE SOFTWARE</li>
+<li> <b>Initially created:</b> in <a class="external text" href="http://wiki.oscada.org/HomePageEn/Doc/ModuleBuild" rel="nofollow noreferrer noopener" target="_blank">the old Wiki</a> </li></ul>
 </div>
-<p>This manual is made to help in building the modules for OpenSCADA. The module creation may be required if you wish to add the support for new data source or other extension to OpenSCADA. Since OpenSCADA is an extremely modular system, all interfaces of interaction with the external environment are implemented by expanding it with modules of following types:
+<p>This manual is primarily made to help in building the modules for OpenSCADA. The module creation may be required at wish to add the support for new data source or other extension to OpenSCADA. Since OpenSCADA is an extremely modular system, all interfaces of interaction with the external environment are implemented by expanding it with modules of following types:
 </p>
 <ul><li> databases;</li>
 <li> communication interfaces, transports;</li>
@@ -26,29 +26,33 @@
 <li> archives-history (messages and values);</li>
 <li> user interfaces (GUI, TUI, WebGUI, speech, signal ...);</li>
 <li> additional modules, special.</li></ul>
-<p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> To create modules for OpenSCADA you need to have some experience in C/C++ programming language, the build system <a class="external text" href="http://en.wikipedia.org/wiki/GNU_build_system" rel="nofollow noreferrer noopener" target="_blank">AutoTools</a>, as well as basic knowledge of Linux and the distribution you are using.
-</p><p>In order to post the developed module to the <a class="external text" href="http://oscada.org/websvn/listing.php?repname=OpenSCADA" rel="nofollow noreferrer noopener" target="_blank">OpenSCADA source tree repository</a>, you must do the following and comply with the following requirements:
+<p>But since the transport interfaces implemented by the modules allow communication with various devices on them, this document is expanded with a <a href="#Internal">short instruction</a> with links on creating internal Functions, DAQ-Templates, UI-Widgets, as well as designing Libraries with them for placement and publication in the <a href="Libs_Main.html" title="Special:MyLanguage/Libs/Main">official OpenSCADA library collection</a>.
 </p>
-<ul><li> be the copyright holder or the author of the module code and distribute it under any free license, GPL preferred;</li>
-<li> prepare and store the module code as a separated archive of the module folder for any module subsystem of OpenSCADA with demands to the content:
-<ul><li> the source texts of the module at the beginning of each file must include correct copyrights information, be written and formatted according to some system where preference should be given to the <a href="../en/API.html#CodeDesign" title="Special:MyLanguage/Documents/API">formatting style of the main OpenSCADA modules</a>;</li>
-<li> the localisation files of the module must be also correct, actual and proper formed.</li></ul></li>
-<li> write a short information page of the module for placing it to <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Modules" title="Special:MyLanguage/Modules">the OpenSCADA Wiki</a> in way like to the other ones there;</li>
-<li> for placing of this module, write a direct request in the forum topic "<a class="external text" href="http://oscada.org/en/forum/topics/openscada_development/" rel="nofollow noreferrer noopener" target="_blank">OpenSCADA development</a>", including proof of functionality from the OpenSCADA developer or a short demonstration video.</li></ul>
 <div class="toc" id="toc"><div id="toctitle"><h2>Contents</h2></div>
 <ul>
-<li class="toclevel-1 tocsection-1"><a href="#Creating_a_New_Module"><span class="tocnumber">1</span> <span class="toctext">Creating a New Module</span></a>
+<li class="toclevel-1 tocsection-1"><a href="#Creating_a_new_Module"><span class="tocnumber">1</span> <span class="toctext">Creating a new Module</span></a>
 <ul>
 <li class="toclevel-2 tocsection-2"><a href="#Creation_in_the_sources_tree_of_the_OpenSCADA_project"><span class="tocnumber">1.1</span> <span class="toctext">Creation in the sources tree of the OpenSCADA project</span></a></li>
 <li class="toclevel-2 tocsection-3"><a href="#Creation_an_external_module_to_OpenSCADA"><span class="tocnumber">1.2</span> <span class="toctext">Creation an external module to OpenSCADA</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#API_of_the_module"><span class="tocnumber">1.3</span> <span class="toctext">API of the module</span></a></li>
 </ul>
 </li>
-<li class="toclevel-1 tocsection-4"><a href="#API_of_the_module"><span class="tocnumber">2</span> <span class="toctext">API of the module</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Creating_new_Internal_Elements_and_Libraries_with_them"><span class="tocnumber">2</span> <span class="toctext"><span>Creating new Internal Elements and Libraries with them</span></span></a></li>
 </ul>
 </div>
 
-<h2><span class="mw-headline" id="Creating_a_New_Module"><span class="mw-headline-number">1</span> Creating a New Module</span></h2>
-<p>Modules in OpenSCADA are the shared libraries, which are dynamically connected to the OpenSCADA core at startup or during the program operation. Many of the modules can be disabled, connected and updated during the operation from the <a href="Program_manual.html#CfgModSched" title="Special:MyLanguage/Documents/Program manual">module scheduler</a>. Modules can be also builtin-included into the OpenSCADA core during building by an argument <b>-enable-{ModName}=incl</b> to the <b>configure</b> configuration script, what you can learn from the <a href="../en/How_to_Build_from_source.html" title="Special:MyLanguage/Documents/How to/Build from source">building manual</a>. The OpenSCADA modules can be of seven types according to the presented <a href="Program_manual.html#Modularity" title="Special:MyLanguage/Documents/Program manual">modular subsystems</a>. For now the modules to OpenSCADA are written in the "<b>C++</b>" programming language, although bindings for other languages may appear in the future.
+<h2><span class="mw-headline" id="Creating_a_new_Module"><span class="mw-headline-number">1</span> Creating a new Module</span></h2>
+<p>In order to post the developed module to the <a class="external text" href="http://oscada.org/websvn/listing.php?repname=OpenSCADA" rel="nofollow noreferrer noopener" target="_blank">OpenSCADA source tree repository</a>, you must do the following and comply with the following requirements:
+</p>
+<ul><li> be the copyright holder or the Author of the module code and distribute it under any free license, GPL preferred;</li>
+<li> prepare and store the module code as a separated archive of the module folder for any module subsystem of OpenSCADA with demands to the content:
+<ul><li> the source texts of the module at the beginning of each file must include correct copyrights information, be written and formatted according to some system where preference should be given to the <a href="../en/API.html#CodeDesign" title="Special:MyLanguage/Documents/API">formatting style of the main OpenSCADA modules</a>;</li>
+<li> the localisation files of the module must be also correct, actual and proper formed.</li></ul></li>
+<li> for documenting and placing of this module, write a direct request in the forum topic "<a class="external text" href="http://oscada.org/en/forum/topics/openscada_development/" rel="nofollow noreferrer noopener" target="_blank">OpenSCADA development</a>", including proof of functionality from the OpenSCADA developer or a short demonstration video — you'll be granted by the Developer status and your account with the same password will be appeared in the <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Modules" title="Special:MyLanguage/Modules">OpenSCADA Wiki</a>;</li>
+<li> write a short information page of the module directly on the Wiki in way like to the other ones there.</li></ul>
+<p><br />
+Modules in OpenSCADA are the shared libraries, which are dynamically connected to the OpenSCADA core at startup or during the program operation. Many of the modules can be disabled, connected and updated during the operation from the <a href="Program_manual.html#CfgModSched" title="Special:MyLanguage/Documents/Program manual">module scheduler</a>. Modules can be also builtin-included into the OpenSCADA core during building by an argument <b>-enable-{ModName}=incl</b> to the <b>configure</b> configuration script, what you can learn from the <a href="../en/How_to_Build_from_source.html" title="Special:MyLanguage/Documents/How to/Build from source">building manual</a>. The OpenSCADA modules can be of seven types according to the presented <a href="Program_manual.html#Modularity" title="Special:MyLanguage/Documents/Program manual">modular subsystems</a>. For now the modules to OpenSCADA are written in the "<b>C++</b>" programming language, although bindings for other languages may appear in the future.
+</p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> To create modules for OpenSCADA you need to have some experience in C/C++ programming language, the build system <a class="external text" href="http://en.wikipedia.org/wiki/GNU_build_system" rel="nofollow noreferrer noopener" target="_blank">AutoTools</a>, as well as basic knowledge of Linux and the distribution you are using.
 </p><p>In the tree of the source texts, in the branch of each subsystem, to simplify the creation of new modules, the folder "=Tmpl=" with the module template of the corresponding subsystem is provided. The developer of the new module can take this folder and copy it with the name of his new module, although he can also always use as a sample any real working module if his new one is close in structure. You can create modules in the OpenSCADA sources tree or as an independent project of the external module for OpenSCADA.
 </p>
 <h3><span class="mw-headline" id="Creation_in_the_sources_tree_of_the_OpenSCADA_project"><span class="mw-headline-number">1.1</span> Creation in the sources tree of the OpenSCADA project</span></h3>
@@ -181,7 +185,7 @@ AX_MOD_Special_EN(NewMod, [disable or enable[=incl] compilation module Special.N
 <dd>6. Install the OpenSCADA development package "openscada-dev" or "openscada-devel" — because the module is an external one and the OpenSCADA source files are needed only at the first stage of the module creation, you need to install the OpenSCADA development package, which contains the header files and libraries.</dd>
 <dd>7. Now you can build the new module, after formation of the building system
 <dl><dd> <span style="border: solid gray 1px; padding: 1px; font-family: monospace; font-size: 1.2em; white-space: nowrap;">autoreconf -if; ./configure; make</span></dd></dl></dd></dl>
-<h2><span class="mw-headline" id="API_of_the_module"><span class="mw-headline-number">2</span> API of the module</span></h2>
+<h3><span class="mw-headline" id="API_of_the_module"><span class="mw-headline-number">1.3</span> API of the module</span></h3>
 <p>OpenSCADA API for the developer of OpenSCADA and modules to it is described in the document "<a href="../en/API.html" title="Special:MyLanguage/Documents/API">OpenSCADA API</a>", which should always be on hand at development for OpenSCADA. This document focuses on the detailed explanation of the main points of the modular API.
 </p><p>Modules in OpenSCADA are implemented as shared libraries and one such library can contain many modules of the OpenSCADA subsystems, actually acting as a container. Those containers also can be included-builtin in the OpenSCADA Core Library if you build very tightly solutions.
 </p><p>The first step in connecting the shared libraries (SO — Shared Object) is the connection of the initialization functions. These functions should be defined as usual "C" functions to avoid distortion of them names. Usually this is done as follows:
@@ -295,7 +299,7 @@ AX_MOD_Special_EN(NewMod, [disable or enable[=incl] compilation module Special.N
 <li> <i>virtual string getStatus( );</i> — getting the status of the transport.</li>
 <li> <i>virtual void start( );</i> — starting the transport.</li>
 <li> <i>virtual void stop( );</i> — stopping the transport.</li>
-<li> <i>virtual int writeTo( const string &amp;sender, const string &amp;data );</i> — sending <i>data</i> backward to the <i>sender</i>. <a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> Deprecated mostly and replaced by the polling mode of the <a href="../en/API.html#TProtocolIn" title="Special:MyLanguage/Documents/API">input transport protocol</a>, Initially implemented in transports with support of the initiative sending, not only at a request.</li></ul>
+<li> <i>virtual int writeTo( const string &amp;sender, const string &amp;data );</i> — sending <i>data</i> backward to the <i>sender</i>.</li></ul>
 </td></tr>
 <tr>
 <td><b><a href="../en/API.html#TTransportOut" title="Special:MyLanguage/Documents/API">TTransportOut</a></b> — the output transport object:
@@ -492,11 +496,44 @@ For the convenience of direct addressing to the root object of the module from a
   <span class="n">mess_debug</span><span class="p">(...);</span>
 <span class="cp">#endif</span>
 </pre></div>
+<p><br />
+</p>
+<h2><span class="mw-headline" id="Creating_new_Internal_Elements_and_Libraries_with_them"><span class="mw-headline-number">2</span> <span id="Internal" title="#Internal">Creating new Internal Elements and Libraries with them</span></span></h2>
+<p>In order to post the library of the developed internal code to the <a class="external text" href="http://oscada.org/websvn/listing.php?repname=OpenSCADA" rel="nofollow noreferrer noopener" target="_blank">OpenSCADA source tree repository</a>, you must do the following and comply with the following requirements:
+</p>
+<ul><li> be the copyright holder or the Author of the module code and distribute it under any free license, GPL preferred;</li>
+<li> create a separate export storage in a file of the <a href="Program_manual.html#CfgDB" title="Special:MyLanguage/Documents/Program manual">DB SQLite module</a> and a library in its (depending on the Element) where to place your Elements; if it is a new library, name its accordingly, with a description as indicated below; more about manipulations with the storages you may read in the How to <a href="How_to_Transferring_project_configuration.html" title="Special:MyLanguage/Documents/How to/Transferring project configuration">Transfer configurations of the OpenSCADA project</a>;</li>
+<li> prepare the internal code with the content requirements:</li></ul>
+<dl><dd><ul><li> Functions, DAQ-Templates, UI-Widgets, as well as their library, must be written in the international language and contain the description itself in the description field, and general information with copyright at the end:</li></ul></dd></dl>
+<pre style="margin-left: 30px">
+Author: Name Family &lt;nick@email.org&gt;
+Total complexity: N.N HD
+Version: N.N.N
+License: GPLvN
+</pre>
+<dl><dd><ul><li> the source texts of Functions, DAQ-Templates, UI-Widgets must be written and formatted according to some system where preference should be given to the <a href="../en/API.html#CodeDesign" title="Special:MyLanguage/Documents/API">formatting style of the main OpenSCADA modules</a>, must not contain localised texts, but only texts in the international language wrapped with the translation function <i>tr()</i>;</li>
+<li> IO's ID and name also must be in the international language;</li>
+<li> all the above texts can be translated into the Author's local language, or into several at his discretion, and on the <a href="Program_manual.html#ConfigTr" title="Special:MyLanguage/Documents/Program manual">page "Translations"</a>.</li></ul></dd></dl>
+<ul><li> for placing and documenting of the library, write a direct request in the forum topic "<a class="external text" href="http://oscada.org/en/forum/topics/openscada_development/" rel="nofollow noreferrer noopener" target="_blank">OpenSCADA development</a>", including proof of functionality from the OpenSCADA developer or a short demonstration video — you'll be granted by the Developer status and your account with the same password will be appeared in the <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Modules" title="Special:MyLanguage/Modules">OpenSCADA Wiki</a>;</li>
+<li> write a short information page for the new library, or a part of an existing one, directly on the Wiki in the same way as other libraries nearby; in the information field at the end of the new library description, add a field to jump to this documentation as contextual:</li></ul>
+<pre style="margin-left: 30px">
+DOC: Libs_MyLib|Libs/MyLib
+</pre>
+<p>Besides the standard execution contexts described bottom there are provided several ones with own integration the execution context by the <a href="Modules/JavaLikeCalc.html" title="Special:MyLanguage/Modules/JavaLikeCalc">JavaLikeCalc Functions</a> directly and with the possibility to select <a href="DAQ.html#LogicLev" title="Special:MyLanguage/Documents/DAQ">DAQ-Templates</a>: <a href="Modules/JavaLikeCalc.html#Controller" title="Special:MyLanguage/Modules/JavaLikeCalc">JavaLikeCalc Controllers</a>, <a href="Modules/ModBus.html#DATANode" title="Special:MyLanguage/Modules/ModBus">ModBus Protocol DATA-Nodes</a>, <a href="Modules/UserProtocol.html" title="Special:MyLanguage/Modules/UserProtocol">User protocol</a>, <a href="Modules/WebUser.html" title="Special:MyLanguage/Modules/WebUser">User WWW-page</a>. And they use own storing objects for JavaLikeCalc Functions, about which you can familiar with their own page.
+</p><p><b><u> <a href="Modules/JavaLikeCalc.html" title="Special:MyLanguage/Modules/JavaLikeCalc">JavaLikeCalc Functions</a> </u></b><br />
+The JavaLikeCalc Functions have no specific application, that is can be called from other execution contexts of OpenSCADA, from other Functions or independently by users in the <a href="Modules/JavaLikeCalc.html#Calc" title="Special:MyLanguage/Modules/JavaLikeCalc">service calls</a>. So, the functions have no links and can use all the <a href="User_API.html" title="Special:MyLanguage/Documents/User API">User API</a>.
+</p><p>The Functions are placed and configured in <a href="Modules/JavaLikeCalc.html#FuncsLibs" title="Special:MyLanguage/Modules/JavaLikeCalc">libraries of the JavaLikeCalc module</a> and each library can be stored in different storage.
+</p><p><b><u> <a href="DAQ.html#LogicLev" title="Special:MyLanguage/Documents/DAQ">DAQ-Templates</a> </u></b><br />
+The DAQ-Templates is a part of the <a href="DAQ.html#LogicLev" title="Special:MyLanguage/Documents/DAQ">Logical Level conception</a> of the <a href="Program_manual.html#DAQ" title="Special:MyLanguage/Documents/Program manual">Data Acquisition subsystem</a> where the Soft Logic calculation around the obtained data is needed. But currently the DAQ-Templates also can be used in several specific OpenSCADA parts with integration the user execution context: <a href="Modules/JavaLikeCalc.html#Controller" title="Special:MyLanguage/Modules/JavaLikeCalc">JavaLikeCalc Controllers</a>, <a href="Modules/ModBus.html#DATANode" title="Special:MyLanguage/Modules/ModBus">ModBus Protocol DATA-Nodes</a>, <a href="Modules/UserProtocol.html" title="Special:MyLanguage/Modules/UserProtocol">User protocol</a>, <a href="Modules/WebUser.html" title="Special:MyLanguage/Modules/WebUser">User WWW-page</a>. The DAQ-Templates have links on DAQ-Attributes and can use all the <a href="User_API.html" title="Special:MyLanguage/Documents/User API">User API</a>.
+</p><p>The Templates are placed and configured in <a href="Program_manual.html#DAQTmpl" title="Special:MyLanguage/Documents/Program manual">Template Libraries</a> of the DAQ subsystem and each library can be stored in different storage.
+</p><p><b><u> <a href="Modules/VCAEngine.html#Widgets" title="Special:MyLanguage/Modules/VCAEngine">UI-Widgets</a> </u></b><br />
+The UI-Widgets are a part of the <a href="Modules/VCAEngine.html" title="Special:MyLanguage/Modules/VCAEngine">VCAEngine module</a>, which integrates the execution context. The UI-Widgets have links on DAQ-Attributes, Widget-Attributes and can use all the <a href="User_API.html" title="Special:MyLanguage/Documents/User API">User API</a> with own <a href="Modules/VCAEngine.html#UserAPI" title="Special:MyLanguage/Modules/VCAEngine">VCAEngine User API</a>. Besides the standard variables, to the execution context can be directly placed attributes of the Widget and child Widgets by marking "Processing".
+</p><p>The Widgets are placed and configured in <a href="Modules/VCAEngine.html#Widgets" title="Special:MyLanguage/Modules/VCAEngine">Widget Libraries</a> and <a href="Modules/VCAEngine.html#Project" title="Special:MyLanguage/Modules/VCAEngine">Projects</a> of the VCAEngine module and each library-project can be stored in different storage.
+</p>
 
 
 
 
 
-
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/How_to/Create_module/ru">Documents/How_to/Create_module/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/How_to/Create_module/ru">Documents/How_to/Create_module/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
 </html>

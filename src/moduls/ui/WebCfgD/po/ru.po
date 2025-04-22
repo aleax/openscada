@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebCfgD 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-05-29 09:11+0300\n"
+"POT-Creation-Date: 2025-04-06 09:23+0300\n"
 "PO-Revision-Date: 2008-12-15 15:28+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -139,6 +139,10 @@ msgstr "Элемент '%1' уже присутствует."
 msgid "Are you sure you want to remove the node '%1'?"
 msgstr "Вы действительно хотите удалить узел '%1'?"
 
+#, fuzzy
+msgid "Are you sure you want to remove the nodes: %1 ?"
+msgstr "Вы действительно хотите удалить узел '%1'?"
+
 msgid "Copy is impossible."
 msgstr "Копирование невозможно."
 
@@ -189,6 +193,15 @@ msgstr "Добавление элемента"
 
 msgid "Moving or copying the node"
 msgstr "Перемещение или копирование узла"
+
+msgid "... and yet %1 nodes"
+msgstr ""
+
+msgid "Send the command to other selected nodes: %1 ?"
+msgstr ""
+
+msgid "Sending the same command to %1 ..."
+msgstr ""
 
 msgid "Name: "
 msgstr "Имя: "

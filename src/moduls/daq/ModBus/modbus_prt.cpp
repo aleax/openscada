@@ -368,22 +368,22 @@ void TProt::outMess( XMLNode &io, TTransportOut &tro )
 		break;
 	    }
 	}
-	else err = TSYS::strMess(_("Error of the protocol '%s'."),prt.c_str());
+	else err = i2s(TError::Prt_Unknown)+":"+TSYS::strMess(_("Error of the protocol '%s'."),prt.c_str());
 
 	//Check response pdu
 	if(err.empty()) {
 	    if(pdu.size() < 2) err = i2s(TError::Tr_ErrResponse)+":"+_("Error of the response");
 	    if(pdu[0]&0x80)
 		switch(pdu[1]) {
-		    case 0x1: err = TSYS::strMess(_("1:%02X:Function is not supported."),(unsigned char)(pdu[0]&(~0x80)));	break;
-		    case 0x2: err = _("2:Request address is not allowed or the query range is too large.");	break;
-		    case 0x3: err = _("3:Illegal value of the data in the request.");		break;
-		    case 0x4: err = _("4:Server failure.");				break;
-		    case 0x5: err = _("5:Request requires too long time for execute.");	break;
-		    case 0x6: err = _("6:Server is busy.");				break;
-		    case 0x7: err = _("7:Error in program function. Requested by the function 13 or 14.");	break;
-		    case 0xA: case 0xB: err = _("10:Gateway problem.");			break;
-		    default: err = TSYS::strMess(_("12:%02X:Unknown error."),(unsigned char)(pdu[1]));	break;
+		    case 0x1: err = i2s(TError::Prt_ErrParams)+":"+TSYS::strMess(_("1:%02X:Function is not supported."),(unsigned char)(pdu[0]&(~0x80))); break;
+		    case 0x2: err = i2s(TError::Prt_ErrParams)+":"+_("2:Request address is not allowed or the query range is too large."); break;
+		    case 0x3: err = i2s(TError::Prt_ErrParams)+":"+_("3:Illegal value of the data in the request."); break;
+		    case 0x4: err = i2s(TError::Tr_ErrDevice)+":"+_("4:Server failure."); break;
+		    case 0x5: err = i2s(TError::Prt_ErrParams)+":"+_("5:Request requires too long time for execute."); break;
+		    case 0x6: err = i2s(TError::Tr_ErrDevice)+":"+_("6:Server is busy."); break;
+		    case 0x7: err = i2s(TError::Prt_ErrParams)+":"+_("7:Error in program function. Requested by the function 13 or 14."); break;
+		    case 0xA: case 0xB: err = i2s(TError::Tr_ErrDevice)+":"+_("10:Gateway problem."); break;
+		    default: err = i2s(TError::Prt_ErrParams)+":"+TSYS::strMess(_("12:%02X:Unknown error."),(unsigned char)(pdu[1])); break;
 		}
 	}
     } catch(TError &er) { err = i2s(TError::Tr_ErrDevice)+":"+_("Host error: ") + er.mess; }

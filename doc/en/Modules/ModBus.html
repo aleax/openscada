@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Modules/ModBus</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/ModBus.html" title="Модули/ModBus (94% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/ModBus.html" title="Модулі/ModBus (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/ModBus.html" title="Модули/ModBus (92% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/ModBus.html" title="Модулі/ModBus (98% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -30,7 +30,7 @@
 <td> <a href="../Modules/ModBus.html" title="Special:MyLanguage/Modules/ModBus">ModBus</a> </td>
 <td> ModBus
 </td>
-<td> 3.8 </td>
+<td> 3.9 </td>
 <td> GPL2 </td>
 <td> daq_ModBus.so </td>
 <td> en,uk,ru,de </td>
@@ -80,12 +80,12 @@
 <li class="toclevel-2 tocsection-3"><a href="#Standard_codes_of_functions"><span class="tocnumber">1.2</span> <span class="toctext">Standard codes of functions</span></a></li>
 </ul>
 </li>
-<li class="toclevel-1 tocsection-4"><a href="#Module_of_the_protocol_implementation"><span class="tocnumber">2</span> <span class="toctext">Module of the protocol implementation</span></a>
+<li class="toclevel-1 tocsection-4"><a href="#Module_of_the_protocol_implementation"><span class="tocnumber">2</span> <span class="toctext"><span>Module of the protocol implementation</span></span></a>
 <ul>
 <li class="toclevel-2 tocsection-5"><a href="#API_of_the_function_of_the_output_requests"><span class="tocnumber">2.1</span> <span class="toctext">API of the function of the output requests</span></a></li>
 <li class="toclevel-2 tocsection-6"><a href="#Servicing_requests_of_the_ModBus_protocol"><span class="tocnumber">2.2</span> <span class="toctext">Servicing requests of the ModBus protocol</span></a>
 <ul>
-<li class="toclevel-3 tocsection-7"><a href="#The_mode_.22Data.22"><span class="tocnumber">2.2.1</span> <span class="toctext">The mode "Data"</span></a></li>
+<li class="toclevel-3 tocsection-7"><a href="#The_mode_.22Data.22"><span class="tocnumber">2.2.1</span> <span class="toctext"><span>The mode "Data"</span></span></a></li>
 <li class="toclevel-3 tocsection-8"><a href="#The_mode_.22Gateway_of_the_node.22"><span class="tocnumber">2.2.2</span> <span class="toctext">The mode "Gateway of the node"</span></a></li>
 <li class="toclevel-3 tocsection-9"><a href="#The_mode_.22Gateway_of_the_network.22"><span class="tocnumber">2.2.3</span> <span class="toctext">The mode "Gateway of the network"</span></a></li>
 </ul>
@@ -146,7 +146,7 @@
 <p>The data acquisition module uses commands <b>3</b> and <b>6(16)</b> for read and write registers, <b>1</b> and <b>5(16)</b> for read and write bits, <b>2</b> and <b>4</b> for read bit and register of input, accordingly. For implementation other and atypical commands the module provides <a href="#UserAPI">a function of the user programming API</a>, which you can call from <a href="../DAQ.html#LogicLev" title="Special:MyLanguage/Documents/DAQ">the template procedure of the logical level</a>, sending arbitrary PDU packages and processing received ones in reply.
 </p><p>The protocol module processes the requests by the commands <b>3</b> and <b>6(16)</b> for reading and writing registers, <b>1</b> and <b>5(15)</b> for reading and writing bits.
 </p>
-<h2><span class="mw-headline" id="Module_of_the_protocol_implementation"><span class="mw-headline-number">2</span> Module of the protocol implementation</span></h2>
+<h2><span class="mw-headline" id="Module_of_the_protocol_implementation"><span class="mw-headline-number">2</span> <span id="Protocol" title="#Protocol">Module of the protocol implementation</span></span></h2>
 <p>The ModBus protocol module contains the code implementing of the protocol part of ModBus, that is specifics of variants of the protocols ModBus/TCP, ModBus/RTU and ModBus/ASCII. The protocol module in conjunction with the selected transport is actively used by the data acquisition module for implementation the direct queries. Due for the protocol module is independent, using it you can create additional modules for data acquisition by non-standard functions of the ModBus expansion of various automation equipment.
 </p>
 <h3><span class="mw-headline" id="API_of_the_function_of_the_output_requests"><span class="mw-headline-number">2.1</span> API of the function of the output requests</span></h3>
@@ -174,7 +174,7 @@
 <p>Since the protocol nodes can be created a great number, it turns out that on the one interface, i.e. in the one network, one station on the basis of OpenSCADA can clear provide multiple nodes of the ModBus network with different data.
 </p><p>Consider the specific of the configuration of the protocol node in different modes.
 </p>
-<h4><span class="mw-headline" id="The_mode_.22Data.22"><span class="mw-headline-number">2.2.1</span> The mode "Data"</span></h4>
+<h4><span class="mw-headline" id="The_mode_.22Data.22"><span class="mw-headline-number">2.2.1</span> <span id="DATANode" title="#DATANode">The mode "Data"</span></span></h4>
 <p>The mode is used to reflect the OpenSCADA data on arrays of registers and bits of ModBus. The overall configuration of the node is made in the tab "Node" (Fig.2) by the parameters:
 </p>
 <ul><li> State of the node, as follows: Status, "Enabled" and the name of the database containing the configuration, with tracking the availability of the data in different storages and providing the sequentially removing duplicates.</li>
@@ -383,5 +383,5 @@ Where:
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/ModBus/en">Modules/ModBus/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/ModBus/en">Modules/ModBus/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
 </html>

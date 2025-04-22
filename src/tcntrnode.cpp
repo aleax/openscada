@@ -1371,3 +1371,11 @@ void TCntrNode::cntrCmdProc( XMLNode *opt )
 	}
     }
 }
+
+void TCntrNode::nodeDocSnthHgl( XMLNode &shgl )
+{
+    XMLNode *g0 = shgl.childAdd("rule")->setAttr("expr","^DOC: *.+$")->setAttr("font_weight","1")->
+		       childAdd("rule")->setAttr("expr","(?<=:).*");
+	g0->childAdd("rule")->setAttr("expr","[^|]*")->setAttr("font_weight","0")->setAttr("color","green");
+	g0->childAdd("rule")->setAttr("expr","(?<=\\|).*")->setAttr("color","darkorange");
+}

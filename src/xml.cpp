@@ -1,7 +1,7 @@
 
 //OpenSCADA file: xml.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2022 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -310,7 +310,7 @@ void XMLNode::saveNode( unsigned flg, string &xml, const string &cp ) const
 void XMLNode::encode( const string &s, string &rez, bool text, unsigned flg ) const
 {
     int len;
-    int32_t symb;
+    uint32_t symb;
     char buf[10];
 
     //Append UTF8 codes checking Mess->isUTF8(), at first it is for &nbsp; = \xC2\xA0"

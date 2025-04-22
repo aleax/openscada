@@ -593,31 +593,31 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,RWRWR_,"root",SDAQ_ID,1,
+	ctrMkNode3("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Manual restart of the enabled controller object causes the force reformation of the monitored items list.\n"
 		    "Restart to apply the removed PLC links in run."));
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/EndPoint",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/EndPoint",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 	    "dest","sel_ed", "select","/cntr/cfg/elLst");
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID, "help",TMess::labTaskPrior().c_str());
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/SYNCPER",EVAL_STR,RWRWR_,"root",SDAQ_ID, "help",_("Zero for disable periodic sync."));
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SecPolicy",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SecMessMode",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SYNCPER",EVAL_STR,SEC_RD|SEC_WR, "help",_("Zero for disable periodic sync."));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SecPolicy",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SecMessMode",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
 	if(startStat()) { ctrRemoveNode(opt,"/cntr/cfg/Cert"); ctrRemoveNode(opt,"/cntr/cfg/PvKey"); }
 	else {
-	    ctrMkNode2("fld",opt,-1,"/cntr/cfg/Cert",EVAL_STR,RWRW__,"root",SDAQ_ID, "tp","str", "cols","90", "rows","7");
-	    ctrMkNode("fld",opt,-1,"/cntr/cfg/PvKey",EVAL_STR,RWRW__,"root",SDAQ_ID);
+	    ctrMkNode3("fld",opt,-1,"/cntr/cfg/Cert",EVAL_STR,RWRW__, "tp","str", "cols","90", "rows","7");
+	    ctrMkNode3("fld",opt,-1,"/cntr/cfg/PvKey",EVAL_STR,RWRW__);
 	}
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/AuthUser",EVAL_STR,startStat()?R_R___:RWRW__,"root",SDAQ_ID);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/AuthPass",EVAL_STR,startStat()?R_R___:RWRW__,"root",SDAQ_ID);
-	ctrMkNode2("fld",opt,-1,"/cntr/cfg/UseRead",EVAL_STR,startStat()?R_R___:RWRW__,"root",SDAQ_ID,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/AuthUser",EVAL_STR,startStat()?R_R___:RWRW__);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/AuthPass",EVAL_STR,startStat()?R_R___:RWRW__);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/UseRead",EVAL_STR,startStat()?R_R___:RWRW__,
 	    "help", _("Otherwise there is activated and used the Publish (asynchronous) data acquisition service of the OPC-UA protocol."));
-	if(enableStat() && ctrMkNode("area",opt,-1,"/ndBrws",_("Server nodes browser"))) {
-	    ctrMkNode2("fld",opt,-1,"/ndBrws/nd",_("Node"),RWRWR_,"root",SDAQ_ID, "tp","str", "dest","select", "select","/ndBrws/ndLst");
-	    if(ctrMkNode("table",opt,-1,"/ndBrws/attrs",_("Attributes"),R_R_R_,"root",SDAQ_ID)) {
-		ctrMkNode2("list",opt,-1,"/ndBrws/attrs/0",_("Attribute"),R_R_R_,"root",SDAQ_ID, "tp","str");
-		ctrMkNode2("list",opt,-1,"/ndBrws/attrs/1",_("Value"),R_R_R_,"root",SDAQ_ID, "tp","str");
+	if(enableStat() && ctrMkNode3("area",opt,-1,"/ndBrws",_("Server nodes browser"),SEC_RD)) {
+	    ctrMkNode3("fld",opt,-1,"/ndBrws/nd",_("Node"),SEC_RD|SEC_WR, "tp","str", "dest","select", "select","/ndBrws/ndLst");
+	    if(ctrMkNode3("table",opt,-1,"/ndBrws/attrs",_("Attributes"),SEC_RD)) {
+		ctrMkNode3("list",opt,-1,"/ndBrws/attrs/0",_("Attribute"),SEC_RD, "tp","str");
+		ctrMkNode3("list",opt,-1,"/ndBrws/attrs/1",_("Value"),SEC_RD, "tp","str");
 	    }
 	}
 	return;
@@ -625,7 +625,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/cntr/st/runSt" && ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR) && s2i(opt->text()) && enableStat()) {
+    if(a_path == "/cntr/st/runSt" && ctrChkNode2(opt,"set",SEC_WR) && s2i(opt->text()) && enableStat()) {
 	// Asynchronous writings buffer clean up
 	aWrRes.lock(); asynchWrs.clear(); aWrRes.unlock();
 
@@ -644,20 +644,20 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	// Now same starting
 	start();
     }
-    else if(a_path == "/cntr/cfg/AuthPass" && ctrChkNode(opt,"get",RWRW__,"root",SDAQ_ID,SEC_RD))
+    else if(a_path == "/cntr/cfg/AuthPass" && ctrChkNode3(opt,"get",RWRW__,SEC_RD))
 	opt->setText(string(mAuthPass.getS().size(),'*'));
-    else if(a_path == "/cntr/cfg/elLst" && ctrChkNode(opt)) {
+    else if(a_path == "/cntr/cfg/elLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	ResAlloc res(resOPC, false);
 	for(map<string, SecuritySetting>::iterator iEp = epLst.begin(); iEp != epLst.end(); iEp++)
 	    opt->childAdd("el")->setText(iEp->first);
     }
     else if(enableStat() && a_path == "/ndBrws/nd") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(mBrwsVar);
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	mBrwsVar = opt->text();
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(mBrwsVar);
+	if(ctrChkNode2(opt,"set",SEC_WR)) mBrwsVar = opt->text();
     }
-    else if(enableStat() && a_path == "/ndBrws/attrs" && ctrChkNode(opt)) {
-	XMLNode *n_attr	= ctrMkNode("list",opt,-1,"/ndBrws/attrs/0","",R_R_R_,"root",SDAQ_ID);
-	XMLNode *n_val	= ctrMkNode("list",opt,-1,"/ndBrws/attrs/1","",R_R_R_,"root",SDAQ_ID);
+    else if(enableStat() && a_path == "/ndBrws/attrs" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
+	XMLNode *n_attr	= ctrMkNode3("list",opt,-1,"/ndBrws/attrs/0","",SEC_RD);
+	XMLNode *n_val	= ctrMkNode3("list",opt,-1,"/ndBrws/attrs/1","",SEC_RD);
 
 	// Prepare request for all typical
 	string cNodeId = i2s(OpcUa_RootFolder);
@@ -747,7 +747,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	    if(n_val)	n_val->childAdd("el")->setText(nAVl);
 	}
     }
-    else if(enableStat() && a_path == "/ndBrws/ndLst" && ctrChkNode(opt)) {
+    else if(enableStat() && a_path == "/ndBrws/ndLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	// Get current node references by call browse
 	string cNodeId = i2s(OpcUa_RootFolder);
 	size_t stC = mBrwsVar.rfind(")");
@@ -1306,7 +1306,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
 	if(isStd()) {
-	    ctrMkNode("fld",opt,-1,"/prm/cfg/ND_LS",EVAL_STR,(owner().startStat()&&enableStat())?R_R_R_:RWRWR_,"root",SDAQ_ID,3,"rows","8","SnthHgl","1",
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/ND_LS",EVAL_STR,SEC_RD|((owner().startStat()&&enableStat())?0:SEC_WR), "rows","8", "SnthHgl","1",
 		"help",_("Variables and their containers (Objects) list. All variables will put into list of the parameter attributes.\n"
 		    "Variables write by separate lines in the form \"{ns}:{nid}[|[{flg}][|{id}[|{name}]]]\".\n"
 		    "Where:\n"
@@ -1322,11 +1322,11 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 		    "  4:\"61626364\"||var|Variable - node in the names space 4 and the byte string view with the force attribute ID and name;\n"
 		    "  4:{40d95ab0-50d6-46d3-bffd-f55639b853d4}|irw|var|Variable - node in the names space 4 and the GUID view with no requesting\n"
 		    "        the server metadata for RW Integer and the force attribute ID and name."));
-	    ctrMkNode2("fld",opt,-1,"/prm/cfg/SEL_NDS",_("Node append"),(owner().startStat()&&enableStat())?0:RWRW__,"root",SDAQ_ID,
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/SEL_NDS",_("Node append"),(owner().startStat()&&enableStat())?0:RWRW__,
 		"dest","select", "select","/prm/cfg/SEL_NDS_lst");
 	}
 	if(isLogic()) {
-	    ctrMkNode("fld",opt,-1,"/prm/cfg/TMPL",EVAL_STR,RWRW__,"root",SDAQ_ID,3,"tp","str","dest","select","select","/prm/tmplList");
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/TMPL",EVAL_STR,SEC_RD|SEC_WR, "tp","str", "dest","select", "select","/prm/tmplList");
 	    if(enableStat() && lCtx->func())	lCtx->cntrCmdProc(opt);
 	}
 	return;
@@ -1334,7 +1334,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(isStd() && a_path == "/prm/cfg/ND_LS" && ctrChkNode(opt,"SnthHgl",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+    if(isStd() && a_path == "/prm/cfg/ND_LS" && ctrChkNode2(opt,"SnthHgl",SEC_RD)) {
 	opt->childAdd("rule")->setAttr("expr","^#[^\n]*")->setAttr("color","gray")->setAttr("font_italic","1");
 	XMLNode *g0 = opt->childAdd("rule")->setAttr("expr","^(0?[xX]?[0-9a-fA-F]*:|)(\".*\"|\\{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\}|0?[xX]?[0-9a-fA-F]*)")->
 		setAttr("font_weight","1")->setAttr("color","darkblue");
@@ -1354,8 +1354,8 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	/*opt->childAdd("rule")->setAttr("expr","\\:")->setAttr("color","blue");*/
     }
     else if(isStd() && a_path == "/prm/cfg/SEL_NDS") {
-	if(ctrChkNode(opt,"get",RWRW__,"root",SDAQ_ID,SEC_RD))	opt->setText(TBDS::genPrmGet(nodePath()+"selND","",opt->attr("user")));
-	if(ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode3(opt,"get",RWRW__,SEC_RD)) opt->setText(TBDS::genPrmGet(nodePath()+"selND","",opt->attr("user")));
+	if(ctrChkNode3(opt,"set",RWRW__,SEC_WR)) {
 	    //Read for type check
 	    string cNodeId;
 	    size_t stC = opt->text().rfind(")"), stP = opt->text().rfind("(", stC);
@@ -1379,7 +1379,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 		TBDS::genPrmSet(nodePath()+"selND", opt->text(), opt->attr("user"));
 	}
     }
-    else if(isStd() && a_path == "/prm/cfg/SEL_NDS_lst" && ctrChkNode(opt)) {
+    else if(isStd() && a_path == "/prm/cfg/SEL_NDS_lst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	string selNd = TBDS::genPrmGet(nodePath()+"selND",TSYS::strMess(_("Root folder (%d)"),OpcUa_RootFolder), opt->attr("user"));
 	size_t stC = selNd.rfind(")"), stP = selNd.rfind("(", stC);
 	string cNodeId = (stP != string::npos && stC != string::npos) ? TSYS::strDecode(selNd.substr(stP+1,stC-stP-1)) : i2s(OpcUa_RootFolder);
@@ -1417,7 +1417,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 		" ("+TSYS::strEncode(rn->childGet(iN)->attr("nodeId"),TSYS::Custom,"()")+")");
 	}
     }
-    else if(isLogic() && a_path == "/prm/cfg/TMPL" && ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR)) {
+    else if(isLogic() && a_path == "/prm/cfg/TMPL" && ctrChkNode2(opt,"set",SEC_WR)) {
 	cfg("TMPL").setS(opt->text());
 	disable();
 	modif();

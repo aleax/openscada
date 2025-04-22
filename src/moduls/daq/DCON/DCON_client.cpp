@@ -2,7 +2,7 @@
 //OpenSCADA module DAQ.DCON file: DCON_client.cpp
 /***************************************************************************
  *   Copyright (C) 2008-2011 by Almaz Karimov                              *
- *		   2008-2024 by Roman Savochenko, roman@oscada.org         *
+ *		   2008-2025 by Roman Savochenko, roman@oscada.org         *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -39,7 +39,7 @@
 #define MOD_NAME	trS("DCON client")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"1.3.18"
+#define MOD_VER		"1.3.25"
 #define AUTHORS		trS("Roman Savochenko, Almaz Karimov")
 #define DESCRIPTION	trS("Provides an implementation of DCON-client protocol. Supports I-7000 DCON protocol.")
 #define LICENSE		"GPL2"
@@ -660,17 +660,17 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-	    "tp","str","dest","select","select","/cntr/cfg/trLst");
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
+	    "tp","str", "dest","select", "select","/cntr/cfg/trLst");
 	ctrRemoveNode(opt,"/cntr/cfg/PERIOD");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,4,
-	    "tp","str","dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
+	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
 	return;
     }
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/cntr/cfg/trLst" && ctrChkNode(opt)) {
+    if(a_path == "/cntr/cfg/trLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> sls;
 	SYS->transport().at().outTrList(sls);
 	for(unsigned i_s = 0; i_s < sls.size(); i_s++)
@@ -900,11 +900,11 @@ void TMdPrm::vlGet( TVal &val )
 	else if(ciErr.getVal() != "0")	val.setS(ciErr.getVal(),0,true);
 	else val.setS("0",0,true);
     }
-    else if(val.name().compare(0,2,"AI") == 0) val.setR(AI[s2i(val.name().substr(2,val.name().size()-2))],0,true);
-    else if(val.name().compare(0,2,"AO") == 0) val.setR(AO[s2i(val.name().substr(2,val.name().size()-2))],0,true);
-    else if(val.name().compare(0,2,"DI") == 0) val.setB(DI[s2i(val.name().substr(2,val.name().size()-2))],0,true);
-    else if(val.name().compare(0,2,"DO") == 0) val.setB(DO[s2i(val.name().substr(2,val.name().size()-2))],0,true);
-    else if(val.name().compare(0,2,"CI") == 0) val.setR(CI[s2i(val.name().substr(2,val.name().size()-2))],0,true);
+    else if(val.name().find("AI") == 0) val.setR(AI[s2i(val.name().substr(2,val.name().size()-2))],0,true);
+    else if(val.name().find("AO") == 0) val.setR(AO[s2i(val.name().substr(2,val.name().size()-2))],0,true);
+    else if(val.name().find("DI") == 0) val.setB(DI[s2i(val.name().substr(2,val.name().size()-2))],0,true);
+    else if(val.name().find("DO") == 0) val.setB(DO[s2i(val.name().substr(2,val.name().size()-2))],0,true);
+    else if(val.name().find("CI") == 0) val.setR(CI[s2i(val.name().substr(2,val.name().size()-2))],0,true);
 }
 
 void TMdPrm::vlSet( TVal &vo, const TVariant &vl, const TVariant &pvl )
@@ -915,8 +915,8 @@ void TMdPrm::vlSet( TVal &vo, const TVariant &vl, const TVariant &pvl )
     if(vlSetRednt(vo,vl,pvl))	return;
 
     //Direct write
-    if(vo.name().compare(0,2,"AO") == 0) AO[s2i(vo.name().substr(2,vo.name().size()-2))] = vl.getR();
-    if(vo.name().compare(0,2,"DO") == 0) DO[s2i(vo.name().substr(2,vo.name().size()-2))] = vl.getB();
+    if(vo.name().find("AO") == 0) AO[s2i(vo.name().substr(2,vo.name().size()-2))] = vl.getR();
+    if(vo.name().find("DO") == 0) DO[s2i(vo.name().substr(2,vo.name().size()-2))] = vl.getB();
 }
 
 void TMdPrm::vlArchMake( TVal &val )

@@ -675,7 +675,7 @@ TVariant TArrayObj::funcCall( const string &id, vector<TVariant> &prms )
 	dataM.unlock();
 	return (int)mEls.size();
     }
-    // Array slice( int beg, int end ) - get array part from positon <beg> to <end> (exclude)
+    // Array slice( int beg, int end = {end} ) - get array part from positon <beg> to <end> (exclude)
     //  beg - begin position
     //  end - end position
     if(id == "slice" && prms.size()) {
@@ -693,7 +693,7 @@ TVariant TArrayObj::funcCall( const string &id, vector<TVariant> &prms )
 	dataM.unlock();
 	return rez;
     }
-    // Array splice( int beg, int remN, ElTp val1, ElTp val2, ... ) - insert, remove or replace array's items
+    // Array splice( int beg, int remN = {end}[, ElTp val1[, ElTp val2, ...]] ) - insert, remove or replace array's items
     //  beg - start position
     //  remN - removed items number
     //  val1, val2, ... - values for insert
@@ -741,7 +741,7 @@ TVariant TArrayObj::funcCall( const string &id, vector<TVariant> &prms )
 	dataM.unlock();
 	return rez;
     }
-    // double sum( int beg, int end ) - sum of the array values part from the position <beg> to <end>, excluding
+    // double sum( int beg, int end = {end} ) - sum of the array values part from the position <beg> to <end>, excluding
     //  beg - begin position
     //  end - end position
     if(id == "sum" && prms.size()) {

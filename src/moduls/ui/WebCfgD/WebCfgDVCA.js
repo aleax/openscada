@@ -27,6 +27,7 @@ var pgRefrTmDef = 200;	//Time of the typical refresh after
 var pgRefrTmMax = 10000;//Maximum ordered time of refreshing after some change
 var dlgWin = null;	//Opened window dialog
 var selPath = '';	//Selected node path
+var lastSelPath = '';	//Last selected path from which to select tree nodes holding Shift
 var queSZ = 20;		//Previous and next arrays queue size
 var ndPrev = new Array();//Previous nodes array
 var ndNext = new Array();//Next nodes array
@@ -38,6 +39,7 @@ var SEC_RD = 0x04;	//Read access
 var copyBuf = '0';	//Copy node address buffer
 var genReqs = null;	//Generic request object
 var limTblItmCnt = 300;	//Limit of the table item content
+var limShowOp = 10;	//Limit for items shown in the group operation dialogue
 var Er_NoError = 0;	//Error code of no error
 var Er_Core_CntrWarning = 1; //Error code of warning the Control Interface
 
@@ -243,8 +245,34 @@ function servSet( adr, prm, body, waitRez )
     req.open('POST',encodeURI('/'+MOD_ID+adr+(gPrms.length?gPrms+'&':'?')+prm),!waitRez);
     try {
 	req.send(body);
-	if(waitRez && req.status == 200 && req.responseXML.childNodes.length)
-	return req.responseXML.childNodes[0];
+	if(waitRez && req.status == 200 && req.responseXML.childNodes.length) {
+	    //Sending the request to other selected nodes after confirmation
+	    var treeRootSelIts = document.getElementById('treeRoot').getElementsByClassName('select');
+	    if((body.indexOf('<set') == 0 || body.indexOf('<load') == 0 || body.indexOf('<save') == 0) && treeRootSelIts.length > 1) {
+		var adrp = ""; var adrEl; var tVl;
+		pathLev.off = 0;
+		while((tVl=pathLev(adr,0,true)).length) { if(adrEl != null) adrp += ('/'+adrEl); adrEl = tVl; }
+
+		var selNds_lim = "";
+		var selNds = new Array();
+		for(var iIt = 0; iIt < treeRootSelIts.length; iIt++)
+		    if((tVl=treeRootSelIts[iIt].getAttribute('id')) != adrp) {
+			selNds.push(tVl);
+			if(selNds.length < limShowOp) selNds_lim += (selNds_lim.length?"\n":"") + tVl;
+		    }
+		if(selNds.length > limShowOp)
+		    selNds_lim += ("###... and yet %1 nodes###").replace('%1',selNds.length-limShowOp);
+		if(confirm(("###Send the command to other selected nodes: %1 ?###").replace('%1',selNds_lim)))
+		    for(var iIt = 0; iIt < selNds.length; iIt++) {
+			setStatus(("###Sending the same command to %1 ...###").replace('%1',selNds[iIt]), 1000);
+			var reqExt = getXmlHttp();
+			reqExt.open('POST', encodeURI('/'+MOD_ID+selNds[iIt]+"/"+adrEl+(gPrms.length?gPrms+'&':'?')+prm), true);
+			reqExt.send(body);
+		    }
+	    }
+
+	    return req.responseXML.childNodes[0];
+	}
     } catch(e) { window.location='/'; }
 
     return null;
@@ -385,7 +413,7 @@ function expand( el, val, upTree )
 		    if(parseInt(hostN.childNodes[iE].getAttribute('icoSize')))
 			liCont += "<span><img src='/"+MOD_ID+liN.getAttribute('id')+"?com=ico&size=16'/></span>"; 
 		    //liCont += "<span><img height='16px' src='/"+MOD_ID+liN.getAttribute('id')+"?com=ico'/></span>";
-		    liCont += "<span><a onclick='selectPage(this.parentNode.parentNode.getAttribute(\"id\")); return false;' "+
+		    liCont += "<span><a onclick='selectPage(this.parentNode.parentNode.getAttribute(\"id\"),this.parentNode.parentNode); return false;' "+
 			"onmouseover='setStatus(this.parentNode.parentNode.getAttribute(\"id\"),10000);' href='#'>"+strEncode(hostN.childNodes[iE].textContent)+"</a></span>";
 		    // Next node for update
 		    if(upTree && liN.isExpand) {
@@ -423,9 +451,45 @@ function expand( el, val, upTree )
 /***************************************************
  * selectPage - Select node by user.               *
  ***************************************************/
-function selectPage( path )
+function selectPage( path, treeIt )
 {
     if(!path) return;
+
+    //Group selection extra nodes
+    if(treeIt != null) {
+	// Deselecting all extra items without hold Control or Shift
+	if(!window.event.ctrlKey && !window.event.shiftKey) {
+	    var treeRootSelIts = document.getElementById('treeRoot').getElementsByClassName('select');
+	    for(var iIt = 0; iIt < treeRootSelIts.length; iIt++)
+		if(treeRootSelIts[iIt].getAttribute('id') != selPath && treeRootSelIts[iIt].className.length)
+		{ treeRootSelIts[iIt].className = ""; iIt--; }
+	    lastSelPath = path;
+	}
+	// Toggling the clicked item with hold Control
+	else if(window.event.ctrlKey && path != selPath) {
+	    lastSelPath = path;
+	    treeIt.className = !treeIt.className.length ? "select" : "";
+	    return;
+	}
+	// Group selecting with hold Shift
+	else if(window.event.shiftKey) {
+	    var lastSelPathN, pathN;
+	    if(lastSelPath.length && lastSelPath != path &&
+		    lastSelPath.slice(0,lastSelPath.lastIndexOf("/")) == path.slice(0,path.lastIndexOf("/")) &&
+		    (lastSelPathN=document.getElementById(lastSelPath)) && (pathN=document.getElementById(path)))
+	    {
+		var isDescend = false;
+		// Try descending
+		for(iIt = lastSelPathN; iIt && !isDescend; iIt = iIt.nextSibling)
+		    isDescend = (iIt == pathN);
+		for(iIt = lastSelPathN; iIt; iIt = isDescend?iIt.nextSibling:iIt.previousSibling)
+		{ iIt.className = "select"; if(iIt == pathN) break; }
+	    }
+
+	    lastSelPath = path;
+	    return;
+	}
+    }
 
     //Prev and next
     if(selPath.length) ndPrev.push(selPath);
@@ -2105,36 +2169,62 @@ function itAdd( )
 /**************************************************
  * itDel - Delete new item action process.        *
  **************************************************/
-function itDel( iit )
+function itDel( it )
 {
-    var rmit = iit ? iit : selPath;
-    if(!rmit || !rmit.length) return;
+    var selNds = new Array();
+    var selNds_lim = "";
+    if(it != null && it.length) selNds.push(it);
+    else {
+	selNds.push(selPath);
+	selNds_lim += (selNds_lim.length?"\n":"") + selPath;
+	var treeRootSelIts = document.getElementById('treeRoot').getElementsByClassName('select');
+	if(treeRootSelIts.length > 1) {
+	    for(var iIt = 0; iIt < treeRootSelIts.length; iIt++)
+		if((tVl=treeRootSelIts[iIt].getAttribute('id')) != selPath) {
+		    selNds.push(tVl);
+		    if(selNds.length < limShowOp) selNds_lim += (selNds_lim.length?"\n":"") + tVl;
+		}
+	    if(selNds.length > limShowOp)
+		selNds_lim += ("###... and yet %1 nodes###").replace('%1',selNds.length-limShowOp);
+	}
+    }
+    if(!selNds.length)	return;
 
-    if(!iit && !confirm(("###Are you sure you want to remove the node '%1'?###").replace('%1',rmit))) return;
+    var confirmText = (selNds.length == 1)
+			? ("###Are you sure you want to remove the node '%1'?###").replace('%1',selNds[0])
+			: ("###Are you sure you want to remove the nodes: %1 ?###").replace('%1',selNds_lim);
 
-    var tEl, sel_own = '', sel_el;
-    var n_obj = 0;
-    for(pathLev.off = 0; (tEl=pathLev(rmit,0,true)).length; n_obj++)
-    { if(n_obj) sel_own += ('/'+sel_el); sel_el = tEl; }
-    if(n_obj > 2) {
-	var req = servGet(sel_own+'/%2fbr','com=info');
-	if(parseInt(req.getAttribute('rez')) != Er_NoError) { alertCntr(req); return; }
-	if(!req.childNodes[0]) return;
+    if(!confirm(confirmText)) return;
 
-	var branch = req.childNodes[0];
-	for(var iB = 0; iB < branch.childNodes.length; iB++) {
-	    var bId = branch.childNodes[iB].getAttribute('id');
-	    if(bId == sel_el.substr(0,bId.length) && parseInt(branch.childNodes[iB].getAttribute('acs'))&SEC_WR) {
-		var idm = parseInt(branch.childNodes[iB].getAttribute('idm'));
-		var com = idm ? ("<del id='"+sel_el.substr(bId.length)+"'/>") :
-				("<del>"+sel_el.substr(bId.length)+"</del>");
-		var rez = servSet(sel_own+'/%2fbr%2f'+bId,'com=com',com,true);
-		if(rez && parseInt(rez.getAttribute('rez')) != Er_NoError) alertCntr(rez);
-		else { treeUpdate(); if(!iit) { selPath = sel_own; pageDisplay(selPath); } }
-		break;
+    var toUpdt = false;
+    for(var iIt = 0; iIt < selNds.length; iIt++) {
+	var rmit = selNds[iIt];
+
+	var tEl, sel_own = '', sel_el;
+	var n_obj = 0;
+	for(pathLev.off = 0; (tEl=pathLev(rmit,0,true)).length; n_obj++)
+	{ if(n_obj) sel_own += ('/'+sel_el); sel_el = tEl; }
+	if(n_obj > 2) {
+	    var req = servGet(sel_own+'/%2fbr','com=info');
+	    if(parseInt(req.getAttribute('rez')) != Er_NoError) { alertCntr(req); continue; }
+	    if(!req.childNodes[0]) continue;
+
+	    var branch = req.childNodes[0];
+	    for(var iB = 0; iB < branch.childNodes.length; iB++) {
+		var bId = branch.childNodes[iB].getAttribute('id');
+		if(bId == sel_el.substr(0,bId.length) && parseInt(branch.childNodes[iB].getAttribute('acs'))&SEC_WR) {
+		    var idm = parseInt(branch.childNodes[iB].getAttribute('idm'));
+		    var com = idm ? ("<del id='"+sel_el.substr(bId.length)+"'/>")
+				  : ("<del>"+sel_el.substr(bId.length)+"</del>");
+		    var rez = servSet(sel_own+'/%2fbr%2f'+bId,'com=com',com,true);
+		    if(rez && parseInt(rez.getAttribute('rez')) != Er_NoError) alertCntr(rez);
+		    else toUpdt = true;
+		    break;
+		}
 	    }
 	}
     }
+    if(toUpdt) { treeUpdate(); if(!it) { selPath = sel_own; pageDisplay(selPath); } }
 }
 /**************************************************
  * itCut - Cut selected item.                     *

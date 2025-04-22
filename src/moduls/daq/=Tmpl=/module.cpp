@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.Tmpl file: module.cpp
 /***************************************************************************
- *   Copyright (C) 2022 by MyName MyFamily, <my@email.org>                 *
+ *   Copyright (C) 2025 by MyName MyFamily, <my@email.org>                 *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -197,9 +197,9 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Getting the page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-	    "dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
+	    "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
 	return;
     }
     //Processing for commands to the page
@@ -269,7 +269,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     //Getting the page info
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/prm/cfg/OID_LS",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/OID_LS",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR));
 	return;
     }
     //Processing for commands to the page

@@ -39,7 +39,7 @@
 #define MOD_NAME	trS("Logical level")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.9.2"
+#define MOD_VER		"2.9.5"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides the pure logical level of the DAQ parameters.")
 #define LICENSE		"GPL2"
@@ -293,9 +293,9 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
 	ctrRemoveNode(opt,"/cntr/cfg/PERIOD");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,/*startStat()?R_R_R_:*/RWRWR_,"root",SDAQ_ID,4,
-	    "tp","str","dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|SEC_WR,
+	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
 	return;
     }
     TController::cntrCmdProc(opt);
@@ -726,12 +726,12 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     if(a_path.find("/serv/") == 0) {
 	if(a_path == "/serv/tmplAttr") {
 	    if(!isStd() || !tmpl->func()) throw TError(nodePath(), _("Error or non-template parameter."));
-	    if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))
+	    if(ctrChkNode3(opt,"get",RWRWR_,SEC_RD))
 		for(int iA = 0; iA < tmpl->ioSize(); iA++)
 		    if(iA != idFreq && iA != idStart && iA != idStop /*&& iA != idErr*/ && iA != idSh && iA != idNm && iA != idDscr &&
 			    tmpl->func()->io(iA)->id() != "this")
 			opt->childAdd("ta")->setAttr("id",tmpl->func()->io(iA)->id())->setText(tmpl->getS(iA));
-	    if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	    if(ctrChkNode3(opt,"set",RWRWR_,SEC_WR))
 		for(unsigned iA = 0; iA < opt->childSize(); iA++) {
 		    int ioId = -1;
 		    if(opt->childGet(iA)->name() != "ta" || (ioId=tmpl->ioId(opt->childGet(iA)->attr("id"))) < 0) continue;
@@ -746,9 +746,9 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
-	if(isPRefl()) ctrMkNode("fld",opt,-1,"/prm/cfg/PSRC",EVAL_STR,RWRW__,"root",SDAQ_ID,3,
+	if(isPRefl()) ctrMkNode3("fld",opt,-1,"/prm/cfg/PSRC",EVAL_STR,SEC_RD|SEC_WR,
 				"tp","str", "dest","select", "select","/prm/cfg/prmpLst");
-	else if(isStd()) ctrMkNode("fld",opt,-1,"/prm/cfg/PRM",EVAL_STR,RWRW__,"root",SDAQ_ID,3,
+	else if(isStd()) ctrMkNode3("fld",opt,-1,"/prm/cfg/PRM",EVAL_STR,SEC_RD|SEC_WR,
 				    "tp","str", "dest","select", "select","/prm/tmplList");
 	if(isStd() && tmpl->func())	tmpl->TPrmTempl::Impl::cntrCmdProc(opt);
 	return;
@@ -756,12 +756,12 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 
     //Process command to page
     if(isPRefl() && a_path == "/prm/cfg/PSRC") {
-	if(ctrChkNode(opt,"get",RWRW__,"root",SDAQ_ID,SEC_RD)) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) {
 	    string prmVal = cfg("PSRC").getS();
 	    if(!SYS->daq().at().prmAt(TSYS::strParse(prmVal,0,"#"),'.',true).freeStat()) prmVal += " (+)";
 	    opt->setText(prmVal);
 	}
-	if(ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR))
+	if(ctrChkNode2(opt,"set",SEC_WR))
 	    try {
 		if(enableStat()) disable();
 		string prmValm = TSYS::strParse(opt->text(), 0, " ");
@@ -772,14 +772,14 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	    } catch(...) { disable(); throw; }
     }
     else if(isStd() && a_path == "/prm/cfg/PRM") {
-	if(ctrChkNode(opt,"get",RWRW__,"root",SDAQ_ID,SEC_RD))	opt->setText(cfg("PRM").getS());
-	if(ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR))
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(cfg("PRM").getS());
+	if(ctrChkNode2(opt,"set",SEC_WR))
 	    try {
 		if(enableStat()) disable();
 		cfg("PRM").setS(opt->text());
 	    } catch(...) { disable(); throw; }
     }
-    else if((a_path == "/prm/cfg/prmp_lst" || a_path == "/prm/cfg/prmpLst") && ctrChkNode(opt))
+    else if((a_path == "/prm/cfg/prmp_lst" || a_path == "/prm/cfg/prmpLst") && ctrChkNode3(opt,"get",R_R_R_,SEC_RD))
 	SYS->daq().at().ctrListPrmAttr(opt, cfg("PSRC").getS(), true, '.');
     else if(isStd() && tmpl->func() && tmpl->TPrmTempl::Impl::cntrCmdProc(opt)) {
 	if(owner().period()) opt->setAttr("updTm", r2s(1.5e-9*owner().period()));

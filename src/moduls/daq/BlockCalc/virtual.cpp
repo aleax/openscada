@@ -42,7 +42,7 @@
 #define MOD_NAME	trS("Block based calculator")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"1.12.19"
+#define MOD_VER		"1.12.25"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides a block based calculator.")
 #define LICENSE		"GPL2"
@@ -449,33 +449,33 @@ void Contr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("grp",opt,-1,"/br/blk_",_("Block"),RWRWR_,"root",SDAQ_ID,2,"idm",i2s(limObjNm_SZ).c_str(),"idSz",i2s(limObjID_SZ).c_str());
+	ctrMkNode3("grp",opt,-1,"/br/blk_",_("Block"),SEC_RD|SEC_WR, "idm",i2s(limObjNm_SZ).c_str(), "idSz",i2s(limObjID_SZ).c_str());
 	ctrRemoveNode(opt,"/cntr/cfg/PERIOD");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,4,
-	    "tp","str","dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
+	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
 	if(tblBlks() == tblBlksStd()) ctrRemoveNode(opt,"/cntr/cfg/BLOCK_SH");
-	if(ctrMkNode("area",opt,-1,"/scheme",_("Blocks scheme"))) {
-	    ctrMkNode("fld",opt,-1,"/scheme/nmb",_("Number"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-	    ctrMkNode("list",opt,-1,"/scheme/sch",_("Blocks"),RWRWR_,"root",SDAQ_ID,5,
-		"tp","br","idm",i2s(limObjNm_SZ).c_str(),"s_com","add,del","br_pref","blk_","idSz",i2s(limObjID_SZ).c_str());
+	if(ctrMkNode3("area",opt,-1,"/scheme",_("Blocks scheme"),SEC_RD)) {
+	    ctrMkNode3("fld",opt,-1,"/scheme/nmb",_("Number"),SEC_RD, "tp","str");
+	    ctrMkNode3("list",opt,-1,"/scheme/sch",_("Blocks"),SEC_RD|SEC_WR,
+		"tp","br", "idm",i2s(limObjNm_SZ).c_str(), "s_com","add,del", "br_pref","blk_", "idSz",i2s(limObjID_SZ).c_str());
 	}
 	return;
     }
     //Process command to page
     string a_path = opt->attr("path");
     if(a_path == "/br/blk_") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) {
 	    vector<string> lst;
 	    blkList(lst);
 	    for(unsigned iF = 0; iF < lst.size(); iF++)
 		opt->childAdd("el")->setAttr("id",lst[iF])->setText(trD(blkAt(lst[iF]).at().name()));
 	}
-	if(ctrChkNode(opt,"add",RWRWR_,"root",SDAQ_ID,SEC_WR))	{ opt->setAttr("id", blkAdd(opt->attr("id"))); blkAt(opt->attr("id")).at().setName(opt->text()); }
-	if(ctrChkNode(opt,"del",RWRWR_,"root",SDAQ_ID,SEC_WR))	chldDel(mBl,opt->attr("id"), -1, NodeRemove);
+	if(ctrChkNode2(opt,"add",SEC_WR)) { opt->setAttr("id", blkAdd(opt->attr("id"))); blkAt(opt->attr("id")).at().setName(opt->text()); }
+	if(ctrChkNode2(opt,"del",SEC_WR)) chldDel(mBl,opt->attr("id"), -1, NodeRemove);
     }
     else if(a_path == "/scheme/sch") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) {
 	    if(!startStat()) {
 		vector<string> lst;
 		blkList(lst);
@@ -488,10 +488,10 @@ void Contr::cntrCmdProc( XMLNode *opt )
 		    opt->childAdd("el")->setAttr("id",calcBlks[i_b].at().id())->setText(calcBlks[i_b].at().name());
 	    }
 	}
-	if(ctrChkNode(opt,"add",RWRWR_,"root",SDAQ_ID,SEC_WR))	{ opt->setAttr("id", blkAdd(opt->attr("id"))); blkAt(opt->attr("id")).at().setName(opt->text()); }
-	if(ctrChkNode(opt,"del",RWRWR_,"root",SDAQ_ID,SEC_WR))	chldDel(mBl,opt->attr("id"), -1, NodeRemove);
+	if(ctrChkNode2(opt,"add",SEC_WR)) { opt->setAttr("id", blkAdd(opt->attr("id"))); blkAt(opt->attr("id")).at().setName(opt->text()); }
+	if(ctrChkNode2(opt,"del",SEC_WR)) chldDel(mBl,opt->attr("id"), -1, NodeRemove);
     }
-    else if(a_path == "/scheme/nmb" && ctrChkNode(opt)) {
+    else if(a_path == "/scheme/nmb" && ctrChkNode2(opt,"get",SEC_RD)) {
 	vector<string> lst;
 	blkList(lst);
 	unsigned enCnt = 0, prcCnt = 0;
@@ -681,7 +681,7 @@ void Prm::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/prm/cfg/IO",EVAL_STR,RWRWR_,"root",SDAQ_ID,3,"rows","8","SnthHgl","1",
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/IO",EVAL_STR,SEC_RD|SEC_WR, "rows","8", "SnthHgl","1",
 	    "help",_("Attributes configuration list. List must be written by lines in format: \"{blk}.{blk_io}[:{aid}:{anm}]\"\n"
 	    "Where:\n"
 	    "  blk - block identifier from block's scheme; for constant value set to:\n"
@@ -697,7 +697,7 @@ void Prm::cntrCmdProc( XMLNode *opt )
     }
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/prm/cfg/IO" && ctrChkNode(opt,"SnthHgl",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+    if(a_path == "/prm/cfg/IO" && ctrChkNode2(opt,"SnthHgl",SEC_RD)) {
 	opt->childAdd("rule")->setAttr("expr","^#[^\n]*")->setAttr("color","gray")->setAttr("font_italic","1");
 	opt->childAdd("rule")->setAttr("expr","^\\*[sirb]\\.[^\\:]*")->setAttr("color","darkorange");
 	opt->childAdd("rule")->setAttr("expr","^.*\\.[^\\:]*")->setAttr("color","darkblue");

@@ -47,7 +47,7 @@
 #define MOD_NAME	trS("SNMP client")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"0.9.18"
+#define MOD_VER		"0.9.20"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides an implementation of the client of SNMP-service.")
 #define LICENSE		"GPL2"
@@ -344,23 +344,24 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,4,
-	    "tp","str","dest","sel_ed","sel_list",TMess::labSecCRONsel().c_str(),"help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"help",TMess::labTaskPrior().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,"tp","str",
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "tp","str",
+	    "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "tp","str",
 	    "help",_("SNMP agent host in IP address or domain host name.\nAlso you can set port like \"localhost:161\""));
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/TM",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/VER",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/COMM",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,2,"tp","str",
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/TM",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/VER",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/COMM",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "tp","str",
 	    "help",_("Community group or user."));
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PATTR_LIM",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PATTR_LIM",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
 	ctrRemoveNode(opt,"/cntr/cfg/V3");
 	if(ver() == "3") {
-	    ctrMkNode("fld",opt,-1,"/cntr/cfg/SecLev",_("Security level"),startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,5,"tp","str","idm","1","dest","select",
-		"sel_id","noAurhNoPriv;authNoPriv;authPriv","sel_list",_("No auth/No privacy;Auth/No privacy;Auth/Privacy"));
+	    ctrMkNode3("fld",opt,-1,"/cntr/cfg/SecLev",_("Security level"),SEC_RD|(startStat()?0:SEC_WR),
+		"tp","str", "idm","1", "dest","select",
+		"sel_id","noAurhNoPriv;authNoPriv;authPriv", "sel_list",_("No auth/No privacy;Auth/No privacy;Auth/Privacy"));
 	    if(secLev() != "noAurhNoPriv") {
-		ctrMkNode("fld",opt,-1,"/cntr/cfg/AuthProto",_("Auth"),startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,"tp","str","dest","select","sel_list","MD5;SHA");
-		ctrMkNode("fld",opt,-1,"/cntr/cfg/AuthPass","",startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp","str");
+		ctrMkNode3("fld",opt,-1,"/cntr/cfg/AuthProto",_("Auth"),SEC_RD|(startStat()?0:SEC_WR), "tp","str", "dest","select", "sel_list","MD5;SHA");
+		ctrMkNode3("fld",opt,-1,"/cntr/cfg/AuthPass","",SEC_RD|(startStat()?0:SEC_WR), "tp","str");
 	    }
 	    if(secLev() == "authPriv") {
 #ifdef USM_PRIV_PROTO_AES_LEN
@@ -368,8 +369,8 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 #else
 		const char *prtLs = "DES";
 #endif
-		ctrMkNode("fld",opt,-1,"/cntr/cfg/PrivProto",_("Privacy"),startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,3,"tp","str","dest","select","sel_list",prtLs);
-		ctrMkNode("fld",opt,-1,"/cntr/cfg/PrivPass","",startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp","str");
+		ctrMkNode3("fld",opt,-1,"/cntr/cfg/PrivProto",_("Privacy"),SEC_RD|(startStat()?0:SEC_WR), "tp","str", "dest","select", "sel_list",prtLs);
+		ctrMkNode3("fld",opt,-1,"/cntr/cfg/PrivPass","",SEC_RD|(startStat()?0:SEC_WR), "tp","str");
 	    }
 	}
         return;
@@ -378,24 +379,24 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Process command to page
     string a_path = opt->attr("path");
     if(a_path == "/cntr/cfg/SecLev") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(secLev());
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setSecLev(opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(secLev());
+	if(ctrChkNode2(opt,"set",SEC_WR)) setSecLev(opt->text());
     }
     else if(a_path == "/cntr/cfg/AuthProto") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(secAuthProto());
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setSecAuthProto(opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(secAuthProto());
+	if(ctrChkNode2(opt,"set",SEC_WR)) setSecAuthProto(opt->text());
     }
     else if(a_path == "/cntr/cfg/AuthPass") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(string(secAuthPass().size(),'*'));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setSecAuthPass(opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(string(secAuthPass().size(),'*'));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setSecAuthPass(opt->text());
     }
     else if(a_path == "/cntr/cfg/PrivProto") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(secPrivProto());
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setSecPrivProto(opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(secPrivProto());
+	if(ctrChkNode2(opt,"set",SEC_WR)) setSecPrivProto(opt->text());
     }
     else if(a_path == "/cntr/cfg/PrivPass") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(string(secPrivPass().size(),'*'));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))	setSecPrivPass(opt->text());
+	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(string(secPrivPass().size(),'*'));
+	if(ctrChkNode2(opt,"set",SEC_WR)) setSecPrivPass(opt->text());
     }
     else TController::cntrCmdProc(opt);
 }
@@ -669,23 +670,23 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
-	ctrMkNode2("fld",opt,-1,"/prm/cfg/OID_LS",EVAL_STR,enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,"SnthHgl","1","rows","8",
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/OID_LS",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR), "SnthHgl","1", "rows","8",
 	    "help",_("The list of SNMP OIDs, including directories to get all of the subelements. The OID can be written as follows:\n"
 		"  \".1.3.6.1.2.1.1\" - direct code addressing for the object \"System\";\n"
 		"  \".iso.org.dod.internet.mgmt.mib-2.system\" - full symbolic addressing to direct one for the object \"System\";\n"
 		"  \"system.sysDescr.0\" - simple, not full path, addressing from the root alias (the object \"System\");\n"
 		"  \"SNMPv2-MIB::sysDescr.0\" - addressing from the MIB base by the module name for \"system.sysDescr.0\"."));
 	if(get_tree_head())
-	    ctrMkNode2("fld",opt,-1,"/prm/cfg/MIB",_("MIB Tree"),enableStat()?0:RWRW__,"root",SDAQ_ID,"dest","select","select","/prm/cfg/MIB_lst");
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/MIB",_("MIB Tree"),enableStat()?0:RWRW__, "dest","select", "select","/prm/cfg/MIB_lst");
 	return;
     }
 
     //Process command to page
-    if(a_path == "/prm/cfg/OID_LS" && ctrChkNode(opt,"SnthHgl",RWRWR_,"root",SDAQ_ID,SEC_RD))
+    if(a_path == "/prm/cfg/OID_LS" && ctrChkNode2(opt,"SnthHgl",SEC_RD))
 	opt->childAdd("rule")->setAttr("expr","^#[^\n]*")->setAttr("color","gray")->setAttr("font_italic","1");
     else if(a_path == "/prm/cfg/MIB") {
-	if(ctrChkNode(opt,"get",RWRW__,"root",SDAQ_ID,SEC_RD)) opt->setText(TBDS::genPrmGet(nodePath()+"selOID","",opt->attr("user")));
-	if(ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode3(opt,"get",RWRW__,SEC_RD)) opt->setText(TBDS::genPrmGet(nodePath()+"selOID","",opt->attr("user")));
+	if(ctrChkNode3(opt,"set",RWRW__,SEC_WR)) {
 	    if(opt->text() == _("<<Append current>>")) {
 		oid oidn[MAX_OID_LEN];
 		size_t oidn_len = MAX_OID_LEN;
@@ -698,7 +699,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	    } else TBDS::genPrmSet(nodePath()+"selOID", opt->text(), opt->attr("user"));
 	}
     }
-    else if(a_path == "/prm/cfg/MIB_lst" && ctrChkNode(opt)) {
+    else if(a_path == "/prm/cfg/MIB_lst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	oid oidn[MAX_OID_LEN];
 	size_t oidn_len = MAX_OID_LEN;
 	string baseIt = TBDS::genPrmGet(nodePath()+"selOID","",opt->attr("user")), baseIt_, baseIt_s;

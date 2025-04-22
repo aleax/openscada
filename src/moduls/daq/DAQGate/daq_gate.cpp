@@ -31,7 +31,7 @@
 #define MOD_NAME	trS("Data sources gate")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.14.6"
+#define MOD_VER		"2.14.10"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows to locate data sources of the remote OpenSCADA stations to local ones.")
 #define LICENSE		"GPL2"
@@ -1005,13 +1005,13 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/STATIONS",EVAL_STR,SEC_RD|(enableStat()?0:SEC_WR),
 	    "dest","select", "select","/cntr/cfg/SEL_STAT_lst",
 	    "help",_("List of remote OpenSCADA station IDs used in this controller."), "rows", "2");
-	ctrMkNode2("comm",opt,-4,"/cntr/cfg/host_lnk",_("Go to configuration of the remote stations list"),enableStat()?0:RWRW__,"","",
+	ctrMkNode3("comm",opt,-4,"/cntr/cfg/host_lnk",_("Go to configuration of the remote stations list"),enableStat()?0:RWRW__,
 	    "tp","lnk");
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/CNTRPRM",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 	    "help",_("List of remote OpenSCADA full controller objects or individual controller parameters. Address example:\n"
 		     "  System.AutoDA - for a controller object;\n"
 		     "  System.AutoDA.UpTimeStation - for a controller parameter."));
-	ctrMkNode2("fld",opt,-3,"/cntr/cfg/CPRM_TREE",_("Parameters tree"),(enableStat()&&(!startStat()))?RWRW__:0,"","",
+	ctrMkNode3("fld",opt,-3,"/cntr/cfg/CPRM_TREE",_("Parameters tree"),(enableStat()&&(!startStat()))?RWRW__:0,
 	    "dest","select", "select","/cntr/cfg/CPRM_lst");
 	return;
     }
@@ -1022,7 +1022,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	syncForce = true;
 	start();
     }
-    else if(a_path == "/cntr/cfg/SEL_STAT_lst" && ctrChkNode(opt,"get")) {
+    else if(a_path == "/cntr/cfg/SEL_STAT_lst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<TTransportS::ExtHost> list;
 	SYS->transport().at().extHostList("*", list);
 	for(unsigned iL = 0; iL < list.size(); iL++)
@@ -1031,8 +1031,8 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	opt->childAdd("el")->setText("");
     }
     else if(a_path == "/cntr/cfg/CPRM_TREE") {
-	if(ctrChkNode(opt,"get",RWRW__,"","",SEC_RD)) opt->setText(TBDS::genPrmGet(owner().nodePath()+"selCPRM","",opt->attr("user")));
-	if(ctrChkNode(opt,"set",RWRW__,"","",SEC_WR)) {
+	if(ctrChkNode3(opt,"get",RWRW__,SEC_RD)) opt->setText(TBDS::genPrmGet(owner().nodePath()+"selCPRM","",opt->attr("user")));
+	if(ctrChkNode3(opt,"set",RWRW__,SEC_WR)) {
 	    if(opt->text() == _("<<Append current>>")) {
 		string vLs = cfg("CNTRPRM"), vS, setVl = TBDS::genPrmGet(owner().nodePath()+"selCPRM","",opt->attr("user"));
 		for(int off = 0; (vS=TSYS::strLine(vLs,0,&off)).size(); )
@@ -1043,7 +1043,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	    else TBDS::genPrmSet(owner().nodePath()+"selCPRM", TSYS::pathLev(opt->text(),0), opt->attr("user"));
 	}
     }
-    else if(a_path == "/cntr/cfg/CPRM_lst" && ctrChkNode(opt,"get"))
+    else if(a_path == "/cntr/cfg/CPRM_lst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD))
 	for(map<string,StHd>::iterator st = mStatWork.begin(); enableStat() && st != mStatWork.end(); ++st) {
 	    if(st->second.cntr > 0) continue;
 	    XMLNode req("list");
@@ -1056,7 +1056,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 		break;
 	    }
 	}
-    else if(a_path == "/cntr/cfg/host_lnk" && ctrChkNode(opt,"get",RWRW__,"","",SEC_RD)) opt->setText("/Transport");
+    else if(a_path == "/cntr/cfg/host_lnk" && ctrChkNode3(opt,"get",RWRW__,SEC_RD)) opt->setText("/Transport");
     else TController::cntrCmdProc(opt);
 }
 
@@ -1370,16 +1370,16 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	ctrRemoveNode(opt, "/prm");
 	if(isEmpty) { ctrRemoveNode(opt,"/val"); ctrRemoveNode(opt, "/arch"); }
 
-	if(ctrMkNode("area",opt,0,"/prm",_("Parameter"),R_R_R_)) {
-	    if(ctrMkNode("area",opt,-1,"/prm/st",_("State of the local representative parameter"),R_R_R_)) {
-		ctrMkNode("fld",opt,-1,"/prm/st/type",_("Type"),R_R_R_,"","",1, "tp","str");
+	if(ctrMkNode3("area",opt,0,"/prm",_("Parameter"),R_R_R_)) {
+	    if(ctrMkNode3("area",opt,-1,"/prm/st",_("State of the local representative parameter"),R_R_R_)) {
+		ctrMkNode3("fld",opt,-1,"/prm/st/type",_("Type"),R_R_R_, "tp","str");
 		if(owner().enableStat())
 		    ctrMkNode3("fld",opt,-1,"/prm/st/en",_("Enabled"),SEC_RD|SEC_WR, "tp","bool");
-		ctrMkNode("fld",opt,-1,"/prm/st/id",_("Identifier"),R_R_R_,"","",1, "tp","str");
-		ctrMkNode("fld",opt,-1,"/prm/st/nm",_("Name"),R_R_R_,"","",1, "tp","str");
-		ctrMkNode("fld",opt,-1,"/prm/st/stats",_("Stations"),R_R_R_,"","",1, "tp","str");
-		ctrMkNode("fld",opt,-1,"/prm/st/addr",_("Address in remote source"),R_R_R_,"","",1, "tp","str");
-		ctrMkNode("fld",opt,-1,"/prm/st/arhAttrs",_("Archiving attributes"),R_R_R_,"","",2, "tp","str",
+		ctrMkNode3("fld",opt,-1,"/prm/st/id",_("Identifier"),R_R_R_, "tp","str");
+		ctrMkNode3("fld",opt,-1,"/prm/st/nm",_("Name"),R_R_R_, "tp","str");
+		ctrMkNode3("fld",opt,-1,"/prm/st/stats",_("Stations"),R_R_R_, "tp","str");
+		ctrMkNode3("fld",opt,-1,"/prm/st/addr",_("Address in remote source"),R_R_R_, "tp","str");
+		ctrMkNode3("fld",opt,-1,"/prm/st/arhAttrs",_("Archiving attributes"),R_R_R_, "tp","str",
 		    "help",_("The attributes are archiving both locally and remotely, so for them only archives requesting is used."));
 	    }
 	    XMLNode *cfgN = ctrMkNode3("area",opt,-1,"/prm/cfg",_("Configuration"),SEC_RD);
@@ -1403,7 +1403,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	return;
     }
     //Process command to page
-    if(a_path == "/prm/st/type" && ctrChkNode(opt,"get"))	opt->setText(type().descr);
+    if(a_path == "/prm/st/type" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) opt->setText(type().descr);
     else if(a_path == "/prm/st/en") {
 	if(ctrChkNode2(opt,"get",SEC_RD)) opt->setText(enableStat()?"1":"0");
 	if(ctrChkNode2(opt,"set",SEC_WR)) {
@@ -1411,11 +1411,11 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	    else s2i(opt->text())?enable():disable();
 	}
     }
-    else if(a_path == "/prm/st/id" && ctrChkNode(opt,"get"))	opt->setText(id());
-    else if(a_path == "/prm/st/nm" && ctrChkNode(opt,"get"))	opt->setText(name());
-    else if(a_path == "/prm/st/stats" && ctrChkNode(opt,"get"))	opt->setText(mStats.getS());
-    else if(a_path == "/prm/st/addr" && ctrChkNode(opt,"get"))	opt->setText(mPrmAddr.getS());
-    else if(a_path == "/prm/st/arhAttrs" && ctrChkNode(opt,"get")) {
+    else if(a_path == "/prm/st/id" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) opt->setText(id());
+    else if(a_path == "/prm/st/nm" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) opt->setText(name());
+    else if(a_path == "/prm/st/stats" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) opt->setText(mStats.getS());
+    else if(a_path == "/prm/st/addr" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) opt->setText(mPrmAddr.getS());
+    else if(a_path == "/prm/st/arhAttrs" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	string attrs;
 	vector<string> listV;
 	vlList(listV);

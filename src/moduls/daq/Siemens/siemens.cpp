@@ -43,7 +43,7 @@
 #define MOD_NAME	trS("Siemens DAQ and Beckhoff")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"4.5.5"
+#define MOD_VER		"4.5.7"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides for support of data sources of Siemens PLCs by means of Hilscher CIF cards (using the MPI protocol)\
  and LibnoDave library (or the own implementation) for the rest. Also there is supported the data sources of the firm Beckhoff for the\
@@ -358,39 +358,39 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TTypeDAQ::cntrCmdProc(opt);
-	if(ctrMkNode("area",opt,1,"/mod",_("CIF"))) {
-	    if(ctrMkNode("area",opt,-1,"/mod/st",_("Status")))
-		ctrMkNode("fld",opt,-1,"/mod/st/drv",_("CIF driver"),R_R_R_,"root",SDAQ_ID,1,"tp","bool");
-	    if(ctrMkNode("table",opt,-1,"/mod/dev",_("CIF devices"),RWRWR_,"root",SDAQ_ID)) {
-		ctrMkNode("list",opt,-1,"/mod/dev/brd",_("Board"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		ctrMkNode("list",opt,-1,"/mod/dev/fwnm",_("Firmware name"),R_R_R_,"root",SDAQ_ID,1,"tp","real");
-		ctrMkNode("list",opt,-1,"/mod/dev/fwver",_("Firmware version"),R_R_R_,"root",SDAQ_ID,1,"tp","dec");
-		ctrMkNode("list",opt,-1,"/mod/dev/phAddr",_("Physical address"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
-		ctrMkNode("list",opt,-1,"/mod/dev/irq",_("IRQ"),R_R_R_,"root",SDAQ_ID,1,"tp","dec");
-		ctrMkNode("list",opt,-1,"/mod/dev/addr",_("PB address"),RWRWR_,"root",SDAQ_ID,1,"tp","dec");
-		ctrMkNode("list",opt,-1,"/mod/dev/speed",_("PB speed"),RWRWR_,"root",SDAQ_ID,4,"tp","dec","idm","1","dest","select","select","/mod/dev/lsspd");
+	if(ctrMkNode3("area",opt,1,"/mod",_("CIF"),SEC_RD)) {
+	    if(ctrMkNode3("area",opt,-1,"/mod/st",_("Status"),SEC_RD))
+		ctrMkNode3("fld",opt,-1,"/mod/st/drv",_("CIF driver"),SEC_RD, "tp","bool");
+	    if(ctrMkNode3("table",opt,-1,"/mod/dev",_("CIF devices"),SEC_RD|SEC_WR)) {
+		ctrMkNode3("list",opt,-1,"/mod/dev/brd",_("Board"),SEC_RD, "tp","str");
+		ctrMkNode3("list",opt,-1,"/mod/dev/fwnm",_("Firmware name"),SEC_RD, "tp","real");
+		ctrMkNode3("list",opt,-1,"/mod/dev/fwver",_("Firmware version"),SEC_RD, "tp","dec");
+		ctrMkNode3("list",opt,-1,"/mod/dev/phAddr",_("Physical address"),SEC_RD, "tp","str");
+		ctrMkNode3("list",opt,-1,"/mod/dev/irq",_("IRQ"),SEC_RD, "tp","dec");
+		ctrMkNode3("list",opt,-1,"/mod/dev/addr",_("PB address"),SEC_RD|SEC_WR, "tp","dec");
+		ctrMkNode3("list",opt,-1,"/mod/dev/speed",_("PB speed"),SEC_RD|SEC_WR, "tp","dec", "idm","1", "dest","select", "select","/mod/dev/lsspd");
 	    }
 	}
-	if(ctrMkNode("area",opt,1,"/PB","ProfiBus")) {
-	    ctrMkNode("fld",opt,-1,"/PB/dev",_("CIF device"),RWRWR_,"root",SDAQ_ID,1,"tp","dec");
-	    ctrMkNode("list",opt,-1,"/PB/lifels",_("Live stations list"),R_R_R_,"root",SDAQ_ID,1,"tp","str");
+	if(ctrMkNode3("area",opt,1,"/PB","ProfiBus",SEC_RD)) {
+	    ctrMkNode3("fld",opt,-1,"/PB/dev",_("CIF device"),SEC_RD|SEC_WR, "tp","dec");
+	    ctrMkNode3("list",opt,-1,"/PB/lifels",_("Live stations list"),SEC_RD, "tp","str");
 	}
 	return;
     }
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/mod/st/drv" && ctrChkNode(opt))	opt->setText(i2s(drvCIFOK()));
+    if(a_path == "/mod/st/drv" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) opt->setText(i2s(drvCIFOK()));
     else if(a_path == "/mod/dev") {
-	if(ctrChkNode(opt)) {
+	if(ctrChkNode2(opt,"get",SEC_RD)) {
 	    // Fill Archives table
-	    XMLNode *n_brd  = ctrMkNode("list",opt,-1,"/mod/dev/brd","",R_R_R_,"root",SDAQ_ID);
-	    XMLNode *n_fwnm = ctrMkNode("list",opt,-1,"/mod/dev/fwnm","",R_R_R_,"root",SDAQ_ID);
-	    XMLNode *n_fwver= ctrMkNode("list",opt,-1,"/mod/dev/fwver","",R_R_R_,"root",SDAQ_ID);
-	    XMLNode *n_phAddr = ctrMkNode("list",opt,-1,"/mod/dev/phAddr","",R_R_R_,"root",SDAQ_ID);
-	    XMLNode *n_irq  = ctrMkNode("list",opt,-1,"/mod/dev/irq","",R_R_R_,"root",SDAQ_ID);
-	    XMLNode *n_pba  = ctrMkNode("list",opt,-1,"/mod/dev/addr","",RWRWR_,"root",SDAQ_ID);
-	    XMLNode *n_pbspd= ctrMkNode("list",opt,-1,"/mod/dev/speed","",RWRWR_,"root",SDAQ_ID);
+	    XMLNode *n_brd  = ctrMkNode3("list",opt,-1,"/mod/dev/brd","",SEC_RD);
+	    XMLNode *n_fwnm = ctrMkNode3("list",opt,-1,"/mod/dev/fwnm","",SEC_RD);
+	    XMLNode *n_fwver= ctrMkNode3("list",opt,-1,"/mod/dev/fwver","",SEC_RD);
+	    XMLNode *n_phAddr = ctrMkNode3("list",opt,-1,"/mod/dev/phAddr","",SEC_RD);
+	    XMLNode *n_irq  = ctrMkNode3("list",opt,-1,"/mod/dev/irq","",SEC_RD);
+	    XMLNode *n_pba  = ctrMkNode3("list",opt,-1,"/mod/dev/addr","",SEC_RD|SEC_WR);
+	    XMLNode *n_pbspd= ctrMkNode3("list",opt,-1,"/mod/dev/speed","",SEC_RD|SEC_WR);
 
 	    for(int iB = 0; iB < MAX_DEV_BOARDS; iB++) {
 		if(n_brd)	n_brd->childAdd("el")->setText(i2s(cif_devs[iB].board));
@@ -402,7 +402,7 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
 		if(n_pbspd)	n_pbspd->childAdd("el")->setText(i2s(cif_devs[iB].pbspeed));
 	    }
 	}
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(ctrChkNode2(opt,"set",SEC_WR)) {
 	    int brd = s2i(opt->attr("row"));
 	    string col  = opt->attr("col");
 	    if(brd < 0 || brd > 3)	throw TError(nodePath().c_str(), _("Error the board %d."), brd);
@@ -415,7 +415,7 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
 	    modif();
 	}
     }
-    else if(a_path == "/mod/dev/lsspd" && ctrChkNode(opt)) {
+    else if(a_path == "/mod/dev/lsspd" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	opt->childAdd("el")->setAttr("id","0")->setText(_("9600Baud"));
 	opt->childAdd("el")->setAttr("id","1")->setText(_("19.2kBaud"));
 	opt->childAdd("el")->setAttr("id","2")->setText(_("93.75kBaud"));
@@ -427,12 +427,12 @@ void TTpContr::cntrCmdProc( XMLNode *opt )
 	opt->childAdd("el")->setAttr("id","9")->setText(_("12MBaud"));
     }
     else if(a_path == "/PB/dev") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))
+	if(ctrChkNode2(opt,"get",SEC_RD))
 	    opt->setText(TBDS::genPrmGet(mod->nodePath()+"lifeLsDev",DEF_lifeLsDev,opt->attr("user")));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	if(ctrChkNode2(opt,"set",SEC_WR))
 	    TBDS::genPrmSet(mod->nodePath()+"lifeLsDev",opt->text(),opt->attr("user"));
     }
-    else if(a_path == "/PB/lifels" && ctrChkNode(opt)) {
+    else if(a_path == "/PB/lifels" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	int board = s2i(TBDS::genPrmGet(mod->nodePath()+"lifeLsDev",DEF_lifeLsDev,opt->attr("user")));
 	string lifeLst;
 	try {
@@ -1606,22 +1606,22 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
-	ctrMkNode("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,RWRWR_,"root",SDAQ_ID,1,
+	ctrMkNode3("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Manual restart of the enabled controller object causes the force reformation of the acquisition blocks.\n"
 		    "Restart to apply the removed PLC links in run."));
 	ctrRemoveNode(opt,"/cntr/cfg/PERIOD");
 	if(!(type() == CIF_PB || type() == ISO_TCP || type() == ISO_TCP243 || type() == SELF_ISO_TCP)) ctrRemoveNode(opt,"/cntr/cfg/SLOT");
 	if(type() != CIF_PB) ctrRemoveNode(opt,"/cntr/cfg/CIF_DEV");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,4,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1, "help",TMess::labTaskPrior().c_str());
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/TYPE",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/TYPE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 	    "help",_("Connection type, supported ones:\n"
 		     "  CIF_PB - connection to S7 controllers of the firm Siemens via CIF-50PB communication processor or similar;\n"
 		     "  ISO_TCP, ISO_TCP243 - connection to S7 controllers of the firm Siemens via the Ethernet network (TCP243 by CP243);\n"
 		     "  ADS - TwinCAT ADS/AMS protocol for connecting to controllers of the firm Beckhoff."));
 	if(type() != SELF_ISO_TCP)
-	    ctrMkNode("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,
+	    ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
 		"help",_("Remote controller address, for the connections:\n"
 		     "  CIF_PB - controller address in the ProfiBus network, one digit 0-255;\n"
 		     "  ISO_TCP, ISO_TCP243 - IP-address in the Ethernet network;\n"
@@ -1632,16 +1632,16 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 		     "    AMSPort - port, writes in view of one digit 0-65535."));
 	else ctrRemoveNode(opt, "/cntr/cfg/ADDR");
 	if(type() == ADS || type() == SELF_ISO_TCP)
-	    ctrMkNode("fld",opt,-1,"/cntr/cfg/ADDR_TR",EVAL_STR,RWRWR_,"root",SDAQ_ID,3, "dest","select", "select","/cntr/cfg/trLst",
+	    ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR_TR",EVAL_STR,SEC_RD|SEC_WR, "dest","select", "select","/cntr/cfg/trLst",
 		"help",_("OpenSCADA output transport for the protocol ADS (port 48898, 801 for AMS) and ISO_TCP (port 102) for sending requests."));
 	else ctrRemoveNode(opt, "/cntr/cfg/ADDR_TR");
-	ctrMkNode("fld",opt,-1,"/cntr/cfg/MAX_BLKSZ",EVAL_STR,startStat()?R_R_R_:RWRWR_,"root",SDAQ_ID);
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/MAX_BLKSZ",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
 	return;
     }
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/cntr/st/runSt" && ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR) && s2i(opt->text()) && enableStat()) {
+    if(a_path == "/cntr/st/runSt" && ctrChkNode2(opt,"set",SEC_WR) && s2i(opt->text()) && enableStat()) {
 	//Clear acquisition data blocks and asynchronous write mode data blocks
 	reqDataRes.resRequestW(true); acqBlks.clear(); reqDataRes.resRelease();
 	reqDataAsWrRes.resRequestW(true); writeBlks.clear(); reqDataAsWrRes.resRelease();
@@ -1657,7 +1657,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	// Now same starting
 	start();
     }
-    else if(a_path == "/cntr/cfg/trLst" && ctrChkNode(opt)) {
+    else if(a_path == "/cntr/cfg/trLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	vector<string> sls;
 	SYS->transport().at().outTrList(sls);
 	for(unsigned iS = 0; iS < sls.size(); iS++)
@@ -2152,8 +2152,8 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
     if(opt->name() == "info") {
 	TParamContr::cntrCmdProc(opt);
 	if(isSimple())
-	    ctrMkNode("fld",opt,-1,"/prm/cfg/ATTR_LS",EVAL_STR,(owner().startStat()&&enableStat())?R_R_R_:RWRWR_,"root",SDAQ_ID,3,
-		"rows","8","SnthHgl","1",
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/ATTR_LS",EVAL_STR,SEC_RD|((owner().startStat()&&enableStat())?0:SEC_WR),
+		"rows","8", "SnthHgl","1",
 		"help",_("Attributes configuration list. List must be written by lines in the form \"(DB{N}|F).{off}.{tp}{SzBit}:{flg}:{id}[:{name}]\".\n"
 		    "Where:\n"
 		    "  DB{N} - Data Block number in decimal, can be negative one for the specific data areas of the ISO_TCP connection types;\n"
@@ -2171,7 +2171,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 		    "  \"DB4.0x30.s20:r:var:Variable\" - String in DB 4, offset 48 and size 20;\n"
 		    "  \"F.12.b5:r:var:Variable\" - Boolean in the Flags/Markers data area, offset 12 and bit 5."));
 	if(isLogic()) {
-	    ctrMkNode("fld",opt,-1,"/prm/cfg/TMPL",EVAL_STR,RWRW__,"root",SDAQ_ID,3,"tp","str","dest","select","select","/prm/tmplList");
+	    ctrMkNode3("fld",opt,-1,"/prm/cfg/TMPL",EVAL_STR,RWRW__, "tp","str", "dest","select", "select","/prm/tmplList");
 	    if(enableStat() && lCtx->func() && lCtx->cntrCmdProc(opt)) ;
 	}
 	return;
@@ -2179,14 +2179,14 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(isSimple() && a_path == "/prm/cfg/ATTR_LS" && ctrChkNode(opt,"SnthHgl",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+    if(isSimple() && a_path == "/prm/cfg/ATTR_LS" && ctrChkNode2(opt,"SnthHgl",SEC_RD)) {
 	opt->childAdd("rule")->setAttr("expr","^#[^\n]*")->setAttr("color","gray")->setAttr("font_italic","1");
 	opt->childAdd("rule")->setAttr("expr",":[rw]*:")->setAttr("color","red");
 	opt->childAdd("rule")->setAttr("expr","\\.(0[xX][0-9a-fA-F]+|[0-9]+)\\.[biurs]\\d*")->setAttr("color","blue");
 	opt->childAdd("rule")->setAttr("expr","^(DB\\d+|F)")->setAttr("color","darkorange");
 	//opt->childAdd("rule")->setAttr("expr","\\:")->setAttr("color","blue");
     }
-    else if(isLogic() && a_path == "/prm/cfg/TMPL" && ctrChkNode(opt,"set",RWRW__,"root",SDAQ_ID,SEC_WR)) {
+    else if(isLogic() && a_path == "/prm/cfg/TMPL" && ctrChkNode3(opt,"set",RWRW__,SEC_WR)) {
 	cfg("TMPL").setS(opt->text());
 	disable();
 	modif();
@@ -2326,10 +2326,10 @@ bool TMdPrm::TLogCtx::cntrCmdProc( XMLNode *opt, const string &pref )
     if(a_path.find(pref) != 0)	return Impl::cntrCmdProc(opt, pref);
     a_path = a_path.substr(pref.size());
 
-    if(a_path.compare(0,8,"/prm/pr_") == 0) {
+    if(a_path.find("/prm/pr_") == 0) {
 	int lnk_id = s2i(a_path.substr(8));
 	int db = 0, off = 0, isF = false;
-	if(obj->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) {
+	if(obj->ctrChkNode2(opt,"get",SEC_RD)) {
 	    string addr = lnkAddr(lnk_id);
 	    if(sscanf(addr.c_str(),"DB%d.%i",&db,&off) == 2 || (isF=(sscanf(addr.c_str(),"F.%i",&off)==1))) {
 		int t_off = s2i(TSYS::strParse(TSYS::strLine(func()->io(lnk_id)->def(),0), 1, "|"));
@@ -2337,7 +2337,7 @@ bool TMdPrm::TLogCtx::cntrCmdProc( XMLNode *opt, const string &pref )
 		return true;
 	    }
 	}
-	if(obj->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR)) {
+	if(obj->ctrChkNode2(opt,"set",SEC_WR)) {
 	    if(sscanf(opt->text().c_str(),"DB%d.%i",&db,&off) >= 1 || (isF=(opt->text()=="F"||sscanf(opt->text().c_str(),"F.%i",&off)>=1))) {
 		string p_nm = TSYS::strParse(TSYS::strLine(func()->io(lnk_id)->def(),0), 0, "|"), tVl;
 		bool set = false;

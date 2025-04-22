@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.ICP_DAS file: da_LP_8x.cpp
 /***************************************************************************
- *   Copyright (C) 2012-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2012-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -127,28 +127,28 @@ void da_LP_8x::enable( TMdPrm *p, vector<string> &als )
 	}
     }
     else if(p->modTp.getS() == "I-8024")	//> Individual I-8024 processing
-	for(int i_o = 0; i_o < 8; i_o++) {
-	    chnId = TSYS::strMess("ao%d",i_o); chnNm = TSYS::strMess(_("Output %d"),i_o);
+	for(int iO = 0; iO < 8; iO++) {
+	    chnId = TSYS::strMess("ao%d",iO); chnNm = TSYS::strMess(_("Output %d"),iO);
 	    p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Real,TVal::DirWrite)); als.push_back(chnId);
 	}
     //Other typical modules processing
     else
 	// DI and DO processing
-	for(unsigned i_ch = 0; i_ch < ((ePrm->dev.DI&0xFF)+(ePrm->dev.DO&0xFF)); i_ch++) {
+	for(unsigned iCh = 0; iCh < ((ePrm->dev.DI&0xFF)+(ePrm->dev.DO&0xFF)); iCh++) {
 	    //  Reverse configuration load
-	    p->dInOutRev[i_ch] = s2i(p->modPrm("dIORev"+i2s(i_ch)));
+	    p->dInOutRev[iCh] = s2i(p->modPrm("dIORev"+i2s(iCh)));
 
 	    //  Attributes create
-	    if(i_ch < (ePrm->dev.DI&0xFF))
-		for(int i_i = 0; i_i < 8; i_i++) {
-		    chnId = TSYS::strMess("di%d_%d",i_ch,i_i); chnNm = TSYS::strMess(_("Digital input %d.%d"),i_ch,i_i);
+	    if(iCh < (ePrm->dev.DI&0xFF))
+		for(int iI = 0; iI < 8; iI++) {
+		    chnId = TSYS::strMess("di%d_%d",iCh,iI); chnNm = TSYS::strMess(_("Digital input %d.%d"),iCh,iI);
 		    p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TFld::NoWrite));
 		    als.push_back(chnId);
 		}
 	    else
-		for(int i_o = 0; i_o < 8; i_o++) {
-		    chnId = TSYS::strMess("do%d_%d",i_ch-(ePrm->dev.DI&0xFF),i_o);
-		    chnNm = TSYS::strMess(_("Digital out %d.%d"),i_ch-(ePrm->dev.DI&0xFF),i_o);
+		for(int iO = 0; iO < 8; iO++) {
+		    chnId = TSYS::strMess("do%d_%d",iCh-(ePrm->dev.DI&0xFF),iO);
+		    chnNm = TSYS::strMess(_("Digital out %d.%d"),iCh-(ePrm->dev.DI&0xFF),iO);
 		    p->pEl.fldAdd(new TFld(chnId.c_str(),chnNm.c_str(),TFld::Boolean,TVal::DirWrite));
 		    als.push_back(chnId);
 		}
@@ -285,10 +285,10 @@ void da_LP_8x::getVal( TMdPrm *p )
 	}
 	p->owner().pBusRes.unlock();
 
-	for(unsigned i_ch = 0; i_ch < (ePrm->dev.DI&0xFF); i_ch++)
-	    for(int i_i = 0; i_i < 8; i_i++)
-		p->vlAt(TSYS::strMess("di%d_%d",i_ch,i_i)).at().setB(isErr ? EVAL_BOOL :
-		    (((val>>(i_ch*8))^p->dInOutRev[i_ch])>>i_i)&1, 0, true);
+	for(unsigned iCh = 0; iCh < (ePrm->dev.DI&0xFF); iCh++)
+	    for(int iI = 0; iI < 8; iI++)
+		p->vlAt(TSYS::strMess("di%d_%d",iCh,iI)).at().setB(isErr ? EVAL_BOOL :
+		    (((val>>(iCh*8))^p->dInOutRev[iCh])>>iI)&1, 0, true);
     }
     // DO back read
     else if(ePrm->dev.DO) {
@@ -315,10 +315,10 @@ void da_LP_8x::getVal( TMdPrm *p )
 	}
 	p->owner().pBusRes.unlock();
 
-	for(unsigned i_ch = 0; i_ch < (ePrm->dev.DO&0xFF); i_ch++)
-	    for(int i_o = 0; i_o < 8; i_o++)
-		p->vlAt(TSYS::strMess("do%d_%d",i_ch,i_o)).at().setB(isErr ? EVAL_BOOL :
-		    (((ePrm->doVal>>(i_ch*8))^p->dInOutRev[(ePrm->dev.DI&0xFF)+i_ch])>>i_o)&1, 0, true);
+	for(unsigned iCh = 0; iCh < (ePrm->dev.DO&0xFF); iCh++)
+	    for(int iO = 0; iO < 8; iO++)
+		p->vlAt(TSYS::strMess("do%d_%d",iCh,iO)).at().setB(isErr ? EVAL_BOOL :
+		    (((ePrm->doVal>>(iCh*8))^p->dInOutRev[(ePrm->dev.DI&0xFF)+iCh])>>iO)&1, 0, true);
     }
 }
 
@@ -352,19 +352,19 @@ void da_LP_8x::vlSet( TMdPrm *p, TVal &vo, const TVariant &vl, const TVariant &p
     // DO
     else if(vo.name().compare(0,2,"do") == 0 && ePrm->dev.DO) {
 	uint32_t val = ePrm->doVal;
-	int i_ch = 0, i_p = 0;
-	if(sscanf(vo.name().c_str(),"do%d_%d",&i_ch,&i_p) != 2) return;
-	if((int)vl.getB()^((p->dInOutRev[(ePrm->dev.DI&0xFF)+i_ch]>>i_p)&1))  val |= 1<<((i_ch*8)+i_p);
-	else val &= ~(1<<((i_ch*8)+i_p));
+	int iCh = 0, iP = 0;
+	if(sscanf(vo.name().c_str(),"do%d_%d",&iCh,&iP) != 2) return;
+	if((int)vl.getB()^((p->dInOutRev[(ePrm->dev.DI&0xFF)+iCh]>>iP)&1))  val |= 1<<((iCh*8)+iP);
+	else val &= ~(1<<((iCh*8)+iP));
 	ePrm->doVal = val;
-	/*for(int i_ch = (ePrm->dev.DO&0xFF)-1; i_ch >= 0; i_ch--)
+	/*for(int iCh = (ePrm->dev.DO&0xFF)-1; iCh >= 0; iCh--)
 	{
-	    for(int i_o = 7; i_o >= 0; i_o--)
+	    for(int iO = 7; iO >= 0; iO--)
 	    {
 		val = val << 1;
-		if(p->vlAt(TSYS::strMess("do%d_%d",i_ch,i_o)).at().getB(0, true)) val |= 1;
+		if(p->vlAt(TSYS::strMess("do%d_%d",iCh,iO)).at().getB(0, true)) val |= 1;
 	    }
-	    val ^= p->dInOutRev[(ePrm->dev.DI&0xFF)+i_ch];
+	    val ^= p->dInOutRev[(ePrm->dev.DI&0xFF)+iCh];
 	}*/
 
 	p->owner().pBusRes.lock();
@@ -406,24 +406,24 @@ bool da_LP_8x::cntrCmdProc( TMdPrm *p, XMLNode *opt )
     if(opt->name() == "info") {
 	if(p->modTp.getS() == "LP-8xxx") p->ctrRemoveNode(opt, "/prm/cfg/MOD_SLOT");
 	//Individual I-8017 processing
-	if((p->modTp.getS() == "I-8014" || p->modTp.getS() == "I-8017") && p->ctrMkNode("area",opt,-1,"/cfg",_("Configuration"))) {
-	    p->ctrMkNode("fld",opt,-1,"/cfg/prms",_("Process parameters"),RWRWR_,"root",SDAQ_ID,1, "tp","dec");
-	    p->ctrMkNode("fld",opt,-1,"/cfg/fastPer",_("Fast data get period, seconds"),RWRWR_,"root",SDAQ_ID,2, "tp","real", "help",_("Use 0 for disable"));
-	    if(p->ctrMkNode("area",opt,-1,"/cfg/mode",_("Mode")))
+	if((p->modTp.getS() == "I-8014" || p->modTp.getS() == "I-8017") && p->ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD)) {
+	    p->ctrMkNode3("fld",opt,-1,"/cfg/prms",_("Process parameters"),SEC_RD|SEC_WR, "tp","dec");
+	    p->ctrMkNode3("fld",opt,-1,"/cfg/fastPer",_("Fast data get period, seconds"),SEC_RD|SEC_WR, "tp","real", "help",_("Use 0 for disable"));
+	    if(p->ctrMkNode3("area",opt,-1,"/cfg/mode",_("Mode"),SEC_RD))
 		for(int iV = 0; iV < 16; iV++)
-		    p->ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/mode/in%d",iV).c_str(),TSYS::strMess(_("Input %d"),iV).c_str(),
-			RWRWR_,"root",SDAQ_ID,4, "tp","dec", "dest","select",
+		    p->ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/mode/in%d",iV).c_str(),TSYS::strMess(_("Input %d"),iV).c_str(),SEC_RD|SEC_WR,
+			"tp","dec", "dest","select",
 			"sel_id","0;1;2;3;4",
 			"sel_list",_("-10V to +10V;-5V to +5V;-2.5V to +2.5V;-1.25V to +1.25V;-20mA to +20mA (with 125 ohms resistor)"));
 	}
 	// DI and DO processing
-	else if((dev.DI || dev.DO) && p->ctrMkNode("area",opt,-1,"/cfg",_("Configuration"))) {
-	    for(unsigned i_ch = 0; i_ch < ((dev.DI&0xFF)+(dev.DO&0xFF)); i_ch++)
-		for(unsigned i_n = 0; i_n < 8; i_n++)
-		    p->ctrMkNode("fld",opt,-1,TSYS::strMess("/cfg/nRevs%d_%d",i_ch,i_n).c_str(), (i_n==0) ?
-			((i_ch < (dev.DI&0xFF)) ? TSYS::strMess(_("DI %d reverse"),i_ch).c_str() :
-						  TSYS::strMess(_("DO %d reverse"),i_ch-(dev.DI&0xFF)).c_str()) : "",
-			p->enableStat()?R_R_R_:RWRWR_,"root",SDAQ_ID,1,"tp","bool");
+	else if((dev.DI || dev.DO) && p->ctrMkNode3("area",opt,-1,"/cfg",_("Configuration"),SEC_RD)) {
+	    for(unsigned iCh = 0; iCh < ((dev.DI&0xFF)+(dev.DO&0xFF)); iCh++)
+		for(unsigned iN = 0; iN < 8; iN++)
+		    p->ctrMkNode3("fld",opt,-1,TSYS::strMess("/cfg/nRevs%d_%d",iCh,iN).c_str(), (iN==0) ?
+			((iCh < (dev.DI&0xFF)) ? TSYS::strMess(_("DI %d reverse"),iCh).c_str() :
+						  TSYS::strMess(_("DO %d reverse"),iCh-(dev.DI&0xFF)).c_str()) : "",
+			SEC_RD|(p->enableStat()?0:SEC_WR), "tp","bool");
 	}
 
 	return true;
@@ -433,31 +433,28 @@ bool da_LP_8x::cntrCmdProc( TMdPrm *p, XMLNode *opt )
     string a_path = opt->attr("path");
     if(p->modTp.getS() == "I-8014" || p->modTp.getS() == "I-8017") {
 	if(a_path == "/cfg/prms") {
-	    if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))	opt->setText(ePrm?i2s(ePrm->prmNum):p->modPrm("cnls","8"));
-	    if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
-		p->setModPrm("cnls", ePrm ? i2s(ePrm->prmNum=s2i(opt->text())) : opt->text());
+	    if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText(ePrm?i2s(ePrm->prmNum):p->modPrm("cnls","8"));
+	    if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setModPrm("cnls", ePrm ? i2s(ePrm->prmNum=s2i(opt->text())) : opt->text());
 	}
 	else if(a_path == "/cfg/fastPer") {
-	    if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))  opt->setText(ePrm?r2s(ePrm->fastPer,5):p->modPrm("fastPer","0"));
-	    if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
-		p->setModPrm("fastPer", ePrm ? r2s(ePrm->fastPer = s2r(opt->text()),5) : opt->text());
+	    if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText(ePrm?r2s(ePrm->fastPer,5):p->modPrm("fastPer","0"));
+	    if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setModPrm("fastPer", ePrm ? r2s(ePrm->fastPer = s2r(opt->text()),5) : opt->text());
 	}
 	else if(a_path.find("/cfg/mode/in") == 0) {
-	    if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD))
+	    if(p->ctrChkNode2(opt,"get",SEC_RD))
 		opt->setText(ePrm?i2s(ePrm->cnlMode[s2i(a_path.substr(12))]):p->modPrm("cnl:"+a_path.substr(12),"0"));
-	    if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
+	    if(p->ctrChkNode2(opt,"set",SEC_WR))
 		p->setModPrm("cnl:"+a_path.substr(12), ePrm ? i2s(ePrm->cnlMode[s2i(a_path.substr(12))]=s2i(opt->text())) : opt->text());
 	}
 	else return false;
     }
     //DI and DO processing
     if((dev.DI || dev.DO) && a_path.compare(0,10,"/cfg/nRevs") == 0) {
-	int i_ch = 0, i_n = 0;
-	sscanf(a_path.c_str(),"/cfg/nRevs%d_%d",&i_ch,&i_n);
-	int chVl = s2i(p->modPrm("dIORev"+i2s(i_ch)));
-	if(p->ctrChkNode(opt,"get",RWRWR_,"root",SDAQ_ID,SEC_RD)) opt->setText((chVl&(1<<i_n))?"1":"0");
-	if(p->ctrChkNode(opt,"set",RWRWR_,"root",SDAQ_ID,SEC_WR))
-	    p->setModPrm("dIORev"+i2s(i_ch), i2s(s2i(opt->text()) ? (chVl|(1<<i_n)) : (chVl & ~(1<<i_n))));
+	int iCh = 0, iN = 0;
+	sscanf(a_path.c_str(),"/cfg/nRevs%d_%d",&iCh,&iN);
+	int chVl = s2i(p->modPrm("dIORev"+i2s(iCh)));
+	if(p->ctrChkNode2(opt,"get",SEC_RD)) opt->setText((chVl&(1<<iN))?"1":"0");
+	if(p->ctrChkNode2(opt,"set",SEC_WR)) p->setModPrm("dIORev"+i2s(iCh), i2s(s2i(opt->text()) ? (chVl|(1<<iN)) : (chVl & ~(1<<iN))));
     }
     else return false;
 

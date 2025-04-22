@@ -959,9 +959,10 @@ bool Widget::cntrCmdGeneric( XMLNode *opt )
 		ctrMkNode("img",opt,-1,"/wdg/cfg/ico",_("Icon"),(isLink()?R_R_R_:RWRWR_),"root",SUI_ID,2,"v_sz","64","h_sz","64");
 		ctrMkNode("fld",opt,-1,"/wdg/cfg/procPer",_("Periodic processing, milliseconds"),RWRWR_,"root",SUI_ID,3,
 		    "tp","dec", "min",i2s(PerVal_UserMin).c_str(),
-		    "help",_("Use 0 if you want the session period processing,\n"
-			     "   -1 if you want to use the parent widget/page/project processing period in the cascade,\n"
-			     "   -2 for disable the periodic processing in whole."));
+		    "help",_("Use:\n"
+			     "  0 - you want periodic processing with the session period;\n"
+			     " -1 - you want to use processing period of the parent widget/page/project in the cascade;\n"
+			     " -2 - for disable the periodic processing in whole."));
 		ctrMkNode("comm",opt,-1,"/wdg/cfg/clear",_("Clear the widget changes"),RWRWR_,"root",SUI_ID);
 		ctrMkNode("comm",opt,-1,"/wdg/cfg/chDown",_("Lower down the widget changes to its parent"),RWRWR_,"root",SUI_ID);
 	    }
