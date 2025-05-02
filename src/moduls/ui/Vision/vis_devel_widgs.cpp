@@ -2409,7 +2409,7 @@ void DevelWdgView::wdgViewTool( QAction *act )
 		sel_cnt++;
 	    }
 	if(sel_cnt == 0) return;
-	if(sel_cnt == 1) selRect = selRect.united(QRectF(QPointF(0,0),sizeF()));
+	if(sel_cnt == 1) selRect = QRectF(QPointF(0,0),sizeF());
 
 	//Update selected widgets position
 	for(int iC = 0; iC < children().size(); iC++)

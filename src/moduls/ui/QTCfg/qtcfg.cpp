@@ -1450,28 +1450,30 @@ void ConfApp::selectChildRecArea( const XMLNode &node, const string &a_path, QWi
 		    for(int fitStp = vmax(5, sclFitSz/(8*vmax(1,texts.length()+tbls.length()+lsts.length()))), iScN = 0; sclFitSz > fitStp; ) {
 			QAbstractScrollArea *sclIt = NULL, *tEl = NULL;
 			bool sclFromBeg = (iScN == 0);
+			int fitStpMult = 1;
 			for( ; iScN < (texts.length()+tbls.length()+lsts.length()) && !sclIt; iScN++) {
 			    if(iScN < texts.length()) {
 				if(!(tEl=dynamic_cast<QAbstractScrollArea*>(texts[iScN]->edit()))) continue;
 				if(!tEl->verticalScrollBar() || !tEl->verticalScrollBar()->maximum())	continue;
-				texts[iScN]->setMinimumHeight(fmax(texts[iScN]->height(),texts[iScN]->minimumHeight())+fitStp);
+				if(texts[iScN]->text().size() > 1e6) fitStpMult = 3;	//To speed up texts with big content
+				texts[iScN]->setMinimumHeight(fmax(texts[iScN]->height(),texts[iScN]->minimumHeight())+fitStpMult*fitStp);
 			    }
 			    else if(iScN < (texts.length()+tbls.length())) {
 				int iScN_ = iScN - texts.length();
 				if(!(tEl=dynamic_cast<QAbstractScrollArea*>(tbls[iScN_]))) continue;
 				if(!tEl->verticalScrollBar() || !tEl->verticalScrollBar()->maximum())	continue;
-				tbls[iScN_]->setMinimumHeight(fmax(tbls[iScN_]->height(),tbls[iScN_]->minimumHeight())+fitStp);
+				tbls[iScN_]->setMinimumHeight(fmax(tbls[iScN_]->height(),tbls[iScN_]->minimumHeight())+fitStpMult*fitStp);
 			    }
 			    else if(iScN < (texts.length()+tbls.length()+lsts.length())) {
 				int iScN_ = iScN - texts.length() - tbls.length();
 				if(!(tEl=dynamic_cast<QAbstractScrollArea*>(lsts[iScN_]))) continue;
 				if(!tEl->verticalScrollBar() || !tEl->verticalScrollBar()->maximum())	continue;
-				lsts[iScN_]->setMinimumHeight(fmax(lsts[iScN_]->height(),lsts[iScN_]->minimumHeight())+fitStp);
+				lsts[iScN_]->setMinimumHeight(fmax(lsts[iScN_]->height(),lsts[iScN_]->minimumHeight())+fitStpMult*fitStp);
 			    }
 
 			    sclIt = tEl;
 			    qApp->processEvents();
-			    sclFitSz -= fitStp;
+			    sclFitSz -= fitStpMult*fitStp;
 			}
 			if((!sclIt && sclFromBeg) || (scrl->verticalScrollBar() && scrl->verticalScrollBar()->maximum())) break;
 			if(iScN && iScN >= (texts.length()+tbls.length()+lsts.length())) iScN = 0;

@@ -809,19 +809,19 @@ char TCntrNode::nodeAccess( const string &user, const string &owner, const strin
 
     bool askPrev = false;
     if(tOwner == EVAL_STR || tOwner.empty()) {
-	if(nodePrev()) askPrev = true, tOwner = "";
+	if(nodePrev(true)) askPrev = true, tOwner = "";
 	else tOwner = "root";
     }
     if(tGroup == EVAL_STR || tGroup.empty()) {
-	if(nodePrev()) askPrev = true, tGroup = "";
+	if(nodePrev(true)) askPrev = true, tGroup = "";
 	else tGroup = "root";
     }
     if(tPerm == EVAL_INT || tPerm < 0) {
-	if(nodePrev()) askPrev = true, tPerm = -1;
+	if(nodePrev(true)) askPrev = true, tPerm = -1;
 	else tPerm = 0770;	//RWXRWX___
     }
 
-    return (askPrev && nodePrev()) ? nodePrev()->nodeAccess(user,tOwner,tGroup,tPerm)
+    return (askPrev && nodePrev(true)) ? nodePrev()->nodeAccess(user,tOwner,tGroup,tPerm)
 				   : SYS->security().at().access(user,SEC_RD|SEC_WR|SEC_XT,tOwner,tGroup,tPerm);
 }
 

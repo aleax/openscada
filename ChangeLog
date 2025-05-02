@@ -1,3 +1,13 @@
+2025-05-02 Roman (stable)
+- !!:FIX:SYS.TCntrNode: Fixing nodeAccess() in accessing root parent nodes.
+- UI.QTCfg: The height fitting of the page's items added by the step multiplicator for speeding up of adjusting
+    text fields with content more 1MB.
+- UI.Vision: The selection rect in the development mode for one included widget is set to the container size
+    due to there is no sense in their uniting.
+- FIX:UI.WebVision: The Text Primitive adapted to true rotation with width lesser height, by appending an intermediate
+    DIV with maximum rectangle size and shifting corresponding the notrectangility.
+
+
 2025-04-21 Roman (stable)
 - FIX:SYS.TMess: setUTF8() improved in true processing UTF-codes that are coded in three and more bytes of UTF-8.
     UTF symbol type in getUTF8() and setUTF8() changed from int32_t to uint32_t.
