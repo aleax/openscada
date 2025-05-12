@@ -402,45 +402,6 @@ DOC: Libs_Prescriptions|Libs/Prescriptions','Рецепты','Библиотек
 Версия: 1.1.1
 Лицензия: GPLv2
 DOC: Libs_Prescriptions|Libs/Prescriptions');
-CREATE TABLE IF NOT EXISTS 'prj_archBrowser_incl' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"PARENT" TEXT DEFAULT '' ,"ATTRS" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID"));
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','color','/wlb_Main/wdg_graphSelPrm/wdg_color','value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','dim','/wlb_Main/wdg_graphSelPrm/wdg_dim','value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','name','/wlb_Main/wdg_graphSelPrm/wdg_name','value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','val_max','/wlb_Main/wdg_graphSelPrm/wdg_val_max','value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','val_min','/wlb_Main/wdg_graphSelPrm/wdg_val_min','value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_grph_panel','date','/wlb_Main/wdg_grph_panel/wdg_date','value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_grph_panel','size','/wlb_Main/wdg_grph_panel/wdg_size','value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph','trnd1','/wlb_Main/wdg_grpGraph10/wdg_trnd1','curSek;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el1','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el1','name;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el2','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el2','name;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el3','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el3','name;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el4','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el4','name;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el5','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el5','name;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el6','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el6','name;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el7','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el7','name;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','trnd1','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_trnd1','curSek;sclWin;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_2','trnd1','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_trnd1','sclWin;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_grph_panel','selWin','/wlb_Main/wdg_grph_panel/wdg_selWin','value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','prmSearch','/wlb_Main/wdg_graphSelPrm/wdg_prmSearch','value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','data','/wlb_Main/wdg_cntrPaspExt/wdg_data','owner;perm;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','sel_data','/wlb_Main/wdg_cntrPaspExt/wdg_sel_data','owner;value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','sel_trends','/wlb_Main/wdg_cntrPaspExt/wdg_sel_trends','owner;value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','sel_view','/wlb_Main/wdg_cntrPaspExt/wdg_sel_view','owner;value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','trends','/wlb_Main/wdg_cntrPaspExt/wdg_trends','owner;perm;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','trendsList','/wlb_Main/wdg_cntrPaspExt/wdg_trendsList','owner;perm;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','view','/wlb_Main/wdg_cntrPaspExt/wdg_view','owner;perm;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','viewLabSet','/wlb_Main/wdg_cntrPaspExt/wdg_viewLabSet','owner;perm;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','viewSet','/wlb_Main/wdg_cntrPaspExt/wdg_viewSet','owner;perm;value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPaspOld','doc','/wlb_Main/wdg_cntrPasp/wdg_doc','owner;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','Text1','/wlb_Main/wdg_doc_panel/wdg_Text1','owner;perm;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','Text3','/wlb_Main/wdg_doc_panel/wdg_Text3','owner;perm;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','curtime','/wlb_Main/wdg_doc_panel/wdg_curtime','owner;value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','date','/wlb_Main/wdg_doc_panel/wdg_date','owner;value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','next','/wlb_Main/wdg_doc_panel/wdg_next','owner;value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','next1','/wlb_Main/wdg_doc_panel/wdg_next1','owner;value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','prev','/wlb_Main/wdg_doc_panel/wdg_prev','owner;value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','prev1','/wlb_Main/wdg_doc_panel/wdg_prev1','owner;value;');
-INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','size','/wlb_Main/wdg_doc_panel/wdg_size','owner;value;');
 CREATE TABLE IF NOT EXISTS 'wlb_Main_mime' ("ID" TEXT DEFAULT '' ,"MIME" TEXT DEFAULT '' ,"DATA" TEXT DEFAULT '' , PRIMARY KEY ("ID"));
 INSERT INTO wlb_Main_mime VALUES('pg_next','image/png;6.00684','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAAZiS0dEACwA
 RADxQFue7AAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9gDBQghJ2VBTzAAAAAddEVYdENv
@@ -10898,8 +10859,9 @@ size_value = SYS.time2str(szVal, false);
 dateBeg_value = date_value - szVal;
 
 //Checking for correct linking with document
-if(this.attr("pgOpen") && this.attr("pgOpenSrc").length && (tVl=this.wdgAt(this.attr("pgOpenSrc"),true)) && !tVl.ownerPage().attr("pgOpen"))
-	this.wdgAt("/s/pg_control/pg_terminator",true).attrSet("pgOpen", true);','','',-1,'name;dscr;geomW;geomH;pgGrp;backColor;bordWidth;bordColor;',1741337145);
+if(this.attr("pgOpen") && (!(tVl=this.attr("pgOpenSrc")).length || !(tVl=this.wdgAt(tVl,true)) ||
+		((tVl2=tVl.attrPresent("pgOpen")) && !tVl.attr("pgOpen")) || (!tVl2 && !tVl.ownerPage().attr("pgOpen"))))
+	this.wdgAt("/s/pg_control/pg_terminator",true).attrSet("pgOpen", true);','','',-1,'name;dscr;geomW;geomH;pgGrp;backColor;bordWidth;bordColor;',1746525668);
 INSERT INTO wlb_Main VALUES('terminator','iVBORw0KGgoAAAANSUhEUgAAABcAAABACAIAAAB+w3u4AAAACXBIWXMAAAx1AAAMdQEteJR1AAAA
 2UlEQVRYhe3QsWrFMAwFUDlVsGWDDa/ZAvn5138K+QEPITVkiSEJ8hvcoUPpUG9Fd5NAh4vU8/mR
 UoKGOOcwpZTSZ4sCAF3jvSiiiCLKb0rOOcbIzH9WEAC2bTPGzPPMzESUc3bOXdfVdd00TcuyWGvv
@@ -11019,7 +10981,7 @@ selWin_en = (type == 0 && !sclWin.isEVal());
 if(selWin_en)	selWin_value = sclWin;
 
 //Checking for correct linking with trend
-if(this.attr("pgOpen") && this.attr("pgOpenSrc").length && (tVl=this.wdgAt(this.attr("pgOpenSrc"),true)) && !tVl.ownerPage().attr("pgOpen"))
+if(this.attr("pgOpen") && (!(tVl=this.attr("pgOpenSrc")).length || !(tVl=this.wdgAt(tVl,true)) || !tVl.ownerPage().attr("pgOpen")))
 	this.wdgAt("/s/pg_control/pg_terminator",true).attrSet("pgOpen", true);','','',-1,'name;dscr;geomW;geomH;pgGrp;backColor;bordWidth;',1741337145);
 INSERT INTO wlb_Main VALUES('cntrPasp','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAA3NCSVQICAjb4U/gAAAACXBIWXMA
 AA7EAAAOxAGVKw4bAAAAYElEQVRoge3PQQ0AIBDAMMC/50MEj4ZkVbDtmVk/OzrgVQNaA1oDWgNa
@@ -14522,11 +14484,32 @@ hEDETWYCQPPx3jXHq1fzHL6txU3WAIDWWmu91bQL11rX2r9uT87JzVfeGAdQ4wBqHECNA6hxADUO
 oMYB1DiAGgdQ4wBqHECNA6hxADUOoMYB1DiAGlZVVZYl9TOWOvZTmt+dzxFiZy2maZplGe2zlhNj
 iCo5n2MMpxA3+0d2G59vr97Pl0/n3D8LqJ5efnonpUi1mb1PkgSHYei6jvphSzVTP0WYvQcQMQRE
 /AXQVVbxbbsSbAAAAABJRU5ErkJggg==','/wlb_originals/wdg_Box',0,'JavaLikeCalc.JavaScript
+var termPanel;				//Terminator panel, used to control complex fields
+var showAttrsOfPrms;	//The status of showing attributes for parameters
+
 if(f_start) {
-	prcCntrs = new Array();
+	//List of the visualisation elements, with actual ones on the screen as the subtags
+	//  lnkAttrs - list of the generic attributes (through '';'') for linking as data source in the form "{vis}[-{src}]"
+	//    vis - ID of the visual attribute
+	//    src - ID of the source attribute, it is the same as visual one at missing
+	//  lnkAttrsAdd - list of the additional attributes (through '';'') for specifying manually in the form "{vis}[-[{src}]]"
+	//    src - ID of the source attribute, it is the same as visual one at missing and that is a constant at missing even the symbol ''-''
+	visualEls = "<vEls>"
+		"<el id=''Main.anShow'' geom=''100-40'' scale=''1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pName-NAME;pPrec-prec;pErr-err;pDscr-DESCR;pModeA-auto;pModeC-casc;spName;redEVAL''/>"
+		"<el id=''Main.anShow1'' geom=''100-23'' scale=''1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />"
+		"<el id=''Main.anShow1s'' geom=''65-23'' scale=''1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />"
+		"<el id=''Main.TextLab'' geom=''60-22'' scale=''1'' lnkAttrs=''st_open;st_close;st_text;com;close;com_text'' lnkAttrs=''digStts-;digComs-;NAME-;err-;DESCR-'' />"
+		"</vEls>";
+	visualElsO = SYS.XMLNode(); visualElsO.load(visualEls);
+
+	//Storing parameters at the source identifier, without container, and with properties
+	//  showIn - array of the visualisations in the form "{vId}.{aId}:{x}-{y}:{w}-{h}[:{addAttr1}[:{addAttr2}[:{addAttrN}]]]"
+	signalPrmsO = this.attr("signalPrmsO", true);	//Loading from the session context
+
 	//Loading the source(s) from srcDAQ with support RE in controllers, and to selCntr_items
 	//1 — list for select
 	//2 — fixed group or one source
+	prcCntrs = new Array();
 	for(selCntr_items = "", off = 0; (srcAddr=srcDAQ.parse(0,";",off)).length; ) {
 		srcTp = srcAddr.parse(0), srcCntrs = srcAddr.parse(1);
 		if(!srcTp.length || !srcCntrs.length)	continue;
@@ -14535,14 +14518,14 @@ if(f_start) {
 			if(((isRE=(srcCntrs[0] == "/" && srcCntrs[srcCntrs.length-1] == "/")) && (new RegExp(srcCntrs.slice(1,-1),"")).test(availCntrs[iCntr].slice(5))) ||
 					(!isRE && availCntrs[iCntr].slice(5) == srcCntrs))
 			{
-				selCntr_items += (selCntr_items.length?"\n":"") + (tVl=availCntrs[iCntr].slice(5));
+				selCntr_items += (selCntr_items.length?"\n":"") + (tVl=srcTp+"."+availCntrs[iCntr].slice(5));
 				prcCntrs.push(tVl);
 			}
 	}
 
 	//Enabling selection the containers
 	selCntr_en = !srcFIX && (prcCntrs.length > 1);
-	if(selCntr_en)	prcCntrs = prcCntrs.splice(1);
+	if(selCntr_en)	prcCntrs = prcCntrs.splice(0, 1), selCntr_value = prcCntrs[0];
 
 	if(titleFIX.length)	srcTitle_text = titleFIX;
 
@@ -14551,25 +14534,120 @@ if(f_start) {
 	toUpdate = true;
 }
 
+if(f_stop) {
+	this.attrSet("signalPrmsO", signalPrmsO, true);	//Saving to the session context
+
+	if(termPanel != null) {
+		termPanel.wdg_Text1.attrSet("en", 1);
+
+		termPanel.wdgDel("fItAdd");
+		termPanel.wdgDel("fItDel");
+		termPanel.wdgDel("fItShowAttr");
+
+		delete termPanel; termPanel = null;
+	}
+}
+
+selCntr_geomX = geomW - selCntr_geomW;
+srcTitle_geomW = geomW - (selCntr_en?selCntr_geomW:0);
+btEdit_geomY = geomH - btEdit_geomH;
+items_geomY = geomH - items_geomH;
+
 for(offEv = 0; (evCur=event.parse(0,"\n",offEv)).length; )
-	if(evCur == "ws_CombChange:/selCntr")	prcCntrs[0] = selCntr_value, toUpdate = true;
+	if(evCur == "ws_CombChange:/selCntr")	prcCntrs[0] = selCntr_value, showAttrsOfPrms = new Object(), toUpdate = true;
 	else if(evCur == "ws_BtToggleChange:/btEdit")	toUpdate = true;
-	//else this.messInfo("Event: "+evCur);
+	else if(evCur == "ws_TableChangeSel:/items") {
+		if(termPanel == null) {
+			this.ownerSess().uiCmd("open", "/pg_control/pg_terminator", this.attr("path"));	//With the page address for receiving events from the panel
+			termPanel = this.ownerSess().pg_control.pg_terminator;
+		}
+		if(termPanel && termPanel.wdg_Text1.attr("en")) {
+			termPanel.wdg_Text1.attrSet("en", 0);
+
+			itEdPanelOff = 0;
+			itEdPanelH = 20;
+			itEdPanelW = termPanel.attr("geomW");
+			nwlO = termPanel.wdgAdd("fItAdd", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
+				 .attrSet("active",1).attrSet("perm",0666).attrSet("elType",4).attrSet("value",tr("<Add>"));
+			itEdPanelOff += itEdPanelH;
+			nwlO = termPanel.wdgAdd("fItDel", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
+				 .attrSet("active",1).attrSet("perm",0666).attrSet("elType",4).attrSet("value",tr("<Remove>"));
+			itEdPanelOff += itEdPanelH;
+			nwlO = termPanel.wdgAdd("fItShowAttr", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
+				 .attrSet("active",1).attrSet("perm",0666).attrSet("elType",2).attrSet("name","Show attributes");
+
+			delete nwlO;
+		}
+
+		//????
+		isPrm = (items_value.parseEnd(0).indexOf("prm_") == 0);
+		// Dynamic of adding selected item to the visualisation
+		for(toAddPrms = "", iV = 0; iV < visualElsO.childSize(); iV++) {
+			visualEl = visualElsO.childGet(iV);
+			if(!isPrm)	toAddPrms += (toAddPrms.length?"\n":"") + visualEl.attr("id");
+			else {
+				CntrCurO = SYS.DAQ.nodeAt(items_value,".");
+				availAttrs = CntrCurO.nodeList("a_");
+
+				for(iEl = 0, lnAOffPresent = false; !lnAOffPresent && iEl < availAttrs.length; iEl++)
+					for(lnAOff = 0; !lnAOffPresent && (lnkAttr=visualEl.attr("lnkAttrs").parse(0,";",lnAOff)).length; )
+						lnAOffPresent = availAttrs[iEl].slice(2) == ((tVl=lnkAttr.parse(1,"-")).length?tVl:lnkAttr.parse(0,"-"));
+				if(lnAOffPresent)	toAddPrms += (toAddPrms.length?"\n":"") + visualEl.attr("id");
+			}
+		}
+		termPanel.fItAdd.attrSet("value",tr("<Add>"));
+		if(toAddPrms.length) termPanel.fItAdd.attrSet("active", 1).attrSet("items",toAddPrms);
+		else termPanel.fItAdd.attrSet("active", 0);
+
+		// Dynamic of the attributes show
+		termPanel.fItShowAttr.attrSet("en", isPrm);
+	}
+	else if(evCur.match("ws_ChkChange:/.+/pg_control/pg_terminator/fItShowAttr").length) {
+		showAttrsOfPrms[items_value] = termPanel.fItShowAttr.attr("value");
+		toUpdate = true;
+	}
+	else if(evCur.match("ws_CombChange:/.+/pg_control/pg_terminator/fItAdd").length &&
+		(visualElO=visualElsO.getElementBy(termPanel.fItAdd.attr("value"))) != null)
+	{
+		visualElId = SYS.strEncode(termPanel.fItAdd.attr("value"),"OscdID");
+		for(iEl = 1; this["wdg_"+visualElId+iEl] != null; iEl++) ;
+		visualElId += iEl;
+
+		/*off = 0; items_value.parse(1,off); srcId = items_value.slice(off);
+		signalPrmsO[srcId] = tVl = new Object();
+		tVl.showIn = new Array();
+		//.{aId}:{x}-{y}:{w}-{h}[:{addAttr1}[:{addAttr2}[:{addAttrN}]]]"
+		tVl.showIn.push(termPanel.fItAdd.attr("value")+"."+iEl+"."+);
+		//tVl.type = visualElO.attr("id");
+
+
+		visualElId = SYS.strEncode(visualElId,"OscdID");
+		for(iEl = 1; this["wdg_"+visualElId+iEl.toString()] != null; iEl++) ;
+		visualElId += iEl.toString();*/
+
+		//????
+		//this.messInfo("TEST 00: "+visualElO);
+	}
+	else this.messInfo("Event: "+evCur);
 
 if(toUpdate) {
 	toUpdate = false;
 
-	itAdd_en = itDel_en = items_en = btEdit_value;
+	items_en = btEdit_value;
 
 	if(!titleFIX.length && srcTitle_en) srcTitle_text = "";
 
 	if(items_en)
-		items_items = "<tbl sel=''row'' colsWdthFit=''0'' hHdrVis=''1'' vHdrVis=''1''>\n"
-							"<h><s width=''"+((prcCntrs.length>1)?"":"0")+"''>Container</s><s>Source</s><s>Value</s>"
-								"<s>Show in</s><s>Position</s><s>Size</s><s>Label</s><s>Addition</s></h>\n";
+		items_items = "<tbl sel=''row'' colsWdthFit=''1'' hHdrVis=''1'' vHdrVis=''1''>\n"
+							"<h><s width=''0''>ID</s><s width=''"+((prcCntrs.length>1)?"":"0")+"''>"+tr("Container")+"</s><s>"+tr("Source")+"</s>"
+								"<s align=''center''>"+tr("Type")+"</s><s edit=''1''>"+tr("Show in")+"</s></h>\n";
+	else showAttrsOfPrms = new Object();
 
 	for(iCntr = 0; iCntr < prcCntrs.length; iCntr++) {
-		if((CntrO=SYS.DAQ[srcTp][prcCntrs[iCntr]]) == null)	continue;
+		if(!(CntrO=SYS.DAQ.nodeAt(prcCntrs[iCntr],".")))	continue;
 
 		//Update the title
 		if(!titleFIX.length && srcTitle_en)
@@ -14596,17 +14674,19 @@ if(toUpdate) {
 			for(isComplex = false, iEl = 0; !isComplex && iEl < availAttrs.length; iEl++)
 				isComplex = ((tVl=availAttrs[iEl].slice(2)) == "var" || tVl == "st_open" || tVl == "st_close");
 
-			//  Fill table
+			//  Fill the table
 			if(items_en) {
-				if(!isComplex) {
+				//   Parameters
+				if(isComplex)
+					items_items += "<r><s>"+prcCntrs[iCntr]+"."+SrcPath+"</s><s>"+prcCntrs[iCntr]+"</s><s>"+SrcPath+"</s><s>PRM</s><t></t></r>\n";
+				//   Attributes
+				if(!isComplex || showAttrsOfPrms[prcCntrs[iCntr]+"."+SrcPath] == true)
 					for(iEl = 0; iEl < availAttrs.length; iEl++) {
 						if((tVl=availAttrs[iEl].slice(2)) == "SHIFR" || tVl == "NAME" || tVl == "DESCR"  || tVl == "err")	continue;
-						items_items += "<r><s>"+prcCntrs[iCntr]+"</s><s>"+SrcPath+".a_"+tVl+"</s><s></s><s></s><s></s><s></s><s></s><s></s></r>\n";
+						items_items += "<r><s>"+prcCntrs[iCntr]+"."+SrcPath+".a_"+tVl+"</s><s>"+prcCntrs[iCntr]+"</s><s>"+SrcPath+".a_"+tVl+"</s>"
+												"<s>"+typeof(CntrCurO[availAttrs[iEl]].get())+"</s><t></t></r>\n";
 					}
-				} else items_items += "<r><s>"+prcCntrs[iCntr]+"</s><s>"+SrcPath+"</s><s></s><s></s><s></s><s></s><s></s><s></s></r>\n";
 			}
-
-			//????
 
 			// Descend at the hierarchy
 			if((chldPrms=CntrCurO.nodeList("prm_")).length) {
@@ -14617,35 +14697,11 @@ if(toUpdate) {
 			} else iPrm++;
 		}
 
-		/*for(iR = 0; iR < dataTbl.length; iR++) {
-			dataTbl_items += iR ? "<r>" : "<h>";
-			for(iC = 0; iC < dataTbl[iR].length; iC++) {
-				itVl = dataTbl[iR][iC];
-				tNm = "s", opt = "";
-				if(iR == 0)	 {
-					opt += " edit=''1''";
-					if(itVl == "ID")				itVl = tr("Identifier");
-					else if(itVl == "NAME")	itVl = tr("Name");
-					else if(itVl == "TP")		itVl = tr("Type");
-					else if(itVl == "TBL")		itVl = tr("Table properties");
-					else if(itVl == "FILTER") itVl = tr("Filter");
-					else if(itVl == "PROC")	{ itVl = tr("Procedure"); opt += " width=''400px''"; }
-				}
-				else {
-				    if(iC == 1 || iC == 4 || iC == 5)	tNm = "t";
-				    if(itVl == "<NULL>")	itVl = "";
-				}
-				dataTbl_items += "<"+tNm+opt+">"+SYS.strEncode(itVl,"HTML")+"</"+tNm+">";
-			}
-			dataTbl_items += iR ? "</r>\n" : "</h>\n";
-		}*/
-		//????
-
 		//Loading present items to the table''s items_items and updating their representing widgets on the frame
 		//????
 	}
 	if(items_en) items_items += "</tbl>";
-}','','',-1,'owner;perm;name;geomX;geomY;geomW;geomH;geomZ;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1744441816);
+}','','',-1,'owner;perm;name;geomX;geomY;geomW;geomH;geomZ;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1747027893);
 CREATE TABLE IF NOT EXISTS 'wlb_mnEls' ("ID" TEXT DEFAULT '' ,"ICO" TEXT DEFAULT '' ,"PARENT" TEXT DEFAULT '' ,"PR_TR" INTEGER DEFAULT '1' ,"PROC" TEXT DEFAULT '' ,"uk#PROC" TEXT DEFAULT '' ,"ru#PROC" TEXT DEFAULT '' ,"PROC_PER" INTEGER DEFAULT '-1' ,"ATTRS" TEXT DEFAULT '*' ,"TIMESTAMP" INTEGER DEFAULT '' , PRIMARY KEY ("ID"));
 INSERT INTO wlb_mnEls VALUES('El_round_square1','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABHNCSVQICAgIfAhkiAAAAAlwSFlz
 AAAOxAAADsQBlSsOGwAABaBJREFUeJztm11MU1cAx/+tZVB0027ysctqN2SYKDoEP8aD05XE6hQB
@@ -16101,12 +16157,10 @@ AP46f8EXfpva2rXG7l0vGH2//W5MxSaL7n+DXLxwsfiKXmGF2/wNfJ+S+T2G+UMAAAAASUVORK5C
 YII=','/wlb_originals/wdg_ElFigure',1,'','','',-1,'name;dscr;geomW;geomH;lineWdth;lineClr;bordClr;fillColor;fillImg;elLst;',1579024297);
 CREATE TABLE IF NOT EXISTS 'prj_archBrowser' ("OWNER" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"ICO" TEXT DEFAULT '' ,"PARENT" TEXT DEFAULT '' ,"PR_TR" INTEGER DEFAULT '1' ,"PROC" TEXT DEFAULT '' ,"ru#PROC" TEXT DEFAULT '' ,"uk#PROC" TEXT DEFAULT '' ,"PROC_PER" INTEGER DEFAULT '-1' ,"FLGS" INTEGER DEFAULT '0' ,"ATTRS" TEXT DEFAULT '*' ,"TIMESTAMP" INTEGER DEFAULT '' , PRIMARY KEY ("OWNER","ID"));
 INSERT INTO prj_archBrowser VALUES('/archBrowser','control','','root',1,'
-','
-','
-',1000,5,'name;',1664089380);
+','','',1000,5,'name;',1746525930);
 INSERT INTO prj_archBrowser VALUES('/archBrowser/control','graphSelPrm','','/wlb_Main/wdg_graphSelPrm',0,'','','',-1,0,'',1592753175);
 INSERT INTO prj_archBrowser VALUES('/archBrowser/control','ElCadr','','/wlb_Main/wdg_ElCadr',0,'','','',-1,0,'pgGrp;digComs;digStts;max;min;prmAMax;prmAMin;prmAnalog;prmAuto;prmCasc;prmClose;prmCloseSt;prmColor;prmCom;prmComText;prmDemention;prmDescr;prmId;prmImpQdwnTm;prmImpQupTm;prmManIn;prmOpenSt;prmOut;prmPrec;prmShifr;prmSp;prmStText;prmStop;prmVar;prmVarIn;prmWMax;prmWMin;',1592753175);
-INSERT INTO prj_archBrowser VALUES('/archBrowser/control','grph_panel','','/wlb_Main/wdg_grph_panel',0,'','','',-1,0,'',1592753175);
+INSERT INTO prj_archBrowser VALUES('/archBrowser/control','grph_panel','','/wlb_Main/wdg_grph_panel',0,'','','',-1,0,'',1746525930);
 INSERT INTO prj_archBrowser VALUES('/archBrowser/control','terminator','','/wlb_Main/wdg_terminator',0,'','','',-1,0,'',1592753175);
 INSERT INTO prj_archBrowser VALUES('/archBrowser','so','','/wlb_Main/wdg_RootPgSo',0,'','','',-1,1,'pgOpen;',1616490553);
 INSERT INTO prj_archBrowser VALUES('/archBrowser/so/1/ggraph','5','','..',1,'','','',-1,0,'name;',1495717615);
@@ -16121,7 +16175,7 @@ INSERT INTO prj_archBrowser VALUES('/archBrowser/so/1/ggraph','3','','..',1,'','
 INSERT INTO prj_archBrowser VALUES('/archBrowser/so/1/ggraph','4','','..',1,'','','',-1,0,'name;',1495717615);
 INSERT INTO prj_archBrowser VALUES('/archBrowser/control','cntrPasp','','/wlb_Main/wdg_cntrPaspExt',0,'','','',-1,0,'owner;perm;name;geomZ;pName;',1494598746);
 INSERT INTO prj_archBrowser VALUES('/archBrowser/control','cntrPaspOld','','/wlb_Main/wdg_cntrPasp',0,'','','',-1,0,'owner;perm;geomZ;pName;',1494596433);
-INSERT INTO prj_archBrowser VALUES('/archBrowser/control','doc_panel','','/wlb_Main/wdg_doc_panel',0,'','','',-1,0,'owner;perm;geomZ;',1556612062);
+INSERT INTO prj_archBrowser VALUES('/archBrowser/control','doc_panel','','/wlb_Main/wdg_doc_panel',0,'','','',-1,0,'owner;perm;geomZ;',1746525755);
 INSERT INTO prj_archBrowser VALUES('/archBrowser/so/1','doc','','root',0,'
 ','','',-1,5,'owner;perm;name;dscr;geomZ;',1495719828);
 INSERT INTO prj_archBrowser VALUES('/archBrowser/so/1/doc','messRep','','/wlb_doc/wdg_docMessRep',0,'','','',-1,0,'owner;geomYsc;archLs;messCat;',1495719828);
@@ -16136,13 +16190,11 @@ INSERT INTO prj_tmplSO VALUES('/tmplSO/so','2','','root',1,'
 ','
 ','',-1,5,'name;',1615121472);
 INSERT INTO prj_tmplSO VALUES('/tmplSO','control','','root',1,'
-','
-','
-',1000,5,'name;',1664089338);
+','','',1000,5,'name;',1746525930);
 INSERT INTO prj_tmplSO VALUES('/tmplSO/control','ElCadr','','/wlb_Main/wdg_ElCadr',0,'','','',-1,0,'pgGrp;digComs;digStts;max;min;prmAMax;prmAMin;prmAnalog;prmAuto;prmCasc;prmClose;prmCloseSt;prmColor;prmCom;prmComText;prmDemention;prmDescr;prmId;prmImpQdwnTm;prmImpQupTm;prmManIn;prmOpenSt;prmOut;prmPrec;prmShifr;prmSp;prmStText;prmStop;prmVar;prmVarIn;prmWMax;prmWMin;',1592753399);
-INSERT INTO prj_tmplSO VALUES('/tmplSO/control','doc_panel','','/wlb_Main/wdg_doc_panel',0,'','','',-1,0,'',1592753399);
+INSERT INTO prj_tmplSO VALUES('/tmplSO/control','doc_panel','','/wlb_Main/wdg_doc_panel',0,'','','',-1,0,'',1746525791);
 INSERT INTO prj_tmplSO VALUES('/tmplSO/control','cntrRegul','','/wlb_Main/wdg_cntrRegul',0,'','','',-1,0,'DESCR;Hdwn;Hup;K1;K2;K3;K4;KImpRfact;Kd;Ki;Kp;NAME;SHIFR;TImpMin;TImpPer;Td;Ti;Tzd;Zi;auto_addr;ed;impQdwn_addr;impQup_addr;max;min;out;out_addr;prec;sp;sp_addr;var;var_addr;',1592753399);
-INSERT INTO prj_tmplSO VALUES('/tmplSO/control','grph_panel','','/wlb_Main/wdg_grph_panel',0,'','','',-1,0,'',1563041089);
+INSERT INTO prj_tmplSO VALUES('/tmplSO/control','grph_panel','','/wlb_Main/wdg_grph_panel',0,'','','',-1,0,'',1746525930);
 INSERT INTO prj_tmplSO VALUES('/tmplSO/control','terminator','','/wlb_Main/wdg_terminator',0,'','','',-1,0,'',1592753399);
 INSERT INTO prj_tmplSO VALUES('/tmplSO/control','accept','','/wlb_Main/wdg_accept',0,'','','',-1,0,'',1592753399);
 INSERT INTO prj_tmplSO VALUES('/tmplSO/control','graphSelPrm','','/wlb_Main/wdg_graphSelPrm',0,'','','',-1,0,'',1592753399);
@@ -16781,15 +16833,15 @@ if(toBuild) {
 CREATE TABLE IF NOT EXISTS 'VCAPrjs' ("ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"ru#DESCR" TEXT DEFAULT '' ,"DB_TBL" TEXT DEFAULT '' ,"ICO" TEXT DEFAULT '' ,"USER" TEXT DEFAULT 'root' ,"GRP" TEXT DEFAULT 'UI' ,"PERMIT" INTEGER DEFAULT '436' ,"PER" INTEGER DEFAULT '100' ,"STYLE" INTEGER DEFAULT '-1' ,"EN_BY_NEED" INTEGER DEFAULT '1' , PRIMARY KEY ("ID"));
 INSERT INTO VCAPrjs VALUES('tmplSO','Signal groups (template)','Групи сигналізації (шаблон)','Группы сигнализаций (шаблон)','The projects'' template of visualisation based on signal groups.
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.3.3','Шаблон проекту візуалізації, який базовано на групах сигналізації.
+Version: 1.3.4','Шаблон проекту візуалізації, який базовано на групах сигналізації.
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.3.3','Шаблон проекта визуализации основанного на группах сигнализации.
+Версія: 1.3.4','Шаблон проекта визуализации основанного на группах сигнализации.
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 1.3.3','prj_tmplSO','','root','op',432,250,0,1);
+Версия: 1.3.4','prj_tmplSO','','root','op',432,250,0,1);
 INSERT INTO VCAPrjs VALUES('archBrowser','Archives browser','Огляд архівів','Обзор архивов','Project of value archives browsing.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.4.1','','','prj_archBrowser','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABHNCSVQICAgIfAhkiAAAAAlwSFlz
+Version: 1.4.2','','','prj_archBrowser','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABHNCSVQICAgIfAhkiAAAAAlwSFlz
 AAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAABKtSURB
 VHic5ZtZbFzXecd/59x7Z+FwuImLSGuxJVkSJWrxIkWb18iOjSRN0hSx46YpkJcWaFEUaZ8KBC3Q
 9rV5aQqkAQK0TdOkblwnRpvYjpvYshxrl0yJEiNqp0RS3MnZ73L6cO6duXNnhqQcI3nIAS5m5q7n
@@ -19443,9 +19495,9 @@ INSERT INTO wlb_Main_io VALUES('doc_panel','geomH','23',32,'','','curtime','',''
 INSERT INTO wlb_Main_io VALUES('doc_panel','geomZ','7',32,'','','curtime','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('doc_panel','tipTool','Go to the current time',32,'','','curtime','Перейти до поточного часу','','Перейти к текущему времени','','','','');
 INSERT INTO wlb_Main_io VALUES('doc_panel','tipStatus','Press to go to the current time',32,'','','curtime','Натиснути для переходу до поточного часу','','Нажать для перехода к текущему времени','','','','');
-INSERT INTO wlb_Main_io VALUES('doc_panel','view','1',0,'','','size','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('doc_panel','view','1',32,'','','size','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('doc_panel','active','1',32,'','','size','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('doc_panel','value','1 second',0,'','','size','секунда','','','','','','');
+INSERT INTO wlb_Main_io VALUES('doc_panel','value','1 second',8,'','','size','секунда','','','','','','');
 INSERT INTO wlb_Main_io VALUES('doc_panel','geomZ','10',32,'','','size','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('doc_panel','tipStatus','Change for setting need document''s depth',32,'','','size','Змінити для встановлення потрібної глибини документа','','Изменить для установки нужной глубины документа','','','','');
 INSERT INTO wlb_Main_io VALUES('doc_panel','tipTool','Document depth',32,'','','size','Глибина документа','','Глубина документа','','','','');
@@ -19578,7 +19630,7 @@ INSERT INTO wlb_Main_io VALUES('doc_panel','cfg','1 second
 1 hour
 12 hours
 1 day
-10 days',0,'','','size','секунда
+10 days',32,'','','size','секунда
 10 секунд
 30 секунд
 хвилина
@@ -20837,7 +20889,7 @@ INSERT INTO wlb_Main_io VALUES('doc_panel','font','Arial 18 1 0 0 0',0,'','','ne
 INSERT INTO wlb_Main_io VALUES('doc_panel','font','Arial 18 1 0 0 0',0,'','','next1','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('doc_panel','font','Arial 18 1 0 0 0',0,'','','prev','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('doc_panel','font','Arial 18 1 0 0 0',0,'','','prev1','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('doc_panel','font','Arial 15',0,'','','size','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('doc_panel','font','Arial 15',32,'','','size','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('grph_panel','font','Arial 15',32,'','','size','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('grph_panel','font','Arial 13',32,'','','cursor','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('grph_panel','geomX','1',32,'','','line3','','','','','','','');
@@ -23077,15 +23129,15 @@ License: GPLv2',32,'','','','Елемент реалізує діалог кор
 INSERT INTO wlb_Main_io VALUES('grph_panel','dscr','The element is a specialized panel for dynamic control of basic user properties of the primitive "Diagram". So, the panel allows you to view graphs of the history for the required period of time and the desired resolution, supports: the scale, the selection of archiver for display and the graphs presentation in a spectrum of present frequencies or XY.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.6.1
+Version: 1.6.2
 License: GPLv2',32,'','','','Елемент є спеціалізованою панеллю динамічного керування основними користувацькими властивостями примітиву "Діаграма". Так, панель дозволяє переглянути графіки історії за потрібний проміжок часу та на потрібну роздільну здатність, підтримується: масштабування шкали, вибір архіваторів для відображення, а також надання графіків у вигляді спектру присутніх частот або XY.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.6.1
+Версія: 1.6.2
 Ліцензія: GPLv2','','Элемент является специализированной панелью динамического управления основными пользовательскими свойствами примитива "Диаграмма". Так, панель позволяет просмотреть графики истории за необходимый период времени и в нужном разрешении, поддерживается: масштабирование шкалы, выбор архиваторов для отображения, а также представление графиков в виде спектра присутствующих частот или XY.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 1.6.1
+Версия: 1.6.2
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('objProps','dscr','The element serves to display the properties of the data source in tabular form and to highlight them in color, as an object, and to allow the values of the recordable properties to be changed. This element also generates violation notifications according to the features of the object. The element generally uses and represents a representative structure "Complex objects" of the DAQ-templates.
 
@@ -24315,15 +24367,15 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для нал�
 INSERT INTO wlb_Main_io VALUES('doc_panel','dscr','The element is a specialized panel for dynamic control of basic user properties of the primitive "Document". So, the panel allows you to manage documents and navigate through their histories; supported dynamic and archival documents.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.3.1
+Version: 1.3.2
 License: GPLv2',32,'','','','Елемент є спеціалізованою панеллю динамічного керування основними користувацькими властивостями примітиву "Документ". Так, панель дозволяє керувати документами та здійснювати навігації за їх історією; підтримуються динамічні та архівні документи.
 
 Автор: Роман Савоченко <roman@oscada,org>
-Версія: 1.3.1
+Версія: 1.3.2
 Ліцензія: GPLv2','','Элемент является специализированной панелью динамического управления основными пользовательскими свойствами примитива "Документ". Так, панель позволяет управлять документами и осуществлять навигацию по их истории; поддерживаются динамические и архивные документы.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 1.3.1
+Версия: 1.3.2
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('terminator','dscr','The panel element serves to fill the panel container space when no active visual control element is selected in the main frame, since closing or clearing frames in the container area is not provided, only the replacement.
 
@@ -25350,8 +25402,8 @@ INSERT INTO wlb_Main_io VALUES('dynFrame','perm','438',32,'','','','','','','','
 INSERT INTO wlb_Main_io VALUES('dynFrame','name','Dynamic frame',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','6',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomY','59',32,'','','','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','900',32,'','','','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','580',32,'','','','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','900',40,'','','','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','570',40,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomZ','22',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','pgOpenSrc','',40,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','pgGrp','so',32,'','','','','','','','','','');
@@ -25361,9 +25413,9 @@ INSERT INTO wlb_Main_io VALUES('dynFrame','bordColor','black',32,'','','','','',
 INSERT INTO wlb_Main_io VALUES('dynFrame','owner','root:ITW',32,'','','btEdit','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','perm','432',32,'','','btEdit','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','en','1',41,'','','btEdit','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','880',32,'','','btEdit','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','0',32,'','','btEdit','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','20',32,'','','btEdit','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','20',32,'','','btEdit','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','20',40,'','','btEdit','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','tipTool','Edit the frame manually',32,'','','btEdit','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','active','1',40,'','','btEdit','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','elType','3',32,'','','btEdit','','','','','','','');
@@ -25371,35 +25423,12 @@ INSERT INTO wlb_Main_io VALUES('dynFrame','value','0',8,'','','btEdit','','','',
 INSERT INTO wlb_Main_io VALUES('dynFrame','img','edit',0,'','','btEdit','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','mode','1',0,'','','btEdit','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','font','Arial 15',0,'','','btEdit','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','perm','950',32,'','','itAdd','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','819',32,'','','itAdd','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomY','510',32,'','','itAdd','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','80',32,'','','itAdd','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','30',32,'','','itAdd','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomZ','3',32,'','','itAdd','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','tipTool','Adding an item as the selected type for the selected parameter',32,'','','itAdd','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','elType','4',32,'','','itAdd','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','owner','root:ITW',32,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','perm','432',32,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','name','Remove',32,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','en','0',40,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','819',32,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomY','550',32,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','80',32,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','30',32,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomZ','4',32,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','tipTool','Removing item of the selected parameter',32,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','active','1',40,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','elType','3',32,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','value','0',8,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','mode','1',0,'','','itDel','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','font','Arial 15',0,'','','itDel','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','perm','950',32,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','en','1',40,'','','items','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','3',32,'','','items','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomY','510',40,'','','items','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','815',32,'','','items','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','70',40,'','','items','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','0',32,'','','items','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomY','470',40,'','','items','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','450',32,'','','items','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','100',40,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomZ','3',32,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','tipTool','Frame items',32,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','active','1',32,'','','items','','','','','','','');
@@ -25408,8 +25437,8 @@ INSERT INTO wlb_Main_io VALUES('dynFrame','value','',8,'','','items','','','',''
 INSERT INTO wlb_Main_io VALUES('dynFrame','items','',8,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','set','',8,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','perm','950',32,'','','selCntr','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','750',32,'','','selCntr','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','130',32,'','','selCntr','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','770',40,'','','selCntr','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','130',40,'','','selCntr','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','20',32,'','','selCntr','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomZ','1',32,'','','selCntr','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','tipTool','Select source with switching the content',32,'','','selCntr','','','','','','','');
@@ -25417,7 +25446,7 @@ INSERT INTO wlb_Main_io VALUES('dynFrame','elType','4',32,'','','selCntr','','',
 INSERT INTO wlb_Main_io VALUES('dynFrame','items','',8,'','','selCntr','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','perm','950',32,'','','srcTitle','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','0',32,'','','srcTitle','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','750',32,'','','srcTitle','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','900',40,'','','srcTitle','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','20',32,'','','srcTitle','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomZ','5',32,'','','srcTitle','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','font','Arial 18 0 0 1',32,'','','srcTitle','','','','','','','');
@@ -25425,10 +25454,10 @@ INSERT INTO wlb_Main_io VALUES('dynFrame','alignment','10',32,'','','srcTitle','
 INSERT INTO wlb_Main_io VALUES('dynFrame','text','Source',40,'','','srcTitle','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','en','1',40,'','','selCntr','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','value','',8,'','','selCntr','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','items','',8,'','','itAdd','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','active','1',32,'','','selCntr','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','en','1',41,'','','srcTitle','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','en','1',40,'','','itAdd','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomY','550',40,'','','btEdit','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomZ','6',32,'','','btEdit','','','','','','','');
 CREATE TABLE IF NOT EXISTS 'wlb_doc_uio' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"IO_TYPE" INTEGER DEFAULT '' ,"IO_VAL" TEXT DEFAULT '' ,"SELF_FLG" INTEGER DEFAULT '' ,"CFG_TMPL" TEXT DEFAULT '' ,"CFG_VAL" TEXT DEFAULT '' ,"IDC" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#IO_VAL" TEXT DEFAULT '' ,"uk#CFG_TMPL" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#IO_VAL" TEXT DEFAULT '' ,"ru#CFG_TMPL" TEXT DEFAULT '' ,"ru#CFG_VAL" TEXT DEFAULT '' ,"uk#CFG_VAL" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID","IDC"));
 INSERT INTO wlb_doc_uio VALUES('docRepDay','lastDay','Last day',131073,'-1|',8,'','','','Останній день','','','Последний день','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepDay','lastHour','Last hour',131073,'-1|',8,'','','','Остання година','','','Последний час','','','','','');
@@ -29644,6 +29673,9 @@ In the format "{type}.{cntr}[;{type}.{cntr}]", where:
 - cntr: controller ID strictly or by RE as "/{RE}/".',131077,'System.AutoDA',9,'','System.AutoDA','','','','','','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('dynFrame','srcFIX','Fixed source(s)',131072,'0',9,'','0','','','','','','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('dynFrame','titleFIX','Fixed title',131077,'',9,'','','','','','','','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('dynFrame','signalPrmsO','Parameter''s Object of the signals placing',131078,'<TVarObj>
+</TVarObj>
+',8,'','','','','','','','','','','','','');
 CREATE TABLE IF NOT EXISTS 'wlb_doc_io' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"IO_VAL" TEXT DEFAULT '' ,"SELF_FLG" INTEGER DEFAULT '' ,"CFG_TMPL" TEXT DEFAULT '' ,"CFG_VAL" TEXT DEFAULT '' ,"IDC" TEXT DEFAULT '' ,"uk#IO_VAL" TEXT DEFAULT '' ,"uk#CFG_TMPL" TEXT DEFAULT '' ,"ru#IO_VAL" TEXT DEFAULT '' ,"ru#CFG_TMPL" TEXT DEFAULT '' ,"ru#CFG_VAL" TEXT DEFAULT '' ,"uk#CFG_VAL" TEXT DEFAULT '' ,"sr#IO_VAL" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID","IDC"));
 INSERT INTO wlb_doc_io VALUES('docRepDay','name','Day report of the hour-averaged values',32,'','','','Добовий звіт середніх за годину значень','','Суточный отчёт среднечасовых значений','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepDay','geomZ','1',32,'','','doc','','','','','','','');
@@ -31143,9 +31175,7 @@ INSERT INTO wlb_Main_incl VALUES('weather','fcD9Text','/wlb_originals/wdg_Text',
 INSERT INTO wlb_Main_incl VALUES('weather','curTemp','/wlb_originals/wdg_Text',-1,'geomX;geomY;geomW;geomH;geomZ;font;alignment;text;numbArg;arg0tp;arg0val;arg0cfg;');
 INSERT INTO wlb_Main_incl VALUES('grpGraph10','el10','/wlb_Main/wdg_grpGraph/wdg_el8',-1,'geomX;geomXsc;geomZ;color;colorDef;');
 INSERT INTO wlb_Main_incl VALUES('grpGraph10','el9','/wlb_Main/wdg_grpGraph/wdg_el8',-1,'geomX;geomXsc;geomZ;color;colorDef;');
-INSERT INTO wlb_Main_incl VALUES('dynFrame','btEdit','/wlb_originals/wdg_FormEl',-1,'owner;perm;en;active;geomX;geomW;geomH;tipTool;elType;value;img;mode;font;');
-INSERT INTO wlb_Main_incl VALUES('dynFrame','itAdd','/wlb_originals/wdg_FormEl',-1,'perm;en;geomX;geomY;geomW;geomH;geomZ;tipTool;elType;items;');
-INSERT INTO wlb_Main_incl VALUES('dynFrame','itDel','/wlb_originals/wdg_FormEl',-1,'owner;perm;name;en;active;geomX;geomY;geomW;geomH;geomZ;tipTool;elType;value;mode;font;');
+INSERT INTO wlb_Main_incl VALUES('dynFrame','btEdit','/wlb_originals/wdg_FormEl',-1,'owner;perm;en;active;geomX;geomY;geomW;geomH;geomZ;tipTool;elType;value;img;mode;font;');
 INSERT INTO wlb_Main_incl VALUES('dynFrame','items','/wlb_originals/wdg_FormEl',-1,'perm;en;active;geomX;geomY;geomW;geomH;geomZ;tipTool;elType;value;items;set;');
 INSERT INTO wlb_Main_incl VALUES('dynFrame','selCntr','/wlb_originals/wdg_FormEl',-1,'perm;en;active;geomX;geomW;geomH;geomZ;tipTool;elType;value;items;');
 INSERT INTO wlb_Main_incl VALUES('dynFrame','srcTitle','/wlb_originals/wdg_Text',-1,'perm;en;geomX;geomW;geomH;geomZ;font;alignment;text;');
@@ -31173,7 +31203,6 @@ CREATE TABLE IF NOT EXISTS 'prj_tmplSO_incl' ("IDW" TEXT DEFAULT '' ,"ID" TEXT D
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_so','pgCont','/wlb_Main/wdg_RootPgSo/wdg_pgCont',-1,'pgGrp;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_so','infoW','/wlb_Main/wdg_RootPgSo/wdg_infoW',-1,'pgGrp;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_doc_panel','date','/wlb_Main/wdg_doc_panel/wdg_date',-1,'value;');
-INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_doc_panel','size','/wlb_Main/wdg_doc_panel/wdg_size',-1,'value;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_cntrRegul','k1','/wlb_Main/wdg_cntrRegul/wdg_k1',-1,'value;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_cntrRegul','k2','/wlb_Main/wdg_cntrRegul/wdg_k2',-1,'value;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_cntrRegul','k3','/wlb_Main/wdg_cntrRegul/wdg_k3',-1,'value;');
@@ -31185,7 +31214,6 @@ INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_cntrRegul','zn','/
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_cntrRegul','tiMin','/wlb_Main/wdg_cntrRegul/wdg_tiMin',-1,'value;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_cntrRegul','h1','/wlb_Main/wdg_cntrRegul/wdg_h1',-1,'value;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_cntrRegul','h2','/wlb_Main/wdg_cntrRegul/wdg_h2',-1,'value;');
-INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_grph_panel','size','/wlb_Main/wdg_grph_panel/wdg_size',-1,'value;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_grph_panel','date','/wlb_Main/wdg_grph_panel/wdg_date',-1,'value;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_cntrRegul','rfct','/wlb_Main/wdg_cntrRegul/wdg_rfct',-1,'value;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_control/pg_cntrRegul','tiPer','/wlb_Main/wdg_cntrRegul/wdg_tiPer',-1,'value;');
@@ -31368,4 +31396,42 @@ INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_so/pg_view6/pg_view6/pg_1','e
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_so/pg_view6/pg_view6/pg_1','e8','/prj_tmplSO/pg_so/pg_view6/pg_view6/wdg_e8',-1,'owner;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_so/pg_view6/pg_view6/pg_1','e9','/prj_tmplSO/pg_so/pg_view6/pg_view6/wdg_e9',-1,'owner;');
 INSERT INTO prj_tmplSO_incl VALUES('/prj_tmplSO/pg_so/pg_view6/pg_view6/pg_1','name','/prj_tmplSO/pg_so/pg_view6/pg_view6/wdg_name',-1,'owner;');
+CREATE TABLE IF NOT EXISTS 'prj_archBrowser_incl' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"PARENT" TEXT DEFAULT '' ,"PROC_PER" INTEGER DEFAULT '-1' ,"ATTRS" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID"));
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','color','/wlb_Main/wdg_graphSelPrm/wdg_color',-1,'value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','dim','/wlb_Main/wdg_graphSelPrm/wdg_dim',-1,'value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','name','/wlb_Main/wdg_graphSelPrm/wdg_name',-1,'value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','val_max','/wlb_Main/wdg_graphSelPrm/wdg_val_max',-1,'value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','val_min','/wlb_Main/wdg_graphSelPrm/wdg_val_min',-1,'value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_grph_panel','date','/wlb_Main/wdg_grph_panel/wdg_date',-1,'value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph','trnd1','/wlb_Main/wdg_grpGraph10/wdg_trnd1',-1,'curSek;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el1','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el1',-1,'name;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el2','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el2',-1,'name;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el3','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el3',-1,'name;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el4','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el4',-1,'name;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el5','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el5',-1,'name;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el6','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el6',-1,'name;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','el7','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_el7',-1,'name;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_1','trnd1','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_trnd1',-1,'curSek;sclWin;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_so/pg_1/pg_ggraph/pg_2','trnd1','/prj_archBrowser/pg_so/pg_1/pg_ggraph/wdg_trnd1',-1,'sclWin;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_grph_panel','selWin','/wlb_Main/wdg_grph_panel/wdg_selWin',-1,'value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_graphSelPrm','prmSearch','/wlb_Main/wdg_graphSelPrm/wdg_prmSearch',-1,'value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','data','/wlb_Main/wdg_cntrPaspExt/wdg_data',-1,'owner;perm;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','sel_data','/wlb_Main/wdg_cntrPaspExt/wdg_sel_data',-1,'owner;value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','sel_trends','/wlb_Main/wdg_cntrPaspExt/wdg_sel_trends',-1,'owner;value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','sel_view','/wlb_Main/wdg_cntrPaspExt/wdg_sel_view',-1,'owner;value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','trends','/wlb_Main/wdg_cntrPaspExt/wdg_trends',-1,'owner;perm;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','trendsList','/wlb_Main/wdg_cntrPaspExt/wdg_trendsList',-1,'owner;perm;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','view','/wlb_Main/wdg_cntrPaspExt/wdg_view',-1,'owner;perm;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','viewLabSet','/wlb_Main/wdg_cntrPaspExt/wdg_viewLabSet',-1,'owner;perm;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPasp','viewSet','/wlb_Main/wdg_cntrPaspExt/wdg_viewSet',-1,'owner;perm;value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_cntrPaspOld','doc','/wlb_Main/wdg_cntrPasp/wdg_doc',-1,'owner;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','Text1','/wlb_Main/wdg_doc_panel/wdg_Text1',-1,'owner;perm;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','Text3','/wlb_Main/wdg_doc_panel/wdg_Text3',-1,'owner;perm;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','curtime','/wlb_Main/wdg_doc_panel/wdg_curtime',-1,'owner;value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','date','/wlb_Main/wdg_doc_panel/wdg_date',-1,'owner;value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','next','/wlb_Main/wdg_doc_panel/wdg_next',-1,'owner;value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','next1','/wlb_Main/wdg_doc_panel/wdg_next1',-1,'owner;value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','prev','/wlb_Main/wdg_doc_panel/wdg_prev',-1,'owner;value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','prev1','/wlb_Main/wdg_doc_panel/wdg_prev1',-1,'owner;value;');
+INSERT INTO prj_archBrowser_incl VALUES('/prj_archBrowser/pg_control/pg_doc_panel','size','/wlb_Main/wdg_doc_panel/wdg_size',-1,'owner;');
 COMMIT;

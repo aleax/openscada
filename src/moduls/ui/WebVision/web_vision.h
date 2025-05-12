@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.WebVision file: web_vision.h
 /***************************************************************************
- *   Copyright (C) 2007-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -71,6 +71,7 @@ struct SSess
 		page,
 		sender,		//request sender
 		user, userPrev,	//sesion user and previous user
+		userAgent,	//user agent
 		content,	//Contains
 		gPrms,		//Global parameters
 		lang;		//Language

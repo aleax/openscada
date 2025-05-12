@@ -759,6 +759,12 @@ function makeEl( pgBr, inclPg, full, FullTree )
 	    geomWScrl = (geomH > geomHpar) ? 20 : 0; geomHScrl = (geomW > geomWpar) ? 20 : 0;	//!!!! 20 is most scrollbar width and clientWidth does not work here
 	    geomW = Math.max(geomW, geomWpar-geomWScrl);
 	    geomH = Math.max(geomH, geomHpar-geomHScrl);
+
+	    // Updating the real geometry in VCAEngine to closely adjust the content
+	    if(this.parent.place.style.overflow == 'hidden') {
+		setWAttrs(this.addr, 'geomW', Math.floor(geomW/this.xScale(true)));
+		setWAttrs(this.addr, 'geomH', Math.floor(geomH/this.yScale(true)));
+	    }
 	}
 	//else elStyle += 'overflow: hidden; ';
 

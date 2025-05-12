@@ -230,7 +230,9 @@ void TCntrNode::cntrCmd( XMLNode *opt, int lev, const string &ipath, int off )
 				rowV = iA->substr(4)+"="+opt->attr(*iA);
 		    }
 		    logMess = TSYS::strMess(_("set the cell ['%s':%s] to '%s'."), rowV.c_str(), opt->attr("col").c_str(),
-				(((logMess=TSYS::strEncode(opt->text(),TSYS::Limit,"100"))==opt->text())?logMess:logMess+"...").c_str());
+				(((logMess=TSYS::strEncode(opt->text(),TSYS::Limit,"100"))==opt->text())
+					? logMess
+					: logMess+"...("+TSYS::cpct2str(opt->text().size())+")").c_str());
 		}
 		else if(opt->childSize() && opt->childGet(0)->name() == "fld") {
 		    logMess = _("command with arguments:");
@@ -240,7 +242,9 @@ void TCntrNode::cntrCmd( XMLNode *opt, int lev, const string &ipath, int off )
 		}
 		else if(opt->attr("tp") == "comm") logMess = _("command.");
 		else logMess = TSYS::strMess(_("set to '%s'."),
-			(((logMess=TSYS::strEncode(opt->text(),TSYS::Limit,"100"))==opt->text())?logMess:logMess+"...").c_str());
+			(((logMess=TSYS::strEncode(opt->text(),TSYS::Limit,"100"))==opt->text())
+					? logMess
+					: logMess+"...("+TSYS::cpct2str(opt->text().size())+")").c_str());
 	    }
 	    else if(aNm == "add") {
 		if(opt->attr("id").size()) logMess = TSYS::strMess(_("add item '%s (%s)'."), opt->text().c_str(), opt->attr("id").c_str());
@@ -1110,7 +1114,7 @@ TVariant TCntrNode::objFuncCall( const string &iid, vector<TVariant> &prms, cons
 {
     // PropTp property(string id, PropTp val = NULL) - returns of the object's property <id> for the group <grp>
     //    with setting its at val non NULL and EVAL. Where val in EVAL is clearing the property and NULL (no the argument)
-    //    just doesn't set nothing.
+    //    just sets nothing.
     //  id - property identifier;
     //  val - setting to the value at presence.
     if(iid == "property" && prms.size() >= 1)

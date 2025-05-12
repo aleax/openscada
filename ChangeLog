@@ -1,3 +1,24 @@
+2025-05-12 Roman (stable)
+- FIX:LibsDB.vcaBase,ModelsDB.{AGLKS.vca,Boiler.St}.{prj_AGLKS,prj_boiler9}:
+    wlb_Main.{doc_panel,grph_panel},prj_tmplSO,prj_archBrowser:
+	Reset in the attribute "size" of the projects
+	    for obtaining its actual properties from the library widget.
+    FIX:wlb_Main.doc_panel: Improved in the procedure of self-closing at missing opened widget-page
+	which called the panel.
+    wlb_Main.dynFrame: Some expanding the implementation.
+- SYS::TCntrNode: The long cutted messages in cntrCmd() added by the value size.
+- FIX:SYS::{TArrayObj,XMLNodeObj}: Fixed the EVAL return in the User API functions: pop(), shift(), getElementBy().
+- FIX:DAQ.JavaLikeCalc: Fixed in the EVAL object conversion to EVAL_STR, EVAL_INT, EVAL_REAL, EVAL_BOOL,
+	for true EVAL-null comparing.
+    The "delete" operator expanded by cleaning temporary Object registers from TCntrNode with cleaning the Object variables,
+	due to they can hold such objects after the concatenation setting obj.attrSet("a1",v1).attrSet("a2",v2).
+- UI.{Vision,WebVision}: Appending of updating the geometry attributes for pages included to a container,
+    if its expanding here. For the possibility of its content adaption.
+- FIX:UI.WebVision: Preventing the connection messages flooding with connection to the same session from other host
+	or other agent, with is happened at service connection from a user with root permissions.
+    Unification the HTTP-parameters loading with obtaining "User-Agent" by moving all those to one whole cycle.
+
+
 2025-05-02 Roman (stable)
 - !!:FIX:SYS.TCntrNode: Fixing nodeAccess() in accessing root parent nodes.
 - UI.QTCfg: The height fitting of the page's items added by the step multiplicator for speeding up of adjusting
@@ -14,7 +35,7 @@
 
 
 2025-04-15 Roman (stable)
-- !!!:vcaBase.wlb_Main: Added by a widget "dynFrame" with initial implementation the Dynamic Frame.
+- !!!:LibsDB.vcaBase.wlb_Main: Added by a widget "dynFrame" with initial implementation the Dynamic Frame.
 - !:SYS.TCntrNode: Adding the definition ctrChkNode3() as a link to ctrChkNode() with specific permition.
 	Adding the function nodeDocSnthHgl() with rules of the syntax highlight for the tag "DOC: {local}|{remote}"
 	    in the description fields.

@@ -147,7 +147,7 @@
 </p>
 <h3><span class="mw-headline" id="Frames_and_elements_of_the_visualization_.28widgets.29"><span class="mw-headline-number">3.1</span> Frames and elements of the visualization (widgets)</span></h3>
 <p>Frame is the window, which directly provides information to the user in graphical or text form. The group of interconnected frames creates whole user interface of VC.
-</p><p>Content of the frame forms from the visualization elements (widgets). Widgets may be the basic primitives (different elementary figures, text, trend, etc.) and derivative, formed from the basic or other derivative widgets. All widgets are grouped by libraries. In the process of the work, the user can create his own libraries of derivative widgets.
+</p><p>Content of the frame forms from the visualization elements (<span id="Widgets" title="#Widgets">widgets</span>). Widgets may be the basic primitives (different elementary figures, text, trend, etc.) and derivative, formed from the basic or other derivative widgets. All widgets are grouped by libraries. In the process of the work, the user can create his own libraries of derivative widgets.
 </p><p>Actually the frame itself is also a widget that is used as a final element of visualization. This means that the widget libraries can store the blanks of frames and the templates of the resulting pages of the user interface.
 </p><p>Frames and widgets are passive elements that do not normally contain links to the dynamics and other frames, but only provide information about the properties and the nature of the dynamics (configuration), connected to the properties. Activated frames, i.e. containing links to the dynamics and active connections, form the user interface and are stored in the projects. In some cases, it is possible the direct appointment of the dynamics in the blanks of frames.
 </p><p>Derivative frames/widgets can contain included widgets, which can be glued-linked of one another with the logic by the user programming language of OpenSCADA.
@@ -1065,13 +1065,13 @@ The first and the typical method of notifications is screen's light notification
 <td> Permission </td>
 <td> - </td>
 <td>
-<p>Permission to the widget in the view "<b>{user}{group}{other}</b>" plus the inheritance flag, enables the inheritance for owner and its permissions from the upper widget.<br />
+<p>Permission to the widget in the view "<b>{user}{group}{other}</b>" of octal number like to "0664-RWRWR_", plus the inheritance flag enables the inheritance for owner and its permissions from the upper widget.<br />
 Where "<b>user</b>", "<b>group</b>" and "<b>other</b>" is:
 </p>
-<ul><li> "__" — no access;</li>
-<li> "R_" — read-only;</li>
-<li> "RW" — read and write.<br /></li></ul>
-<p>By default the 01000 — inheritance.
+<ul><li> "__" (0) — no access;</li>
+<li> "R_" (4) — read-only;</li>
+<li> "RW" (6) — read and write.<br /></li></ul>
+<p>By default that is in 01000 — inheritance.
 </p>
 </td></tr>
 <tr>
@@ -3555,5 +3555,5 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/en">Modules/VCAEngine/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3018</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/en">Modules/VCAEngine/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3023</td></tr></table></body>
 </html>

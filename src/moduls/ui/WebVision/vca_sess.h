@@ -464,6 +464,7 @@ class VCASess : public TCntrNode
 	string user( )			{ return mUser; }
 	string userOrig( )		{ return mUserOrig; }
 	const string &sender( )		{ return mSender; }
+	const string &userAgent( )	{ return mUserAgent; }
 	time_t openTm( )		{ return open_ses; }
 	time_t lstReq( )		{ return lst_ses_req; }
 
@@ -473,6 +474,7 @@ class VCASess : public TCntrNode
 	    mUser = val;
 	}
 	void senderSet( const string &val )	{ mSender = val; }
+	void userAgentSet( const string &val )	{ mUserAgent = val; }
 
 	void getReq( SSess &ses );
 	void postReq( SSess &ses );
@@ -527,7 +529,7 @@ class VCASess : public TCntrNode
 	int			id_objs;	//Primitive object's container identifier
 	time_t			open_ses, lst_ses_req;
 	MtxString		mUser, mUserOrig;
-	string			mProj, mSender;
+	string			mProj, mSender, mUserAgent;
 
 	deque<pair<time_t,string> > mCachePg;	//Pages cache
 	map<string,CacheEl>	mCacheRes;	//Resources cache

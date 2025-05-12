@@ -148,7 +148,7 @@
 </p>
 <h3><span class="mw-headline" id=".D0.9A.D0.B0.D0.B4.D1.80.D1.8B_.D0.B8_.D1.8D.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82.D1.8B_.D0.BE.D1.82.D0.BE.D0.B1.D1.80.D0.B0.D0.B6.D0.B5.D0.BD.D0.B8.D1.8F_.28.D0.B2.D0.B8.D0.B4.D0.B6.D0.B5.D1.82.D1.8B.29"><span class="mw-headline-number">3.1</span> Кадры и элементы отображения (виджеты)</span></h3>
 <p>Кадр это окно, непосредственно предоставляющее информацию пользователю в графической и/или текстовой форме. Группа взаимосвязанных кадров формирует цельный пользовательский интерфейс ВУ.
-</p><p>Содержимое кадра формируется из элементов отображения (виджетов). Виджеты могут быть базовыми примитивами (различные элементарные фигуры, текст, тренд и т.д.) и производными, сформированные из базовых или других производных виджетов. Все виджеты группируются по библиотекам. В процессе работы, пользователь может формировать собственные библиотеки производных виджетов.
+</p><p>Содержимое кадра формируется из элементов отображения (<span id="Widgets" title="#Widgets">виджетов</span>). Виджеты могут быть базовыми примитивами (различные элементарные фигуры, текст, тренд и т.д.) и производными, сформированные из базовых или других производных виджетов. Все виджеты группируются по библиотекам. В процессе работы, пользователь может формировать собственные библиотеки производных виджетов.
 </p><p>Собственно сам кадр также является виджетом, который используется в роли конечного элемента визуализации. А это значит, что библиотеки виджетов могут хранить и заготовки кадров, и шаблоны результирующих страниц пользовательского интерфейса.
 </p><p>Кадры и виджеты являются пассивными элементами, которые обычно не содержат связей с динамикой и другими кадрами, а только предоставляют информацию о свойствах и характере динамики(конфигурации), подключаемой к свойствам. Активированные кадры, содержащие ссылки на динамику и активные связи, формируют пользовательский интерфейс и хранятся в проектах. В некоторых случаях возможно прямое назначение динамики в заготовках кадров.
 </p><p>Производные кадры/виджеты могут содержать вложенные виджеты, которые могут быть склеены-связаны один с другим логикой, с помощью языка пользовательского программирования OpenSCADA.
@@ -1027,239 +1027,239 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> Функция API объектной модели OpenSCADA </td>
 <td> Невизуальный виджет, на стороне исполнения, позволяющий включать вычислительные функции объектной модели OpenSCADA в СВУ.
 </td></tr></table>
-<p><b>Таблица.</b> Общий набор свойств/атрибутов виджета
+<p><b>Table.</b> The common set of properties/attributes in the widget
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Номер </th>
-<th> Значение
+<th> Identifier </th>
+<th> Name </th>
+<th> Number </th>
+<th> Value
 </th></tr>
 <tr>
 <td> id </td>
-<td> Идентификатор </td>
+<td> Identifier </td>
 <td> - </td>
-<td> Идентификатор элемента. Атрибут только для чтения, призванный предоставить информацию об идентификаторе элемента.
+<td> Identifier of the element. The attribute is read-only, designed to provide information on the ID of the element.
 </td></tr>
 <tr>
 <td> path </td>
-<td> Путь </td>
+<td> Path </td>
 <td> - </td>
-<td> Путь к этому виджету. Атрибут только для чтения и предоставления исчерпывающей информации о расположения элемента.
+<td> Path to the widget. The attribute is read-only and designed to provide full information about the element location.
 </td></tr>
 <tr>
 <td> parent </td>
-<td> Родитель </td>
+<td> Parent </td>
 <td> - </td>
-<td> Путь к родительскому виджету. Атрибут только для чтения и предоставления информации о расположении предка от которого унаследован виджет.
+<td> Path to the parent widget. The attribute is read-only and designed to provide information about the ancestor location which the widget is inherited from.
 </td></tr>
 <tr>
 <td> owner </td>
-<td> Владелец </td>
+<td> Owner </td>
 <td> - </td>
-<td> Владелец и группы виджета, в виде "<b>{владелец}:{группа[,группа2,группаN]}</b>", по умолчанию "root:UI".
+<td> The widget owner and group in the view "<b>{owner}:{group[,group1,groupN]}</b>", by default the "root:UI".
 </td></tr>
 <tr>
 <td> perm </td>
-<td> Доступ </td>
+<td> Permission </td>
 <td> - </td>
 <td>
-<p>Права доступа к виджету, в виде "<b>{пользователь}{группы}{другие}</b>" плюс флаг наследования, включающий наследование владельца и его прав от вышестоящего виджета.<br />
-Где "<b>пользователь</b>", "<b>группы</b>" и "<b>другие</b>" это:
+<p>Permission to the widget in the view "<b>{user}{group}{other}</b>" of octal number like to "0664-RWRWR_", plus the inheritance flag enables the inheritance for owner and its permissions from the upper widget.<br />
+Where "<b>user</b>", "<b>group</b>" and "<b>other</b>" is:
 </p>
-<ul><li> "__" — нет доступа;</li>
-<li> "R_" — только чтение;</li>
-<li> "RW" — чтение и запись.<br /></li></ul>
-<p>По умолчанию 01000 — наследование.
+<ul><li> "__" (0) — no access;</li>
+<li> "R_" (4) — read-only;</li>
+<li> "RW" (6) — read and write.<br /></li></ul>
+<p>By default that is in 01000 — inheritance.
 </p>
 </td></tr>
 <tr>
 <td> root </td>
-<td> Корень </td>
+<td> Root </td>
 <td> 1 </td>
-<td> Идентификатор виджета-примитива (базового элемента), который лежит в основе образа визуализации виджета.
+<td> Identifier of the widget-primitive (basic element) which underlies the widget visualization shape.
 </td></tr>
 <tr>
 <td> name </td>
-<td> Имя </td>
+<td> Name </td>
 <td> - </td>
-<td> Имя элемента. Модифицируемое имя элемента.
+<td> Name of the element. Accessible to modification the element name.
 </td></tr>
 <tr>
 <td> dscr </td>
-<td> Описание </td>
+<td> Description </td>
 <td> - </td>
-<td> Описание элемента. Текстовое поле краткого описания.
+<td> Description of the element. Text field of the brief description.
 </td></tr>
 <tr>
 <td> en </td>
-<td> Включен </td>
+<td> Enabled </td>
 <td> 5 </td>
-<td> Состояние "Включен" элемента. Отключенный элемент не отображается при исполнении.
+<td> The state "Enabled" of the element. Disabled element is not shown in the execution mode.
 </td></tr>
 <tr>
 <td> active </td>
-<td> Активный </td>
+<td> Active </td>
 <td> 6 </td>
-<td> Состояние "Активный" элемента. Активный элемент может получать фокус при исполнении, а значит — получать клавиатурные и иные события с последующей их обработкой.
+<td> The state "Active" of the element. Active element may receive focus in the execution mode, and thus receive keyboard and other events with their subsequent processing.
 </td></tr>
 <tr>
 <td> geomX </td>
-<td> Геометрия: x </td>
+<td> Geometry: x </td>
 <td> 7 </td>
-<td> Геометрия, координата 'x' положения элемента.
+<td> Geometry, coordinate 'x' of the element position.
 </td></tr>
 <tr>
 <td> geomY </td>
-<td> Геометрия: y </td>
+<td> Geometry: y </td>
 <td> 8 </td>
-<td> Геометрия, координата 'y' положения элемента.
+<td> Geometry, coordinate 'y' of the element position.
 </td></tr>
 <tr>
 <td> geomW </td>
-<td> Геометрия: ширина </td>
+<td> Geometry: width </td>
 <td> 9 </td>
-<td> Геометрия, ширина элемента.
+<td> Geometry, the width of the element.
 </td></tr>
 <tr>
 <td> geomH </td>
-<td> Геометрия: высота </td>
+<td> Geometry: height </td>
 <td> 10 </td>
-<td> Геометрия, высота элемента.
+<td> Geometry, the height of the element.
 </td></tr>
 <tr>
 <td> geomXsc </td>
-<td> Геометрия: x масштаб </td>
+<td> Geometry: x scale </td>
 <td> 13 </td>
-<td> Масштаб элемента по горизонтали.
+<td> Horizontally scale of the element.
 </td></tr>
 <tr>
 <td> geomYsc </td>
-<td> Геометрия: y масштаб </td>
+<td> Geometry: y scale </td>
 <td> 14 </td>
-<td> Масштаб элемента по вертикали.
+<td> Vertical scale of the element.
 </td></tr>
 <tr>
 <td> geomZ </td>
-<td> Геометрия: z </td>
+<td> Geometry: z </td>
 <td> 11 </td>
-<td> Геометрия, координата 'z' (уровень) элемента на кадре. Также определяет порядок передачи фокуса между активными элементами.
+<td> Geometry, coordinate 'z' (level) of the element on the frame. Defines also the order to transfer the focus through active elements.
 </td></tr>
 <tr>
 <td> geomMargin </td>
-<td> Геометрия: отступ </td>
+<td> Geometry: margin </td>
 <td> 12 </td>
-<td> Геометрия, поля-отступы элемента.
+<td> Geometry, the margins of the element.
 </td></tr>
 <tr>
 <td> tipTool </td>
-<td> Помощь: подсказка </td>
+<td> Tip: tool </td>
 <td> 15 </td>
-<td> Текст краткой помощи или подсказки по данному элементу. Обычно реализуется как всплывающая подсказка, при удержании курсора мыши над элементом.
+<td> Text of a brief help or tip on this element. Realized usually as a tool tip, while keeping your mouse cursor over the element.
 </td></tr>
 <tr>
 <td> tipStatus </td>
-<td> Помощь: состояние </td>
+<td> Tip: status </td>
 <td> 16 </td>
 <td>
-<p>Текст информации о состоянии элемента или руководства к действию над элементом. Обычно реализуется в виде сообщения в строке статуса, при удержании курсора мыши над элементом. 
+<p>Text information on the status of the element or the guide to action over the element. Implemented usually in the form of a message in the status bar while keeping your mouse cursor over the element.
 </p>
-<dl><dd> * Модификация данного атрибута из сеанса корневой страницы осуществляет запись сообщения в строку статуса окна визуализации сеанса.</dd></dl>
+<dl><dd> * Modification the attribute from session of the root page will record the message in the status bar of the visualization window of the session. </dd></dl>
 </td></tr>
 <tr>
 <td> contextMenu </td>
-<td> Контекстное меню </td>
+<td> Context menu </td>
 <td> 17 </td>
 <td>
-<p>Контекстное меню в виде списка строк: "<b>{ItName}:{Signal}</b>".<br />
-Где:
+<p>Context menu in the strings list view: "<b>{ItName}:{Signal}</b>".<br />
+Where:
 </p>
-<ul><li> "ItName" — имя элемента;</li>
-<li> "Signal" — имя сигнала, формирующегося при выборе: "<b>usr_{Signal}</b>". </li></ul>
+<ul><li> "ItName" — name of the item;</li>
+<li> "Signal" — name of the signal, which forming at the selecting: "<b>usr_{Signal}</b>". </li></ul>
 </td></tr>
 <tr>
 <td> evProc </td>
-<td> Обработка событий </td>
+<td> Events processing </td>
 <td> - </td>
 <td>
-<p>Атрибут хранения сценария обработки событий непосредственного управления пользовательским интерфейсом. Сценарий представляет собой список команд интерфейсу визуализации, генерируемых при поступлении события (атрибут <b>event</b>). Прямая обработка событий для управления страницами в виде: "<b>{event}:{evSrc}:{com}:{prm}</b>". Где:
+<p>Attribute for storing of the script of the events processing for direct control of the user interface. Script is a list of commands to the visualization interface, generated at the event receipt (attribute <b>event</b>). Direct events processing to manage pages, in the view: "<b>{event}:{evSrc}:{com}:{prm}</b>". Where:
 </p>
-<ul><li> "event" — ожидаемое событие;</li>
-<li> "evSrc" — источник события;</li>
-<li> "com" — команда сеанса: open, next, prev;</li>
-<li> "prm" — параметр команды, где используется:
-<ul><li> pg_so — прямое имя желаемой страницы, с префиксом;</li>
-<li> 1 — имя новой страницы в общем пути, без префикса;</li>
-<li> * — имя страницы берётся из имени предыдущей страницы;</li>
-<li> $ — указывает на место, относительно которого открывается страница.<br /></li></ul></li></ul>
-<p>Примеры:
+<ul><li> "event" — waiting event;</li>
+<li> "evSrc" — event source;</li>
+<li> "com" — command of the session: open, next, prev;</li>
+<li> "prm" — command parameter, where used:
+<ul><li> <i>pg_so</i> — direct name of the desired page, with the prefix;</li>
+<li> <i>1</i> — name of the new page in a general way, without a prefix;</li>
+<li> <i>*</i> — the page is taken from the previous page name;</li>
+<li> <i>$</i> — indicates the place relative to which the page opens.<br /></li></ul></li></ul>
+<p>Examples:
 </p>
 <ul><li> ws_BtPress:/prev:prev:/pg_so/*/*/$</li>
 <li> ws_BtPress:/next:next:/pg_so/*/*/$</li>
 <li> ws_BtPress:/go_mn:open:/pg_so/*/mn/*</li>
-<li> ws_BtPress:/go_graph:open:/pg_so/*/ggraph </li></ul>
+<li> ws_BtPress:/go_graph:open:/pg_so/*/ggraph</li></ul>
 </td></tr>
 <tr>
-<td> <i>Дополнительные атрибуты элементов, помещённых в проект в роли страницы.</i>
+<td colspan="4"> <i>Additional attributes for items, placed into the project in the role of a page.</i>
 </td></tr>
 <tr>
 <td> pgOpen </td>
-<td> Страница: открыта </td>
+<td> Page: opened </td>
 <td> - </td>
 <td>
-<p>Признак "Страница открыта". 
+<p>Sign "The page is opened".
 </p>
-<dl><dd> * Модификация из сеанса осуществляет немедленное открытие/закрытие данной страницы, но для страниц типа "Связь" Вы должны отдавать предпочтение использованию функции uiCmd() <a href="#UserAPI">пользовательского API</a>, для управления страницами. </dd></dl>
+<dl><dd> * Modification from the session provides an immediate opening/closing the page, but for the pages type "Link" you must prefer of <a href="#UserAPI">the user API</a> function uiCmd() using to the pages managing.</dd></dl>
 </td></tr>
 <tr>
 <td> pgNoOpenProc </td>
-<td> Страница: обрабатывать закрытой </td>
+<td> Page: process not opened </td>
 <td> - </td>
-<td> Признак "Исполнять страницу даже если она закрыта".
+<td> Sign "Execute the page, even if it is closed".
 </td></tr>
 <tr>
 <td> pgOpenSrc </td>
-<td> Страница: источник открытия </td>
+<td> Page: source of the opening </td>
 <td> 3 </td>
 <td>
-<p>Полный адрес страницы, открывшей данную. 
+<p>Full address of the page which has opened this one.
 </p>
-<dl><dd> * Запись/очистка адреса виджета (инициатора открытия), осуществляет немедленное открытие/закрытие страницы. В случае записи адреса, и выполнения <a href="#DynLink">других условий</a>, осуществляется динамическое связывание текущего виджета с инициатором. Но для страниц типа "Связь" Вы должны отдавать предпочтение использованию функции uiCmd() <a href="#UserAPI">пользовательского API</a>, для управления страницами.</dd></dl>
+<dl><dd> * Writing/clearing the widget address, of the opening initiation, performs an immediate opening/closing the page. In the case of writing the address and on <a href="#DynLink">certain conditions</a>, the dynamic linking of the current widget to the initiator performs. But for the pages type "Link" you must prefer of <a href="#UserAPI">the user API</a> function uiCmd() using to the pages managing.</dd></dl>
 </td></tr>
 <tr>
 <td> pgGrp </td>
-<td> Страница: группа </td>
+<td> Page: group </td>
 <td> 4 </td>
-<td> Группа страницы. ПУСТАЯ и "main" группа предусматривает использование этой страницы как Корневую-основную страницу, т.е. такая будет заменять другие Корневые-главные страницы; группа "fl" предназначена для использования во внешних окнах, которые предусмотрены для многоразового одновременного открытия и которые не должны отслеживаться на дубликаты; остальные предусмотрено для включения в контейнеры-боксы или одноразового одновременного открытия, т.е. они принудительно проверяются на дубликаты, когда последнее открывается, а предыдущие закрываются.
+<td> Group of the pages. EMPTY and the "main" group is meant of using this page as the Root-main page, so such ones will replace other Root-main pages; the "fl" group is meant of using in the "fly" windows which are suitable for multiple open and must not be traced for doubles; all other are meant for including to the containers-boxes or single opening, so they forced in checking for doubles when the last one will be opened and the previous ones be closed.
 </td></tr>
 <tr>
-<td colspan="4"> <i>Дополнительные атрибуты режима исполнения — сеанса.</i><br />(Виртуальные атрибуты не доступны в процедуре виджета)
+<td colspan="4"> <i>Additional attributes of the execution mode — by the session.</i><br />(Virtual attributes are not available in the widget procedure)
 </td></tr>
 <tr>
 <td> event </td>
-<td> События </td>
+<td> Events </td>
 <td> - </td>
-<td> Специальный атрибут сбора событий виджета в списке, разделённом новой строкой. Доступ к атрибуту защищён критической секцией для избежания потери событий. Атрибут всегда доступен в процедуре виджета.
+<td> Special attribute of the collection of events of the widget in the list, which is divided by the new line. Access to the attribute is protected by a critical section in order to avoid loss of the events. The attribute is always available in the widget procedure.
 </td></tr>
 <tr>
 <td> load </td>
-<td> Загрузка </td>
+<td> Load </td>
 <td> -1 </td>
-<td> Виртуальная команда групповой загрузки данных.
+<td> Virtual command of the group data download.
 </td></tr>
 <tr>
 <td> focus </td>
-<td> Фокус </td>
+<td> Focus </td>
 <td> -2 </td>
-<td> Специальный атрибут индикации факта получения фокуса, активным виджетом. Атрибут этого виджета и вложенных виджетов доступен в процедурах виджета.
+<td> Special attribute of the indicating the fact of receiving the focus by an active widget. Attribute of the widget and of the included widgets is available in the widgets procedures.
 </td></tr>
 <tr>
 <td> perm </td>
-<td> Доступ </td>
+<td> Permission </td>
 <td> -3 </td>
-<td> Виртуальный атрибут прав активного пользователя на просмотр и контроль над виджетом.
+<td> Virtual attribute of the rights of the active user to view and control the widget.
 </td></tr></table>
 <dl><dd> * — Специальная функция атрибута виджета, выполняемая в сеансе проекта при пользовательской модификации.</dd></dl>
 <p>Движок среды визуализации предусматривает активацию атрибутов, специфичных для визуализатора. Процесс активации осуществляется при открытии сеанса визуализации проекта и предусматривает, в этом проекте: создание специфичного атрибута с указанными свойствами, если он отсутствует, и активацию отслеживания его модификации движком среды визуализации, как для атрибутов формирования образов примитивов. Для непосредственного определения такого атрибута можно также использовать префикс идентификатора атрибута "vs_", что быстрее и исключает стадию активации. С перечнем специфичных для визуализатора атрибутов можно ознакомиться в документации соответствующего визуализатора.
@@ -3597,5 +3597,5 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/ru">Modules/VCAEngine/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3018</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/ru">Modules/VCAEngine/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3023</td></tr></table></body>
 </html>
