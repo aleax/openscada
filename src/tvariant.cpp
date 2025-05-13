@@ -638,13 +638,13 @@ TVariant TArrayObj::funcCall( const string &id, vector<TVariant> &prms )
     //  var - variable
     if(id == "push" && prms.size()) {
 	dataM.lock();
-	for(unsigned i_p = 0; i_p < prms.size(); i_p++) mEls.push_back(prms[i_p]);
+	for(unsigned iP = 0; iP < prms.size(); iP++) mEls.push_back(prms[iP]);
 	dataM.unlock();
 	return (int)mEls.size();
     }
     // ElTp pop( ) - pop variable from array
     if(id == "pop") {
-	if(mEls.empty()) return TVariant();
+	if(mEls.empty()) return EVAL_REAL;
 	dataM.lock();
 	TVariant val = mEls.back();
 	mEls.pop_back();
@@ -660,7 +660,7 @@ TVariant TArrayObj::funcCall( const string &id, vector<TVariant> &prms )
     }
     // ElTp shift( ) - shift array's items upward
     if(id == "shift") {
-	if(mEls.empty()) return TVariant();
+	if(mEls.empty()) return EVAL_REAL;
 	dataM.lock();
 	TVariant val = mEls.front();
 	mEls.erase(mEls.begin());
@@ -671,7 +671,7 @@ TVariant TArrayObj::funcCall( const string &id, vector<TVariant> &prms )
     //  var - variable
     if(id == "unshift" && prms.size()) {
 	dataM.lock();
-	for(unsigned i_p = 0; i_p < prms.size(); i_p++) mEls.insert(mEls.begin()+i_p, prms[i_p]);
+	for(unsigned iP = 0; iP < prms.size(); iP++) mEls.insert(mEls.begin()+iP, prms[iP]);
 	dataM.unlock();
 	return (int)mEls.size();
     }
@@ -688,8 +688,8 @@ TVariant TArrayObj::funcCall( const string &id, vector<TVariant> &prms )
 	if(end < 0) end = mEls.size()+end;
 	end = vmin(end, (int)mEls.size());
 	TArrayObj *rez = new TArrayObj();
-	for(int i_p = beg; i_p < end; i_p++)
-	    rez->arSet(i_p-beg, mEls[i_p]);
+	for(int iP = beg; iP < end; iP++)
+	    rez->arSet(iP-beg, mEls[iP]);
 	dataM.unlock();
 	return rez;
     }
@@ -1186,8 +1186,7 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
     //  id - attribute identifier
     if(id == "attr" && prms.size()) {
 	TVariant avl = propGet(prms[0].getS());
-	if(avl.isEVal() || avl.isNull()) return "";
-	return avl;
+	return (avl.isEVal() || avl.isNull()) ? "" : avl;
     }
     // XMLNodeObj setName(string vl) - set node name
     //  vl - value for node name
@@ -1198,7 +1197,7 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
     // XMLNodeObj setAttr(string id, string vl) - set attribute to value
     //  id - attribute identifier
     //  vl - value for attribute
-    if(id == "setAttr" && prms.size() >= 2)	{ propSet(prms[0].getS(),prms[1].getS()); return this; }
+    if(id == "setAttr" && prms.size() >= 2)	{ propSet(prms[0].getS(), prms[1].getS()); return this; }
     // XMLNodeObj clear( bool full = false ) - clear the node for the childs remove, text and attributes for <full>.
     //  full - full clear include attributes.
     if(id == "clear") {
@@ -1242,7 +1241,7 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
     //  num - node/tag number <num>.
     if(id == "childGet" && prms.size()) {
 	if(prms[0].type() == TVariant::String)
-	    return AutoHD<TVarObj>(childGet(prms[0].getS(), (prms.size()>1)?prms[1].getI():0));
+	    return AutoHD<TVarObj>(childGet(prms[0].getS(),(prms.size()>1)?prms[1].getI():0));
 	return AutoHD<TVarObj>(childGet(prms[0].getI()));
     }
     // XMLNodeObj parent() - get parent node
@@ -1311,11 +1310,8 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
     // XMLNodeObj getElementBy( string val, string attr = "id" ) - get element from the tree by attribute <attr> value <val>.
     //  val - attribute value for find;
     //  attr - attribute name for find it value.
-    if(id == "getElementBy" && prms.size()) {
-	AutoHD<XMLNodeObj> rez = getElementBy(((prms.size() >= 2) ? prms[1].getS() : "id"), prms[0].getS());
-	if(rez.freeStat()) return TVariant();
-	return AutoHD<TVarObj>(rez);
-    }
+    if(id == "getElementBy" && prms.size())
+	return AutoHD<TVarObj>(getElementBy(((prms.size() >= 2)?prms[1].getS():"id"),prms[0].getS()));
     // TArrayObj<XMLNodeObj> getElementsBy( string tag, string attrVal = "", string attr = "id", int limit = 0, int from = 0 ) -
     //    get elements array from the tree by <tag> and attribute <attr> value <attrVal>.
     //  tag - tag name, empty for all;

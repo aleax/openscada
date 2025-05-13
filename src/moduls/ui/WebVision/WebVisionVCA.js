@@ -1,7 +1,7 @@
 
 //OpenSCADA system module UI.WebVision file: VCA.js
 /***************************************************************************
- *   Copyright (C) 2007-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -759,6 +759,12 @@ function makeEl( pgBr, inclPg, full, FullTree )
 	    geomWScrl = (geomH > geomHpar) ? 20 : 0; geomHScrl = (geomW > geomWpar) ? 20 : 0;	//!!!! 20 is most scrollbar width and clientWidth does not work here
 	    geomW = Math.max(geomW, geomWpar-geomWScrl);
 	    geomH = Math.max(geomH, geomHpar-geomHScrl);
+
+	    // Updating the real geometry in VCAEngine to closely adjust the content
+	    if(this.parent.place.style.overflow == 'hidden') {
+		setWAttrs(this.addr, 'geomW', Math.floor(geomW/this.xScale(true)));
+		setWAttrs(this.addr, 'geomH', Math.floor(geomH/this.yScale(true)));
+	    }
 	}
 	//else elStyle += 'overflow: hidden; ';
 
@@ -891,68 +897,85 @@ function makeEl( pgBr, inclPg, full, FullTree )
 	    elStyle += 'border-style: solid; border-width: '+this.attrs['bordWidth']+'px; overflow: hidden; ';
 	    if(elWr && this.attrs['text'].length && this.attrs['backColor'].length && getColor(this.attrs['backColor'],true)) elStyle += 'cursor: pointer; ';
 	    if(elMargin) { elStyle += 'padding: '+elMargin+'px; '; elMargin = 0; }
-	    //if(parseInt(this.attrs['orient']) == 0) {
-		var txtAlign = parseInt(this.attrs['alignment']);
-		var spanStyle = "display: table-cell; width: "+geomW+"px; "+
-				"height: "+geomH+"px; "+
-				"line-height: "+((!parseInt(this.attrs['inHtml']) && this.attrs['text'].indexOf("\n") < 0)?"1.0":"1.2")+"; "+
-				"white-space: "+(parseInt(this.attrs["wordWrap"])?"pre-wrap":"pre")+"; ";
-		switch(txtAlign&0x3) {
-		    case 0: spanStyle += 'text-align: left; ';		break;
-		    case 1: spanStyle += 'text-align: right; ';		break;
-		    case 2: spanStyle += 'text-align: center; ';	break;
-		    case 3: spanStyle += 'text-align: justify; ';	break;
+	    var txtOrient = (parseInt(this.attrs['orient'])+360)%360;	//To absolute for [-360...360]
+	    if(this.attrsMdf["orient"] || !(txtOrient == 0 || geomW >= geomH))
+		while(this.place.children.length) this.place.removeChild(this.place.children[0]);
+
+	    var txtAlign = parseInt(this.attrs['alignment']);
+	    var spanStyle = "display: table-cell; "+
+			    "line-height: "+((!parseInt(this.attrs['inHtml']) && this.attrs['text'].indexOf("\n") < 0)?"1.0":"1.2")+"; "+
+			    "white-space: "+(parseInt(this.attrs["wordWrap"])?"pre-wrap":"pre")+"; ";
+	    switch(txtAlign&0x3) {
+		case 0: spanStyle += 'text-align: left; ';		break;
+		case 1: spanStyle += 'text-align: right; ';		break;
+		case 2: spanStyle += 'text-align: center; ';	break;
+		case 3: spanStyle += 'text-align: justify; ';	break;
+	    }
+	    switch(txtAlign>>2) {
+		case 0: spanStyle += 'vertical-align: top; ';	break;
+		case 1: spanStyle += 'vertical-align: bottom; ';	break;
+		case 2: spanStyle += 'vertical-align: middle; ';	break;
+	    }
+	    if(txtOrient != 0) spanStyle += "transform: rotate("+txtOrient+"deg); ";
+	    spanStyle += getFont(this.attrs['font'], Math.min(xSc, ySc));
+	    spanStyle += 'color: ' + (this.attrs['color']?getColor(this.attrs['color']):'black') + '; ';
+	    var txtVal = this.attrs['text'];
+	    for(var i = 0; i < parseInt(this.attrs['numbArg']); i++) {
+		var argVal;
+		var argCfg = new Array();
+		switch(parseInt(this.attrs['arg'+i+'tp'])) {
+		    case 0:
+			argCfg[0] = this.attrs['arg'+i+'cfg'];
+			argVal = parseInt(this.attrs['arg'+i+'val']);
+			if(isNaN(argVal)) argVal = 0;
+			argVal = argVal.toString();
+			break;
+		    case 1:
+			argCfg = this.attrs['arg'+i+'cfg'].split(';');
+			if(argCfg[1] == 'g')	argVal = parseFloat(this.attrs['arg'+i+'val']).toPrecision(Math.max(0,argCfg[2]));
+			else if(argCfg[1] == 'e')	argVal = parseFloat(this.attrs['arg'+i+'val']).toExponential(Math.max(0,argCfg[2]));
+			else if(argCfg[1] == 'f')	argVal = parseFloat(this.attrs['arg'+i+'val']).toFixed(Math.max(0,argCfg[2]));
+			else argVal = this.attrs['arg'+i+'val'];
+			if(isNaN(argVal)) argVal = 0;
+			argVal = argVal.toString();
+			break;
+		    case 2:
+			argCfg[0] = this.attrs['arg'+i+'cfg'];
+			argVal = this.attrs['arg'+i+'val'];
+			break;
 		}
-		switch(txtAlign>>2) {
-		    case 0: spanStyle += 'vertical-align: top; ';	break;
-		    case 1: spanStyle += 'vertical-align: bottom; ';	break;
-		    case 2: spanStyle += 'vertical-align: middle; ';	break;
-		}
-		if(parseInt(this.attrs['orient']) != 0) spanStyle += "transform: rotate("+parseInt(this.attrs['orient'])+"deg); ";
-		spanStyle += getFont(this.attrs['font'], Math.min(xSc, ySc));
-		spanStyle += 'color: ' + (this.attrs['color']?getColor(this.attrs['color']):'black') + '; ';
-		var txtVal = this.attrs['text'];
-		for(var i = 0; i < parseInt(this.attrs['numbArg']); i++) {
-		    var argVal;
-		    var argCfg = new Array();
-		    switch(parseInt(this.attrs['arg'+i+'tp'])) {
-			case 0:
-			    argCfg[0] = this.attrs['arg'+i+'cfg'];
-			    argVal = parseInt(this.attrs['arg'+i+'val']);
-			    if(isNaN(argVal)) argVal = 0;
-			    argVal = argVal.toString();
-			    break;
-			case 1:
-			    argCfg = this.attrs['arg'+i+'cfg'].split(';');
-			    if(argCfg[1] == 'g')	argVal = parseFloat(this.attrs['arg'+i+'val']).toPrecision(Math.max(0,argCfg[2]));
-			    else if(argCfg[1] == 'e')	argVal = parseFloat(this.attrs['arg'+i+'val']).toExponential(Math.max(0,argCfg[2]));
-			    else if(argCfg[1] == 'f')	argVal = parseFloat(this.attrs['arg'+i+'val']).toFixed(Math.max(0,argCfg[2]));
-			    else argVal = this.attrs['arg'+i+'val'];
-			    if(isNaN(argVal)) argVal = 0;
-			    argVal = argVal.toString();
-			    break;
-			case 2:
-			    argCfg[0] = this.attrs['arg'+i+'cfg'];
-			    argVal = this.attrs['arg'+i+'val'];
-			    break;
-		    }
-		    var argSize = Math.max(-1000,Math.min(1000,parseInt(argCfg[0])));
-		    var argPad = '';
-		    for(var j = argVal.length; j < Math.abs(argSize); j++) argPad += ' ';//&nbsp;';
-		    if(argSize > 0) argVal = argPad+argVal; else argVal += argPad;
-		    txtVal = txtVal.replace('%'+(i+1), argVal);
-		}
+		var argSize = Math.max(-1000,Math.min(1000,parseInt(argCfg[0])));
+		var argPad = '';
+		for(var j = argVal.length; j < Math.abs(argSize); j++) argPad += ' ';//&nbsp;';
+		if(argSize > 0) argVal = argPad+argVal; else argVal += argPad;
+		txtVal = txtVal.replace('%'+(i+1), argVal);
+	    }
+	    if(txtOrient == 0 || geomW >= geomH) {
+		spanStyle += "width: "+geomW+"px; height: "+geomH+"px; ";
 		var spEl = this.place.children.length ? this.place.children[0] : this.place.ownerDocument.createElement('span');
 		this.place.appendChild(spEl);
-		if(parseInt(this.attrs['inHtml'])) spEl.innerHTML = txtVal;
-		else spEl.innerText = txtVal;
-		spEl.setAttribute('style', spanStyle);
-		//this.place.innerHTML = "<span style='"+spanStyle+"'>"+txtVal+"</span>";
-	    //}
-	    //else this.place.innerHTML = "<img width='"+geomW+"px' height='"+geomH+"px' border='0' src='/"+MOD_ID+this.addr+
-	    //				"?com=obj&tm="+tmCnt+"&xSc="+xSc.toFixed(3)+"&ySc="+ySc.toFixed(3)+"'/>";
+	    }
+	    else {	//Specific processing of the vertical rectangle
+		spanStyle += "width: "+Math.max(geomW,geomH)+"px; height: "+Math.max(geomW,geomH)+"px; ";
+		var spBoxStl = "position: absolute; width: "+Math.max(geomW,geomH)+"px; height: "+Math.max(geomW,geomH)+"px; ";
+		var rotMult = 0.5;	//Middle
+		if((txtAlign>>2) != 2) {
+		    rotMult = ((txtAlign>>2) == 1) ? 0 : 1;
+		    if(txtOrient > 180) rotMult = !rotMult;
+		}
+		spBoxStl += "left: "+(-rotMult*(geomH-geomW))+"px; ";
 
-	    //this.place.wdgLnk = this;
+		var spBox = this.place.children.length ? this.place.children[0] : this.place.ownerDocument.createElement('div');
+		this.place.appendChild(spBox);
+		var spEl = spBox.children.length ? spBox.children[0] : this.place.ownerDocument.createElement('span');
+		spBox.appendChild(spEl);
+
+		spBox.style = spBoxStl;
+	    }
+
+	    if(parseInt(this.attrs['inHtml'])) spEl.innerHTML = txtVal;
+	    else spEl.innerText = txtVal;
+	    spEl.style = spanStyle;
 	}
 	else if(this.attrs['root'] == 'Media') {
 	    elStyle += 'border-width: '+this.attrs['bordWidth']+'px; ';

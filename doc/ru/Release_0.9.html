@@ -337,21 +337,23 @@
 <li> Адаптацию к работе в окружении операционных систем QNX и MS Windows.</li></ul>
 <h2><span class="mw-headline" id=".D0.9E.D0.B1.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.B8.D1.8F"><span class="mw-headline-number">7</span> Обновления</span></h2>
 <h3><span class="mw-headline" id=".5B01.01.7533.2F01.03.2025.5D_.D0.92.D0.9E.D0.A1.D0.AC.D0.9C.D0.9E.D0.95_.D0.BE.D0.B1.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.B8.D0.B5"><span class="mw-headline-number">7.1</span> [01.01.7533/01.03.2025] ВОСЬМОЕ обновление</span></h3>
-<p>Это обновление <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релиза 0.9 LTS</a> исправляет около 70 ошибок и добавляет МНОГО улучшений с несколькими значительными-концептуальными, с которыми целиком можно ознакомиться в <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3021" rel="nofollow noreferrer noopener" target="_blank">протоколе изменений обновления</a>.
+<p>Это обновление <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релиза 0.9 LTS</a> исправляет около 70 ошибок и добавляет МНОГО улучшений с несколькими значительными-концептуальными, с которыми целиком можно ознакомиться в <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3024" rel="nofollow noreferrer noopener" target="_blank">протоколе изменений обновления</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Automation Linux distributive of the project OpenSCADA</a></u></b><br />
 </p>
 <ul><li> the actual (Debian) TDE-repository was mirrored completely in used parts by the project with resigning all those packages by the OpenSCADA key, and that was performed in folders TDE14.1 for versions &gt;= 9 and TDE14.0 for &lt; 9. That is together with patched packages, which were moved to TDE14.0 for old Debian versions;</li>
 <li> formalisation the partial TDE forking under the subproject — the <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#TDE" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Automation Linux distributive of the project OpenSCADA</a>;</li>
-<li> updating TDE to 14.1.3 and building patched packages also for Debian 8,10 ARMHF;</li>
+<li> updating TDE to 14.1.3 and next to 14.1.4 with building patched packages also for Debian 8,10 ARMHF;</li>
 <li> restoring of starting <b>nm-applet</b> in the system tray and removing the "raspi-firmware" package from Debian 12 installations;</li>
-<li> ghostscript: Preventing of cleaning the transparent background setting in <i>pdfi_create_DeviceRGB()</i> by <i>pdfi_setrgbfill(ctx)</i> before, for true transparent backgrounds.</li>
-<li> TDE &gt; tdegraphics-trinity &gt; KSVG: Preventing of cycling the SVG-thumbnailer at NAN variable "th_arc" of some arcs.</li>
-<li> TDE &gt; tdegraphics-trinity &gt; KPDF: Updating the local copy of Poppler in KPDF for restoring loaded originally fill and stroke color, for true transparent backgrounds.</li>
-<li> TDE &gt; tqt3-trinity: Preventing QTextEdit crash at paste RTE with paragraphs to the begin, by updating the variable "lastFormatted".</li>
-<li> TDE &gt; tdepowersave-trinity: Preventing of locking-sticking the sign "blacklisted_running" after running one blacklisted program.</li>
-<li> TDE &gt; basket-trinity: Fixing of no replacing selected blocks into note at pasting RTE, just appending before the block.</li>
-<li> TDE &gt; tdepim-trinity &gt; KOrganizer: Preventing of appearing two dialogues of item editing and new item at double clicking on cell with items in the month view.</li>
-<li> TDE &gt; krusader-trinity: Fixing of refreshing source panel at moving operations.</li>
+<li> TDE &gt; tdebase-trinity &gt; KXKB-KLayouts: Restoring of loading default <b>XKb</b> parameters, that is key combination of switching the keyboard layout;</li>
+<li> TDE &gt; Digikam: Restoring of building by <b>AutoTools</b> in 14.1.4;</li>
+<li> ghostscript: Preventing of cleaning the transparent background setting in <i>pdfi_create_DeviceRGB()</i> by <i>pdfi_setrgbfill(ctx)</i> before, for true transparent backgrounds;</li>
+<li> TDE &gt; tdegraphics-trinity &gt; KSVG: Preventing of cycling the SVG-thumbnailer at NAN variable "th_arc" of some arcs;</li>
+<li> TDE &gt; tdegraphics-trinity &gt; KPDF: Updating the local copy of Poppler in KPDF for restoring loaded originally fill and stroke color, for true transparent backgrounds;</li>
+<li> TDE &gt; tqt3-trinity: Preventing QTextEdit crash at paste RTE with paragraphs to the begin, by updating the variable "lastFormatted";</li>
+<li> TDE &gt; tdepowersave-trinity: Preventing of locking-sticking the sign "blacklisted_running" after running one blacklisted program;</li>
+<li> TDE &gt; basket-trinity: Fixing of no replacing selected blocks into note at pasting RTE, just appending before the block;</li>
+<li> TDE &gt; tdepim-trinity &gt; KOrganizer: Preventing of appearing two dialogues of item editing and new item at double clicking on cell with items in the month view;</li>
+<li> TDE &gt; krusader-trinity: Fixing of refreshing source panel at moving operations;</li>
 <li> TDE &gt; tdebase-trinity &gt; Konqueror: Preventing of items sometime doubling in the tab item "System (system:/)" through doubly call <i>setOpen(true)</i>;</li>
 <li> TDE &gt; tdebase-trinity &gt; QuickLauncher: Completing of fixing of appearance in QuickLauncher of empty-zero items after removing some item, what related with inserting already missing desktop-file (after uninstalling the application) from the popularity;</li>
 <li> TDE &gt; krusader-trinity: Preventing of force locking mounted media-folders after changing local directory to remote-virtual one, in a way of changing the local folder to Home. Also preventing the memory leakage on call the function <i>getcwd(0, 0)</i> without freeing its result;</li>
@@ -2358,5 +2360,5 @@ FIX: The "Translations" tab expansion and fixing for:
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/ru">Documents/Release_0.9/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/ru">Documents/Release_0.9/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
 </html>

@@ -1705,7 +1705,7 @@ string Func::getValS( TValFunc *io, RegW &rg )
 	    case Reg::String:	return *rg.val().s;
 	    case Reg::Var:	return io->getS(rg.val().io);
 	    case Reg::PrmAttr:	return rg.val().pA->at().getS();
-	    case Reg::Obj:	return rg.val().o->at().getStrXML();
+	    case Reg::Obj:	return (rg.val().pA->at().objName() != "EVAL") ? rg.val().o->at().getStrXML() : EVAL_STR;
 	    default:	break;
 	}
     else return getVal(io,rg).getS();
@@ -1723,7 +1723,7 @@ int64_t Func::getValI( TValFunc *io, RegW &rg )
 	    case Reg::String:	return ((*rg.val().s) != EVAL_STR) ? atoll(rg.val().s->c_str()) : EVAL_INT;
 	    case Reg::Var:	return io->getI(rg.val().io);
 	    case Reg::PrmAttr:	return rg.val().pA->at().getI();
-	    case Reg::Obj:	return 1;
+	    case Reg::Obj:	return (rg.val().pA->at().objName() != "EVAL") ? 1 : EVAL_INT;
 	    case Reg::Function:	return rg.val().f->freeStat() ? 0 : 1;
 	    default:	break;
 	}
@@ -1742,7 +1742,7 @@ double Func::getValR( TValFunc *io, RegW &rg )
 	    case Reg::String:	return ((*rg.val().s) != EVAL_STR) ? s2r(*rg.val().s) : EVAL_REAL;
 	    case Reg::Var:	return io->getR(rg.val().io);
 	    case Reg::PrmAttr:	return rg.val().pA->at().getR();
-	    case Reg::Obj:	return 1;
+	    case Reg::Obj:	return (rg.val().pA->at().objName() != "EVAL") ? 1 : EVAL_REAL;
 	    case Reg::Function:	return rg.val().f->freeStat() ? 0 : 1;
 	    default:	break;
 	}
@@ -1761,7 +1761,7 @@ char Func::getValB( TValFunc *io, RegW &rg )
 	    case Reg::String:	return ((*rg.val().s) != EVAL_STR) ? (bool)s2i(*rg.val().s) : EVAL_BOOL;
 	    case Reg::Var:	return io->getB(rg.val().io);
 	    case Reg::PrmAttr:	return rg.val().pA->at().getB();
-	    case Reg::Obj:	return true;
+	    case Reg::Obj:	return (rg.val().pA->at().objName() != "EVAL") ? true : EVAL_BOOL;
 	    case Reg::Function:	return !rg.val().f->freeStat();
 	    default:	break;
 	}
@@ -2072,7 +2072,19 @@ void Func::exec( TValFunc *val, const uint8_t *cprg, ExecData &dt )
 		if(reg[ptr->r].props().empty())
 		    switch(reg[ptr->r].type()) {
 			case Reg::Obj:
-			    if(!reg[ptr->r].vConst()) reg[ptr->r] = EVAL_REAL;
+			    if(!reg[ptr->r].vConst()) {
+				// Deleting the temporary TCntrNode's registers who hold also this object
+				if(reg[ptr->r].val().o->at().objName().find("TCntrNode") == 0) {
+				    for(unsigned iRg = 0; iRg < mRegs.size(); ++iRg)
+					if(iRg != ptr->r && reg[iRg].type() == Reg::Obj && !reg[iRg].vConst() && mRegs[iRg]->name().empty() &&
+						reg[iRg].val().o->at().objName().find("TCntrNode") == 0 &&
+						reg[iRg].val().o->at().getStrXML() == reg[ptr->r].val().o->at().getStrXML())
+					    reg[iRg] = EVAL_REAL;
+				}
+
+				// Deleting the Object itself
+				reg[ptr->r] = EVAL_REAL;
+			    }
 			    break;
 			case Reg::Var:
 			    if(val->ioType(reg[ptr->r].val().io) == IO::Object)

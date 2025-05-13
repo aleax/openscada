@@ -230,7 +230,9 @@ void TCntrNode::cntrCmd( XMLNode *opt, int lev, const string &ipath, int off )
 				rowV = iA->substr(4)+"="+opt->attr(*iA);
 		    }
 		    logMess = TSYS::strMess(_("set the cell ['%s':%s] to '%s'."), rowV.c_str(), opt->attr("col").c_str(),
-				(((logMess=TSYS::strEncode(opt->text(),TSYS::Limit,"100"))==opt->text())?logMess:logMess+"...").c_str());
+				(((logMess=TSYS::strEncode(opt->text(),TSYS::Limit,"100"))==opt->text())
+					? logMess
+					: logMess+"...("+TSYS::cpct2str(opt->text().size())+")").c_str());
 		}
 		else if(opt->childSize() && opt->childGet(0)->name() == "fld") {
 		    logMess = _("command with arguments:");
@@ -240,7 +242,9 @@ void TCntrNode::cntrCmd( XMLNode *opt, int lev, const string &ipath, int off )
 		}
 		else if(opt->attr("tp") == "comm") logMess = _("command.");
 		else logMess = TSYS::strMess(_("set to '%s'."),
-			(((logMess=TSYS::strEncode(opt->text(),TSYS::Limit,"100"))==opt->text())?logMess:logMess+"...").c_str());
+			(((logMess=TSYS::strEncode(opt->text(),TSYS::Limit,"100"))==opt->text())
+					? logMess
+					: logMess+"...("+TSYS::cpct2str(opt->text().size())+")").c_str());
 	    }
 	    else if(aNm == "add") {
 		if(opt->attr("id").size()) logMess = TSYS::strMess(_("add item '%s (%s)'."), opt->text().c_str(), opt->attr("id").c_str());
@@ -809,19 +813,19 @@ char TCntrNode::nodeAccess( const string &user, const string &owner, const strin
 
     bool askPrev = false;
     if(tOwner == EVAL_STR || tOwner.empty()) {
-	if(nodePrev()) askPrev = true, tOwner = "";
+	if(nodePrev(true)) askPrev = true, tOwner = "";
 	else tOwner = "root";
     }
     if(tGroup == EVAL_STR || tGroup.empty()) {
-	if(nodePrev()) askPrev = true, tGroup = "";
+	if(nodePrev(true)) askPrev = true, tGroup = "";
 	else tGroup = "root";
     }
     if(tPerm == EVAL_INT || tPerm < 0) {
-	if(nodePrev()) askPrev = true, tPerm = -1;
+	if(nodePrev(true)) askPrev = true, tPerm = -1;
 	else tPerm = 0770;	//RWXRWX___
     }
 
-    return (askPrev && nodePrev()) ? nodePrev()->nodeAccess(user,tOwner,tGroup,tPerm)
+    return (askPrev && nodePrev(true)) ? nodePrev()->nodeAccess(user,tOwner,tGroup,tPerm)
 				   : SYS->security().at().access(user,SEC_RD|SEC_WR|SEC_XT,tOwner,tGroup,tPerm);
 }
 
@@ -1110,7 +1114,7 @@ TVariant TCntrNode::objFuncCall( const string &iid, vector<TVariant> &prms, cons
 {
     // PropTp property(string id, PropTp val = NULL) - returns of the object's property <id> for the group <grp>
     //    with setting its at val non NULL and EVAL. Where val in EVAL is clearing the property and NULL (no the argument)
-    //    just doesn't set nothing.
+    //    just sets nothing.
     //  id - property identifier;
     //  val - setting to the value at presence.
     if(iid == "property" && prms.size() >= 1)

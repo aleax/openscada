@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"6.13.2"
+#define MOD_VER		"6.13.6"
 #define AUTHORS		trS("Roman Savochenko, Lysenko Maxim (2008-2012), Yashina Kseniya (2007)")
 #define DESCRIPTION	trS("Visual operation user interface, based on the WEB - front-end to the VCA engine.")
 #define LICENSE		"GPL2"
@@ -534,9 +534,15 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 		// The main requesting code
 		else {
 		    // Reconnection to change the user in the VCA session
-		    if(!vs.freeStat() && ses.user != vs.at().user()) {
+		    if(!vs.freeStat() && ses.user != vs.at().user()
+				      && sender == vs.at().sender()		//!!!! To prevent connection messages flooding
+				      && ses.userAgent == vs.at().userAgent())	//     with connection to the same session from other host
+		    {
 			XMLNode req("connect");
-			req.setAttr("path", "/%2fserv%2fsess")->setAttr("sess", sesnm)->setAttr("remoteSrcAddr", sender)->setAttr("userChange", "1");
+			req.setAttr("path", "/%2fserv%2fsess")->
+			    setAttr("sess", sesnm)->
+			    setAttr("remoteSrcAddr", sender)->
+			    setAttr("userChange", "1");
 			cntrIfCmd(req, ses);
 		    }
 
@@ -559,13 +565,15 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 			    vs.at().projSet(req.attr("prj"));
 			    vs.at().userSet(ses.user);
 			    vs.at().senderSet(sender);
+			    vs.at().userAgentSet(ses.userAgent);
 			}
 		    }
 
 		    // Same request
 		    if(!vs.freeStat()) {
 			ResAlloc sesRes(mSesRes, false);
-			vs.at().userSet(ses.user, true);
+			//vs.at().userSet(ses.user, true);	//!!!! Change the initial user of the registered session
+								//     only at the creation for preventing the message flooding
 			vs.at().getReq(ses);
 			page = ses.page;
 		    } else HTTP_GET("", page, vars, user, iprt);
@@ -878,22 +886,17 @@ SSess::SSess( const string &iurl, const string &isender, const string &iuser, ve
     }
     if(gPrms.size()) gPrms = "?" + gPrms;
 
-    //Get language
-    for(size_t iVr = 0; iVr < vars.size(); iVr++)
-	if(TSYS::strParse(vars[iVr],0,":") == "oscd_lang") {
-	    lang = sTrm(TSYS::strParse(vars[iVr],1,":"));
-	    break;
-	}
-
     //Content parse
     size_t pos = 0, spos = 0;
-    string boundary;
+    string boundary, tVl;
     const char *c_bound = "boundary=";
     const char *c_term = "\x0D\x0A";
     const char *c_end = "--";
 
-    for(size_t iVr = 0, pos = 0; iVr < vars.size() && boundary.empty(); iVr++)
-	if(vars[iVr].compare(0,vars[iVr].find(":",0),"Content-Type") == 0 && (pos=vars[iVr].find(c_bound,0)) != string::npos) {
+    for(size_t iVr = 0, pos = 0; iVr < vars.size(); iVr++)
+	if((tVl=TSYS::strParse(vars[iVr],0,":")) == "oscd_lang") lang = sTrm(TSYS::strParse(vars[iVr],1,":"));
+	else if(tVl == "User-Agent") userAgent = sTrm(TSYS::strParse(vars[iVr],1,":"));
+	else if(tVl == "Content-Type" && (pos=vars[iVr].find(c_bound,0)) != string::npos) {
 	    pos += strlen(c_bound);
 	    boundary = vars[iVr].substr(pos,vars[iVr].size()-pos);
 	}

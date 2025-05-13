@@ -1066,13 +1066,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> Доступ </td>
 <td> - </td>
 <td>
-<p>Права доступу до віджету, у вигляді "<b>{користувач}{групи}{інші}</b>" плюс ознака наслідування, що вмикає наслідування власника та його прав від вищестоящого віджету.<br />
+<p>Права доступу до віджету у вигляді "<b>{користувач}{групи}{інші}</b>" вісімкового числа на кшталт "0664-RWRWR_", плюс ознака наслідування вмикає наслідування власника і його прав від вищестоячого віджету.<br />
 Де "<b>користувач</b>", "<b>групи</b>" та "<b>інші</b>" це:
 </p>
-<ul><li> "__" — немає доступу;</li>
-<li> "R_" — тільки читання;</li>
-<li> "RW" — читання та запис.<br /></li></ul>
-<p>По замовченню 01000 — наслідування.
+<ul><li> "__" (0) — немає доступу;</li>
+<li> "R_" (4) — тільки читання;</li>
+<li> "RW" (6) — читання та запис.<br /></li></ul>
+<p>По замовченню у 01000 — наслідування.
 </p>
 </td></tr>
 <tr>
@@ -3616,5 +3616,5 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/uk">Modules/VCAEngine/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/uk">Modules/VCAEngine/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
 </html>
