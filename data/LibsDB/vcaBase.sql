@@ -9670,7 +9670,7 @@ if(toCalcCycles > 0.1) {
 	this.attrSet("event", this.attr("event")+"usr_calc\n");	//!!!! Just to calc in the next session cycle for update
 	toCalcCycles = max(0, toCalcCycles-1);
 }
-if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'path;name;dscr;active;geomW;geomH;evProc;backColor;bordWidth;bordColor;',1664088345);
+if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'path;name;dscr;active;geomW;geomH;evProc;backColor;bordWidth;bordColor;',1747291906);
 INSERT INTO wlb_Main VALUES('grpGraph','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAqCAIAAACMZMq1AAAACXBIWXMAAAx1AAAMdQEteJR1AAAE
 xklEQVRYhdVYTW/bRhCd2S8uRVESJbOCZCSAgThBTknR3Jrmnj+R/5Kf2EvgwEacOkod24q+SIHk
 krvbA22akW0ILQSknNO+p/cWXM2sZih8//69ylSSJo7jGGPiOG6327ooALHlulEcE0IAQCmVJAn8
@@ -13126,13 +13126,13 @@ if(!st_img.isEVal() && st_img.length) {
 }
 //Display typical for st_open
 else if(st_open == true || st_close == false) {
-	backColor = (stVal=imgs.parse(0,":").parse(1,"-")) ? "*" : digStts.parse(0,";").parse(1,"-");
-	src = imgs.parse(0, ":");
+	backColor = (stVal=imgs.parse(0,":").parse(1,"-")).length ? stVal : digStts.parse(0,";").parse(1,"-");
+	src = imgs.parse(0,":").parse(0,"-");
 	stCur = 1;
 }
 else if(st_open == false || st_close == true) {
-	backColor = (stVal=imgs.parse(1,":").parse(1,"-")) ? "*" : digStts.parse(1,";").parse(1,"-");
-	src = imgs.parse(1, ":");
+	backColor = (stVal=imgs.parse(1,":").parse(1,"-")).length ? stVal : digStts.parse(1,";").parse(1,"-");
+	src = imgs.parse(1,":").parse(0,"-");
 	stCur = 0;
 }
 else {
@@ -18310,7 +18310,7 @@ INSERT INTO Trs VALUES('Overview','Перегляд','','');
 CREATE TABLE IF NOT EXISTS 'wlb_Main_io' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"IO_VAL" TEXT DEFAULT '' ,"SELF_FLG" INTEGER DEFAULT '' ,"CFG_TMPL" TEXT DEFAULT '' ,"CFG_VAL" TEXT DEFAULT '' ,"IDC" TEXT DEFAULT '' ,"uk#IO_VAL" TEXT DEFAULT '' ,"uk#CFG_TMPL" TEXT DEFAULT '' ,"ru#IO_VAL" TEXT DEFAULT '' ,"ru#CFG_TMPL" TEXT DEFAULT '' ,"ru#CFG_VAL" TEXT DEFAULT '' ,"uk#CFG_VAL" TEXT DEFAULT '' ,"sr#IO_VAL" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID","IDC"));
 INSERT INTO wlb_Main_io VALUES('ElCadr','name','Element cadre',32,'','','','Елемент кадр','','Элемент кадр','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','geomW','110',32,'','','','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('ElCadr','geomH','315',32,'','','','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('ElCadr','geomH','355',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','active','1',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','backColor','grey',104,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','bordWidth','1',40,'','','','','','','','','','');
@@ -19230,7 +19230,7 @@ INSERT INTO wlb_Main_io VALUES('ElCadr','name','',32,'','','info_name','','','',
 INSERT INTO wlb_Main_io VALUES('ElCadr','geomX','0',32,'','','info_name','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','geomY','274',32,'','','info_name','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','geomW','110',32,'','','info_name','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('ElCadr','geomH','40',32,'','','info_name','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('ElCadr','geomH','80',32,'','','info_name','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','geomZ','27',32,'','','info_name','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','text','===Code===',40,'','','info_name','===Шифр===','','===Шифр===','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','name','',32,'','','greed_text2','','','','','','','');
@@ -20221,7 +20221,7 @@ INSERT INTO wlb_Main_io VALUES('anShow1','numbArg','1',32,'','','val','','','','
 INSERT INTO wlb_Main_io VALUES('anShow1','arg0tp','1',0,'','','val','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('anShow1','arg0val','1.34',8,'','','val','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('anShow1','arg0cfg',';f;3',8,'','','val','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('ElCadr','path','/wlb_Main/wdg_ElCadr',40,'','','','/wlb_Main/wdg_ElCadr','','/wlb_Main/wdg_ElCadr','','','','');
+INSERT INTO wlb_Main_io VALUES('ElCadr','path','/wlb_Main/wdg_ElCadr',40,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','name','Auto',32,'','','modAuto','Авт.','','Авт.','','','','Авто');
 INSERT INTO wlb_Main_io VALUES('ElCadr','geomZ','9',32,'','','greed_text','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','font','Arial 15 1 0 0 0',32,'','','info_out','','','','','','','');
@@ -21763,7 +21763,7 @@ In the primary function of the pannel — advanced and common control, this item
 If this element using as a control panel is not required, it is firstly in the primary data representing widgets and by their specializing in particular types of data to what a separate panel can be created. Therefore, due to its high universality, due to the support of all known representative structures of DAQ-templates, it is obligatory to use in main frames, as is done in the frame "Contours group".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.4.0
+Version: 1.4.1
 License: GPLv2',32,'','','','Елемент фактично є універсальною панеллю управління та розширеного контролю різними пристроями за усіма відомими та визначеними представницькими структурами базових даних систем управління за DAQ-шаблонами:
 - аналогові: аналоговий сигнал, ручний ввід аналогового сигналу, ПІД-регулятор (аналоговий та імпульсний);
 - дискретні збірки: клапани, відсікачі, засувки, двигуни, вентилятори та різноманітні перемикачі;
@@ -21776,7 +21776,7 @@ License: GPLv2',32,'','','','Елемент фактично є універса
 Якщо використання цього елементу у якості панелі керування не є обов''язковим, у першу чергу у віджетах первинного представлення та через їх спеціалізацію на окремих типах даних, щодо яких можна створити окрему панель. То завдяки високій універсальності, через підтримку всіх відомих репрезентативних структур DAQ-шаблонів, її обов''язково використовувати у основних кадрах, як це зроблено у кадрі "Група контурів".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.4.0
+Версія: 1.4.1
 Ліцензія: GPLv2','','Элемент фактически является универсальной панелью управления и расширенного контроля различными устройствами по всем известным и определённым представительским структурам базовых данных систем управления по DAQ-шаблонам:
 - аналоговые: аналоговый сигнал, ручной ввод аналогового сигнала, ПИД-регулятор (аналоговый и импульсный);
 - дискретные сборки: клапаны, отсекатели, задвижки, двигатели, вентиляторы и различные переключатели;
@@ -21789,7 +21789,7 @@ License: GPLv2',32,'','','','Елемент фактично є універса
 Если использование этого элемента в качестве панели управления не является обязательным, в первую очередь в виджетах первичного представления и через их специализацию на отдельных типах данных, для которых можно создать отдельную панель. То благодаря высокой универсальности, через поддержку всех известных репрезентативных структур DAQ-шаблонов, её обязательно использовать в основных кадрах, как это сделано в кадре "Группа контуров".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 1.4.0
+Версия: 1.4.1
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('prescrRunSimple','geomZ','5',32,'','','lib','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('prescrEdit','numbArg','1',32,'','','labProg','','','','','','','');
@@ -24592,17 +24592,17 @@ INSERT INTO wlb_Main_io VALUES('ImgLab','dscr','The element is used to display t
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Vinnica Poultry Farm
-Version: 1.2.1
+Version: 1.2.2
 License: GPLv2',32,'','','','Елемент слугує для відображення динамічних міток зображень, що формується на основі дискретних сигналів. Також цей елемент генерує повідомлення про порушення за локально визначеною умовою, атрибут ntf. Елемент загалом використовує та представляє представницьку структуру DAQ-шаблонів дискретного блоку та стану за кодом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Вінницька Птахофабрика
-Версія: 1.2.1
+Версія: 1.2.2
 Ліцензія: GPLv2','','Элемент служит для отображения динамических меток изображений, которые формируются на основе дискретных сигналов. Также этот элемент генерирует уведомления про нарушения по локально определённому условию, атрибут ntf. Элемент в целом использует и представляет представительскую структуру DAQ-шаблонов дискретного блока и состояния по коду.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Винницкая Птицефабрика
-Версия: 1.2.1
+Версия: 1.2.2
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('accept','dscr','The element implements a simple operations'' acception dialog. The dialog contains a message with a question and two buttons "Apply" and "Cancel". The dialogue, for example, is used in the frame Users manager to accept the deleting operation.
 

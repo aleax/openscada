@@ -3408,7 +3408,7 @@ void TSYS::cntrCmdProc( XMLNode *opt )
 		    ctrMkNode("fld",opt,-1,"/tr/enMan",_("Enable the manager"),RWRWR_,"root","root",2,"tp","bool",
 			"help",_("Enables the generic translation manager which cause full reloading for all built messages obtain."));
 	    }
-	    if(Mess->translEnMan()) {
+	    if(Mess->langCodeBase().size() && (Mess->translDyn() || Mess->translEnMan())) {
 		ctrMkNode("fld",opt,-1,"/tr/langs",_("Languages of managing"),RWRW__,"root","root",2,"tp","str",
 		    "help",_("List of the processing languages, in the two-character representation and separated by the character ';'."));
 		ctrMkNode("fld",opt,-1,"/tr/fltr",_("Source filter, check/fix, pass"),RWRW__,"root","root",2,"tp","str",

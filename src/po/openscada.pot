@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-15 19:42+0300\n"
+"POT-Creation-Date: 2025-05-22 20:44+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -619,7 +619,12 @@ msgstr ""
 msgid "The DB is in the Read only mode."
 msgstr ""
 
-msgid "A message completely cleaned for the base and all translations!"
+msgid "Some messages completely cleaned for the base and all translations!"
+msgstr ""
+
+msgid ""
+"Some new messages registered and ready for translation in the Translation Manager.\n"
+"Force reload the node when the translation doesn't apply automatically!"
 msgstr ""
 
 #, c-format
@@ -1320,6 +1325,9 @@ msgstr ""
 
 #, c-format
 msgid "Error adding parameter '%s'."
+msgstr ""
+
+msgid "Enable parent nodes before children!"
 msgstr ""
 
 msgid "1:Parameter disabled."

@@ -1686,7 +1686,8 @@ void TTable::fieldSQLSet( TConfig &cfg )
     }
 
     //Update present record
-    bool toWarn = false;
+    bool toWarn = false,
+	 toWarnReg = false;
     if(isForceUpdt) {
 	for(unsigned iEl = 0; iEl < cf_el.size(); iEl++) {
 	    TCfg &u_cfg = cfg.cfg(cf_el[iEl]);
@@ -1751,6 +1752,11 @@ void TTable::fieldSQLSet( TConfig &cfg )
 			}
 			else if(isTransl && tbl[0][iFld] == cf_el[iEl])
 			    isTrAsBase = (tbl[1][iFld] == svalRAW);
+
+		    //  Registering new message for translation
+		    if(isDynSet && isEmpty && svalRAW.size()) { setSQLVal(u_cfg, svalRAW); toWarnReg = true; }
+		    //  From not the dynamic set field but a copy
+		    if(Mess->translDyn() && !isDynSet && !isEmpty && svalRAW.empty()) toWarn = true;
 
 		    if(!isTrAsBase || ((isChanged || !isPresent) && (isEmpty || isDynSet))) {
 			unsigned mess_TrModifMarkLen = strlen(mess_TrModifMark);
@@ -1839,8 +1845,10 @@ void TTable::fieldSQLSet( TConfig &cfg )
 			"db:"+fullDBName()+"#"+TSYS::strParse(trCacheUpd[iTr],0,string(1,0)));
 
     if(toWarn)
-	//throw err_sys(TError::Core_CntrError, _("Translation removed! Reload the base message."));
-	throw err_sys(TError::Core_CntrWarning, _("A message completely cleaned for the base and all translations!"));
+	throw TError(TError::Core_CntrWarning, nodePath(), _("Some messages completely cleaned for the base and all translations!"));
+    else if(toWarnReg)
+	throw TError(TError::Core_CntrWarning, nodePath(), _("Some new messages registered and ready for translation in the Translation Manager.\n"
+						  "Force reload the node when the translation doesn't apply automatically!"));
 }
 
 void TTable::fieldSQLDel( TConfig &cfg )

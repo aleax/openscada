@@ -1032,12 +1032,16 @@ function makeEl( pgBr, inclPg, full, FullTree )
 		    medObj.onload = null;
 		}
 		else medObj.onload = function() {
-		    cWdth = this.width;
-		    cHeight = this.height;
-		    this.width = cWdth * this.wdgLnk.xScale(true);
-		    this.height = cHeight * this.wdgLnk.yScale(true);
-		    //this.style.cssText = "top: "+((this.parentNode.height-this.height)/2)+"px; "+
-		    //				"left: "+((this.parentNode.width-this.width)/2)+"px; ";
+		    if(this.cWdth == null) this.cWdth = this.width;
+		    if(this.cHeight == null) this.cHeight = this.height;
+		    if(this.wdgLnk.attrs['keepAspect'] == 1) {
+			this.width = this.cWdth * Math.min(this.wdgLnk.xScale(true),this.wdgLnk.yScale(true));
+			this.height = this.cHeight * Math.min(this.wdgLnk.xScale(true),this.wdgLnk.yScale(true));
+		    }
+		    else {
+			this.width = this.cWdth * this.wdgLnk.xScale(true);
+			this.height = this.cHeight * this.wdgLnk.yScale(true);
+		    }
 		}
 	    }
 	    if(elWr && (toInit || this.attrsMdf["areas"])) {

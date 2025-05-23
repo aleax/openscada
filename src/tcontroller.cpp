@@ -231,6 +231,9 @@ void TController::enable( )
 	enable_();
     }
 
+    //Set enable stat flag
+    enSt = true;
+
     bool enErr = false;
     //Enable parameters
     vector<string> prm_list;
@@ -243,9 +246,6 @@ void TController::enable( )
 		mess_sys(TMess::Warning, _("Error turning on the parameter '%s'."), prm_list[iPrm].c_str());
 		enErr = true;
 	    }
-
-    //Set enable stat flag
-    enSt = true;
 
     if(enErr) throw err_sys(_("Error turning on some parameters."));
 }
@@ -439,7 +439,12 @@ void TController::messSet( const string &mess, int lev, const string &type2Code,
     string pId = TSYS::strLine(prm, 0);
     string pNm = TSYS::strLine(prm, 1);
     string aCat = type2Code + owner().modId() + ":" + id() + (pId.size()?"."+pId:"") + (cat.size()?":"+cat:"");
-    string aMess = (pNm.size()?name()+" > "+pNm+": ":"") + mess;
+
+    //Appending to the message name of the Controller and whole Parameter (with includes) at presence
+    string aMess = pNm.size() ? pNm : "";
+    if(cfg("NAME").getS().size() && mess.find(name()) == string::npos)
+	aMess = name() + (aMess.size()?" > ":"") + aMess;
+    aMess += (aMess.size()?" > ":"") + mess;
 
     message(aCat.c_str(), lev, aMess.c_str());
 }
@@ -451,11 +456,14 @@ void TController::alarmSet( const string &mess, int lev, const string &prm, bool
 	string	pNm = TSYS::strLine(prm, 1);
 	string	aCat = "al" + owner().modId() + ":" + id();
 	if(pId.size()) aCat += "." + pId;
-	string	aMess = mess;
-	if(aMess.size()) {
-	    pId = name();
-	    if(pNm.size()) pId += " > " + pNm;
-	    aMess = pId + ((prm.size() && !pNm.size())?" > ":": ") + aMess;
+
+	string	aMess;
+	if(mess.size()) {
+	    //Appending to the message name of the Controller and whole Parameter (with includes) at presence
+	    aMess = pNm.size() ? pNm : "";
+	    if(cfg("NAME").getS().size() && mess.find(name()) == string::npos)
+		aMess = name() + (aMess.size()?" > ":"") + aMess;
+	    aMess += (aMess.size()?": ":"") + mess;
 	}
 
 	//Checking for presence at set and missing at unset

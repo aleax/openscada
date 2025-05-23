@@ -417,7 +417,7 @@ msgid "Error value type '%s'."
 msgstr "Помилковий тип значення '%s'."
 
 msgid "OK"
-msgstr "НОРМА"
+msgstr "Гаразд"
 
 msgid "IN REDUNDANCY"
 msgstr "РЕЗЕРВУВАННЯ"

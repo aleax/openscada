@@ -144,7 +144,7 @@ msgid "STOP"
 msgstr "ЗУПИНЕНО"
 
 msgid "OK"
-msgstr "НОРМА"
+msgstr "Гаразд"
 
 #, c-format
 msgid "Station '%s' - %s"

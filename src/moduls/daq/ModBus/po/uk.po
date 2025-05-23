@@ -148,7 +148,7 @@ msgid "15:Error in size of response PDU."
 msgstr "13:Помилка розміру PDU відповіді."
 
 msgid "OK"
-msgstr "НОРМА"
+msgstr "Гаразд"
 
 #, c-format
 msgid "10:Generic error: %s."
