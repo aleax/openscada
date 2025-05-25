@@ -1376,6 +1376,12 @@ void TCntrNode::cntrCmdProc( XMLNode *opt )
     }
 }
 
+void TCntrNode::nodeMessSnthHgl( XMLNode &shgl )
+{
+    shgl.childAdd("rule")->setAttr("expr","^MessName:.*$")->setAttr("font_weight","1")->
+	 childAdd("rule")->setAttr("expr","(?<=:).*")->setAttr("font_weight","0")->setAttr("color","green");
+}
+
 void TCntrNode::nodeDocSnthHgl( XMLNode &shgl )
 {
     XMLNode *g0 = shgl.childAdd("rule")->setAttr("expr","^DOC: *.+$")->setAttr("font_weight","1")->

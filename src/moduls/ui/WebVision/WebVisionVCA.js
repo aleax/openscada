@@ -1054,7 +1054,13 @@ function makeEl( pgBr, inclPg, full, FullTree )
 			case 1: arObj.shape = 'poly';	break;
 			case 2: arObj.shape = 'circle';	break;
 		    }
-		    arObj.coords = this.attrs['area'+i+'coord'];
+		    // Scale the coordinates
+		    var coords = this.attrs['area'+i+'coord'].split(",");
+		    arObj.coords = "";
+		    for(var iCoord = 0; iCoord < coords.length; iCoord++)
+			arObj.coords += (arObj.coords.length?",":"") +
+				Math.floor(parseInt(coords[iCoord]) * (((iCoord%2)==0)?this.xScale(true):this.yScale(true)));
+		    //arObj.coords = this.attrs['area'+i+'coord'];
 		    arObj.title = this.attrs['area'+i+'title'];
 		    arObj.href = '';
 		    arObj.areaId = i;

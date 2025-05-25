@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="uk">Документація/API користувача</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="uk"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Documents%2FUser+API&amp;action=page&amp;filter=&amp;language=uk" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Documents/User_API" title="Documents/User API">Documents/User API</a> and the translation is 100% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/User_API.html" title="Documents/User API (100% translated)">English</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--high" href="../ru/User_API.html" title="Документация/API пользователя (72% translated)">mRussian</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">Українська</span></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="uk"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Documents%2FUser+API&amp;action=page&amp;filter=&amp;language=uk" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Documents/User_API" title="Documents/User API">Documents/User API</a> and the translation is 100% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/User_API.html" title="Documents/User API (100% translated)">English</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--high" href="../ru/User_API.html" title="Документация/API пользователя (70% translated)">mRussian</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">Українська</span></div></div>
 <div style="float:right; border:1px solid gray; width:300px; padding:2px; margin-left: 10pt; margin-bottom: 10pt;">
 <ul><li> <b>Автор:</b> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Роман Савоченко</a></li>
 <li> <b>Початково створено:</b> у <a class="external text" href="http://wiki.oscada.org/HomePageEn/Doc/ProgrammManual" rel="nofollow noreferrer noopener" target="_blank">старій Wiki</a> </li></ul>
@@ -593,17 +593,20 @@
 <li> <i>string name( )</i> — ім'я об'єкту контролера.</li>
 <li> <i>string descr( )</i> — опис об'єкту та контролеру.</li>
 <li> <i>string status( )</i> — статус контролеру.</li>
-<li> <i>bool messSet( string mess, int lev, string type2Code = "OP", string prm = "", string cat = "")</i> — встановлює повідомлення джерела даних <i>mess</i> із рівнем <i>lev</i>, для параметру <i>prm</i> (<b>{PrmId}</b>), додатковою інформацією категорії <i>cat</i> та кодом типу <i>type2Code</i>. Ця функція <a href="Program_manual.html#ArchMess" title="Special:MyLanguage/Documents/Program manual">формує повідомлення</a> з уніфікованою категорією транспортування через джерело даних <b>{type2Code}{ModId}:{CntrId}[.{PrmId}][:{cat}]</b>, де: 
+<li> <i>bool messSet( string mess, int lev, string type2Code = "OP", string prm = "", string cat = "")</i> — встановлює повідомлення джерела даних <i>mess</i> із рівнем <i>lev</i>, для параметру <i>prm</i> (<b>{PrmId}\n{PrmNm}</b>), додатковою інформацією категорії <i>cat</i> та кодом типу <i>type2Code</i>. Ця функція <a href="Program_manual.html#ArchMess" title="Special:MyLanguage/Documents/Program manual">формує повідомлення</a> з уніфікованою категорією транспортування через джерело даних <b>{type2Code}{ModId}:{CntrId}[.{PrmId}][:{cat}]</b> та текстом <b>{CntrNm} &gt; {PrmNm}: {MessText}</b>, де: 
 <ul><li> <i>type2Code</i> — двосимвольний код типу повідомлення, по замовченню означає дію оператору "OP";</li>
 <li> <i>ModId</i> — ідентифікатор модуля;</li>
 <li> <i>CntrId</i> — ідентифікатор об'єкту контролера;</li>
 <li> <i>PrmId</i> — ідентифікатор параметру, з аргументу <i>prm</i>;</li>
-<li> <i>cat</i> — додаткова інформація категорії яку визначено для типу <i>type2Code</i>.</li></ul></li>
+<li> <i>cat</i> — додаткова інформація категорії яку визначено для типу <i>type2Code</i></li>
+<li> <i>CntrNm</i> — назва об'єкту контролера, тобто встановлення або із поля опису "<b>MessName: {Name}</b>" (навіть порожнє для приховування) або із непорожньої назви;</li>
+<li> <i>PrmNm</i> — назва параметру, з аргументу <i>prm</i>;</li>
+<li> <i>MessText</i> — текст повідомлення.</li></ul></li>
 <li> <i>bool alarmSet( string mess, int lev = -5, string prm = "", bool force = false )</i> — встановлює/знімає порушення <i>mess</i> із рівнем <i>lev</i> (негативне для встановлення інакше зняття), для параметру <i>prm</i> (<b>{PrmId}\n{PrmNm}</b>). Очищення порушень, так як і встановлення, працює у режимі перемикача, що передбачає пропуск повідомлень очищення до буферу повідомлень, та саме очищення, лише за наявності відповідного порушення, що може бути вимкнено встановленням <i>force</i>. Функція формує порушення з категорією <b>al{ModId}:{CntrId}[.{PrmId}]</b> та текстом <b>{CntrNm} &gt; {PrmNm}: {MessText}</b>, де:
 <ul><li> <i>ModId</i> — ідентифікатор модуля;</li>
 <li> <i>CntrId</i> — ідентифікатор об'єкту контролера;</li>
 <li> <i>PrmId</i> — ідентифікатор параметру, з аргументу <i>prm</i>;</li>
-<li> <i>CntrNm</i> — назва об'єкту контролера;</li>
+<li> <i>CntrNm</i> — назва об'єкту контролера, тобто встановлення або із поля опису "<b>MessName: {Name}</b>" (навіть порожнє для приховування) або із непорожньої назви;</li>
 <li> <i>PrmNm</i> — назва параметру, з аргументу <i>prm</i>;</li>
 <li> <i>MessText</i> — текст повідомлення.</li></ul></li>
 <li> <i>bool enable( bool newSt = <b>EVAL</b> )</i> — отримує стан "Включений" або змінює його призначенням атрибуту <i>newSt</i>.</li>
@@ -613,8 +616,8 @@
 <ul><li> <i>ElTp cfg( string nm )</i> — отримує значення конфігураційного поля <i>nm</i> об'єкту.</li>
 <li> <i>bool cfgSet( string nm, ElTp val )</i> [<span style="color:red">доступ до відповідної підсистеми</span>] — встановлює конфігураційне поля <i>nm</i> об'єкту у значення <i>val</i>.</li>
 <li> <i>TCntrNodeObj cntr( )</i> — повертає об'єкт контролеру цього параметру, незалежно від вкладеності.</li>
-<li> <i>bool messSet( string mess, int lev, string type2Code = "OP", string cat = "")</i> — встановлює повідомлення джерела даних <i>mess</i> із рівнем <i>lev</i>, для параметру.</li>
-<li> <i>bool alarmSet( string mess, int lev = -5, bool force = false )</i> — встановлює/знімає порушення <i>mess</i> з рівнем <i>lev</i> (негативне для встановлення інакше зняття) для цього параметру. Очищення порушень, так як і встановлення, працює у режимі перемикача, що передбачає пропуск повідомлень очищення до буферу повідомлень, та саме очищення, лише за наявності відповідного порушення, що може бути вимкнено встановленням <i>force</i>.</li></ul>
+<li> <i>bool messSet( string mess, int lev, string type2Code = "OP", string cat = "")</i> — встановлює повідомлення джерела даних <i>mess</i> із рівнем <i>lev</i>, для параметру, чия назва вставляється до тексту ієрархічно або із поля опису "<b>MessName: {Name}</b>" (навіть порожнє для приховування) або із непорожньої назви.</li>
+<li> <i>bool alarmSet( string mess, int lev = -5, bool force = false )</i> — встановлює/знімає порушення <i>mess</i> з рівнем <i>lev</i> (негативне для встановлення інакше зняття) для цього параметру, чия назва вставляється до тексту ієрархічно або із поля опису "<b>MessName: {Name}</b>" (навіть порожнє для приховування) або із непорожньої назви. Очищення порушень, так як і встановлення, працює у режимі перемикача, що передбачає пропуск повідомлень очищення до буферу повідомлень, та саме очищення, лише за наявності відповідного порушення, що може бути вимкнено встановленням <i>force</i>.</li></ul>
 <p>Функції об'єкту атрибута параметра контролера (SYS.DAQ["Modul"]["Controller"]["Parameter"]["Attribute"]):
 </p>
 <ul><li> <i>ElTp get( int tm = 0, int utm = 0, bool sys = false )</i> — запитує значення атрибуту на час <i>tm.utm</i> та ознакою системного доступу <i>sys</i>. Атрибути часу <i>tm.utm</i> є також виходами, відтак реальний час отриманого значення розміщується у них, якщо це змінні.</li>

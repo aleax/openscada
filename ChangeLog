@@ -1,3 +1,11 @@
+2025-05-25 Roman (stable)
+- DAQ,Model.AGLKS.Model: messSet(),alarmSet() expanded in using the desription field "MessName: {Name}"
+	of the top-level parameters and the Controller Object for taking name of insertion to the text.
+    Model.AGLKS.Model: DAQ_BlockCalc.gen_cnt: Appending the description by the fiels "MessName: {Name}".
+- SYS: TCntrNode: new function nodeMessSnthHgl().
+- UI.{Vision,WebVision}: Map coordinates of the Media primitive is set to be scaled.
+
+
 2025-05-22 Roman (stable)
 - FIX:LibsDB.vcaBase: wlb_Main.ImgLab: Fixing in support background colors together images.
     wlb_Main.ElCadr: Expanding height of the name part to whole free space for big names.

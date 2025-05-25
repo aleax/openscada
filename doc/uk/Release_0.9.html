@@ -337,21 +337,23 @@
 <li> Адаптацію до роботи в оточені операційних систем QNX та MS Windows.</li></ul>
 <h2><span class="mw-headline" id=".D0.9E.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.BD.D1.8F"><span class="mw-headline-number">7</span> Оновлення</span></h2>
 <h3><span class="mw-headline" id=".5B01.01.7533.2F01.03.2025.5D_.D0.92.D0.9E.D0.A1.D0.AC.D0.9C.D0.95_.D0.BE.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.BD.D1.8F"><span class="mw-headline-number">7.1</span> [01.01.7533/01.03.2025] ВОСЬМЕ оновлення</span></h3>
-<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3021" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
+<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3024" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a></u></b><br />
 </p>
 <ul><li> актуальний (Debian) TDE-репозиторій було цілковито віддзеркалено щодо використаних частин цим проєктом із перепідписуванням усіх цих пакетів ключем OpenSCADA, і це було здійснено у теках TDE14.1 для версій &gt;= 9 і TDE14.0 для &lt; 9. Тобто разом із латаними пакетами, які було перенесено до TDE14.0 для старих версій Debian;</li>
-<li> формалізація часткового відгалуження TDE за підпроєктом — the <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#TDE" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a>;</li>
-<li> оновлення TDE до 14.1.3, а також складання латаного для Debian 8,10 ARMHF;</li>
+<li> формалізація часткового відгалуження TDE за підпроєктом — <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#TDE" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a>;</li>
+<li> оновлення TDE до 14.1.3 потім до 14.1.4 із складанням латаного для Debian 8,10 ARMHF;</li>
 <li> відновлення запуску <b>nm-applet</b> у системному лотку і видалення пакету "raspi-firmware" із встановлень Debian 12;</li>
-<li> ghostscript: Запобігання очищенню налаштувань прозорого тла у <i>pdfi_create_DeviceRGB()</i> попереднім викликом <i>pdfi_setrgbfill(ctx)</i>, задля коректних прозорих фонів.</li>
-<li> TDE &gt; tdegraphics-trinity &gt; KSVG: Запобігання зациклюванню SVG-мініатюрника за NAN змінної "th_arc" деяких дуг.</li>
-<li> TDE &gt; tdegraphics-trinity &gt; KPDF: Оновлення локальної копії Poppler у KPDF для відновлення завантаження оригінального кольору заповнення і креслення, задля коректних прозорих фонів.</li>
-<li> TDE &gt; tqt3-trinity: Запобігання падінню QTextEdit при вставлені RTE із параграфами на початок, шляхом оновлення змінної "lastFormatted".</li>
-<li> TDE &gt; tdepowersave-trinity: Запобігання блокуванню-залипанню ознаки "blacklisted_running" після виконання однієї з програм у чорному переліку.</li>
-<li> TDE &gt; basket-trinity: Виправлення не заміни обраних блоків у нотатку за вставлення RTE, просте додання перед блоком.</li>
-<li> TDE &gt; tdepim-trinity &gt; KOrganizer: Запобігання появі двох діалогів редагування елементу і нового елементу за подвійним клацанням на клітинці із елементами у місячному перегляді.</li>
-<li> TDE &gt; krusader-trinity: Виправлення оновлення панелі джерела за операцій переміщення.</li>
+<li> TDE &gt; tdebase-trinity &gt; KXKB-KLayouts: Відновлення завантаження типових параметрів <b>XKb</b>, а саме комбінацій клавіш перемикання розкладки клавіатури;</li>
+<li> TDE &gt; Digikam: Відновлення складання за допомогою  <b>AutoTools</b> у 14.1.4;</li>
+<li> ghostscript: Запобігання очищенню налаштувань прозорого тла у <i>pdfi_create_DeviceRGB()</i> попереднім викликом <i>pdfi_setrgbfill(ctx)</i>, задля коректних прозорих фонів;</li>
+<li> TDE &gt; tdegraphics-trinity &gt; KSVG: Запобігання зациклюванню SVG-мініатюрника за NAN змінної "th_arc" деяких дуг;</li>
+<li> TDE &gt; tdegraphics-trinity &gt; KPDF: Оновлення локальної копії Poppler у KPDF для відновлення завантаження оригінального кольору заповнення і креслення, задля коректних прозорих фонів;</li>
+<li> TDE &gt; tqt3-trinity: Запобігання падінню QTextEdit при вставлені RTE із параграфами на початок, шляхом оновлення змінної "lastFormatted";</li>
+<li> TDE &gt; tdepowersave-trinity: Запобігання блокуванню-залипанню ознаки "blacklisted_running" після виконання однієї з програм у чорному переліку;</li>
+<li> TDE &gt; basket-trinity: Виправлення не заміни обраних блоків у нотатку за вставлення RTE, просте додання перед блоком;</li>
+<li> TDE &gt; tdepim-trinity &gt; KOrganizer: Запобігання появі двох діалогів редагування елементу і нового елементу за подвійним клацанням на клітинці із елементами у місячному перегляді;</li>
+<li> TDE &gt; krusader-trinity: Виправлення оновлення панелі джерела за операцій переміщення;</li>
 <li> TDE &gt; tdebase-trinity &gt; Konqueror: Запобігання інколи дублюванню елементів у елементі вкладки "Система (system:/)" через подвійний виклик <i>setOpen(true)</i>;</li>
 <li> TDE &gt; tdebase-trinity &gt; QuickLauncher: Завершення виправлення появи у QuickLauncher порожніх елементів після видалення якогось елементу, що пов'язано із вставленням вже відсутнього desktop-файлу (після деінсталяції програми) із популярностей;</li>
 <li> TDE &gt; krusader-trinity: Запобігання примусовому блокуванню змонтованих медіа-тек після зміни локальної директорії на віддалену-віртуальну, шляхом зміни локальної теки у Дім. Також запобігання течі пам'яті на виклику функції <i>getcwd(0, 0)</i> без звільнення її результату;</li>
