@@ -337,7 +337,7 @@
 <li> Адаптацию к работе в окружении операционных систем QNX и MS Windows.</li></ul>
 <h2><span class="mw-headline" id=".D0.9E.D0.B1.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.B8.D1.8F"><span class="mw-headline-number">7</span> Обновления</span></h2>
 <h3><span class="mw-headline" id=".5B01.01.7533.2F01.03.2025.5D_.D0.92.D0.9E.D0.A1.D0.AC.D0.9C.D0.9E.D0.95_.D0.BE.D0.B1.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.B8.D0.B5"><span class="mw-headline-number">7.1</span> [01.01.7533/01.03.2025] ВОСЬМОЕ обновление</span></h3>
-<p>Это обновление <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релиза 0.9 LTS</a> исправляет около 70 ошибок и добавляет МНОГО улучшений с несколькими значительными-концептуальными, с которыми целиком можно ознакомиться в <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3024" rel="nofollow noreferrer noopener" target="_blank">протоколе изменений обновления</a>.
+<p>Это обновление <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релиза 0.9 LTS</a> исправляет около 70 ошибок и добавляет МНОГО улучшений с несколькими значительными-концептуальными, с которыми целиком можно ознакомиться в <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3027" rel="nofollow noreferrer noopener" target="_blank">протоколе изменений обновления</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Automation Linux distributive of the project OpenSCADA</a></u></b><br />
 </p>
 <ul><li> the actual (Debian) TDE-repository was mirrored completely in used parts by the project with resigning all those packages by the OpenSCADA key, and that was performed in folders TDE14.1 for versions &gt;= 9 and TDE14.0 for &lt; 9. That is together with patched packages, which were moved to TDE14.0 for old Debian versions;</li>
@@ -473,7 +473,8 @@
 <li> at the User API call <i>TVal::set()</i>;</li>
 <li> UI.VCAEngine: at Widget attribute change in the Session context for widgets in processing and at writing to DAQ attribute by links.</li></ul></li>
 <li> the DAQ Parameters added of restoring the translation of dynamically changed configuration fields at load.</li></ul></li>
-<li> FIX:SYS: TMess: Adding messages to the table "Trs" is enabled only in the messages level Debug, for preventing flooding to the table of any translated messages and not.</li>
+<li> FIX:SYS: TMess: Adding messages to the table "Trs" is enabled only in the messages level Debug, for preventing flooding to the table of any translated messages and not. TMess::translDyn() forced to FALSE and the flag set to FALSE with switching to the SINGLE-LANGUAGE mode. FIX: Preventing to show the Translation Manager in the SINGLE-LANGUAGE mode.</li>
+<li> DB: fieldSQLSet() appended of warning some messages completely cleaning at saving not the dynamic set fields but a copy. Appended of registering new message for translation with warning the registering and ready for translation in the Translation Manager after setting new base messages to empty fields.</li>
 <li> FIX:DAQ.OPC_UA,Protocol.HTTP,UI.{QTCfg,Vision}: Fixing and improving some original messages.</li>
 <li> FIX:DAQ: Fixing-finishing the dynamic translation for title of the controller and parameter object.
 <ul><li> FIX: Templates fixed-adapted to the dynamic translation in using the IO names.</li>
@@ -534,7 +535,7 @@
 <li> TCfg,TVal: New unified method <i>isTransl()</i>.</li>
 <li> TVal: New functions: <i>noTransl()</i>, <i>setNoTransl()</i>.</li>
 <li> TValue: New function <i>setNoTransl()</i>.</li>
-<li> TCntrNode: New functions: <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>nodeDocSnthHgl()</i>, <i>property()</i>, <i>propertyClrGrp()</i>; and new definitions: <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>, <i>ctrChkNode3()</i>. Adding a User API function <i>property()</i>.</li>
+<li> TCntrNode: New functions: <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>nodeMessSnthHgl()</i>, <i>nodeDocSnthHgl()</i>, <i>property()</i>, <i>propertyClrGrp()</i>; and new definitions: <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>, <i>ctrChkNode3()</i>. Adding a User API function <i>property()</i>.</li>
 <li> Appended by the limiting option "limObjDscr_SZ" for the description configuration fields (DESCR).</li>
 <li> Adding function <i>str2time()</i> with parsing the human time from <i>time2str()</i>, which added also by the "inParts" argument.</li>
 <li> Adding new User API functions with representing the system ones in the user space: <i>time2str()</i>, <i>cpct2str()</i>, <i>str2time()</i>.</li>
