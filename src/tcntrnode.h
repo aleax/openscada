@@ -132,6 +132,7 @@ class TCntrNode
 	//Methods
 	virtual void cntrCmdProc( XMLNode *req );
 
+	void nodeMessSnthHgl( XMLNode &shgl );
 	void nodeDocSnthHgl( XMLNode &shgl );
 
     //* Resource section *

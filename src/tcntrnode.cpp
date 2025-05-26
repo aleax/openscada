@@ -1047,7 +1047,7 @@ void TCntrNode::save( unsigned lev, string *errs, int *errL )
 		AutoHD<TCntrNode> ndO(p->second);
 		if(!ndO.at().isModify(Self|Child) && !SYS->cfgCtx())	continue;
 		res.unlock();
-		ndO.at().save(lev+1, errs);
+		ndO.at().save(lev+1, errs, errL);
 		res.lock();
 	    }
 	}
@@ -1306,8 +1306,8 @@ void TCntrNode::cntrCmdProc( XMLNode *opt )
 	    int errL = 0;
 	    save(0, &errs, &errL);
 	    if(SYS->cfgCtx())	SYS->setCfgCtx(NULL);
-	    if(errs.size())
-		throw err_sys(errL, (errL==TError::Core_CntrWarning) ? _("Warning saving:\n%s") : _("Error saving:\n%s"), errs.c_str());
+	    if(errs.size()) throw TError(errL, nodePath().c_str(),
+				    (errL==TError::Core_CntrWarning) ? _("Warning saving:\n%s") : _("Error saving:\n%s"), errs.c_str());
 	}
 	// Copy the node
 	else if(ctrChkNode(opt,"copy",RWRWRW,"root","root",SEC_WR))
@@ -1374,6 +1374,12 @@ void TCntrNode::cntrCmdProc( XMLNode *opt )
 		opt->childAdd("el")->setText(ls[iM]+"."+lls[iL]);
 	}
     }
+}
+
+void TCntrNode::nodeMessSnthHgl( XMLNode &shgl )
+{
+    shgl.childAdd("rule")->setAttr("expr","^MessName:.*$")->setAttr("font_weight","1")->
+	 childAdd("rule")->setAttr("expr","(?<=:).*")->setAttr("font_weight","0")->setAttr("color","green");
 }
 
 void TCntrNode::nodeDocSnthHgl( XMLNode &shgl )

@@ -1032,12 +1032,16 @@ function makeEl( pgBr, inclPg, full, FullTree )
 		    medObj.onload = null;
 		}
 		else medObj.onload = function() {
-		    cWdth = this.width;
-		    cHeight = this.height;
-		    this.width = cWdth * this.wdgLnk.xScale(true);
-		    this.height = cHeight * this.wdgLnk.yScale(true);
-		    //this.style.cssText = "top: "+((this.parentNode.height-this.height)/2)+"px; "+
-		    //				"left: "+((this.parentNode.width-this.width)/2)+"px; ";
+		    if(this.cWdth == null) this.cWdth = this.width;
+		    if(this.cHeight == null) this.cHeight = this.height;
+		    if(this.wdgLnk.attrs['keepAspect'] == 1) {
+			this.width = this.cWdth * Math.min(this.wdgLnk.xScale(true),this.wdgLnk.yScale(true));
+			this.height = this.cHeight * Math.min(this.wdgLnk.xScale(true),this.wdgLnk.yScale(true));
+		    }
+		    else {
+			this.width = this.cWdth * this.wdgLnk.xScale(true);
+			this.height = this.cHeight * this.wdgLnk.yScale(true);
+		    }
 		}
 	    }
 	    if(elWr && (toInit || this.attrsMdf["areas"])) {
@@ -1050,7 +1054,13 @@ function makeEl( pgBr, inclPg, full, FullTree )
 			case 1: arObj.shape = 'poly';	break;
 			case 2: arObj.shape = 'circle';	break;
 		    }
-		    arObj.coords = this.attrs['area'+i+'coord'];
+		    // Scale the coordinates
+		    var coords = this.attrs['area'+i+'coord'].split(",");
+		    arObj.coords = "";
+		    for(var iCoord = 0; iCoord < coords.length; iCoord++)
+			arObj.coords += (arObj.coords.length?",":"") +
+				Math.floor(parseInt(coords[iCoord]) * (((iCoord%2)==0)?this.xScale(true):this.yScale(true)));
+		    //arObj.coords = this.attrs['area'+i+'coord'];
 		    arObj.title = this.attrs['area'+i+'title'];
 		    arObj.href = '';
 		    arObj.areaId = i;

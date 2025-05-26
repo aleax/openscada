@@ -314,7 +314,14 @@ bool TParamContr::cfgChange( TCfg &co, const TVariant &pc )
 
 void TParamContr::enable( )
 {
+    //Checking for enabling the parents
+    TParamContr *ownPrm = dynamic_cast<TParamContr*>(nodePrev());
+    if((ownPrm && !ownPrm->enableStat()) || (!ownPrm && !owner().enableStat()))
+	throw err_sys(_("Enable parent nodes before children!"));
+
     type().enable(this);
+
+    mEn = true;
 
     bool enErr = false;
     //Enable the parameters
@@ -328,8 +335,6 @@ void TParamContr::enable( )
 		mess_sys(TMess::Warning, _("Error turning on the parameter '%s'."), prm_list[iPrm].c_str());
 		enErr = true;
 	    }
-
-    mEn = true;
 
     if(enErr) throw err_sys(_("Error turning on some parameters."));
 }
@@ -437,15 +442,47 @@ TVariant TParamContr::objFuncCall( const string &iid, vector<TVariant> &prms, co
     // bool messSet( string mess, int lev, string type2Code = "OP", string cat = "") -
     //		sets of the DAQ-sourced message <mess> with the level <lev>, for the parameter.
     if(iid == "messSet" && prms.size() >= 2) {
-	owner().messSet(prms[0].getS(), prms[1].getI(), ((prms.size()>=3)?prms[2].getS():"OP"),
-	    ownerPath(true), ((prms.size()>=4)?prms[3].getS():""));
+	string	mess = prms[0].getS(), pName, pNm;
+
+	//  Getting whole parameter name with included parameters of not empty names and with checking for dublicate in the message
+	TRegExp re("^MessName:(.*?)$", "gm");
+	for(TParamContr *prmO = this; prmO; prmO = dynamic_cast<TParamContr*>(prmO->nodePrev())) {
+	    TArrayObj *messNm = re.match(prmO->descr());
+	    bool isMessName = (messNm && messNm->arSize() >= 2);
+	    pNm = isMessName ? sTrm(messNm->arGet(1).getS()) : "";
+	    if(messNm) delete messNm;
+	    if(!isMessName && prmO->cfg("NAME").getS().size() && mess.find(prmO->name()) == string::npos)
+		pNm = prmO->name();
+	    if(pNm.size()) pName = pNm + (pName.size()?" > ":"") + pName;
+	}
+
+	//  Same messaging
+	owner().messSet(mess, prms[1].getI(), ((prms.size()>=3)?prms[2].getS():"OP"),
+	    ownerPath(true)+"\n"+pName, ((prms.size()>=4)?prms[3].getS():""));
+
 	return true;
     }
     // bool alarmSet( string mess, int lev = -5, bool force = false ) -
     //		sets/removes of the violation <mess> with the level <lev> (negative to set otherwise to remove) for the parameter.
     if(iid == "alarmSet" && prms.size() >= 1) {
-	owner().alarmSet(prms[0].getS(), (prms.size() >= 2) ? prms[1].getI() : -TMess::Crit,
-	    ownerPath(true)+"\n"+name(), (prms.size() >= 3) ? prms[2].getB() : false);
+	string	mess = prms[0].getS(), pName, pNm;
+
+	//  Getting whole parameter name with included parameters of not empty names and with checking for dublicate in the message
+	TRegExp re("^MessName:(.*?)$", "gm");
+	for(TParamContr *prmO = this; prmO; prmO = dynamic_cast<TParamContr*>(prmO->nodePrev())) {
+	    TArrayObj *messNm = re.match(prmO->descr());
+	    bool isMessName = (messNm && messNm->arSize() >= 2);
+	    pNm = isMessName ? sTrm(messNm->arGet(1).getS()) : "";
+	    if(messNm) delete messNm;
+	    if(!isMessName && prmO->cfg("NAME").getS().size() && mess.find(prmO->name()) == string::npos)
+		pNm = prmO->name();
+	    if(pNm.size()) pName = pNm + (pName.size()?" > ":"") + pName;
+	}
+
+	//  Same messaging
+	owner().alarmSet(mess, (prms.size() >= 2) ? prms[1].getI() : -TMess::Crit,
+	    ownerPath(true)+"\n"+pName, (prms.size() >= 3) ? prms[2].getB() : false);
+
 	return true;
     }
 
@@ -539,7 +576,7 @@ void TParamContr::cntrCmdProc( XMLNode *opt )
 	if(ctrChkNode3(opt,"del",RWRWR_,SEC_WR)) del(opt->attr("id"), NodeRemove);
     }
     else if(type().cntrCmdProc(this, opt)) /* Process OK */;
-    else if(a_path == "/prm/cfg/DESCR" && ctrChkNode2(opt,"SnthHgl",SEC_RD)) nodeLoadACLSnthHgl(*opt);
+    else if(a_path == "/prm/cfg/DESCR" && ctrChkNode2(opt,"SnthHgl",SEC_RD)) { nodeLoadACLSnthHgl(*opt); nodeMessSnthHgl(*opt); }
     else if(a_path.find("/prm/cfg") == 0) TConfig::cntrCmdProc(this, opt, TSYS::pathLev(a_path,2), "", "", -1);
     else if(a_path == "/prm/tmplList" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
 	opt->childAdd("el")->setText("");

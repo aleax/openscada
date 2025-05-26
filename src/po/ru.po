@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-15 11:17+0300\n"
+"POT-Creation-Date: 2025-05-22 20:44+0300\n"
 "PO-Revision-Date: 2007-10-05 19:25+0300\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -713,7 +713,13 @@ msgstr "Запись \"%s\" отсутствует. Вы сохраняли эт
 msgid "The DB is in the Read only mode."
 msgstr "БД в режиме Только для Чтения."
 
-msgid "A message completely cleaned for the base and all translations!"
+msgid "Some messages completely cleaned for the base and all translations!"
+msgstr ""
+
+msgid ""
+"Some new messages registered and ready for translation in the Translation "
+"Manager.\n"
+"Force reload the node when the translation doesn't apply automatically!"
 msgstr ""
 
 #, c-format
@@ -1530,6 +1536,9 @@ msgstr "Информация о модуле"
 #, c-format
 msgid "Error adding parameter '%s'."
 msgstr "Ошибка добавления параметра '%s'."
+
+msgid "Enable parent nodes before children!"
+msgstr ""
 
 msgid "1:Parameter disabled."
 msgstr "1:Параметр отключен."

@@ -2311,8 +2311,9 @@ void SessWdg::calc( bool first, bool last, int pos )
 			}
 		    }
 		    if(!evProc) {
-			if(!isPg) sevup += sev_ev + ":/" + id() + sev_path + "\n";
-			else sevup += sev_ev + ":" + ((sev_path.find("/ses_") == 0)?"":addr()) + sev_path + "\n";
+			if(sev_path.find("/ses_") == 0) sevup += sev_ev + ":" + sev_path + "\n";//Do not change the absolute path
+			else if(!isPg) sevup += sev_ev + ":/" + id() + sev_path + "\n";		//Insert source widget ID
+			else sevup += sev_ev + ":" + addr() + sev_path + "\n";			//Insert whole source page address
 		    }
 		}
 		// Put left events

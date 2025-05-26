@@ -148,7 +148,7 @@ class TMess
 	string langCodeBase( );
 	string langToLocale( const string &lang );
 	bool translCfg( )			{ return langCodeBase().size() && langCode() != langCodeBase(); }
-	bool translDyn( bool plan = false )	{ return plan ? mTranslDynPlan : mTranslDyn; }
+	bool translDyn( bool plan = false )	{ return plan ? mTranslDynPlan : langCodeBase().size() && mTranslDyn; }
 	bool translEnMan( )			{ return mTranslEnMan; }
 	string translLangs( )			{ return mTranslLangs; }
 	string translFld( const string &lng, const string &fld, bool isCfg = false );

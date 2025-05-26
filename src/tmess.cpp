@@ -254,6 +254,8 @@ void TMess::setLangBase( const string &vl )
     for(int off = 0, pos = 0; (lIt=TSYS::strParse(langBase(),0,";",&off)).size(); ++pos)
 	if(pos) lLs += (lLs.size()?";":"") + TSYS::strParse(lIt, 0, "_");	//!!!! First part of locale in the form "{lng}_{CNTR}.{CODE}"
     setTranslLangs(lLs);
+
+    if(vl.empty() && translDyn()) setTranslDyn(false, false);	//Disabling the dynamic translation flag with disabling the multilingual mode
 }
 
 string TMess::langToLocale( const string &lang )

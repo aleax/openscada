@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.QTStarter 1.6.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-13 08:07+0300\n"
+"POT-Creation-Date: 2025-05-21 21:25+0300\n"
 "PO-Revision-Date: 2007-10-29 22:03+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <uk@li.org>\n"
@@ -42,6 +42,9 @@ msgstr "&Відмовитися"
 
 msgid "&OK"
 msgstr "&Гаразд"
+
+msgid "OK"
+msgstr "Гаразд"
 
 msgid "Apply"
 msgstr "Прийняти"
@@ -780,6 +783,7 @@ msgstr "ВИКОНАННЯ"
 msgid "%d backups"
 msgstr "%d рез.копій"
 
+#, c-format
 msgid ""
 "%s v%s on Qt v%s.\n"
 "%s\n"

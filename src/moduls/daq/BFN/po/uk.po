@@ -134,7 +134,7 @@ msgid "Norma: "
 msgstr "Норма: "
 
 msgid "OK"
-msgstr "НОРМА"
+msgstr "Гаразд"
 
 msgid "1:Parameter disabled."
 msgstr "1:Параметр вимкнено."

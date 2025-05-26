@@ -5037,12 +5037,18 @@ INSERT INTO DAQ_BlockCalc VALUES('CM102cntr','','','','Author: Roman Savochenko 
 Version: 2.0.0','','
 ',1,1,3,0,'<high>','CM102cntr_prm','CM102cntr_blocks',0,'1',0,1);
 INSERT INTO DAQ_BlockCalc VALUES('gen_cntr','Mainstation (controller)','Загальностанційка (контролер)','Общестанционка (контроллер)','Contains the model of the control system of the general part.
+MessName: Mainstation
+
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.0.0','Містить модель системи керування загальностанційною частиною.
+Version: 2.0.1','Містить модель системи керування загальностанційною частиною.
+MessName: Загальностанційка
+
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.0.0','Содержит модель системы управления общестанционной частью.
+Версія: 2.0.1','Содержит модель системы управления общестанционной частью.
+MessName: Общестанционка
+
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 2.0.0',1,1,3,0,'<high>','gen_cntr_prm','gen_cntr_blocks',0,'0.2',0,1);
+Версия: 2.0.1',1,1,3,0,'<high>','gen_cntr_prm','gen_cntr_blocks',0,'0.2',0,1);
 INSERT INTO DAQ_BlockCalc VALUES('CM101','Model of CM101','Модель КМ101','Модель КМ101','Contains the model of the first compressor CM101 of low pressure.
 Author: Roman Savochenko <roman@oscada.org>
 Version: 2.0.0','Містить модель першого компресора низького тиску КМ101.

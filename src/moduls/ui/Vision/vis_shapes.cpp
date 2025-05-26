@@ -1887,8 +1887,8 @@ bool ShapeMedia::attrSet( WdgView *w, int uiPrmPos, const string &val, const str
 			string stmp;
 			shD->maps[areaN].pnts.clear();
 			for(int ncrd = 0, pos = 0; (stmp=TSYS::strSepParse(val,0,',',&ncrd)).size(); pos++)
-			    if(!(pos%2)) shD->maps[areaN].pnts.push_back(QPoint(s2i(stmp),0));
-			    else	 shD->maps[areaN].pnts[shD->maps[areaN].pnts.size()-1].setY(s2i(stmp));
+			    if(!(pos%2)) shD->maps[areaN].pnts.push_back(QPoint(s2i(stmp)*w->xScale(true),0));
+			    else	 shD->maps[areaN].pnts.back().setY(s2i(stmp)*w->yScale(true));
 		    }
 		    case A_MediaArTitle: shD->maps[areaN].title = val;	break;
 		}
@@ -1917,7 +1917,7 @@ bool ShapeMedia::attrSet( WdgView *w, int uiPrmPos, const string &val, const str
 		if(!lab) break;
 		lab->setAlignment(Qt::AlignCenter);
 		lab->setScaledContents(false);
-		if(!sdata.empty() && img.loadFromData((const uchar*)sdata.data(),sdata.size())) {
+		if(sdata.size() && img.loadFromData((const uchar*)sdata.data(),sdata.size())) {
 		    if(shD->mediaFit)
 			lab->setPixmap(QPixmap::fromImage(img.scaled(
 			    w->width()-2*shD->geomMargin,w->height()-2*shD->geomMargin,
@@ -1926,7 +1926,8 @@ bool ShapeMedia::attrSet( WdgView *w, int uiPrmPos, const string &val, const str
 		    else lab->setPixmap(QPixmap::fromImage(img.scaled(
 			    (int)((float)img.width()*w->xScale(true)),
 			    (int)((float)img.height()*w->yScale(true)),
-			    Qt::KeepAspectRatio,Qt::SmoothTransformation)));
+			    (shD->mediaKeepAspect?Qt::KeepAspectRatio:Qt::IgnoreAspectRatio),
+			    Qt::SmoothTransformation)));
 		    //lab->setScaledContents(shD->mediaFit);
 		} else lab->setPixmap(QPixmap());
 		break;

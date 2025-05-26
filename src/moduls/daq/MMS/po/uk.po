@@ -91,7 +91,7 @@ msgid "STOP"
 msgstr "ЗУПИНЕНО"
 
 msgid "OK"
-msgstr "НОРМА"
+msgstr "Гаразд"
 
 #, c-format
 msgid "Value '%s' type '%s' read is not implemented."

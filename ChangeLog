@@ -1,3 +1,32 @@
+2025-05-26 Roman 0.9.8
+- FIX:LibsDB.vcaBase: wlb_Main.ImgLab: Fixing in support background colors together images.
+    wlb_Main.ElCadr: Expanding height of the name part to whole free space for big names.
+- Model.AGLKS.Model: DAQ_BlockCalc.gen_cnt: Appending the description by the fiels "MessName: {Name}".
+- FIX:SYS: TCntrNode::save() fixed in transition the maximum error level at the hierarchy.
+    FIX: TMess::translDyn() forced to FALSE and the flag set to FALSE with switching to the SINGLE-LANGUAGE mode.
+    FIX: Preventing to show the Translation Manager in the SINGLE-LANGUAGE mode.
+    TCntrNode: new function nodeMessSnthHgl().
+- DB: fieldSQLSet() appended of warning some messages completely cleaning at saving not
+	the dynamic set fields but a copy.
+    Appended of registering new message for translation with warning the registering
+	and ready for translation in the Translation Manager after setting new base messages to empty fields.
+    The saving warnings some simplified by removing spare information.
+- FIX:DAQ: Preventing of enabling the DAQ-Parameters in disabled top-level DAQ-Parameters or Controller Objects.
+    messSet(),alarmSet() expanded in appending to the message by names of the top-level parameters
+	and the Controller Object at not empty and not double names
+	and in using the desription field "MessName: {Name}" for taking name of insertion to the text.
+    BFN,DAQGate,MMS,ModBus,OPC_UA,Siemens: Changing the ukrainian message "НОРМА" of "OK" to "Гаразд".
+- UI:
+    Vision,WebVision: Map coordinates of the Media primitive is set to be scaled.
+	Adding of processing the "Keep aspect" flag for the "Image" view of the "Media" primitive
+	    at not checking the "Fitting" flag.
+	WebVision: Unification the procedure of processing the "Image" view of the "Media" primitive
+	    at not checking the "Fitting" flag.
+    QTStarter: Adding for translation the "OK" message.
+    FIX:VCAEngine: Preventing of changing already absolute path at sending the not processed events
+	to the page who opened and root page.
+
+
 2025-05-12 Roman 0.9.8
 - FIX:LibsDB.vcaBase,ModelsDB.{AGLKS.vca,Boiler.St}.{prj_AGLKS,prj_boiler9}:
 	wlb_Main.{doc_panel,grph_panel},prj_tmplSO,prj_archBrowser:
