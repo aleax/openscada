@@ -42,7 +42,7 @@
 #define MOD_NAME	trS("Block based calculator")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"1.12.25"
+#define MOD_VER		"1.12.26"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides a block based calculator.")
 #define LICENSE		"GPL2"
@@ -182,9 +182,9 @@ TCntrNode &Contr::operator=( const TCntrNode &node )
 	    // Blocks copy
 	    vector<string> ls;
 	    src_n->blkList(ls);
-	    for(unsigned i_l = 0; i_l < ls.size(); i_l++) {
-		if(!blkPresent(ls[i_l])) blkAdd(ls[i_l]);
-		(TCntrNode&)blkAt(ls[i_l]).at() = (TCntrNode&)src_n->blkAt(ls[i_l]).at();
+	    for(unsigned iL = 0; iL < ls.size(); iL++) {
+		if(!blkPresent(ls[iL])) blkAdd(ls[iL]);
+		(TCntrNode&)blkAt(ls[iL]).at() = (TCntrNode&)src_n->blkAt(ls[iL]).at();
 	    }
 	}
     }
@@ -263,12 +263,12 @@ void Contr::enable_( )
     //Enable blocks
     vector<string> lst;
     blkList(lst);
-    for(unsigned i_l = 0; i_l < lst.size(); i_l++)
-	if(blkAt(lst[i_l]).at().toEnable())
-	    try { blkAt(lst[i_l]).at().setEnable(true); }
+    for(unsigned iL = 0; iL < lst.size(); iL++)
+	if(blkAt(lst[iL]).at().toEnable())
+	    try { blkAt(lst[iL]).at().setEnable(true); }
 	    catch(TError &err) {
 		mess_warning(err.cat.c_str(),"%s",err.mess.c_str());
-		mess_warning(nodePath().c_str(),_("Enable block '%s' error."),lst[i_l].c_str());
+		mess_warning(nodePath().c_str(),_("Enable block '%s' error."),lst[iL].c_str());
 	    }
 }
 
@@ -277,12 +277,12 @@ void Contr::disable_( )
     //Disable blocks
     vector<string> lst;
     blkList(lst);
-    for(unsigned i_l = 0; i_l < lst.size(); i_l++)
-	if(blkAt(lst[i_l]).at().enable())
-	    try{ blkAt(lst[i_l]).at().setEnable(false); }
+    for(unsigned iL = 0; iL < lst.size(); iL++)
+	if(blkAt(lst[iL]).at().enable())
+	    try{ blkAt(lst[iL]).at().setEnable(false); }
 	    catch(TError &err) {
 		mess_warning(err.cat.c_str(),"%s",err.mess.c_str());
-		mess_warning(nodePath().c_str(),_("Enable block '%s' error."),lst[i_l].c_str());
+		mess_warning(nodePath().c_str(),_("Enable block '%s' error."),lst[iL].c_str());
 	    }
 }
 
@@ -296,12 +296,12 @@ void Contr::start_( )
     //Make process all bloks
     vector<string> lst;
     blkList(lst);
-    for(unsigned i_l = 0; i_l < lst.size(); i_l++)
-	if(blkAt(lst[i_l]).at().enable() && blkAt(lst[i_l]).at().toProcess())
-	    try { blkAt(lst[i_l]).at().setProcess(true); }
+    for(unsigned iL = 0; iL < lst.size(); iL++)
+	if(blkAt(lst[iL]).at().enable() && blkAt(lst[iL]).at().toProcess())
+	    try { blkAt(lst[iL]).at().setProcess(true); }
 	    catch(TError &err) {
 		mess_warning(err.cat.c_str(),"%s",err.mess.c_str());
-		mess_warning(nodePath().c_str(),_("Process block '%s' error."),lst[i_l].c_str());
+		mess_warning(nodePath().c_str(),_("Process block '%s' error."),lst[iL].c_str());
 	    }
 
     if(messLev() == TMess::Debug) mess_debug_(nodePath().c_str(), _("Start stage 2: sort blocks for need sequence."));
@@ -343,9 +343,9 @@ void Contr::stop_( )
     //Make deprocess all blocks
     vector<string> lst;
     blkList(lst);
-    for(unsigned i_l = 0; i_l < lst.size(); i_l++)
-	if(blkAt(lst[i_l]).at().process())
-	    blkAt(lst[i_l]).at().setProcess(false);
+    for(unsigned iL = 0; iL < lst.size(); iL++)
+	if(blkAt(lst[iL]).at().process())
+	    blkAt(lst[iL]).at().setProcess(false);
 }
 
 void *Contr::Task( void *icontr )

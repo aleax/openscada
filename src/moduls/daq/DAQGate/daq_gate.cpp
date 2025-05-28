@@ -31,7 +31,7 @@
 #define MOD_NAME	trS("Data sources gate")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.14.11"
+#define MOD_VER		"2.14.12"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows to locate data sources of the remote OpenSCADA stations to local ones.")
 #define LICENSE		"GPL2"
@@ -191,7 +191,12 @@ void TMdContr::load_( )
     }
 }
 
-void TMdContr::enable_( )	{ sync(); }
+void TMdContr::enable_( )
+{
+    enSt = true;	//For enabling the cached parameters
+
+    sync();
+}
 
 //Remote controller-source data sync for only the parameters at <onlyPrmLs> or complete - the parameters and them attributes, in the condition:
 // - loaded parameters from the cache is means synced;

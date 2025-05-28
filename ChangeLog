@@ -1,3 +1,10 @@
+2025-05-28 Roman (stable)
+- FIX:DAQ: DAQGate,BFN: Allowing of creation and enabling parameters in the function TController::enable_() after
+	previous preventing of enabling the DAQ-Parameters in disabled top-level DAQ-Parameters or Controller Objects.
+    BlockCalc: Some code cleaning.
+    Siemens,GPIO: Cleaning from spare virtual functions.
+
+
 2025-05-25 Roman (stable)
 - DAQ,Model.AGLKS.Model: messSet(),alarmSet() expanded in using the desription field "MessName: {Name}"
 	of the top-level parameters and the Controller Object for taking name of insertion to the text.

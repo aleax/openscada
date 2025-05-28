@@ -232,7 +232,8 @@ void TMdContr::load_( )
 
 void TMdContr::enable_( )
 {
-    enSt = true;
+    enSt = true;	//For enabling the created parameters
+
     devUpdate();
 }
 
