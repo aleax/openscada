@@ -1,3 +1,23 @@
+2025-06-05 Roman (stable)
+- FIX:LibsDB.vcaBase:
+    FIX:docRepInstVals,docRepDay,docRepMonth,docRepYear: Switching the attribute p{N}min and p{N}max
+	from the "Address" type to "Real" for correct obtaining the value from DAQ-Sources.
+    FIX:wlb_doc.docRepYear: Expanding and fixing of processing counters from direct archive to form true diagrams.
+    FIX:wlb_Main.{ElCadr,ImgLab}: The attribute "Parameter: code (prmShifr)", "Parameter: description (prmDescr)"
+	and "Parameter: commands (digComs)", "Parameter: statuses (digStts)" set to the type "String (translate)"
+	to restore the transitive translation of the DAQ-Source messages at the links in the DYNAMIC-MULTILANGUAGE mode.
+- SYS.TMess: Configuration field of setting the program locale expanded by its cleaning at setting empty value.
+    The generic translation functions translGet() and translSet() expanded to use the user "root" at missing
+	the translation context, that is you can set the default language in the DYNAMIC-MULTILANGUAGE mode
+	just changing language of this user.
+- FIX:DAQ:
+    FIX: messSet(),alarmSet() rewrote for clearance, dynamic translation and restoring compatibility with old sources.
+    LogicLev,ModBus,OPC_UA,Siemens: Appending of translation the configuration fields "NAME" and "DESCR"
+	at loading to the calculation context.
+- FIX:UI.VCAEngine: Adding the translation restoring of the String attributes at loading input links before execution
+    the calculation contexts, to restore the transitive translation of the DAQ-Source messages.
+
+
 2025-05-28 Roman (stable)
 - FIX:DAQ: DAQGate,BFN: Allowing of creation and enabling parameters in the function TController::enable_() after
 	previous preventing of enabling the DAQ-Parameters in disabled top-level DAQ-Parameters or Controller Objects.

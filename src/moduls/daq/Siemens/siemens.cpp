@@ -43,7 +43,7 @@
 #define MOD_NAME	trS("Siemens DAQ and Beckhoff")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"4.5.9"
+#define MOD_VER		"4.5.10"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides for support of data sources of Siemens PLCs by means of Hilscher CIF cards (using the MPI protocol)\
  and LibnoDave library (or the own implementation) for the rest. Also there is supported the data sources of the firm Beckhoff for the\
@@ -1987,8 +1987,8 @@ void TMdPrm::upValLog( bool first, bool last, double frq )
 	if(lCtx->idStart >= 0)	lCtx->setB(lCtx->idStart, lCtx->isChangedProg(true) || first);
 	if(lCtx->idStop >= 0)	lCtx->setB(lCtx->idStop, last);
 	if(lCtx->idSh >= 0)	lCtx->setS(lCtx->idSh, id());
-	if(lCtx->idNm >= 0)	lCtx->setS(lCtx->idNm, name());
-	if(lCtx->idDscr >= 0)	lCtx->setS(lCtx->idDscr, descr());
+	if(lCtx->idNm >= 0)	lCtx->setS(lCtx->idNm, trD(name()));
+	if(lCtx->idDscr >= 0)	lCtx->setS(lCtx->idDscr, trD(descr()));
 
 	//Get input links
 	lCtx->inputLinks();

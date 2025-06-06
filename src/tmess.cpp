@@ -304,7 +304,8 @@ string TMess::translGet( const string &ibase )
     if(!translDyn()) return base;
 
     string ctx = trCtx();
-    return translGetLU(base, TSYS::strLine(ctx,1), TSYS::strLine(ctx,0));
+    if(ctx.size()) return translGetLU(base, TSYS::strLine(ctx,1), TSYS::strLine(ctx,0));
+    return translGetU(base, "root");
 }
 
 string TMess::translGet( const string &ibase, const string &lang, const string &src )
@@ -440,7 +441,8 @@ string TMess::translSet( const string &ibase, const string &mess )
     if(!translDyn()) return mess;
 
     string ctx = trCtx();
-    return translSetLU(base, TSYS::strLine(ctx,1), TSYS::strLine(ctx,0), mess);
+    if(ctx.size()) return translSetLU(base, TSYS::strLine(ctx,1), TSYS::strLine(ctx,0), mess);
+    return translSetU(base, "root", mess);
 }
 
 string TMess::translSet( const string &base, const string &lang, const string &mess, bool *needReload, const string &srcFltr )
@@ -809,6 +811,9 @@ void TMess::setSelDebCats( const string &vl )
 
 void TMess::setLang( const string &lng )
 {
+    //Just cleaning the "Lang" configuration field for taking language from the environment variables
+    if(lng.empty()) { TBDS::genPrmSet(SYS->nodePath()+"Lang","","root",TBDS::OnlyCfg); return; }
+
     char *prvLng = NULL;
     if((prvLng=getenv("LANGUAGE")) && strlen(prvLng)) setenv("LANGUAGE", lng.c_str(), 1);
     //else setenv("LC_MESSAGES", lng.c_str(), 1);

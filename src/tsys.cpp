@@ -3361,7 +3361,8 @@ void TSYS::cntrCmdProc( XMLNode *opt )
 		    "tp","str", "help",_("System locale charset."));
 		ctrMkNode("fld",opt,-1,"/gen/env/lang","",RWRWR_,"root","root",4,
 		    "tp","str", "dest","sel_ed", "sel_list",Mess->langBase().c_str(),
-		    "help",_("Complete locale information with language, country and charset in the view \"en_GB.UTF-8\"."));
+		    "help",_("Complete locale information with language, country and charset in the view \"en_GB.UTF-8\".\n"
+			     "Set to empty for cleaning the 'Lang' configuration field, so taking language from the environment variables."));
 #endif
 		ctrMkNode("fld",opt,-1,"/gen/env/host",_("Host name"),R_R_R_,"root","root",1,"tp","str");
 		ctrMkNode("fld",opt,-1,"/gen/env/CPU",_("CPU"),R_R_R_,"root","root",1,"tp","str");

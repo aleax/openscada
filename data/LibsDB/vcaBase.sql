@@ -9670,7 +9670,7 @@ if(toCalcCycles > 0.1) {
 	this.attrSet("event", this.attr("event")+"usr_calc\n");	//!!!! Just to calc in the next session cycle for update
 	toCalcCycles = max(0, toCalcCycles-1);
 }
-if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'path;name;dscr;active;geomW;geomH;evProc;backColor;bordWidth;bordColor;',1747291906);
+if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'path;name;dscr;active;geomW;geomH;evProc;backColor;bordWidth;bordColor;',1748537488);
 INSERT INTO wlb_Main VALUES('grpGraph','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAqCAIAAACMZMq1AAAACXBIWXMAAAx1AAAMdQEteJR1AAAE
 xklEQVRYhdVYTW/bRhCd2S8uRVESJbOCZCSAgThBTknR3Jrmnj+R/5Kf2EvgwEacOkod24q+SIHk
 krvbA22akW0ILQSknNO+p/cWXM2sZih8//69ylSSJo7jGGPiOG6327ooALHlulEcE0IAQCmVJAn8
@@ -13192,7 +13192,7 @@ for(ev_rez = "", off = 0; (sval=event.parse(0,"\n",off)).length; ) {
 }
 event = ev_rez;
 
-if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'owner;name;dscr;active;geomW;geomH;contextMenu;evProc;backColor;bordWidth;bordColor;src;fit;',1678183635);
+if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'owner;name;dscr;active;geomW;geomH;contextMenu;evProc;backColor;bordWidth;bordColor;src;fit;',1749105766);
 INSERT INTO wlb_Main VALUES('userManager','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAnCAIAAAAw+tlrAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC
 /klEQVRYhe2Zy07bQBiFx+OxnYydC04h0K5ggRJub8ArAEuegrdgy2OwZcGGHS/AgghEKhEJobYh
 JUIE4kkm8Xj+LqwiBC5N0z9EkfhWo7kczxlf5tg2dnZ2UqkUQaLb7abTaSy1vyKlZKlUinOOpXh9
@@ -16316,7 +16316,7 @@ else if(n) {
 if(toCalcCycles > 0.1) {
 	this.attrSet("event", this.attr("event")+"usr_calc\n");	//!!!! Just to calc in the next session cycle for update
 	toCalcCycles = max(0, toCalcCycles-1);
-}','','',-1,'name;dscr;evProc;backColor;',1737360203);
+}','','',-1,'name;dscr;evProc;backColor;',1748706293);
 INSERT INTO wlb_doc VALUES('docRepMonth','','/wlb_doc/wdg_doc',0,'JavaLikeCalc.JavaScript
 if(f_start) {
 	//Init the avialable parameters
@@ -16424,7 +16424,7 @@ else if(n) {
 if(toCalcCycles > 0.1) {
 	this.attrSet("event", this.attr("event")+"usr_calc\n");	//!!!! Just to calc in the next session cycle for update
 	toCalcCycles = max(0, toCalcCycles-1);
-}','','',-1,'name;dscr;evProc;',1737360203);
+}','','',-1,'name;dscr;evProc;',1748706293);
 INSERT INTO wlb_doc VALUES('docUsersSet','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAqCAIAAACMZMq1AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC
 fklEQVRYhe2V0UrrQBBAt93ZuEnTNLVUSa0BW5Aq6A/4K/6A/+dX+CaaQsUHfSgiYquGJtlNsnMf
 FooPIpcLda+w5ynsTCZzNplN4/LycjQakd9JkiRwcHBwdHT0ZVgppZQCAESsqopS2mw2vylX1zWl
@@ -16541,7 +16541,7 @@ if(f_stop)	return;
 if(toCalcCycles > 0.1) {
 	this.attrSet("event", this.attr("event")+"usr_calc\n");	//!!!! Just to calc in the next session cycle for update
 	toCalcCycles = max(0, toCalcCycles-1);
-}','','',-1,'name;dscr;',1737360203);
+}','','',-1,'name;dscr;',1748706293);
 INSERT INTO wlb_doc VALUES('docDin','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAqCAIAAACMZMq1AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAG
 f0lEQVRYhe1XS28TPRe2PddkZjKZJG1J2tKGQAlpERSWrCq27Fmx4d/wb5BAQgLBigVCLFg0CSml
 jXpLmtsMnfvF9rewFCJKCx+b8Ep5FlF8fC7z+Bz72PDly5fXrl0D/03U63W+XC7funULAJAkCYQQ
@@ -16781,7 +16781,7 @@ if(toBuild) {
 
 	//Loading the manual data
 	for(messVals = false, iP = 0; iP < params.length; iP++) {
-		if(!(pO=params[iP]).isMan)	continue;
+		if(!(pO=params[iP]).isMan && !pO.isCntr)	continue;
 		pO.manData = new Object();
 		pO.cntrData = new Object();
 		pO.manResCntr = firstV = lastV = EVAL;
@@ -16797,39 +16797,39 @@ if(toBuild) {
 			for(iM = 0; iM < messVals.length; iM++) {
 				if((mO=messVals[iM]).categ != "val"+pO.mId || (!pO.isCntr && mO.tm < bTime))	continue;
 				pO.manData[mO.tm] = finVl = mVl = mO.mess.parse(1, ": ").toReal();
-				if(pO.isCntr) { if(!lastV.isEVal())	pO.cntrData[mO.tm] = finVl = mVl - lastV; else finVl = EVAL; }
-				if(firstV.isEVal())	firstV = mVl;
+				if(pO.isCntr) { if(lastV != EVAL)	pO.cntrData[mO.tm] = finVl = mVl - lastV; else finVl = EVAL; }
+				if(firstV == EVAL)	firstV = mVl;
 				if(mO.tm < eTime)	lastV = mVl;
-				if(!finVl.isEVal() && (curPos=floor((mO.tm-bTime)/86400)) >= 0)
+				if(finVl != EVAL && (curPos=floor((mO.tm-bTime)/86400)) >= 0)
 					pO.trData += (pO.trData.length?",":"") + mO.tm.toString() + "=" + finVl;
 			}
 		}
 		else {
 			aO = SYS.nodeAt(pO.var).arch();
 			bTime = SYS.timegm(0, 0, 0, 1, 0, year_value.toInt());
-			tTime = SYS.timegm(0, 0, 0, 1, (pO.isCntr?-1:0), year_value.toInt());
+			tTime = tTimeLast = SYS.timegm(0, 0, 0, 1, (pO.isCntr?-1:0), year_value.toInt());
 			eTime = SYS.timegm(0, 0, 0, 1, 0, year_value.toInt()+1)-1;
-
 			for(iMonth = (pO.isCntr?-1:0); !(tTime >= eTime || tTime >= SYS.time() || iMonth > 12); ) {
 				pO.manData[tTime] = finVl = vVl = aO.getVal(1e6*tTime, false, this.doc.attr("arch").parse(0,";"));
-				if(pO.isCntr) { if(!lastV.isEVal())	pO.cntrData[tTime] = finVl = vVl - lastV; else finVl = EVAL; }
-				if(firstV.isEVal())	firstV = vVl;
-				if(tTime < eTime && !vVl.isEVal())	lastV = vVl;
-				if(!finVl.isEVal() && (curPos=floor((tTime-bTime)/86400)) >= 0)
-					pO.trData += (pO.trData.length?",":"") + curPos.toString() + "=" + finVl;
+				if(pO.isCntr) { if(lastV != EVAL)	pO.cntrData[tTime] = finVl = vVl - lastV; else finVl = EVAL; }
+				if(firstV == EVAL)	firstV = vVl;
+				if(tTime < eTime && vVl != EVAL)	lastV = vVl;
+				if(finVl != EVAL && (curPos=floor((tTime-bTime)/86400)) >= 0)
+					pO.trData += (pO.trData.length?",":"") + (pO.isCntr?tTimeLast:tTime).toString() + "=" + finVl;
+				tTimeLast = tTime;
 				iMonth++; tTime = SYS.timegm(0, 0, 0, 1, iMonth, year_value.toInt());
 			}
 		}
-		if(!lastV.isEVal()) {
+		if(lastV != EVAL) {
 			if(pO.isCntr)	pO.manResCntr = lastV - firstV;
-			pO.trData += (pO.trData.length?",":"") + (curPos+30).toString() + "=" + SYS.strEncode(EVAL,"HTML");
+			//pO.trData += (pO.trData.length?",":"") + eTime.toString() + "=" + SYS.strEncode(EVAL,"HTML");
 		}
 		if(pO.trData.length) {
 			pO.trData = "<d per=''0''>"+pO.trData+"</d>";
 			//this.messInfo("pO.trData="+pO.trData);
 		}
 	}
-}','','',-2,'owner;name;dscr;evProc;',1736605077);
+}','','',-2,'owner;name;dscr;evProc;',1748706293);
 CREATE TABLE IF NOT EXISTS 'VCAPrjs' ("ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"ru#DESCR" TEXT DEFAULT '' ,"DB_TBL" TEXT DEFAULT '' ,"ICO" TEXT DEFAULT '' ,"USER" TEXT DEFAULT 'root' ,"GRP" TEXT DEFAULT 'UI' ,"PERMIT" INTEGER DEFAULT '436' ,"PER" INTEGER DEFAULT '100' ,"STYLE" INTEGER DEFAULT '-1' ,"EN_BY_NEED" INTEGER DEFAULT '1' , PRIMARY KEY ("ID"));
 INSERT INTO VCAPrjs VALUES('tmplSO','Signal groups (template)','Групи сигналізації (шаблон)','Группы сигнализаций (шаблон)','The projects'' template of visualisation based on signal groups.
 Author: Roman Savochenko <roman@oscada.org>
@@ -21763,7 +21763,7 @@ In the primary function of the pannel — advanced and common control, this item
 If this element using as a control panel is not required, it is firstly in the primary data representing widgets and by their specializing in particular types of data to what a separate panel can be created. Therefore, due to its high universality, due to the support of all known representative structures of DAQ-templates, it is obligatory to use in main frames, as is done in the frame "Contours group".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.4.1
+Version: 1.4.2
 License: GPLv2',32,'','','','Елемент фактично є універсальною панеллю управління та розширеного контролю різними пристроями за усіма відомими та визначеними представницькими структурами базових даних систем управління за DAQ-шаблонами:
 - аналогові: аналоговий сигнал, ручний ввід аналогового сигналу, ПІД-регулятор (аналоговий та імпульсний);
 - дискретні збірки: клапани, відсікачі, засувки, двигуни, вентилятори та різноманітні перемикачі;
@@ -21776,7 +21776,7 @@ License: GPLv2',32,'','','','Елемент фактично є універса
 Якщо використання цього елементу у якості панелі керування не є обов''язковим, у першу чергу у віджетах первинного представлення та через їх спеціалізацію на окремих типах даних, щодо яких можна створити окрему панель. То завдяки високій універсальності, через підтримку всіх відомих репрезентативних структур DAQ-шаблонів, її обов''язково використовувати у основних кадрах, як це зроблено у кадрі "Група контурів".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.4.1
+Версія: 1.4.2
 Ліцензія: GPLv2','','Элемент фактически является универсальной панелью управления и расширенного контроля различными устройствами по всем известным и определённым представительским структурам базовых данных систем управления по DAQ-шаблонам:
 - аналоговые: аналоговый сигнал, ручной ввод аналогового сигнала, ПИД-регулятор (аналоговый и импульсный);
 - дискретные сборки: клапаны, отсекатели, задвижки, двигатели, вентиляторы и различные переключатели;
@@ -21789,7 +21789,7 @@ License: GPLv2',32,'','','','Елемент фактично є універса
 Если использование этого элемента в качестве панели управления не является обязательным, в первую очередь в виджетах первичного представления и через их специализацию на отдельных типах данных, для которых можно создать отдельную панель. То благодаря высокой универсальности, через поддержку всех известных репрезентативных структур DAQ-шаблонов, её обязательно использовать в основных кадрах, как это сделано в кадре "Группа контуров".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 1.4.1
+Версия: 1.4.2
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('prescrRunSimple','geomZ','5',32,'','','lib','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('prescrEdit','numbArg','1',32,'','','labProg','','','','','','','');
@@ -24592,17 +24592,17 @@ INSERT INTO wlb_Main_io VALUES('ImgLab','dscr','The element is used to display t
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Vinnica Poultry Farm
-Version: 1.2.2
+Version: 1.2.3
 License: GPLv2',32,'','','','Елемент слугує для відображення динамічних міток зображень, що формується на основі дискретних сигналів. Також цей елемент генерує повідомлення про порушення за локально визначеною умовою, атрибут ntf. Елемент загалом використовує та представляє представницьку структуру DAQ-шаблонів дискретного блоку та стану за кодом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Вінницька Птахофабрика
-Версія: 1.2.2
+Версія: 1.2.3
 Ліцензія: GPLv2','','Элемент служит для отображения динамических меток изображений, которые формируются на основе дискретных сигналов. Также этот элемент генерирует уведомления про нарушения по локально определённому условию, атрибут ntf. Элемент в целом использует и представляет представительскую структуру DAQ-шаблонов дискретного блока и состояния по коду.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Винницкая Птицефабрика
-Версия: 1.2.2
+Версия: 1.2.3
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('accept','dscr','The element implements a simple operations'' acception dialog. The dialog contains a message with a question and two buttons "Apply" and "Cancel". The dialogue, for example, is used in the frame Users manager to accept the deleting operation.
 
@@ -25596,26 +25596,26 @@ INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p7prec','Parameter 7: precision
 INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p8prec','Parameter 8: precision',131073,'0|',2,'Parameter8|prec','','doc','Параметр 8: точність','','','Параметр 8: точность','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p9prec','Parameter 9: precision',131073,'0|',2,'Parameter9|prec','','doc','Параметр 9: точність','','','Параметр 9: точность','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p10prec','Parameter 10: precision',131073,'0|',2,'Parameter10|prec','','doc','Параметр 10: точність','','','Параметр 10: точность','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p1min','Parameter 1: minimum',196613,'',2,'Parameter1|min','','doc','Параметр 1: мінімум','','','Параметр 1: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p1max','Parameter 1: maximum',196613,'',2,'Parameter1|max','','doc','Параметр 1: максимум','','','Параметр 1: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p2min','Parameter 2: minimum',196613,'',2,'Parameter2|min','','doc','Параметр 2: мінімум','','','Параметр 2: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p2max','Parameter 2: maximum',196613,'',2,'Parameter2|max','','doc','Параметр 2: максимум','','','Параметр 2: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p3min','Parameter 3: minimum',196613,'',2,'Parameter3|min','','doc','Параметр 3: мінімум','','','Параметр 3: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p3max','Parameter 3: maximum',196613,'',2,'Parameter3|max','','doc','Параметр 3: максимум','','','Параметр 3: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p4min','Parameter 4: minimum',196613,'',2,'Parameter4|min','','doc','Параметр 4: мінімум','','','Параметр 4: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p4max','Parameter 4: maximum',196613,'',2,'Parameter4|max','','doc','Параметр 4: максимум','','','Параметр 4: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p5min','Parameter 5: minimum',196613,'',2,'Parameter5|min','','doc','Параметр 5: мінімум','','','Параметр 5: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p5max','Parameter 5: maximum',196613,'',2,'Parameter5|max','','doc','Параметр 5: максимум','','','Параметр 5: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p6min','Parameter 6: minimum',196613,'',2,'Parameter6|min','','doc','Параметр 6: мінімум','','','Параметр 6: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p6max','Parameter 6: maximum',196613,'',2,'Parameter6|max','','doc','Параметр 6: максимум','','','Параметр 6: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p7min','Parameter 7: minimum',196613,'',2,'Parameter7|min','','doc','Параметр 7: мінімум','','','Параметр 7: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p7max','Parameter 7: maximum',196613,'',2,'Parameter7|max','','doc','Параметр 7: максимум','','','Параметр 7: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p8min','Parameter 8: minimum',196613,'',2,'Parameter8|min','','doc','Параметр 8: мінімум','','','Параметр 8: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p8max','Parameter 8: maximum',196613,'',2,'Parameter8|max','','doc','Параметр 8: максимум','','','Параметр 8: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p9min','Parameter 9: minimum',196613,'',2,'Parameter9|min','','doc','Параметр 9: мінімум','','','Параметр 9: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p9max','Parameter 9: maximum',196613,'',2,'Parameter9|max','','doc','Параметр 9: максимум','','','Параметр 9: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p10min','Parameter 10: minimum',196613,'',2,'Parameter10|min','','doc','Параметр 10: мінімум','','','Параметр 10: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p10max','Parameter 10: maximum',196613,'',2,'Parameter10|max','','doc','Параметр 10: максимум','','','Параметр 10: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p1min','Parameter 1: minimum',131076,'0|',2,'Parameter1|min','','doc','Параметр 1: мінімум','','','Параметр 1: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p1max','Parameter 1: maximum',131076,'0|',2,'Parameter1|max','','doc','Параметр 1: максимум','','','Параметр 1: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p2min','Parameter 2: minimum',131076,'0|',2,'Parameter2|min','','doc','Параметр 2: мінімум','','','Параметр 2: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p2max','Parameter 2: maximum',131076,'0|',2,'Parameter2|max','','doc','Параметр 2: максимум','','','Параметр 2: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p3min','Parameter 3: minimum',131076,'0|',2,'Parameter3|min','','doc','Параметр 3: мінімум','','','Параметр 3: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p3max','Parameter 3: maximum',131076,'0|',2,'Parameter3|max','','doc','Параметр 3: максимум','','','Параметр 3: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p4min','Parameter 4: minimum',131076,'0|',2,'Parameter4|min','','doc','Параметр 4: мінімум','','','Параметр 4: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p4max','Parameter 4: maximum',131076,'0|',2,'Parameter4|max','','doc','Параметр 4: максимум','','','Параметр 4: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p5min','Parameter 5: minimum',131076,'0|',2,'Parameter5|min','','doc','Параметр 5: мінімум','','','Параметр 5: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p5max','Parameter 5: maximum',131076,'0|',2,'Parameter5|max','','doc','Параметр 5: максимум','','','Параметр 5: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p6min','Parameter 6: minimum',131076,'0|',2,'Parameter6|min','','doc','Параметр 6: мінімум','','','Параметр 6: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p6max','Parameter 6: maximum',131076,'0|',2,'Parameter6|max','','doc','Параметр 6: максимум','','','Параметр 6: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p7min','Parameter 7: minimum',131076,'0|',2,'Parameter7|min','','doc','Параметр 7: мінімум','','','Параметр 7: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p7max','Parameter 7: maximum',131076,'0|',2,'Parameter7|max','','doc','Параметр 7: максимум','','','Параметр 7: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p8min','Parameter 8: minimum',131076,'0|',2,'Parameter8|min','','doc','Параметр 8: мінімум','','','Параметр 8: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p8max','Parameter 8: maximum',131076,'0|',2,'Parameter8|max','','doc','Параметр 8: максимум','','','Параметр 8: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p9min','Parameter 9: minimum',131076,'0|',2,'Parameter9|min','','doc','Параметр 9: мінімум','','','Параметр 9: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p9max','Parameter 9: maximum',131076,'0|',2,'Parameter9|max','','doc','Параметр 9: максимум','','','Параметр 9: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p10min','Parameter 10: minimum',131076,'0|',2,'Parameter10|min','','doc','Параметр 10: мінімум','','','Параметр 10: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepInstVals','p10max','Parameter 10: maximum',131076,'0|',2,'Parameter10|max','','doc','Параметр 10: максимум','','','Параметр 10: максимум','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepInstVals','title','Title',131333,'',1,'','','doc','Заголовок','','','Заголовок','','','','','Наслов');
 INSERT INTO wlb_doc_uio VALUES('docRepInstVals','params','Parameters container in the process',131078,'<TVarObj>
 </TVarObj>
@@ -25672,26 +25672,26 @@ INSERT INTO wlb_doc_uio VALUES('docRepDay','p10ed','Parameter 10: dimension',131
 INSERT INTO wlb_doc_uio VALUES('docRepDay','p10var','Parameter 10: variable',196613,'',2,'Parameter10|var','','doc','Параметр 10: змінна','','','Параметр 10: переменная','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepDay','p10prec','Parameter 10: precision',131073,'0|',2,'Parameter10|prec','','doc','Параметр 10: точність','','','Параметр 10: точность','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepDay','p10cntr','Parameter 10: is counter',131072,'0',1,'Parameter10|isCntr','','doc','Параметр 10: це лічильник','','','Параметр 10: это счётчик','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p1min','Parameter 1: minimum',196613,'',2,'Parameter1|min','','doc','Параметр 1: мінімум','','','Параметр 1: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p1max','Parameter 1: maximum',196613,'',2,'Parameter1|max','','doc','Параметр 1: максимум','','','Параметр 1: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p2min','Parameter 2: minimum',196613,'',2,'Parameter2|min','','doc','Параметр 2: мінімум','','','Параметр 2: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p2max','Parameter 2: maximum',196613,'',2,'Parameter2|max','','doc','Параметр 2: максимум','','','Параметр 2: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p3min','Parameter 3: minimum',196613,'',2,'Parameter3|min','','doc','Параметр 3: мінімум','','','Параметр 3: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p3max','Parameter 3: maximum',196613,'',2,'Parameter3|max','','doc','Параметр 3: максимум','','','Параметр 3: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p4min','Parameter 4: minimum',196613,'',2,'Parameter4|min','','doc','Параметр 4: мінімум','','','Параметр 4: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p4max','Parameter 4: maximum',196613,'',2,'Parameter4|max','','doc','Параметр 4: максимум','','','Параметр 4: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p5min','Parameter 5: minimum',196613,'',2,'Parameter5|min','','doc','Параметр 5: мінімум','','','Параметр 5: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p5max','Parameter 5: maximum',196613,'',2,'Parameter5|max','','doc','Параметр 5: максимум','','','Параметр 5: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p6min','Parameter 6: minimum',196613,'',2,'Parameter6|min','','doc','Параметр 6: мінімум','','','Параметр 6: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p6max','Parameter 6: maximum',196613,'',2,'Parameter6|max','','doc','Параметр 6: максимум','','','Параметр 6: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p7min','Parameter 7: minimum',196613,'',2,'Parameter7|min','','doc','Параметр 7: мінімум','','','Параметр 7: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p7max','Parameter 7: maximum',196613,'',2,'Parameter7|max','','doc','Параметр 7: максимум','','','Параметр 7: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p8min','Parameter 8: minimum',196613,'',2,'Parameter8|min','','doc','Параметр 8: мінімум','','','Параметр 8: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p8max','Parameter 8: maximum',196613,'',2,'Parameter8|max','','doc','Параметр 8: максимум','','','Параметр 8: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p9min','Parameter 9: minimum',196613,'',2,'Parameter9|min','','doc','Параметр 9: мінімум','','','Параметр 9: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p9max','Parameter 9: maximum',196613,'',2,'Parameter9|max','','doc','Параметр 9: максимум','','','Параметр 9: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p10min','Parameter 10: minimum',196613,'',2,'Parameter10|min','','doc','Параметр 10: мінімум','','','Параметр 10: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepDay','p10max','Parameter 10: maximum',196613,'',2,'Parameter10|max','','doc','Параметр 10: максимум','','','Параметр 10: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p1min','Parameter 1: minimum',131076,'0|',2,'Parameter1|min','','doc','Параметр 1: мінімум','','','Параметр 1: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p1max','Parameter 1: maximum',131076,'0|',2,'Parameter1|max','','doc','Параметр 1: максимум','','','Параметр 1: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p2min','Parameter 2: minimum',131076,'0|',2,'Parameter2|min','','doc','Параметр 2: мінімум','','','Параметр 2: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p2max','Parameter 2: maximum',131076,'0|',2,'Parameter2|max','','doc','Параметр 2: максимум','','','Параметр 2: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p3min','Parameter 3: minimum',131076,'0|',2,'Parameter3|min','','doc','Параметр 3: мінімум','','','Параметр 3: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p3max','Parameter 3: maximum',131076,'0|',2,'Parameter3|max','','doc','Параметр 3: максимум','','','Параметр 3: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p4min','Parameter 4: minimum',131076,'0|',2,'Parameter4|min','','doc','Параметр 4: мінімум','','','Параметр 4: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p4max','Parameter 4: maximum',131076,'0|',2,'Parameter4|max','','doc','Параметр 4: максимум','','','Параметр 4: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p5min','Parameter 5: minimum',131076,'0|',2,'Parameter5|min','','doc','Параметр 5: мінімум','','','Параметр 5: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p5max','Parameter 5: maximum',131076,'0|',2,'Parameter5|max','','doc','Параметр 5: максимум','','','Параметр 5: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p6min','Parameter 6: minimum',131076,'0|',2,'Parameter6|min','','doc','Параметр 6: мінімум','','','Параметр 6: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p6max','Parameter 6: maximum',131076,'0|',2,'Parameter6|max','','doc','Параметр 6: максимум','','','Параметр 6: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p7min','Parameter 7: minimum',131076,'0|',2,'Parameter7|min','','doc','Параметр 7: мінімум','','','Параметр 7: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p7max','Parameter 7: maximum',131076,'0|',2,'Parameter7|max','','doc','Параметр 7: максимум','','','Параметр 7: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p8min','Parameter 8: minimum',131076,'0|',2,'Parameter8|min','','doc','Параметр 8: мінімум','','','Параметр 8: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p8max','Parameter 8: maximum',131076,'0|',2,'Parameter8|max','','doc','Параметр 8: максимум','','','Параметр 8: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p9min','Parameter 9: minimum',131076,'0|',2,'Parameter9|min','','doc','Параметр 9: мінімум','','','Параметр 9: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p9max','Parameter 9: maximum',131076,'0|',2,'Parameter9|max','','doc','Параметр 9: максимум','','','Параметр 9: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p10min','Parameter 10: minimum',131076,'0|',2,'Parameter10|min','','doc','Параметр 10: мінімум','','','Параметр 10: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepDay','p10max','Parameter 10: maximum',131076,'0|',2,'Parameter10|max','','doc','Параметр 10: максимум','','','Параметр 10: максимум','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepDay','params','Parameters container in the process',131078,'<TVarObj>
 </TVarObj>
 ',0,'','','doc','Контейнер опрацьованих параметрів','','','Контейнер параметров в обработке','','','','','');
@@ -25745,26 +25745,26 @@ INSERT INTO wlb_doc_uio VALUES('docRepMonth','p10ed','Parameter 10: dimension',1
 INSERT INTO wlb_doc_uio VALUES('docRepMonth','p10var','Parameter 10: variable',196613,'',2,'Parameter10|var','','doc','Параметр 10: змінна','','','Параметр 10: переменная','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepMonth','p10prec','Parameter 10: precision',131073,'0|',2,'Parameter10|prec','','doc','Параметр 10: точність','','','Параметр 10: точность','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepMonth','p10cntr','Parameter 10: is counter',131072,'0',1,'Parameter10|isCntr','','doc','Параметр 10: це лічильник','','','Параметр 10: это счётчик','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p1min','Parameter 1: minimum',196613,'',2,'Parameter1|min','','doc','Параметр 1: мінімум','','','Параметр 1: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p1max','Parameter 1: maximum',196613,'',2,'Parameter1|max','','doc','Параметр 1: максимум','','','Параметр 1: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p2min','Parameter 2: minimum',196613,'',2,'Parameter2|min','','doc','Параметр 2: мінімум','','','Параметр 2: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p2max','Parameter 2: maximum',196613,'',2,'Parameter2|max','','doc','Параметр 2: максимум','','','Параметр 2: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p3min','Parameter 3: minimum',196613,'',2,'Parameter3|min','','doc','Параметр 3: мінімум','','','Параметр 3: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p3max','Parameter 3: maximum',196613,'',2,'Parameter3|max','','doc','Параметр 3: максимум','','','Параметр 3: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p4min','Parameter 4: minimum',196613,'',2,'Parameter4|min','','doc','Параметр 4: мінімум','','','Параметр 4: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p4max','Parameter 4: maximum',196613,'',2,'Parameter4|max','','doc','Параметр 4: максимум','','','Параметр 4: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p5min','Parameter 5: minimum',196613,'',2,'Parameter5|min','','doc','Параметр 5: мінімум','','','Параметр 5: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p5max','Parameter 5: maximum',196613,'',2,'Parameter5|max','','doc','Параметр 5: максимум','','','Параметр 5: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p6min','Parameter 6: minimum',196613,'',2,'Parameter6|min','','doc','Параметр 6: мінімум','','','Параметр 6: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p6max','Parameter 6: maximum',196613,'',2,'Parameter6|max','','doc','Параметр 6: максимум','','','Параметр 6: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p7min','Parameter 7: minimum',196613,'',2,'Parameter7|min','','doc','Параметр 7: мінімум','','','Параметр 7: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p7max','Parameter 7: maximum',196613,'',2,'Parameter7|max','','doc','Параметр 7: максимум','','','Параметр 7: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p8min','Parameter 8: minimum',196613,'',2,'Parameter8|min','','doc','Параметр 8: мінімум','','','Параметр 8: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p8max','Parameter 8: maximum',196613,'',2,'Parameter8|max','','doc','Параметр 8: максимум','','','Параметр 8: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p9min','Parameter 9: minimum',196613,'',2,'Parameter9|min','','doc','Параметр 9: мінімум','','','Параметр 9: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p9max','Parameter 9: maximum',196613,'',2,'Parameter9|max','','doc','Параметр 9: максимум','','','Параметр 9: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p10min','Parameter 10: minimum',196613,'',2,'Parameter10|min','','doc','Параметр 10: мінімум','','','Параметр 10: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepMonth','p10max','Parameter 10: maximum',196613,'',2,'Parameter10|max','','doc','Параметр 10: максимум','','','Параметр 10: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p1min','Parameter 1: minimum',131076,'0|',2,'Parameter1|min','','doc','Параметр 1: мінімум','','','Параметр 1: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p1max','Parameter 1: maximum',131076,'0|',2,'Parameter1|max','','doc','Параметр 1: максимум','','','Параметр 1: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p2min','Parameter 2: minimum',131076,'0|',2,'Parameter2|min','','doc','Параметр 2: мінімум','','','Параметр 2: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p2max','Parameter 2: maximum',131076,'0|',2,'Parameter2|max','','doc','Параметр 2: максимум','','','Параметр 2: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p3min','Parameter 3: minimum',131076,'0|',2,'Parameter3|min','','doc','Параметр 3: мінімум','','','Параметр 3: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p3max','Parameter 3: maximum',131076,'0|',2,'Parameter3|max','','doc','Параметр 3: максимум','','','Параметр 3: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p4min','Parameter 4: minimum',131076,'0|',2,'Parameter4|min','','doc','Параметр 4: мінімум','','','Параметр 4: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p4max','Parameter 4: maximum',131076,'0|',2,'Parameter4|max','','doc','Параметр 4: максимум','','','Параметр 4: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p5min','Parameter 5: minimum',131076,'0|',2,'Parameter5|min','','doc','Параметр 5: мінімум','','','Параметр 5: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p5max','Parameter 5: maximum',131076,'0|',2,'Parameter5|max','','doc','Параметр 5: максимум','','','Параметр 5: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p6min','Parameter 6: minimum',131076,'0|',2,'Parameter6|min','','doc','Параметр 6: мінімум','','','Параметр 6: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p6max','Parameter 6: maximum',131076,'0|',2,'Parameter6|max','','doc','Параметр 6: максимум','','','Параметр 6: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p7min','Parameter 7: minimum',131076,'0|',2,'Parameter7|min','','doc','Параметр 7: мінімум','','','Параметр 7: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p7max','Parameter 7: maximum',131076,'0|',2,'Parameter7|max','','doc','Параметр 7: максимум','','','Параметр 7: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p8min','Parameter 8: minimum',131076,'0|',2,'Parameter8|min','','doc','Параметр 8: мінімум','','','Параметр 8: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p8max','Parameter 8: maximum',131076,'0|',2,'Parameter8|max','','doc','Параметр 8: максимум','','','Параметр 8: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p9min','Parameter 9: minimum',131076,'0|',2,'Parameter9|min','','doc','Параметр 9: мінімум','','','Параметр 9: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p9max','Parameter 9: maximum',131076,'0|',2,'Parameter9|max','','doc','Параметр 9: максимум','','','Параметр 9: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p10min','Parameter 10: minimum',131076,'0|',2,'Parameter10|min','','doc','Параметр 10: мінімум','','','Параметр 10: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepMonth','p10max','Parameter 10: maximum',131076,'0|',2,'Parameter10|max','','doc','Параметр 10: максимум','','','Параметр 10: максимум','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepMonth','params','Parameters container in the process',131078,'<TVarObj>
 </TVarObj>
 ',0,'','','doc','Контейнер опрацьованих параметрів','','','Контейнер параметров в обработке','','','','','');
@@ -25823,26 +25823,26 @@ INSERT INTO wlb_doc_uio VALUES('docRepYear','p10ed','Parameter 10: dimension',13
 INSERT INTO wlb_doc_uio VALUES('docRepYear','p10var','Parameter 10: variable',196613,'',2,'Parameter10|var','','doc','Параметр 10: змінна','','','Параметр 10: переменная','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepYear','p10prec','Parameter 10: precision',131073,'0|',2,'Parameter10|prec','','doc','Параметр 10: точність','','','Параметр 10: точность','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepYear','p10cntr','Parameter 10: is counter',131072,'0',1,'Parameter10|isCntr','','doc','Параметр 10: це лічильник','','','Параметр 10: это счётчик','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p1min','Parameter 1: minimum',196613,'',2,'Parameter1|min','','doc','Параметр 1: мінімум','','','Параметр 1: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p1max','Parameter 1: maximum',196613,'',2,'Parameter1|max','','doc','Параметр 1: максимум','','','Параметр 1: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p2min','Parameter 2: minimum',196613,'',2,'Parameter2|min','','doc','Параметр 2: мінімум','','','Параметр 2: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p2max','Parameter 2: maximum',196613,'',2,'Parameter2|max','','doc','Параметр 2: максимум','','','Параметр 2: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p3min','Parameter 3: minimum',196613,'',2,'Parameter3|min','','doc','Параметр 3: мінімум','','','Параметр 3: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p3max','Parameter 3: maximum',196613,'',2,'Parameter3|max','','doc','Параметр 3: максимум','','','Параметр 3: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p4min','Parameter 4: minimum',196613,'',2,'Parameter4|min','','doc','Параметр 4: мінімум','','','Параметр 4: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p4max','Parameter 4: maximum',196613,'',2,'Parameter4|max','','doc','Параметр 4: максимум','','','Параметр 4: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p5min','Parameter 5: minimum',196613,'',2,'Parameter5|min','','doc','Параметр 5: мінімум','','','Параметр 5: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p5max','Parameter 5: maximum',196613,'',2,'Parameter5|max','','doc','Параметр 5: максимум','','','Параметр 5: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p6min','Parameter 6: minimum',196613,'',2,'Parameter6|min','','doc','Параметр 6: мінімум','','','Параметр 6: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p6max','Parameter 6: maximum',196613,'',2,'Parameter6|max','','doc','Параметр 6: максимум','','','Параметр 6: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p7min','Parameter 7: minimum',196613,'',2,'Parameter7|min','','doc','Параметр 7: мінімум','','','Параметр 7: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p7max','Parameter 7: maximum',196613,'',2,'Parameter7|max','','doc','Параметр 7: максимум','','','Параметр 7: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p8min','Parameter 8: minimum',196613,'',2,'Parameter8|min','','doc','Параметр 8: мінімум','','','Параметр 8: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p8max','Parameter 8: maximum',196613,'',2,'Parameter8|max','','doc','Параметр 8: максимум','','','Параметр 8: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p9min','Parameter 9: minimum',196613,'',2,'Parameter9|min','','doc','Параметр 9: мінімум','','','Параметр 9: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p9max','Parameter 9: maximum',196613,'',2,'Parameter9|max','','doc','Параметр 9: максимум','','','Параметр 9: максимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p10min','Parameter 10: minimum',196613,'',2,'Parameter10|min','','doc','Параметр 10: мінімум','','','Параметр 10: минимум','','','','','');
-INSERT INTO wlb_doc_uio VALUES('docRepYear','p10max','Parameter 10: maximum',196613,'',2,'Parameter10|max','','doc','Параметр 10: максимум','','','Параметр 10: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p1min','Parameter 1: minimum',131076,'0|',2,'Parameter1|min','','doc','Параметр 1: мінімум','','','Параметр 1: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p1max','Parameter 1: maximum',131076,'0|',2,'Parameter1|max','','doc','Параметр 1: максимум','','','Параметр 1: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p2min','Parameter 2: minimum',131076,'0|',2,'Parameter2|min','','doc','Параметр 2: мінімум','','','Параметр 2: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p2max','Parameter 2: maximum',131076,'0|',2,'Parameter2|max','','doc','Параметр 2: максимум','','','Параметр 2: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p3min','Parameter 3: minimum',131076,'0|',2,'Parameter3|min','','doc','Параметр 3: мінімум','','','Параметр 3: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p3max','Parameter 3: maximum',131076,'0|',2,'Parameter3|max','','doc','Параметр 3: максимум','','','Параметр 3: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p4min','Parameter 4: minimum',131076,'0|',2,'Parameter4|min','','doc','Параметр 4: мінімум','','','Параметр 4: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p4max','Parameter 4: maximum',131076,'0|',2,'Parameter4|max','','doc','Параметр 4: максимум','','','Параметр 4: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p5min','Parameter 5: minimum',131076,'0|',2,'Parameter5|min','','doc','Параметр 5: мінімум','','','Параметр 5: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p5max','Parameter 5: maximum',131076,'0|',2,'Parameter5|max','','doc','Параметр 5: максимум','','','Параметр 5: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p6min','Parameter 6: minimum',131076,'0|',2,'Parameter6|min','','doc','Параметр 6: мінімум','','','Параметр 6: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p6max','Parameter 6: maximum',131076,'0|',2,'Parameter6|max','','doc','Параметр 6: максимум','','','Параметр 6: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p7min','Parameter 7: minimum',131076,'0|',2,'Parameter7|min','','doc','Параметр 7: мінімум','','','Параметр 7: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p7max','Parameter 7: maximum',131076,'0|',2,'Parameter7|max','','doc','Параметр 7: максимум','','','Параметр 7: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p8min','Parameter 8: minimum',131076,'0|',2,'Parameter8|min','','doc','Параметр 8: мінімум','','','Параметр 8: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p8max','Parameter 8: maximum',131076,'0|',2,'Parameter8|max','','doc','Параметр 8: максимум','','','Параметр 8: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p9min','Parameter 9: minimum',131076,'0|',2,'Parameter9|min','','doc','Параметр 9: мінімум','','','Параметр 9: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p9max','Parameter 9: maximum',131076,'0|',2,'Parameter9|max','','doc','Параметр 9: максимум','','','Параметр 9: максимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p10min','Parameter 10: minimum',131076,'0|',2,'Parameter10|min','','doc','Параметр 10: мінімум','','','Параметр 10: минимум','','','','','');
+INSERT INTO wlb_doc_uio VALUES('docRepYear','p10max','Parameter 10: maximum',131076,'0|',2,'Parameter10|max','','doc','Параметр 10: максимум','','','Параметр 10: максимум','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepYear','params','Parameters container in the process',131078,'<TVarObj>
 </TVarObj>
 ',0,'','','doc','Контейнер опрацьованих параметрів','','','Контейнер параметров в обработке','','','','','');
@@ -29158,7 +29158,7 @@ INSERT INTO wlb_Main_uio VALUES('ElCadr','prmAuto','Parameter: automate',131072,
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmCasc','Parameter: cascade',131072,'0',14,'<page>|casc','','','Параметр: каскад','','','Параметр: каскад','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmDemention','Parameter: dimension',131333,'',10,'<page>|ed','','','Параметр: одиниця виміру','','','Параметр: единица измерения','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmOut','Parameter: output',131076,'0|',14,'<page>|out','','','Параметр: вихід','','','Параметр: выход','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('ElCadr','prmShifr','Parameter: code',131077,'',10,'<page>|NAME','','','Параметр: шифр','','','Параметр: шифр','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('ElCadr','prmShifr','Parameter: code',131333,'',10,'<page>|NAME','','','Параметр: шифр','','','Параметр: шифр','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmSp','Parameter: set-point',131076,'0|',14,'<page>|sp','','','Параметр: завдання','','','Параметр: задание','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmVar','Parameter: variable',131076,'0|',14,'<page>|var','','','Параметр: змінна','','','Параметр: переменная','','','','','Параметар: променљива','');
 INSERT INTO wlb_Main_uio VALUES('grpGraph','min','Minimum',131076,'0|0;0|',10,'Parameter|min','','el8','Мінімум','','','Минимум','','','','','Минимум','');
@@ -29294,7 +29294,7 @@ INSERT INTO wlb_Main_uio VALUES('ElCadr','prmAMax','Parameter: border up alarm',
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmAMin','Parameter: border down alarm',131076,'<EVAL>|',10,'<page>|aMin','','','Параметр: границя нижня аварійна','','','Параметр: граница нижн. аварийная','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmAnalog','Parameter: analog regulator',131072,NULL,10,'<page>|analog','','','Параметр: аналоговий регулятор','','','Параметр: аналоговый регулятор','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmColor','Parameter: border color',131077,NULL,10,'<page>|color','','','Параметр: колір границі','','','Параметр: цвет бордюра','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('ElCadr','prmDescr','Parameter: description',131077,NULL,10,'<page>|DESCR','','','Параметр: опис','','','Параметр: описание','','','','','Параметар: опис','');
+INSERT INTO wlb_Main_uio VALUES('ElCadr','prmDescr','Parameter: description',131333,NULL,10,'<page>|DESCR','','','Параметр: опис','','','Параметр: описание','','','','','Параметар: опис','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmId','Parameter: identifier',131077,NULL,10,'<page>|SHIFR','','','Параметр: ідентифікатор','','','Параметр: идентификатор','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmImpQdwnTm','Parameter: imp. out down',131072,NULL,10,'<page>|impQdwn','','','Параметр: імпульсний вихід вниз','','','Параметр: выходной импульс вниз','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmImpQupTm','Parameter: imp. out up',131072,NULL,10,'<page>|impQup','','','Параметр: імпульсний вихід вгору','','','Параметр: выходной импульс вверх','','','','','','');
@@ -29560,13 +29560,13 @@ INSERT INTO wlb_Main_uio VALUES('alarmsSt','digStts','Quietance: statuses',13107
 INSERT INTO wlb_Main_uio VALUES('alarmsSt','st_open','Quietance: state',131072,'0',8,'','','alarms','Підтвердження: стан','','','Подтверждение: состояние','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('alarmsSt','report','Report',131205,'',8,'','','go_report','Звіт','','','Отчёт','','','','','Извештај','');
 INSERT INTO wlb_Main_uio VALUES('alarmsSt','messCat','Message category',131077,'*al*:*',8,'','','','Категорія повідомлень','','','Категория сообщений','','','','','Категорије порука','');
-INSERT INTO wlb_Main_uio VALUES('ImgLab','DESCR','Parameter: description',131077,'',10,'Parameter|DESCR','','','Параметр: опис','','','Параметр: описание','','','','','Параметар: опис','');
-INSERT INTO wlb_Main_uio VALUES('ImgLab','NAME','Parameter: name',131077,'',10,'Parameter|NAME','','','Параметр: ім''я','','','Параметр: имя','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('ImgLab','DESCR','Parameter: description',131333,'',10,'Parameter|DESCR','','','Параметр: опис','','','Параметр: описание','','','','','Параметар: опис','');
+INSERT INTO wlb_Main_uio VALUES('ImgLab','NAME','Parameter: name',131333,'',10,'Parameter|NAME','','','Параметр: ім''я','','','Параметр: имя','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','close','Parameter: close',131072,'0',14,'Parameter|close','','','Параметр: закрити','','','Параметр: закрыть','','','','','Параметар: затвори','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','com','Parameter: command',131072,'0',14,'Parameter|com','','','Параметр: команда','','','Параметр: команда','','','','','Параметар: наредба','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','com_text','Parameter: command text (from digComs)',131077,'',14,'Parameter|com_text','','','Параметр: текст команди (з digComs)','','','Параметр: текст команды (из digComs)','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('ImgLab','digComs','Parameter: commands',131077,'',10,'Parameter|digComs','','','Параметр: команди','','','Параметр: команды','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('ImgLab','digStts','Parameter: statuses',131077,'',10,'Parameter|digStts','','','Параметр: статуси','','','Параметр: статусы','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('ImgLab','digComs','Parameter: commands',131333,'',10,'Parameter|digComs','','','Параметр: команди','','','Параметр: команды','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('ImgLab','digStts','Parameter: statuses',131333,'',10,'Parameter|digStts','','','Параметр: статуси','','','Параметр: статусы','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','ntf','Notification "{st}:{modes}:{Speech text}"',131333,'',9,'','','','Повідомлення "{st}:{modes}:{Текст мови}"','','','Уведомление "{st}:{modes}:{Текст речи}"','','','','','Порука "{статус}:{начина}:{Текст језика}"','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','st_close','Parameter: status-close',131072,'0',10,'Parameter|st_close','','','Параметр: статус-закрито','','','Параметр: статус-закрыт','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','st_open','Parameter: status-open',131072,'0',10,'Parameter|st_open','','','Параметр: статус-відкрито','','','Параметр: статус-открыто','','','','','Параметар: статус-опен','');
@@ -29839,7 +29839,6 @@ INSERT INTO wlb_doc_io VALUES('docRepMonth','tmpl','<body docProcLang="JavaLikeC
 INSERT INTO wlb_doc_io VALUES('docRepMonth','bTime','0',40,'','','doc','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepMonth','time','0',40,'','','doc','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepMonth','n','',34,'','wdg:../a_n','doc','','','','','','','');
-INSERT INTO wlb_doc_io VALUES('docRepMonth','aCur','0',32,'','wdg:../a_aCur','doc','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docUsersSet','name','Protocol of interruptions',32,'','','','Протокол втручань','','Протокол вмешательств','','','','');
 INSERT INTO wlb_doc_io VALUES('docUsersSet','tmpl','<body docProcLang="JavaLikeCalc.JavaScript">
 <h1>Protocol of interruptions <?dp return tr("Protocol of interruptions"); ?></h1>
@@ -30301,23 +30300,23 @@ Working in the primary archival mode performed with the 5 minutes period, when d
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored for the dynamization by: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 3.2.1
+Version: 3.2.2
 License: GPLv2',32,'','','','Документ слугує для генерації добового звіту середніх за годину значень у вигляді діаграми трендів та таблиці даних. Документ початково архівного типу, та з часом він зроблений і динамічним, відтак, залежно від режиму виконання, ви можете або обирати готові документи із архіву або визначити час та глибину даних. Документ загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал". У якості джерела даних документу виступають архіви значень DAQ-параметрів.
 
 Робота у первинному архівному режимі відбувається із періодом 5 хвилин, коли протягом години формується один запис-рядок. Останній запис-рядок закривається на п''ятій хвилині нової години (наприклад, 14:05) та розпочинається новий запис-рядок. Весь та завершений документ архівується на третій хвилині "Звітного часу (repHour)" наступного дня (наприклад, 09:03).
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано щодо динамізації: Еліор Турабоєв, ТОВ BLUE STAR GROUP
-Версія: 3.2.1
+Версія: 3.2.2
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepInstVals','dscr','The document is provided for generating a report of the instantaneous values in view of the trends diagram and the data table. The document is the dynamic type, so you can specify the data time and depth. The document commonly uses and represents the representative structure of the DAQ-template "Analog signal". As a data source of this document is the value archives of the DAQ-parameters.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.1.4
+Version: 2.1.5
 License: GPLv2',32,'','','','Документ слугує для генерації звіту миттєвих значень у вигляді діаграми трендів та таблиці даних. Документ динамічного типу, відтак ви можете визначити час та глибину даних. Документ загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал". У якості джерела даних документу виступають архіви значень DAQ-параметрів.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.1.4
+Версія: 2.1.5
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepMonth','dscr','The document is provided for generating a month report of the day-averaged values in view of the trends diagram and the data table. The document is initially the archival type but in time it is made dynamic also, so, depending from the execution mode, you can whether select a ready document from the archive or specify the data time and depth. The document commonly uses and represents the representative structure of the DAQ-template "Analog signal". As a data source of this document is the value archives of the DAQ-parameters.
 
@@ -30325,14 +30324,14 @@ Working in the primary archival mode performed with the 5 minutes period, when d
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored for the dynamization by: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 3.2.3
+Version: 3.2.4
 License: GPLv2',32,'','','','Документ слугує для генерації місячного звіту середніх за добу значень у вигляді діаграми трендів та таблиці даних. Документ початково архівного типу, та з часом він зроблений і динамічним, відтак, залежно від режиму виконання, ви можете або обирати готові документи із архіву або визначити час та глибину даних. Документ загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал". У якості джерела даних документу виступають архіви значень DAQ-параметрів.
 
 Робота у первинному архівному режимі відбувається із періодом 5 хвилин, коли протягом доби формується один запис-рядок. Останній запис-рядок закривається на п''ятій хвилині нової доби (наприклад, 05 09:05) та розпочинається новий запис-рядок. Весь та завершений документ архівується на третій хвилині "Звітного часу (repHour)" наступного місяця (наприклад, 05 09:03).
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано щодо динамізації: Еліор Турабоєв, ТОВ BLUE STAR GROUP
-Версія: 3.2.3
+Версія: 3.2.4
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docMessRep','dscr','The document is provided for generating a report of different sort messages together, including: "Violations", "User-operator actions" and "System". The document is the dynamic type, so you can specify the data time and depth. The document so commonly uses and represents the messages structures: "Violations", "User-operator actions" and "System". As a data source of this document is the message archive.
 
@@ -30372,8 +30371,6 @@ License: GPLv2',32,'','','','Документ слугує для генерац
 INSERT INTO wlb_doc_io VALUES('docRepDay','doc','',40,'','','doc','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepMonth','doc','',40,'','','doc','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepMonth','evProc','ws_FocusIn::open:/pg_control/pg_doc_panel',32,'','','','','','','','','','');
-INSERT INTO wlb_doc_io VALUES('docRepMonth','vCur','0',32,'','wdg:../a_vCur','doc','','','','','','','');
-INSERT INTO wlb_doc_io VALUES('docRepMonth','aSize','0',32,'','wdg:../a_aSize','doc','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docMessRep','backColor','#5A5A5A',96,'','','','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docAlarmsRep','backColor','#5A5A5A',96,'backColorFrame','','','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docAlarmsRep','bordWidth','1',32,'','','','','','','','','','');
@@ -30393,7 +30390,7 @@ Manually entered data is stored or traditionally in an archive of values, with o
 The message archiver of the module FSArch must be set for the next attributes to correct work perform together this document: set "Prevent duplicates", "Consider duplicates and prevent, for equal time, category, level" and set "Time size of the archive files" to 3660 days. The module DBArch must work without such kind specific.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.3.2
+Version: 1.3.5
 License: GPLv2',32,'','','','Документ слугує для генерації добового звіту місячних значень у вигляді діаграми трендів та таблиці даних. Документ динамічного типу. Документ загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал". У якості джерела даних документу виступають переважно архіви значень DAQ-параметрів.
 
 Документом вперше запроваджено ручне введення архівних значень великого інтервалу часу вимірювання, яким у цьому випадку є місяць, як недетермінований інтервал. Найбільшу актуальність ця функція становить для лічильників, які з тієї або іншої причини неможливо підключити до системи прямо, із безперервним вимірюванням або періодичним вивантаженням ділянок архіву. Визначення параметру до ручного вводу здійснюється встановленням постійної isMan відповідного параметру, що вмикає елементи форми нагорі документу, за відповідних прав ("root" або у групі "ITW"), та доступ до даних для таблиці та тренду суворо за інтервалом документу — місяць, як і їх введення.
@@ -30407,7 +30404,7 @@ License: GPLv2',32,'','','','Документ слугує для генерац
 Архіватор повідомлень модуля FSArch має бути встановлено у наступних атрибутах для здійснення коректної роботи разом із цим документом: встановити "Запобігати дублікатам", "Вважати дублікатами та запобігати, для рівного часу, категорії, рівня" та встановити "Розмір файлів за часом" у 3660 діб. Модуль DBArch має працювати без такого роду специфіки.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.3.2
+Версія: 1.3.5
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepYear','evProc','',32,'','','','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepYear','owner','root:ITW',32,'','','lab_set','','','','','','','');
@@ -31181,7 +31178,7 @@ INSERT INTO wlb_Main_incl VALUES('dynFrame','selCntr','/wlb_originals/wdg_FormEl
 INSERT INTO wlb_Main_incl VALUES('dynFrame','srcTitle','/wlb_originals/wdg_Text',-1,'perm;en;geomX;geomW;geomH;geomZ;font;alignment;text;');
 CREATE TABLE IF NOT EXISTS 'wlb_doc_incl' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"PARENT" TEXT DEFAULT '' ,"PROC_PER" INTEGER DEFAULT '-1' ,"ATTRS" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID"));
 INSERT INTO wlb_doc_incl VALUES('docRepDay','doc','/wlb_doc/wdg_doc/wdg_doc',-1,'perm;geomZ;tmpl;doc;bTime;time;process;n;');
-INSERT INTO wlb_doc_incl VALUES('docRepMonth','doc','/wlb_doc/wdg_doc/wdg_doc',-1,'perm;geomZ;tmpl;doc;bTime;time;process;n;vCur;aCur;aSize;');
+INSERT INTO wlb_doc_incl VALUES('docRepMonth','doc','/wlb_doc/wdg_doc/wdg_doc',-1,'perm;geomZ;tmpl;doc;bTime;time;process;n;');
 INSERT INTO wlb_doc_incl VALUES('docUsersSet','doc','/wlb_doc/wdg_docDin/wdg_doc',-1,'perm;tmpl;');
 INSERT INTO wlb_doc_incl VALUES('doc','doc','/wlb_originals/wdg_Document',-1,'active;geomX;geomY;geomW;geomH;geomZ;style;tmpl;n;vCur;');
 INSERT INTO wlb_doc_incl VALUES('docRepInstVals','doc','/wlb_doc/wdg_docDin/wdg_doc',-1,'perm;tmpl;');

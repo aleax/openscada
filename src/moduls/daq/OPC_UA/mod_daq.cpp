@@ -1148,8 +1148,8 @@ void TMdPrm::upValLog( bool first, bool last, double frq )
 	if(lCtx->idStart >= 0)	lCtx->setB(lCtx->idStart, lCtx->isChangedProg(true) || first);
 	if(lCtx->idStop >= 0)	lCtx->setB(lCtx->idStop, last);
 	if(lCtx->idSh >= 0)	lCtx->setS(lCtx->idSh, id());
-	if(lCtx->idNm >= 0)	lCtx->setS(lCtx->idNm, name());
-	if(lCtx->idDscr >= 0)	lCtx->setS(lCtx->idDscr, descr());
+	if(lCtx->idNm >= 0)	lCtx->setS(lCtx->idNm, trD(name()));
+	if(lCtx->idDscr >= 0)	lCtx->setS(lCtx->idDscr, trD(descr()));
 
 	//Get input links
 	lCtx->inputLinks();

@@ -337,7 +337,7 @@
 <li> Адаптацію до роботи в оточені операційних систем QNX та MS Windows.</li></ul>
 <h2><span class="mw-headline" id=".D0.9E.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.BD.D1.8F"><span class="mw-headline-number">7</span> Оновлення</span></h2>
 <h3><span class="mw-headline" id=".5B01.01.7533.2F01.03.2025.5D_.D0.92.D0.9E.D0.A1.D0.AC.D0.9C.D0.95_.D0.BE.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.BD.D1.8F"><span class="mw-headline-number">7.1</span> [01.01.7533/01.03.2025] ВОСЬМЕ оновлення</span></h3>
-<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3024" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
+<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3027" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a></u></b><br />
 </p>
 <ul><li> актуальний (Debian) TDE-репозиторій було цілковито віддзеркалено щодо використаних частин цим проєктом із перепідписуванням усіх цих пакетів ключем OpenSCADA, і це було здійснено у теках TDE14.1 для версій &gt;= 9 і TDE14.0 для &lt; 9. Тобто разом із латаними пакетами, які було перенесено до TDE14.0 для старих версій Debian;</li>
@@ -473,7 +473,8 @@
 <li> при виклику Користувацького API <i>TVal::set()</i>;</li>
 <li> UI.VCAEngine: при зміні атрибуту Віджету у контексті Сеансу для опрацьовуваних віджетів і при записі до атрибуту Збору Даних за посиланням.</li></ul></li>
 <li> Параметри Збору Даних додано відновленням перекладення динамічно зміненого поля при завантажені.</li></ul></li>
-<li> FIX:SYS: TMess: Додання повідомлень до таблиці "Trs" увімкнено лише у рівні повідомлень Налагодження, задля запобігання залиттю таблиці будь якими перекладеними повідомленнями і ні.</li>
+<li> FIX:SYS: TMess: Додання повідомлень до таблиці "Trs" увімкнено лише у рівні повідомлень Налагодження, задля запобігання заповненню таблиці будь якими перекладеними повідомленнями і ні. TMess::translDyn() примусово встановлено у FALSE і цей прапорець встановлено у FALSE із перемиканням у ОДНОМОВНИЙ режим. FIX: Запобігання відображенню Менеджеру Проєктів у ОДНОМОВНОМУ режимі.</li>
+<li> DB: fieldSQLSet() доповнено попередженням щодо повного очищення деяких повідомлень при збережені полів нединамічного встановлення, а копій. Доповнено реєстрацією нових повідомлень до перекладу із попередженням реєстрації і готовності до перекладу у Менеджері Перекладів після встановлення нових базових повідомлень до порожніх полів.</li>
 <li> FIX:DAQ.OPC_UA,Protocol.HTTP,UI.{QTCfg,Vision}: Виправлення і вдосконалення деяких оригінальних повідомлень.</li>
 <li> FIX:Збір Даних: Виправлення-завершення динамічного перекладу для заголовку об'єкту контролера і параметра.
 <ul><li> FIX: Шаблони виправлено-адаптовано до динамічного перекладу у використанні назв ВВ.</li>
@@ -534,7 +535,7 @@
 <li> TCfg,TVal: Новий уніфікований метод <i>isTransl()</i>.</li>
 <li> TVal: Нові функції: <i>noTransl()</i>, <i>setNoTransl()</i>.</li>
 <li> TValue: Нова функція <i>setNoTransl()</i>.</li>
-<li> TCntrNode: Нові функції: <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>property()</i>, <i>propertyClrGrp()'</i>; і нові визначення: <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>, <i>ctrChkNode3()</i>. Додання функції Користувацького API <i>property()</i>.</li>
+<li> TCntrNode: Нові функції: <i>nodeAccess()</i>, <i>nodeLoadACL()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>nodeLoadACLSnthHgl()</i>, <i>nodeMessSnthHgl()</i>, <i>nodeDocSnthHgl()</i>, <i>property()</i>, <i>propertyClrGrp()'</i>; і нові визначення: <i>ctrMkNode3()</i>, <i>ctrChkNode2()</i>, <i>ctrChkNode3()</i>. Додання функції Користувацького API <i>property()</i>.</li>
 <li> Доповнення параметром обмеження "limObjDscr_SZ" для конфігураційних полів опису (DESCR).</li>
 <li> Додання функції <i>str2time()</i> із розбором людського часу від <i>time2str()</i>, яку також доповнено аргументом "inParts".</li>
 <li> Додання нових функцій Користувацького API із представлення системних у просторі користувача: <i>time2str()</i>, <i>cpct2str()</i>, <i>str2time()</i>.</li>
@@ -2355,5 +2356,5 @@ FIX: Розширення вкладки "Переклади" та виправ�
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/uk">Documents/Release_0.9/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3023</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/uk">Documents/Release_0.9/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3030</td></tr></table></body>
 </html>

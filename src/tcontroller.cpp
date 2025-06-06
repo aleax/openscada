@@ -440,16 +440,19 @@ void TController::messSet( const string &mess, int lev, const string &type2Code,
     string pNm = TSYS::strLine(prm, 1);
     string aCat = type2Code + owner().modId() + ":" + id() + (pId.size()?"."+pId:"") + (cat.size()?":"+cat:"");
 
-    //Appending to the message name of the Controller and whole Parameter (with includes) at presence
-    string aMess = pNm.size() ? pNm : "";
-    TArrayObj *messNm = TRegExp("^MessName:(.*?)$", "gm").match(descr());
+    //Appending to the message name of the Controller name at presence
+    TArrayObj *messNm = TRegExp("^MessName:(.*?)$", "gm").match(trD(descr()));
     bool isMessName = (messNm && messNm->arSize() >= 2);
-    pNm = isMessName ? sTrm(messNm->arGet(1).getS()) : "";
+    string aMess = isMessName ? sTrm(messNm->arGet(1).getS()) : "";
     if(messNm) delete messNm;
-    if(!isMessName && cfg("NAME").getS().size() && mess.find(name()) == string::npos)
-	pNm = name();
-    if(pNm.size()) aMess = pNm + (aMess.size()?" > ":"") + aMess;
-    aMess += (aMess.size()?" > ":"") + mess;
+    if(!isMessName && cfg("NAME").getS().size() && mess.find(trD(name())) == string::npos)
+	aMess = trD(name());
+    //Appending to the message name of whole Parameter name (with includes) at presence
+    if(pNm.size()) aMess += (aMess.size()?" > ":"") + pNm;
+    //Appending to the message name of the end symbol " > " forcibly.
+    if(aMess.size()) aMess += " > ";
+    //Appending the message
+    aMess += mess;
 
     message(aCat.c_str(), lev, aMess.c_str());
 }
@@ -464,16 +467,19 @@ void TController::alarmSet( const string &mess, int lev, const string &prm, bool
 
 	string	aMess;
 	if(mess.size()) {
-	    //Appending to the message name of the Controller and whole Parameter (with includes) at presence
-	    aMess = pNm.size() ? pNm : "";
-	    TArrayObj *messNm = TRegExp("^MessName:(.*?)$", "gm").match(descr());
+	    //Appending to the message name of the Controller name at presence
+	    TArrayObj *messNm = TRegExp("^MessName:(.*?)$", "gm").match(trD(descr()));
 	    bool isMessName = (messNm && messNm->arSize() >= 2);
-	    pNm = isMessName ? sTrm(messNm->arGet(1).getS()) : "";
+	    aMess = isMessName ? sTrm(messNm->arGet(1).getS()) : "";
 	    if(messNm) delete messNm;
-	    if(!isMessName && cfg("NAME").getS().size() && mess.find(name()) == string::npos)
-	    pNm = name();
-	    if(pNm.size()) aMess = pNm + (aMess.size()?" > ":"") + aMess;
-	    aMess += (aMess.size()?": ":"") + mess;
+	    if(!isMessName && cfg("NAME").getS().size() && mess.find(trD(name())) == string::npos)
+		aMess = trD(name());
+	    //Appending to the message name of whole Parameter name (with includes) at presence
+	    if(pNm.size()) aMess += (aMess.size()?" > ":"") + pNm;
+	    //Appending to the message name of the end symbol whether " > " at no parameter name for compatibility or ": ".
+	    if(aMess.size()) aMess += (prm.size() && pNm.empty()) ? " > " : ": ";
+	    //Appending the message
+	    aMess += mess;
 	}
 
 	//Checking for presence at set and missing at unset

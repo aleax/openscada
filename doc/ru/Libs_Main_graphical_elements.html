@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Библиотеки/Основные графические элементы</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Libs%2FMain+graphical+elements&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Libs/Main_graphical_elements" title="Libs/Main graphical elements">Libs/Main graphical elements</a> and the translation is 85% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/Libs_Main_graphical_elements.html" title="Libs/Main graphical elements (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/Libs_Main_graphical_elements.html" title="Бібліотеки/Основні графічні елементи (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Libs%2FMain+graphical+elements&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Libs/Main_graphical_elements" title="Libs/Main graphical elements">Libs/Main graphical elements</a> and the translation is 84% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/Libs_Main_graphical_elements.html" title="Libs/Main graphical elements (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/Libs_Main_graphical_elements.html" title="Бібліотеки/Основні графічні елементи (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -347,113 +347,113 @@ sqlite3 -init vcaBase.sql vcaBase.db .exit
 В режиме исполнения, в основном поле элемента, отображается текстовая метка и на фоне, которые соответствуют значениям дискретных сигналов параметра и конфигурации состояний в атрибуте <b>digStts</b>; где фон, зависимо от наличия нарушения соответствующего условию атрибута <b>ntf</b>, устанавливается в цвет нарушения; и которым изображение несквитированного параметра может мигать. При аппаратных ошибках и недостоверности данных, фон отображается серым цветом.
 </p><p>В активном режиме элемента можно получить <a href="#Passport">паспорт</a> дважды нажав левую клавиши мыши на поле виджета. В паспорте будут представлены все свойства параметра. При нажатии левой клавишей мыши в области панелей появится <a href="#ElCadr">панель управления параметром</a>, а выбор данного виджета будет отображаться мигающей рамкой. Команды дублируются в контекстном меню, которое появляется при нажатии правой клавиши мыши в области виджета.
 </p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> The widget supports now of working with very big "Periodic processing" value and that value is set now to inherit from parent widget/page/session (the value -1). That is possible by a mechanism of the events early processing and the possibility of control the processing periodicity from the procedure.
-</p><p><b><u>Свойства связывания и конфигурации</u></b><br />
+</p><p><b><u>Linking and configuring the attributes</u></b><br />
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Тип </th>
-<th> Конфигурация </th>
-<th> Конфигурационный шаблон </th>
-<th> Описание
+<th> Identifier </th>
+<th> Name </th>
+<th> Type </th>
+<th> Configuration </th>
+<th> Configuration template </th>
+<th> Description
 </th></tr>
 <tr>
 <td> NAME </td>
-<td> Параметр: имя </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: name </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|NAME </td>
-<td> Краткое наименование параметра, которое вставляется в уведомление про нарушение и действия оператора-пользователя.
+<td> Short name of the parameter to be inserted in the notification of violations and actions of the user-operator.
 </td></tr>
 <tr>
 <td> DESCR </td>
-<td> Параметр: описание </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: description </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|DESCR </td>
-<td> Описание или развёрнутое название параметра, которое вставляется в уведомление про нарушение и действия оператора-пользователя.
+<td> Description or long name of the parameter to be inserted in the notification of violations and actions of the user-operator.
 </td></tr>
 <tr>
 <td> st_open </td>
-<td> Параметр: статус-открыто </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: status-open </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> Parameter|st_open </td>
-<td> Статус параметра "Открыто" или общий статус переключателя при отсутствии сигнала статуса "Закрыто".
+<td> The state "Opened" of the parameter or the common state of the switch at missing the state signal "Closed".
 </td></tr>
 <tr>
 <td> st_close </td>
-<td> Параметр: статус-закрыт </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: status-close </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> Parameter|st_close </td>
-<td> Статус параметра "Закрыто".
+<td> The state "Closed" of the parameter.
 </td></tr>
 <tr>
 <td> st_text </td>
-<td> Параметр: статус (текст) </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: status (text) </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|st_text </td>
-<td> Текст состояния параметра, в режиме "Статус по коду".
+<td> Text of the parameter state, at the mode "Code state".
 </td></tr>
 <tr>
 <td> digStts </td>
-<td> Параметр: статусы </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: statuses </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|digStts </td>
-<td> Конфигурация статусов параметра со структурой <b>{openedLabel}-{color};{closedLabel}-{color}</b>, для дискретного блока.
+<td> Configuration of the parameter statuses with the structure <b>{openedLabel}-{color};{closedLabel}-{color}</b>, for the discrete block.
 </td></tr>
 <tr>
 <td> com </td>
-<td> Параметр: команда </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: command </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> Parameter|com </td>
-<td> Команда параметра "Открыть" или общая команда переключателя при отсутствии сигнала команды "Закрыть".
+<td> The command "Open" of the parameter or the common command of the switch at missing the command signal "Close".
 </td></tr>
 <tr>
 <td> close </td>
-<td> Параметр: закрыть </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: close </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> Parameter|close </td>
-<td> Команда параметра "Закрыть".
+<td> The command "Close" of the parameter.
 </td></tr>
 <tr>
 <td> stop </td>
-<td> Параметр: останов </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: stop </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> Parameter|stop </td>
-<td> Команда параметра "Остановить".
+<td> The command "Stop" of the parameter.
 </td></tr>
 <tr>
 <td> com_text </td>
-<td> Параметр: текст команды (из digComs) </td>
-<td> Строка </td>
-<td> Полная связь </td>
+<td> Parameter: command text (from digComs) </td>
+<td> String </td>
+<td> Full link </td>
 <td> Parameter|com_text </td>
-<td> Текст команды параметра, в режиме "Статус по коду".
+<td> Text of the parameter command, at the mode "Code state".
 </td></tr>
 <tr>
 <td> digComs </td>
-<td> Параметр: команды </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: commands </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|digComs </td>
-<td> Конфигурация команд параметра со структурой <b>{openLabel}-{color};{closeLabel}-{color};{stopLabel}-{color}</b>, для дискретного блока, и <b>{com1Label}-{color};{com2Label}-{color};...;{comNLabel}-{color}</b>, для статуса по коду.
+<td> Configuration of the parameter commands with the structure <b>{openLabel}-{color};{closeLabel}-{color}</b>, for the discrete block, and <b>{com1Label}-{color};{com2Label}-{color};...;{comNLabel}-{color}</b>, for the code status.
 </td></tr>
 <tr>
 <td> ntf </td>
-<td> Уведомление "{st}:{modes}:{Текст речи}" </td>
-<td> Строка </td>
-<td> Постоянная </td>
+<td> Notification "{st}:{modes}:{Speech text}" </td>
+<td> String (translate) </td>
+<td> Constant </td>
 <td> </td>
-<td> Конфигурация формирования сообщения по статусу (st) [0|1] и <a href="Modules/VCAEngine.html#Alarms" title="Special:MyLanguage/Modules/VCAEngine">режимам-методам уведомления (modes)</a>, как строка чисел методов, и речью, если указано такой метод.
+<td> Configuration of the notification forming at the status (st) [0|1] and <a href="Modules/VCAEngine.html#Alarms" title="Special:MyLanguage/Modules/VCAEngine">the notification modes-methods (modes)</a>, as a string of the digital methods, and by the speech, if pointed such method.
 </td></tr></table>
 <p><br />
 </p>
@@ -480,124 +480,124 @@ sqlite3 -init vcaBase.sql vcaBase.db .exit
 В режиме исполнения, в основном поле элемента, отображается изображение метки на фоне, которые соответствуют значениям дискретных сигналов параметра и конфигурации состояний в атрибуте <b>imgs</b>; где фон, зависимо от наличия нарушения соответствующего условию атрибута <b>ntf</b>, устанавливается в цвет нарушения; и которым изображение несквитированного параметра может мигать. При аппаратных ошибках и недостоверности данных, фон отображается серым цветом.
 </p><p>В активном режиме элемента можно получить <a href="#Passport">паспорт</a>, двойным кликом левой клавиши мыши на поле виджета. В паспорте будут представлены все свойства параметра. При нажатии левой клавиши мыши в области виджета появится <a href="#ElCadr">панель управления</a> параметром, и выбор данного виджета будет отображаться мигающей рамкой. Команды дублируются в контекстном меню, которое появляется при нажатии правой клавиши мыши в области виджета.
 </p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> The widget supports now of working with very big "Periodic processing" value and that value is set now to inherit from parent widget/page/session (the value -1). That is possible by a mechanism of the events early processing and the possibility of control the processing periodicity from the procedure.
-</p><p><b><u>Свойства связывания и конфигурации</u></b><br />
+</p><p><b><u>Linking and configuring the attributes</u></b><br />
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Тип </th>
-<th> Конфигурация </th>
-<th> Конфигурационный шаблон </th>
-<th> Описание
+<th> Identifier </th>
+<th> Name </th>
+<th> Type </th>
+<th> Configuration </th>
+<th> Configuration template </th>
+<th> Description
 </th></tr>
 <tr>
 <td> NAME </td>
-<td> Параметр: имя </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: name </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|NAME </td>
-<td> Краткое наименование параметра, которое вставляется в уведомление про нарушения и действия оператора-пользователя.
+<td> Short name of the parameter to be inserted in the notification of violations and actions of the user-operator.
 </td></tr>
 <tr>
 <td> DESCR </td>
-<td> Параметр: описание </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: description </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|DESCR </td>
-<td> Описание или развёрнутое название параметра, которое вставляется в уведомление про нарушения и действия оператора-пользователя.
+<td> Description or long name of the parameter to be inserted in the notification of violations and actions of the user-operator.
 </td></tr>
 <tr>
 <td> st_open </td>
-<td> Параметр: статус-открыто </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: status-open </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> Parameter|st_open </td>
-<td> Статус параметра "Открыто" или общий статус переключателя при отсутствии сигнала статуса "Закрыто".
+<td> The state "Opened" of the parameter or the common state of the switch at missing the state signal "Closed".
 </td></tr>
 <tr>
 <td> st_close </td>
-<td> Параметр: статус-закрыт </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: status-close </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> Parameter|st_close </td>
-<td> Статус параметра "Закрыто".
+<td> The state "Closed" of the parameter.
 </td></tr>
 <tr>
 <td> st_img </td>
-<td> Параметр: статус "{img}:{bCol}:{blink}" </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: status "{img}:{bCol}:{blink}" </td>
+<td> String </td>
+<td> Input link </td>
 <td> Parameter|st_text </td>
-<td> Изображение состояния параметра, в режиме "Статус по коду", где:
-<ul><li> <i>img</i> — имя изображения, смотрите <a href="Modules/VCAEngine.html#Media" title="Special:MyLanguage/Modules/VCAEngine">атрибуты изображения</a>;</li>
-<li> <i>bCol</i> — фоновый цвет;</li>
-<li> <i>blink</i> — признак мигания [0|1] фона.</li></ul>
+<td> Image of the parameter state, at the mode "Code state", where:
+<ul><li> <i>img</i> — image name, see <a href="Modules/VCAEngine.html#Media" title="Special:MyLanguage/Modules/VCAEngine">the image attributes</a>;</li>
+<li> <i>bCol</i> — background color;</li>
+<li> <i>blink</i> — blink sign [0|1] of the background.</li></ul>
 </td></tr>
 <tr>
 <td> imgs </td>
-<td> Изображение, для "{openedImage}-{bCol}:{closedImage}-{bCol}:{EVAL}-{bCol}" </td>
-<td> Строка </td>
-<td> Постоянная </td>
+<td> Images, for "{openedImage}-{bCol}:{closedImage}-{bCol}:{EVAL}-{bCol}" </td>
+<td> String </td>
+<td> Constant </td>
 <td> </td>
-<td> Конфигурация статусов параметра со структурой <b>{openedLabel}-{color};{closedLabel}-{color};{EVALLabel}-{color}</b>, для дискретного блока.
+<td> Configuration of the parameter statuses with the structure <b>{openedLabel}-{color}:{closedLabel}-{color}:{EVALLabel}-{color}</b>, for the discrete block.
 </td></tr>
 <tr>
 <td> digStts </td>
-<td> Параметр: статусы </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: statuses </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|digStts </td>
-<td> Стандартная конфигурация статусов параметра со структурой <b>{openedLabel}-{color};{closedLabel}-{color}'<i>, для дискретного блока и отсутствия атрибута </i></b><i>imgs</i>.
+<td> Standard configuration of the parameter statuses with the structure <b>{notUsed}-{openedColor};{notUsed}-{closedColor}'<i>, for the discrete block and missing of the attribute </i></b><i>imgs</i>.
 </td></tr>
 <tr>
 <td> com </td>
-<td> Параметр: команда </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: command </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> Parameter|com </td>
-<td> Команда параметра "Открыть" или общая команда переключателя при отсутствии сигнала команды "Закрыть".
+<td> The command "Open" of the parameter or the common command of the switch at missing the command signal "Close".
 </td></tr>
 <tr>
 <td> close </td>
-<td> Параметр: закрыть </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: close </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> Parameter|close </td>
-<td> Команда параметра "Закрыть".
+<td> The command "Close" of the parameter.
 </td></tr>
 <tr>
 <td> stop </td>
-<td> Параметр: останов </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: stop </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> Parameter|stop </td>
-<td> Команда параметра "Остановить".
+<td> The command "Stop" of the parameter.
 </td></tr>
 <tr>
 <td> com_text </td>
-<td> Параметр: текст команды (из digComs) </td>
-<td> Строка </td>
-<td> Полная связь </td>
+<td> Parameter: command text (from digComs) </td>
+<td> String </td>
+<td> Full link </td>
 <td> Parameter|com_text </td>
-<td> Текст команды параметра, в режиме "Статус по коду".
+<td> Text of the parameter command, at the mode "Code state".
 </td></tr>
 <tr>
 <td> digComs </td>
-<td> Параметр: команды </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: commands </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|digComs </td>
-<td> Конфигурация команд параметра со структурой <b>{openLabel}-{color};{closeLabel}-{color};{stopLabel}-{color}</b>, для дискретного блока, и <b>{com1Label}-{color};{com2Label}-{color};...;{comNLabel}-{color}</b>, для статуса по коду.
+<td> Configuration of the parameter commands with the structure <b>{openLabel}-{color};{closeLabel}-{color};{stopLabel}-{color}</b>, for the discrete block, and <b>{com1Label}-{color};{com2Label}-{color};...;{comNLabel}-{color}</b>, for the code status.
 </td></tr>
 <tr>
 <td> ntf </td>
-<td> Уведомление "{st}:{modes}:{Текст речи}" </td>
-<td> Строка </td>
-<td> Постоянная </td>
+<td> Notification "{st}:{modes}:{Speech text}" </td>
+<td> String (translate) </td>
+<td> Constant </td>
 <td> </td>
-<td> Конфигурация формирования сообщения по статусу (st) [0|1] и <a href="Modules/VCAEngine.html#Alarms" title="Special:MyLanguage/Modules/VCAEngine">режимам-методам уведомления (modes)</a>, как строка чисел методов, и речью, если указано такой метод.
+<td> Configuration of the notification forming at the status (st) [0|1] and <a href="Modules/VCAEngine.html#Alarms" title="Special:MyLanguage/Modules/VCAEngine">the notification modes-methods (modes)</a>, as a string of the digital methods, and by the speech, if pointed such method.
 </td></tr></table>
 <p><br />
 </p>
@@ -2482,277 +2482,277 @@ In the runtime mode you will see a single big table for class (Fig.3.8b) and dat
 </p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> The frame supports now of working with very big "Periodic processing" value and that value is set now to inherit from parent page/session (the value -1). That is possible by a mechanism of the events early processing and the possibility of control the processing periodicity from the procedure.
 </p>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:602px;"><a class="image" href="http://oscada.org/wiki/File:LibMainEls_elcadr_ru.png"><img class="thumbimage" height="375" src="files/LibMainEls_elcadr_ru.png" width="600" /></a>  <div class="thumbcaption">Рис.4.2b. Виджет "Элемент кадр" в режиме исполнения.</div></div></div></div>
-<p><b><u>Свойства связывания и конфигурации</u></b><br />
+<p><b><u>Linking and configuring the attributes</u></b><br />
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Тип </th>
-<th> Конфигурация </th>
-<th> Конфигурационный шаблон </th>
-<th> Описание
+<th> Identifier </th>
+<th> Name </th>
+<th> Type </th>
+<th> Configuration </th>
+<th> Configuration template </th>
+<th> Description
 </th></tr>
 <tr>
 <td> prmId </td>
-<td> Параметр: идентификатор </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: identifier </td>
+<td> String </td>
+<td> Input link </td>
 <td> &lt;page&gt;|SHIFR </td>
-<td> Идентификатор параметра, используется только для определения соответствующей страницы контроля ПИД.
+<td> Identifier of the parameter, used only to detect the appropriate PID-control pages.
 </td></tr>
 <tr>
 <td> prmShifr </td>
-<td> Параметр: шифр </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: code </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> &lt;page&gt;|NAME </td>
-<td> Краткое название параметра — шифр, для размещения под фреймом и в действия пользователя-оператора.
+<td> Short name of the parameter — code, to be placed below the frame and in actions of the user-operator.
 </td></tr>
 <tr>
 <td> prmDescr </td>
-<td> Параметр: описание </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: description </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> &lt;page&gt;|DESCR </td>
-<td> Описание параметра, для размещения в действия пользователя-оператора.
+<td> Description of the parameter to be placed in actions of the user-operator.
 </td></tr>
 <tr>
 <td> prmColor </td>
-<td> Параметр: цвет бордюра </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: border color </td>
+<td> String </td>
+<td> Input link </td>
 <td> &lt;page&gt;|color </td>
-<td> Устанавливает цвет рамки контура.
+<td> Sets the border color of the contour.
 </td></tr>
 <tr>
-<td colspan="6"> <i>Свойства аналоговых устройств</i>
+<td colspan="6"> <i>Properties of the Analog Devices</i>
 </td></tr>
 <tr>
 <td> prmDemention </td>
-<td> Параметр: единица измерения </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: dimension </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> &lt;page&gt;|ed </td>
 <td>
 </td></tr>
 <tr>
 <td> prmPrec </td>
-<td> Параметр: точность (знаков) </td>
-<td> Целый </td>
-<td> Входная связь </td>
+<td> Parameter: precision (signs) </td>
+<td> Integer </td>
+<td> Input link </td>
 <td> &lt;page&gt;|prec </td>
-<td> Количество знаков после запятой значения параметра и шаг изменения ручного ввода значения, а также задания и выхода ПИД регулятора.
+<td> Number of digits after the dot in the parameter value and the step of changing the manual input of the value, as well as the set-point and output of the PID-regulator.
 </td></tr>
 <tr>
 <td> prmVar </td>
-<td> Параметр: переменная </td>
-<td> Вещественный </td>
-<td> Полная связь </td>
+<td> Parameter: variable </td>
+<td> Real </td>
+<td> Full link </td>
 <td> &lt;page&gt;|var </td>
-<td> Непосредственное значение аналогового параметра.
+<td> Directly the value of the analog parameter.
 </td></tr>
 <tr>
 <td> max </td>
-<td> Параметр: максимум </td>
-<td> Вещественный </td>
-<td> Входная связь </td>
+<td> Parameter: maximum </td>
+<td> Real </td>
+<td> Input link </td>
 <td> &lt;page&gt;|max </td>
-<td> Максимальная граница значения параметра.
+<td> Maximum limit of the parameter value.
 </td></tr>
 <tr>
 <td> min </td>
-<td> Параметр: минимум </td>
-<td> Вещественный </td>
-<td> Входная связь </td>
+<td> Parameter: minimum </td>
+<td> Real </td>
+<td> Input link </td>
 <td> &lt;page&gt;|min </td>
-<td> Минимальная граница значения параметра.
+<td> Minimum limit of the parameter value.
 </td></tr>
 <tr>
 <td> prmAMax </td>
-<td> Параметр: граница верхн. аварийная </td>
-<td> Вещественный </td>
-<td> Входная связь </td>
+<td> Parameter: border up alarm </td>
+<td> Real </td>
+<td> Input link </td>
 <td> &lt;page&gt;|aMax </td>
 <td>
 </td></tr>
 <tr>
 <td> prmAMin </td>
-<td> Параметр: граница нижн. аварийная </td>
-<td> Вещественный </td>
-<td> Входная связь </td>
+<td> Parameter: border down alarm </td>
+<td> Real </td>
+<td> Input link </td>
 <td> &lt;page&gt;|aMin </td>
 <td>
 </td></tr>
 <tr>
 <td> prmWMax </td>
-<td> Параметр: граница верхняя предупр. </td>
-<td> Вещественный </td>
-<td> Входная связь </td>
+<td> Parameter: border up warning </td>
+<td> Real </td>
+<td> Input link </td>
 <td> &lt;page&gt;|wMax </td>
 <td>
 </td></tr>
 <tr>
 <td> prmWMin </td>
-<td> Параметр: граница нижняя предупр. </td>
-<td> Вещественный </td>
-<td> Входная связь </td>
+<td> Parameter: border down warning </td>
+<td> Real </td>
+<td> Input link </td>
 <td> &lt;page&gt;|wMin </td>
 <td>
 </td></tr>
 <tr>
-<td colspan="6"> <i>Ручной аналоговый ввод</i>
+<td colspan="6"> <i>Manual Analog Input</i>
 </td></tr>
 <tr>
 <td> prmVarIn </td>
-<td> Параметр: ввод переменной </td>
-<td> Вещественный </td>
-<td> Полная связь </td>
+<td> Parameter: variable input </td>
+<td> Real </td>
+<td> Full link </td>
 <td> &lt;page&gt;|varIn </td>
-<td> Выход ручного ввода значения аналогового параметра. Наличие этого параметра является признаком того, что параметр определяется как "Ручной аналоговый ввод".
+<td> Output for manual input of analog parameter value. The presence of this parameter is an indication that the parameter is defined as "Manual Analog Input".
 </td></tr>
 <tr>
-<td colspan="6"> <i>ПИД-регулятор</i>
+<td colspan="6"> <i>PID-regulator</i>
 </td></tr>
 <tr>
 <td> prmAnalog </td>
-<td> Параметр: аналоговый регулятор </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: analog regulator </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> &lt;page&gt;|analog </td>
-<td> Признак аналогового регулятора, при отсутствии которого регулятор считается импульсным.
+<td> The indication of the analog regulator, in the absence of which the regulator is considered as impulse.
 </td></tr>
 <tr>
 <td> prmAuto </td>
-<td> Параметр: автомат </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: automate </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> &lt;page&gt;|auto </td>
-<td> Режим регулятора "Автомат".
+<td> The regulator mode "Automatic".
 </td></tr>
 <tr>
 <td> prmCasc </td>
-<td> Параметр: каскад </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: cascade </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> &lt;page&gt;|casc </td>
-<td> Режим регулятора "Каскад".
+<td> The regulator mode "Cascade".
 </td></tr>
 <tr>
 <td> prmSp </td>
-<td> Параметр: задание </td>
-<td> Вещественный </td>
-<td> Полная связь </td>
+<td> Parameter: set-point </td>
+<td> Real </td>
+<td> Full link </td>
 <td> &lt;page&gt;|sp </td>
-<td> Задание ПИД-регулятора, которое может быть установлено пользователем.
+<td> The PID-regulator set-point, which can be set by the user.
 </td></tr>
 <tr>
 <td> prmImpQdwnTm </td>
-<td> Параметр: выходной импульс вниз </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: imp. out down </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> &lt;page&gt;|impQdwn </td>
-<td> Выход "Вниз" импульсного регулятора.
+<td> The output "Down" of the impulse (PWM) regulator.
 </td></tr>
 <tr>
 <td> prmImpQupTm </td>
-<td> Параметр: выходной импульс вверх </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: imp. out up </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> &lt;page&gt;|impQup </td>
-<td> Выход "Вверх" импульсного регулятора.
+<td> The output "Up" of the impulse (PWM) regulator.
 </td></tr>
 <tr>
 <td> prmOut </td>
-<td> Параметр: выход </td>
-<td> Вещественный </td>
-<td> Полная связь </td>
+<td> Parameter: output </td>
+<td> Real </td>
+<td> Full link </td>
 <td> &lt;page&gt;|out </td>
-<td> Выход аналогового ПИД-регулятора для отображения и ручного ввода значения выхода ПИД, в ручном режиме.
+<td> Output of the analog PID-regulator to display and manual input of the output value of PID in the manual mode.
 </td></tr>
 <tr>
 <td> prmManIn </td>
-<td> Параметр: ручной ввод </td>
-<td> Вещественный </td>
-<td> Полная связь </td>
-<td>manIn </td>
-<td> Ручной ввод нового значения выхода ПИД-регулятора в ручном режиме.
+<td> Parameter: manual input </td>
+<td> Real </td>
+<td> Full link </td>
+<td> &lt;page&gt;|manIn </td>
+<td> Manual input of the new output value of the PID-regulator in the manual mode.
 </td></tr>
 <tr>
-<td colspan="6"> <i>Свойства дискретных устройств</i>
+<td colspan="6"> <i>Properties of the discrete devices</i>
 </td></tr>
 <tr>
 <td> prmCom </td>
-<td> Параметр: команда - "Открыть" </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: command - "Open" </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> &lt;page&gt;|com </td>
 <td>
 </td></tr>
 <tr>
 <td> prmClose </td>
-<td> Параметр: команда - "Закрыть" </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: command - "Close" </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> &lt;page&gt;|close </td>
 <td>
 </td></tr>
 <tr>
 <td> prmStop </td>
-<td> Параметр: команда - "Стоп" </td>
-<td> Логический </td>
-<td> Полная связь </td>
+<td> Parameter: command - "Stop" </td>
+<td> Boolean </td>
+<td> Full link </td>
 <td> &lt;page&gt;|stop </td>
 <td>
 </td></tr>
 <tr>
 <td> prmComText </td>
-<td> Параметр: текст команды </td>
-<td> Строка </td>
-<td> Полная связь </td>
-<td>com_text </td>
-<td> Текст команды прямо, полученный из <i>digComs</i> при формировании комбобокса выбора.
+<td> Parameter: text of command </td>
+<td> String </td>
+<td> Full link </td>
+<td> &lt;page&gt;|com_text </td>
+<td> The command text directly, taken from <i>digComs</i> at building the selection combobox.
 </td></tr>
 <tr>
 <td> digComs </td>
-<td> Параметр: дискр. команды </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: discrete commands </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> &lt;page&gt;|digComs </td>
-<td> Конфигурация команд параметра со структурой <b>{openLabel}-{color};{closeLabel}-{color};{stopLabel}-{color}</b>, для дискретного блока, и <b>{com1Label}-{color};{com2Label}-{color};...;{comNLabel}-{color}</b>, для статуса по коду. Цвета по умолчанию для дискретного блоку: "зелёный", "красный" и "жёлтый".
+<td> Configuration of the parameter commands with the structure <b>{openLabel}-{color};{closeLabel}-{color}</b>, for the discrete block, and <b>{com1Label}-{color};{com2Label}-{color};...;{comNLabel}-{color}</b>, for the code status. Default colours for the discrete block are: "green", "red"  and "yellow".
 </td></tr>
 <tr>
 <td> prmOpenSt </td>
-<td> Параметр: состояние - "Открыто" </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: state - "Opened" </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> &lt;page&gt;|st_open </td>
 <td>
 </td></tr>
 <tr>
 <td> prmCloseSt </td>
-<td> Параметр: состояние - "Закрыто" </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: state - "Closed" </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> &lt;page&gt;|st_close </td>
 <td>
 </td></tr>
 <tr>
 <td> prmStText </td>
-<td> Параметр: текст статуса </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: status text </td>
+<td> String </td>
+<td> Input link </td>
 <td> &lt;page&gt;|st_text </td>
-<td> Текст статуса прямо.
+<td> The status text directly.
 </td></tr>
 <tr>
 <td> digStts </td>
-<td> Параметр: дискр. состояния </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: discrete stats </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> &lt;page&gt;|digStts </td>
-<td> Конфигурация статусов параметра со структурой <b>{openedLabel}-{color};{closedLabel}-{color}</b>, для дискретного блока. Цвета по умолчанию: "зелёный" и "красный".
+<td> Configuration of the parameter statuses with the structure <b>{openedLabel}-{color};{closedLabel}-{color}</b>, for the discrete block. Default colours are: "green" and "red".
 </td></tr></table>
 <p><br />
 </p>
@@ -3231,5 +3231,5 @@ The panel allows the user to:
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main_graphical_elements/ru">Libs/Main_graphical_elements/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3023</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main_graphical_elements/ru">Libs/Main_graphical_elements/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3030</td></tr></table></body>
 </html>

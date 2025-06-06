@@ -601,7 +601,8 @@
 <li> <i>PrmId</i> — parameter identifier, from the argument <i>prm</i>;</li>
 <li> <i>CntrNm</i> — name of the controller object, that is inserted whether from the description field "<b>MessName: {Name}</b>" (even empty for hide) or from not empty name;</li>
 <li> <i>PrmNm</i> — parameter name, from the argument <i>prm</i>;</li>
-<li> <i>cat</i> — additional category information which specific for the type <i>type2Code</i>.</li></ul></li>
+<li> <i>cat</i> — additional category information which specific for the type <i>type2Code</i>;</li>
+<li> <i>MessText</i> — message text.</li></ul></li>
 <li> <i>bool alarmSet( string mess, int lev = -5, string prm = "", bool force = false )</i> — sets/removes of the violation <i>mess</i> with the level <i>lev</i> (negative to set otherwise to remove), for the parameter <i>prm</i> (<b>{PrmId}\n{PrmNm}</b>). The alarms clearance, as the setting also, works in the toggling mode, so means of passing the clearance messages to the message buffer, and the same clearance, only at the according violations presence, what may be disabled setting <i>force</i>. The function forms the alarms with the category <b>al{ModId}:{CntrId}[.{PrmId}]</b> and the text <b>{CntrNm} &gt; {PrmNm}: {MessText}</b>, where:
 <ul><li> <i>ModId</i> — identifier of the module;</li>
 <li> <i>CntrId</i> — identifier of the controller object;</li>
@@ -616,8 +617,8 @@
 <ul><li> <i>ElTp cfg( string nm )</i> — gets the value of the configuration field <i>nm</i> of the object.</li>
 <li> <i>bool cfgSet( string nm, ElTp val )</i> [<span style="color:red">access to the appropriate subsystem</span>] — sets the configuration field <i>nm</i> of the object to the value <i>val</i>.</li>
 <li> <i>TCntrNodeObj cntr( )</i> — returns the controller object regardless of the nesting parameters.</li>
-<li> <i>bool messSet( string mess, int lev, string type2Code = "OP", string cat = "")</i> — sets of the DAQ-sourced message <i>mess</i> with the level <i>lev</i>, for the parameter, whose name inserted hierarchically whether from the description field "<b>MessName: {Name}</b>" (even empty for hide) or from not empty name;</li>
-<li> <i>bool alarmSet( string mess, int lev = -5, bool force = false )</i> — sets/removes of the violation <i>mess</i> with the level <i>lev</i> (negative to set otherwise to remove) for the parameter, whose name inserted hierarchically whether from the description field "<b>MessName: {Name}</b>" (even empty for hide) or from not empty name. The alarms clearance, as the setting also, works in the toggling mode, so means of passing the clearance messages to the message buffer, and the same clearance, only at the according violations presence, what may be disabled setting <i>force</i>.</li></ul>
+<li> <i>bool messSet( string mess, int lev, string type2Code = "OP", string cat = "")</i> — sets of the DAQ-sourced message <i>mess</i> with the level <i>lev</i>, for the parameter, whose name inserted hierarchically to the text whether from the description field "<b>MessName: {Name}</b>" (even empty for hide) or from not empty name;</li>
+<li> <i>bool alarmSet( string mess, int lev = -5, bool force = false )</i> — sets/removes of the violation <i>mess</i> with the level <i>lev</i> (negative to set otherwise to remove) for the parameter, whose name inserted hierarchically to the text whether from the description field "<b>MessName: {Name}</b>" (even empty for hide) or from not empty name. The alarms clearance, as the setting also, works in the toggling mode, so means of passing the clearance messages to the message buffer, and the same clearance, only at the according violations presence, what may be disabled setting <i>force</i>.</li></ul>
 <p>Функции объекта атрибута параметра контроллера (SYS.DAQ["Modul"]["Controller"]["Parameter"]["Attribute"]):
 </p>
 <ul><li> <i>ElTp get( int tm = 0, int utm = 0, bool sys = false )</i> — запрашивает значение атрибута на время <i>tm.utm</i> и признаком системного доступа <i>sys</i>. Атрибуты времени <i>tm.utm</i> являются также выходами, соответственно реальное время полученного значения помещается в них, если это переменные.</li>
@@ -1024,5 +1025,5 @@ vcaBase.db (<a class="external text" href="http://oscada.org/svn/trunk/OpenSCADA
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/User_API/ru">Documents/User_API/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3023</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/User_API/ru">Documents/User_API/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3030</td></tr></table></body>
 </html>
