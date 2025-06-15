@@ -31,7 +31,7 @@
 #define MOD_NAME	trS("Data sources gate")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.14.12"
+#define MOD_VER		"2.14.13"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows to locate data sources of the remote OpenSCADA stations to local ones.")
 #define LICENSE		"GPL2"
@@ -561,6 +561,14 @@ void *TMdContr::Task( void *icntr )
     string stLs = cntr.mStat, scntr;
     int8_t alSt = -1;
 
+    //Getting name of the Controller Object for appending to the message text
+    TArrayObj *messNm = TRegExp("^MessName:(.*?)$", "gm").match(trD(cntr.descr()));
+    bool isMessName = (messNm && messNm->arSize() >= 2);
+    string cntrNm = isMessName ? sTrm(messNm->arGet(1).getS()) : "";
+    if(messNm) delete messNm;
+    if(!isMessName && cntr.cfg("NAME").getS().size())	cntrNm = trD(cntr.name());
+
+    //The processing loop
     for(unsigned int itCnt = 0; !cntr.endrunReq; itCnt++) {
 	if(cntr.redntUse()) {
 	    if(cntr.syncForce) {
@@ -789,7 +797,8 @@ void *TMdContr::Task( void *icntr )
 			    for(unsigned iM = 0; iM < prmNd->childSize(); iM++) {
 				XMLNode *m = prmNd->childGet(iM);
 				mess.push_back(TMess::SRec(s2i(m->attr("time")),s2i(m->attr("utime")),
-						    st->first+":"+m->attr("cat"),s2i(m->attr("lev")),m->text()));
+						    st->first+":"+m->attr("cat"),s2i(m->attr("lev")),
+						    (cntrNm.size()?cntrNm+" > ":"")+m->text()));
 				if(mess.back().time >= lstRdMess_.time) {
 				    lstRdMess_ = mess.back();
 				    if(lstRdMess_ == lstRdMess) mess.pop_back();

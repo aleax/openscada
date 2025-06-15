@@ -1,3 +1,13 @@
+2025-06-15 Roman (stable)
+- LibsDB.OscadaLibs: tmplib_base.DiskSMART: Improving some original messages.
+    tmplib_base.initRemCntr: Shortening names of the Controller Objects with detailing in the description.
+- DAQ.DAQGate: The transferring remote messages are appended by name of the Controller Object in way of
+    the messSet() function, that is using the "MessName" field of the description.
+- !!!!:FIX:Transport.{Sockets,SSL}: Fixed finally in the non reenterability effect with many connections,
+    that was in the "static" modifier to the internal function variable "sockaddr_storage ss" of
+    the TTransSock::addrResolve() function.
+
+
 2025-06-05 Roman (stable)
 - FIX:LibsDB.vcaBase:
     FIX:docRepInstVals,docRepDay,docRepMonth,docRepYear: Switching the attribute p{N}min and p{N}max

@@ -56,7 +56,7 @@
 #define MOD_NAME	trS("SSL")
 #define MOD_TYPE	STR_ID
 #define VER_TYPE	STR_VER
-#define MOD_VER		"5.1.0"
+#define MOD_VER		"5.2.0"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides transport based on the secure sockets' layer.\
  OpenSSL is used and supported SSL-TLS depending on the library version.")
@@ -99,10 +99,6 @@ TTransSock::TTransSock( string name ) : TTypeTransport(MOD_ID), ctxIn(NULL), ctx
 
     modInfoMainSet(MOD_NAME, MOD_TYPE, MOD_VER, AUTHORS, DESCRIPTION, LICENSE, name);
 
-    //getaddrinfo() is adapted to MT on modern systems, but on old ones it has the same problems
-    //with substitution result of one thread to other, that is it call must be globbaly locked,
-    //so there better to use inet_pton() and gethostbyname() with different locks and preventing
-    //of long locking in resolving the direct IP together resolving names.
 #if !__GLIBC_PREREQ(2,24)
     use_getaddrinfo = false;
 #endif
@@ -168,7 +164,7 @@ string TTransSock::optDescr( )
 {
     return TSYS::strMess(_(
 	"======================= Module <%s:%s> options =======================\n"
-	"    --getaddrinfo[=<on>] Use getaddrinfo() for resolving all addresses.\n"
+	"    --getaddrinfo[=<0|1>] Use getaddrinfo() for resolving all addresses.\n"
 	"\n"), MOD_TYPE,MOD_ID);
 }
 
@@ -267,7 +263,7 @@ TTransportOut *TTransSock::Out( const string &name, const string &idb )	{ return
 string TTransSock::addrResolve( const string &host, const string &port, vector<sockaddr_storage> &addrs, bool isServer )
 {
     string aErr;
-    static struct sockaddr_storage ss;
+    struct sockaddr_storage ss;
 
 #if !defined(__ANDROID__)
     if(!mod->use_getaddrinfo) {
@@ -295,8 +291,6 @@ string TTransSock::addrResolve( const string &host, const string &port, vector<s
 	    addrs.push_back(ss);
 	    return "";
 	}
-
-	MtxAlloc addrRes(*SYS->commonLock("gethostbyname()"), true);
 
 	//Dynamic by reentrant gethostbyname()
 	int hBufLen = 100, herr;
@@ -341,9 +335,6 @@ string TTransSock::addrResolve( const string &host, const string &port, vector<s
 		((sockaddr_in*)&ss)->sin_addr = *(in_addr*)(*pAddr);
 		((sockaddr_in*)&ss)->sin_port = htons(stPort);
 		addrs.push_back(ss);
-
-		aErr += TSYS::strMess("gethostbyname_r(): %d: '%s' > '%s' > '%s'. ",
-		    addrs.size()-1, (host+":"+port).c_str(), addrGet(ss).c_str(), addrGet(addrs.back()).c_str());
 	    }
 	    else aErr = TSYS::strMess(_("Unknown network family %d."), ((sockaddr*)&ss)->sa_family);
 	}
