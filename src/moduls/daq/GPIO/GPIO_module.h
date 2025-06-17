@@ -1,7 +1,7 @@
 
 //OpenSCADA system module DAQ.GPIO file: GPIO_module.h
 /***************************************************************************
- *   Copyright (C) 2016-2022 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2016-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -100,13 +100,6 @@ class TMdContr: public TController
     ~TMdContr( );
 
     ResMtx &enRes( )	{ return mEnRes; }
-
-    protected:
-    //Methods
-    void enable_( );
-    void disable_( );
-    void start_( );
-    void stop_( );
 
     private:
     //Methods

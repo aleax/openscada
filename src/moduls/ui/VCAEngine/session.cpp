@@ -2191,12 +2191,14 @@ void SessWdg::calc( bool first, bool last, int pos )
 	    for(unsigned iA = 0; iA < mAttrLnkLs.size(); iA++) {
 		try { attr = attrAt(mAttrLnkLs[iA]); } catch(TError&) { continue; }
 		string	cfgVal = attr.at().cfgVal(), cfgValTr = cfgVal;
-		if(attr.at().type() == TFld::String)
-		    cfgValTr = trD_LU(cfgVal, reqLang, reqUser);
+		if(attr.at().type() == TFld::String) cfgValTr = trD_LU(cfgVal, reqLang, reqUser);
+
+		bool restoreTr = false;
 		if(attr.at().flgSelf()&Attr::CfgConst && !cfgValTr.empty()) attr.at().setS(cfgValTr);
 		else if(attr.at().flgSelf()&Attr::CfgLnkIn && !cfgValTr.empty() && TSYS::strParse(cfgValTr,0,":") == "val")
 		    attr.at().setS(cfgValTr.substr(4));
 		else if(attr.at().flgSelf()&Attr::CfgLnkIn && !cfgVal.empty()) {
+		    restoreTr = true;
 		    obj_tp = TSYS::strParse(cfgVal, 0, ":") + ":";
 		    if(obj_tp == "val:")	attr.at().setS(cfgVal.substr(obj_tp.size()));
 		    else if(obj_tp == "prm:") {
@@ -2221,10 +2223,16 @@ void SessWdg::calc( bool first, bool last, int pos )
 			else attr.at().set(vl.at().get());*/
 		    }
 		    else if(obj_tp == "wdg:")
-			try { attr.at().set(attrAt(cfgVal.substr(obj_tp.size()),0).at().get()); }
-			catch(TError &err) { attr.at().setS(EVAL_STR); continue; }
+			try {
+			    restoreTr = true;
+			    attr.at().set(attrAt(cfgVal.substr(obj_tp.size()),0).at().get());
+			} catch(TError &err) { attr.at().setS(EVAL_STR); continue; }
 		    else if(obj_tp == "arh:" && attr.at().flgGlob()&Attr::Address)
 			attr.at().setS("/Archive/va_"+cfgVal.substr(obj_tp.size()));
+
+		    //Restore translation of the translatable attribute for transitive translation data from sources
+		    if(restoreTr && attr.at().type() == TFld::String)
+			attr.at().setFlgSelf((Attr::SelfAttrFlgs)(attr.at().flgSelf()&(~Attr::NoTransl)), true);
 		}
 		/*else if(attr.at().flgSelf()&Attr::CfgLnkOut) {
 		    obj_tp = TSYS::strSepParse(cfgVal,0,':') + ":";

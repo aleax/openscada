@@ -36,7 +36,7 @@
 #define MOD_NAME	trS("BFN module")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"0.6.41"
+#define MOD_VER		"0.6.42"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Support Big Farm Net (BFN) modules for Viper CT/BAS and other from \"Big Dutchman\" (http://www.bigdutchman.com).")
 #define LICENSE		"GPL2"
@@ -314,6 +314,8 @@ TParamContr *TMdContr::ParamAttach( const string &name, int type )	{ return new 
 
 void TMdContr::enable_( )
 {
+    enSt = true;	//For enabling the created parameters
+
     try {
 	//Get Houses
 	XMLNode reqHouses("GetHouses");

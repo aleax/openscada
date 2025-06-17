@@ -39,7 +39,7 @@
 #define MOD_NAME	trS("Logical level")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.9.5"
+#define MOD_VER		"2.9.6"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides the pure logical level of the DAQ parameters.")
 #define LICENSE		"GPL2"
@@ -688,8 +688,8 @@ void TMdPrm::calc( bool first, bool last, double frq )
 	    if(idStart >= 0)	tmpl->setB(idStart, tmpl->isChangedProg(true) || first);
 	    if(idStop >= 0)	tmpl->setB(idStop, last);
 	    if(idSh >= 0)	tmpl->setS(idSh, id());
-	    if(idNm >= 0)	tmpl->setS(idNm, name());
-	    if(idDscr >= 0)	tmpl->setS(idDscr, descr());
+	    if(idNm >= 0)	tmpl->setS(idNm, trD(name()));
+	    if(idDscr >= 0)	tmpl->setS(idDscr, trD(descr()));
 
 	    //Get input links
 	    tmpl->inputLinks();
@@ -707,7 +707,7 @@ void TMdPrm::calc( bool first, bool last, double frq )
 
 	    //Put fixed system attributes
 	    if(idNm >= 0 && tmpl->ioMdf(idNm))	setName(tmpl->getS(idNm));
-	    if(idDscr >= 0 && tmpl->ioMdf(idDscr))	setDescr(tmpl->getS(idDscr));
+	    if(idDscr >= 0 && tmpl->ioMdf(idDscr)) setDescr(tmpl->getS(idDscr));
 	}
 
 	if(owner().messLev() == TMess::Debug && stTm)

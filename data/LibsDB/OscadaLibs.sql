@@ -10773,11 +10773,11 @@ f_err = tErr;','','',1714665270);
 INSERT INTO tmplib_base VALUES('DiskSMART','Disk SMART','Дисковий SMART','','Data combination of the disk SMART in a complex object of the attribute "All items". The template designed to use together with the DAQ-module "System" in the part "Disk SMART" and to represent this data by the frame "Object properties" as a complex object with properties and signalling at common errors. Some SMART attributes can be unknown or wrong for specified disk due to their missing in the disks DB, especially for modern SSD, so the template provides a feature to redefine names the attributes.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.0.0
+Version: 1.0.1
 License: GPLv2','Об''єднання даних дискового SMART у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "SMART Диску" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями і сигналізацією за загальних помилок. Деякі атрибути SMART можуть бути невідомими або помилковими для визначеного диску через їх відсутність у БД дисків, особливо для сучасних SSD, тож шаблоном надається властивість перевизначення назв атрибутів.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.0.0
+Версія: 1.0.1
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start)	{ srcPrm = false; items = new Object(); }
 
@@ -10813,7 +10813,7 @@ else {
 		tvl = aNd.get();
 		if(aId == 5) {	//Realocated sectors count
 			if(tvl > 100)	{ itW.alarm = 2; tErr += tr("Too many realocated sectors")+"; "; }
-			else if(tvl)	{ itW.alarm = 1; tErr += tr("Some reallocated sectors are presented")+"; "; }
+			else if(tvl)	{ itW.alarm = 1; tErr += tr("There are several reallocated sectors")+"; "; }
 			else itW.alarm = 0;
 		}
 		else if(aId == 190) {	//Airflow temperature
@@ -10916,7 +10916,7 @@ Data model of the representative Logical Controller can contain both the generat
 The aggregated data in DAQ.GAQGate can be lifted to up, or used in derivative DAQ objects, or whether directly on custom frames, or in future on a Dynamic Frame, which scheduled to implement; and without any additional action you will get notification about violations on the hosts.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.1.1
+Version: 1.1.2
 License: GPLv2','Шаблон опрацювання вхідних ініціативних підключень розширює попередній шаблон опрацювання ініціативних підключень щодо асоційованих вихідних транспортів повним представлення даних віддалених хостів OpenSCADA на деякому агрегувальному сервері, чим завершуючи концепцію збору даних у пасивному режимі та ініціативного підключення.
 
 Шаблон загалом здійснює:
@@ -10944,7 +10944,7 @@ License: GPLv2','Шаблон опрацювання вхідних ініціа
 Агреговані дані у DAQ.GAQGate можуть бути підняті на гору, або використані у похідних DAQ об''єктах, або прямо на користувацьких кадрах, або у майбутньому на Динамічному Кадрі, який заплановано до реалізації; та без жодних додаткових дій ви отримаєте сповіщення про порушення на хостах.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.1.1
+Версія: 1.1.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 function prmAdd(req, path, pId, pNm, pTp, pSrc, pLogLnk) {
 	req.childAdd("add").setAttr("path",path+"/%2fbr%2fprm_").setAttr("id",pId).setText(pNm);
@@ -11046,7 +11046,7 @@ else {
 		if(!rez.toInt() && !isSrcInited) {
 			// Creating the main control object of the Data Sources
 			req = SYS.XMLNode("CntrReqs").setAttr("path","/DAQ/LogicLev");
-			req.childAdd("add").setAttr("path","/%2fbr%2fcntr_").setAttr("id",cntrObj).setText("Sources for remote aggregator");
+			req.childAdd("add").setAttr("path","/%2fbr%2fcntr_").setAttr("id",cntrObj).setText("To Remote");
 			req.childAdd("set").setAttr("path","/"+cntrObj+"/%2fcntr%2fst%2frunSt").setText(1);
 			req.childAdd("set").setAttr("path","/"+cntrObj+"/%2fcntr%2fcfg%2fSTART").setText(1);
 			req.childAdd("save").setAttr("path","/"+cntrObj+"/%2fobj");
@@ -11078,7 +11078,7 @@ else {
 			// Creation one at missing any one
 			if(!rez.toInt() && !reqSys.childSize()) {
 				req = SYS.XMLNode("CntrReqs").setAttr("path","/DAQ/System");
-				req.childAdd("add").setAttr("path","/%2fbr%2fcntr_").setAttr("id",cntrObj).setText("Remote sources");
+				req.childAdd("add").setAttr("path","/%2fbr%2fcntr_").setAttr("id",cntrObj).setText("To Remote");
 				req.childAdd("set").setAttr("path","/"+cntrObj+"/%2fcntr%2fcfg%2fAUTO_FILL").setText(3);
 				req.childAdd("set").setAttr("path","/"+cntrObj+"/%2fcntr%2fst%2frunSt").setText(1);
 				req.childAdd("set").setAttr("path","/"+cntrObj+"/%2fcntr%2fcfg%2fSTART").setText(1);
@@ -11123,7 +11123,7 @@ else {
 			}
 
 			//Mark the Logical Level controller as finished in the initialisation and save
-			reqLogic.childAdd("set").setAttr("path","/%2fcntr%2fcfg%2fDESCR").setText("SrcKey: "+stSrcKey+"\n");
+			reqLogic.childAdd("set").setAttr("path","/%2fcntr%2fcfg%2fDESCR").setText("Sources for remote aggregator\n\nSrcKey: "+stSrcKey+"\n");
 			reqLogic.childAdd("save").setAttr("path","/%2fobj");
 			rez = SYS.cntrReq(reqLogic, stSrcId);
 			delete reqLogic;
@@ -16461,7 +16461,7 @@ INSERT INTO Trs VALUES('No powernet','Відсутнє живлення','','');
 INSERT INTO Trs VALUES('Scheduled currents call','План запиту поточного','','');
 INSERT INTO Trs VALUES('Scheduled forecast call','План запиту прогнозу','','');
 INSERT INTO Trs VALUES('Too many realocated sectors','Забагато переміщених секторів','','');
-INSERT INTO Trs VALUES('Some reallocated sectors are presented','Дещо переміщених секторів присутньо','','');
+INSERT INTO Trs VALUES('There are several reallocated sectors','Є декілька перерозподілених секторів','','');
 INSERT INTO Trs VALUES('Hard disk is overheated','Жорсткий диск перегрітий','','');
 INSERT INTO Trs VALUES('Too many pending sectors','Забагато секторів у очікувані','','');
 INSERT INTO Trs VALUES('Some pending sectors are presented','Дещо секторів у очікувані присутньо','','');

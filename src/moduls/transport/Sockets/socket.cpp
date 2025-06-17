@@ -73,7 +73,7 @@
 #define MOD_NAME	trS("Sockets")
 #define MOD_TYPE	STR_ID
 #define VER_TYPE	STR_VER
-#define MOD_VER		"5.0.3"
+#define MOD_VER		"5.1.0"
 #define AUTHORS		trS("Roman Savochenko, Maxim Kochetkov(2014)")
 #define DESCRIPTION	trS("Provides sockets based transport. Support network and UNIX sockets. Network socket supports TCP, UDP and RAWCAN protocols.")
 #define LICENSE		"GPL2"
@@ -115,10 +115,6 @@ TTransSock::TTransSock( string name ) : TTypeTransport(MOD_ID), use_getaddrinfo(
 
     modInfoMainSet(MOD_NAME, MOD_TYPE, MOD_VER, AUTHORS, DESCRIPTION, LICENSE, name);
 
-    //getaddrinfo() is adapted to MT on modern systems, but on old ones it has the same problems
-    //with substitution result of one thread to other, that is it call must be globbaly locked,
-    //so there better to use inet_pton() and gethostbyname() with different locks and preventing
-    //of long locking in resolving the direct IP together resolving names.
 #if !__GLIBC_PREREQ(2,24)
     use_getaddrinfo = false;
 #endif
@@ -156,7 +152,7 @@ TTransportOut *TTransSock::Out( const string &name, const string &idb )	{ return
 string TTransSock::addrResolve( const string &host, const string &port, vector<sockaddr_storage> &addrs, int type, bool isServer )
 {
     string aErr;
-    static struct sockaddr_storage ss;
+    struct sockaddr_storage ss;
 
 #if !defined(__ANDROID__)
     if(!mod->use_getaddrinfo) {
@@ -184,8 +180,6 @@ string TTransSock::addrResolve( const string &host, const string &port, vector<s
 	    addrs.push_back(ss);
 	    return "";
 	}
-
-	MtxAlloc addrRes(*SYS->commonLock("gethostbyname()"), true);
 
 	//Dynamic by reentrant gethostbyname()
 	int hBufLen = 100, herr;
@@ -230,9 +224,6 @@ string TTransSock::addrResolve( const string &host, const string &port, vector<s
 		((sockaddr_in*)&ss)->sin_addr = *(in_addr*)(*pAddr);
 		((sockaddr_in*)&ss)->sin_port = htons(stPort);
 		addrs.push_back(ss);
-
-		aErr += TSYS::strMess("gethostbyname_r(): %d: '%s' > '%s' > '%s'. ",
-		    addrs.size()-1, (host+":"+port).c_str(), addrGet(ss).c_str(), addrGet(addrs.back()).c_str());
 	    }
 	    else aErr = TSYS::strMess(_("Unknown network family %d."), ((sockaddr*)&ss)->sa_family);
 	}
@@ -326,7 +317,7 @@ string TTransSock::optDescr( )
 {
     return TSYS::strMess(_(
 	"======================= Module <%s:%s> options =======================\n"
-	"    --getaddrinfo[=<on>] Use getaddrinfo() for resolving all addresses.\n"
+	"    --getaddrinfo[=<0|1>] Use getaddrinfo() for resolving all addresses.\n"
 	"\n"), MOD_TYPE,MOD_ID);
 }
 
@@ -1405,10 +1396,6 @@ void TSocketOut::start( int itmCon )
 		    }
 
 		    connAddr = TTransSock::addrGet(ss);
-
-		    /*if(TTransSock::addrPort(connAddr) != (port.size()?port.c_str():DEF_PORT))
-			mess_warning(nodePath().c_str(), "Wrong address conversion %d '%s' > '%s' = '%s'!",
-			    iA, (host_+":"+port).c_str(), connAddr.c_str(), aErr.c_str());*/
 
 		    if(logLen()) pushLogMess(TSYS::strMess(_("Connecting to '%s'"), connAddr.c_str()));
 

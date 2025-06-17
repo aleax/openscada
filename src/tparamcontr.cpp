@@ -447,12 +447,12 @@ TVariant TParamContr::objFuncCall( const string &iid, vector<TVariant> &prms, co
 	//  Getting whole parameter name with included parameters of not empty names and with checking for dublicate in the message
 	TRegExp re("^MessName:(.*?)$", "gm");
 	for(TParamContr *prmO = this; prmO; prmO = dynamic_cast<TParamContr*>(prmO->nodePrev())) {
-	    TArrayObj *messNm = re.match(prmO->descr());
+	    TArrayObj *messNm = re.match(trD(prmO->descr()));
 	    bool isMessName = (messNm && messNm->arSize() >= 2);
 	    pNm = isMessName ? sTrm(messNm->arGet(1).getS()) : "";
 	    if(messNm) delete messNm;
-	    if(!isMessName && prmO->cfg("NAME").getS().size() && mess.find(prmO->name()) == string::npos)
-		pNm = prmO->name();
+	    if(!isMessName && prmO->cfg("NAME").getS().size() && mess.find(trD(prmO->name())) == string::npos)
+		pNm = trD(prmO->name());
 	    if(pNm.size()) pName = pNm + (pName.size()?" > ":"") + pName;
 	}
 
@@ -470,12 +470,12 @@ TVariant TParamContr::objFuncCall( const string &iid, vector<TVariant> &prms, co
 	//  Getting whole parameter name with included parameters of not empty names and with checking for dublicate in the message
 	TRegExp re("^MessName:(.*?)$", "gm");
 	for(TParamContr *prmO = this; prmO; prmO = dynamic_cast<TParamContr*>(prmO->nodePrev())) {
-	    TArrayObj *messNm = re.match(prmO->descr());
+	    TArrayObj *messNm = re.match(trD(prmO->descr()));
 	    bool isMessName = (messNm && messNm->arSize() >= 2);
 	    pNm = isMessName ? sTrm(messNm->arGet(1).getS()) : "";
 	    if(messNm) delete messNm;
-	    if(!isMessName && prmO->cfg("NAME").getS().size() && mess.find(prmO->name()) == string::npos)
-		pNm = prmO->name();
+	    if(!isMessName && prmO->cfg("NAME").getS().size() && mess.find(trD(prmO->name())) == string::npos)
+		pNm = trD(prmO->name());
 	    if(pNm.size()) pName = pNm + (pName.size()?" > ":"") + pName;
 	}
 

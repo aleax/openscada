@@ -520,7 +520,11 @@
 <li> <i>System time</i> — contains information of the actual system time with the timezone.</li>
 <li> <i>System planning clock</i> — contains information of the used tasks planning clock and its resolution on the operation system. It allows you to orient with the minimum interval of time of periodic tasks, for example, for tasks of the data acquisition.</li>
 <li> <i>System user</i> — contains information of the user from whose the program is executed in OS.</li>
-<li> <i>Language</i> — contains information about the charset in which text messages are stored within the program and indicates the complete locale information with language, country and charset in the view "en_GB.UTF-8". <a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> Changing the complete locale is acceptable but leads to a change of messages' language for the interface and dynamic messages mostly.</li>
+<li> <i>Language</i> — contains information about the charset in which text messages are stored within the program and indicates the complete locale information with language, country and charset in the view "en_GB.UTF-8". <a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> Changing the complete locale here is acceptable and it is stored in the "Lang" field of the Configuration File, but it leads to change of messages' language for the interface and dynamic messages without restarting. For cleaning the "Lang" field you can just set here an empty value! <a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> In the <a href="#ConfigTr">MULTILANGUAGE-DYNAMIC mode</a> language is taken not only from this field and the language is depended from the user execution context, which can overwrite this field to the context value according to the order:
+<ul><li> directly specified language (or locale) of the WEB-Browser or language-locale of the remote interface of the Qt-Modules;</li>
+<li> language of the used local user or "root";</li>
+<li> taken from non empty the "Lang" field of the Configuration File;</li>
+<li> value of the environment variable "LANG".</li></ul></li>
 <li> <i>Host name</i> — contains information of the machine name that runs the station.</li>
 <li> <i>CPU</i> — contains the CPU operative information and indicates the main CPUs set for use by OpenSCADA tasks. The CPU information represents the accessible CPU/core number and the frequency, which runs the program. Value of frequency is checked every 10 seconds (for X86) and allows you to monitor its change by the power management mechanisms for example. The main CPUs set contains in round brackets a list of used currently CPUs.</li>
 <li> <i>Number of phases of the task invoking</i> — to set up phasing of the task invoking in the determined phases number, &lt;= 0 to set optimal, 1 to disable the tasks phasing.</li></ul></li></ul></li>
@@ -1612,14 +1616,14 @@ TblLifeTime  &lt;секунд&gt;   Время жизни открытых та�
 ====================== Опции подсистемы "Транспорты" ====================
 
 ======================= Module &lt;Transport:Sockets&gt; options =======================
-    --getaddrinfo[=&lt;on&gt;] Use getaddrinfo() for resolving all addresses.
+    --getaddrinfo[=&lt;0|1&gt;] Use getaddrinfo() for resolving all addresses.
 
 ========================== Опции модуля &lt;Transport:Serial&gt; ==========================
 ------ Параметры модульной секции '/sub_Transport/mod_Serial/' конфигурационного файла ------
 OutLifeTime  &lt;секунд&gt;   Время жизни выходного транспорта (по умолчанию 0 секунд), 0 - для выключения функции.
 
 ======================= Module &lt;Transport:SSL&gt; options =======================
-    --getaddrinfo[=&lt;on&gt;] Use getaddrinfo() for resolving all addresses.
+    --getaddrinfo[=&lt;0|1&gt;] Use getaddrinfo() for resolving all addresses.
 
 ============== Опции подсистемы "Транспортные Протоколы" ================
 
@@ -1932,5 +1936,5 @@ service openscada-lts-server start           <span class="c"># for SysVinit</spa
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Program_manual/ru">Documents/Program_manual/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Program_manual/ru">Documents/Program_manual/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
 </html>
