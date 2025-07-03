@@ -18,6 +18,8 @@
  *   59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.             *
  ***************************************************************************/
 
+#include <algorithm>
+
 #include "tsys.h"
 #include "tdaqs.h"
 #include "tcontroller.h"
@@ -483,6 +485,55 @@ TVariant TParamContr::objFuncCall( const string &iid, vector<TVariant> &prms, co
 	owner().alarmSet(mess, (prms.size() >= 2) ? prms[1].getI() : -TMess::Crit,
 	    ownerPath(true)+"\n"+pName, (prms.size() >= 3) ? prms[2].getB() : false);
 
+	return true;
+    }
+    //bool attrAdd( string id, string name, string tp = "real", string selValsNms = "" ) - attribute <id> and <name> for type <tp> add.
+    //  id, name - new attribute id and name;
+    //  tp - attribute type [boolean | integer | real | string | text | object] + selection mode [sel | seled] + read only [ro];
+    //  selValsNms - two lines with values in first and it's names in first (separated by ";").
+    if(iid == "attrAdd" && prms.size() >= 1 && dynElCntr()) {
+	if(!enableStat()) return false;
+	TFld::Type tp = TFld::Real;
+	string stp, stp_ = (prms.size() >= 3) ? prms[2].getS() : "real";
+	stp.resize(stp_.length());
+	std::transform(stp_.begin(), stp_.end(), stp.begin(), ::tolower);
+	if(stp.find("boolean") != string::npos)		tp = TFld::Boolean;
+	else if(stp.find("integer") != string::npos)	tp = TFld::Integer;
+	else if(stp.find("real") != string::npos)	tp = TFld::Real;
+	else if(stp.find("string") != string::npos ||
+		stp.find("text") != string::npos)	tp = TFld::String;
+	else if(stp.find("object") != string::npos)	tp = TFld::Object;
+
+	unsigned flg = TVal::Dynamic;
+	if(stp.find("sel") != string::npos)	flg |= TFld::Selectable;
+	if(stp.find("seled") != string::npos)	flg |= TFld::SelEdit;
+	if(stp.find("text") != string::npos)	flg |= TFld::FullText;
+	if(stp.find("ro") != string::npos)	flg |= TFld::NoWrite;
+
+	string	sVals = (prms.size() >= 4) ? prms[3].getS() : "";
+	string	sNms = TSYS::strLine(sVals, 1);
+	sVals = TSYS::strLine(sVals, 0);
+
+	MtxAlloc res(dynElCntr()->resEl(), true);
+	unsigned aId = dynElCntr()->fldId(prms[0].getS(), true);
+	if(aId < dynElCntr()->fldSize()) {
+	    if(prms.size() >= 2 && prms[1].getS().size()) dynElCntr()->fldAt(aId).setDescr(prms[1].getS());
+	    dynElCntr()->fldAt(aId).setFlg(dynElCntr()->fldAt(aId).flg()^((dynElCntr()->fldAt(aId).flg()^flg)&(TFld::Selectable|TFld::SelEdit|TFld::FullText|TFld::NoWrite)));
+	    dynElCntr()->fldAt(aId).setValues(sVals);
+	    dynElCntr()->fldAt(aId).setSelNames(sNms);
+	    dynElCntr()->fldAt(aId).setLen(SYS->sysTm());
+	}
+	else if(!vlPresent(prms[0].getS()))
+	    dynElCntr()->fldAdd(new TFld(prms[0].getS().c_str(),prms[(prms.size()>=2)?1:0].getS(),tp,flg,i2s(SYS->sysTm()).c_str(),"",sVals,sNms));
+	return true;
+    }
+    //bool attrDel( string id ) - attribute <id> remove.
+    if(iid == "attrDel" && prms.size() >= 1 && dynElCntr()) {
+	if(!enableStat()) return false;
+	MtxAlloc res(dynElCntr()->resEl(), true);
+	unsigned aId = dynElCntr()->fldId(prms[0].getS(), true);
+	if(aId == dynElCntr()->fldSize()) return false;
+	try { dynElCntr()->fldDel(aId); } catch(TError&) { return false; }
 	return true;
     }
 

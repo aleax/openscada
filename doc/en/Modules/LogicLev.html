@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Modules/LogicLev</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--high" href="../../ru/Modules/LogicLev.html" title="Модули/Логический уровень (79% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/LogicLev.html" title="Модулі/Логічний рівень (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--high" href="../../ru/Modules/LogicLev.html" title="Модули/Логический уровень (78% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/LogicLev.html" title="Модулі/Логічний рівень (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -54,8 +54,7 @@
 <li class="toclevel-2 tocsection-4"><a href="#Parameter_reflection_.28PrmRefl.29"><span class="tocnumber">2.2</span> <span class="toctext">Parameter reflection (PrmRefl)</span></a></li>
 </ul>
 </li>
-<li class="toclevel-1 tocsection-5"><a href="#User_programming_API"><span class="tocnumber">3</span> <span class="toctext">User programming API</span></a></li>
-<li class="toclevel-1 tocsection-6"><a href="#Service_commands-functions_of_the_Control_Interface"><span class="tocnumber">4</span> <span class="toctext">Service commands-functions of the Control Interface</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Service_commands-functions_of_the_Control_Interface"><span class="tocnumber">3</span> <span class="toctext">Service commands-functions of the Control Interface</span></a></li>
 </ul>
 </div>
 
@@ -103,18 +102,7 @@
 <h3><span class="mw-headline" id="Parameter_reflection_.28PrmRefl.29"><span class="mw-headline-number">2.2</span> Parameter reflection (PrmRefl)</span></h3>
 <p>All attributes of the parameter specified in the reflection simply become available in this parameter, thereby performing the proxying function, for example, to bring the parameters of other sources into one — the export object of the controller (for the PLC).
 </p>
-<h2><span class="mw-headline" id="User_programming_API"><span class="mw-headline-number">3</span> User programming API</span></h2>
-<p>Due to the support of the logical type parameters, it makes sense to provide a number of functions of the user API for calling them from the template of the logical parameter.
-</p><p><b>The object "Parameter" [this]</b>
-</p>
-<ul><li> <i>bool attrAdd( string id, string name, string tp = "real", string selValsNms = "" )</i> [<span style="color: red">for enabled parameter of the logical type</span>] — adds the attribute <i>id</i> with the name <i>name</i> and the type <i>tp</i>. If the attribute is already present, the properties will be applied that can be changed on the go: name, selection mode and selection options.
-<ul><li> <i>id, name</i> — identifier and name of the new attribute;</li>
-<li> <i>tp</i> — attribute type [boolean | integer | real | string | text | object] + selection mode [sel | seled] + read-only [ro];</li>
-<li> <i>selValsNms</i> — two lines with values in first and their names in second, separated by ";".</li></ul></li>
-<li> <i>bool attrDel( string id )</i> [<span style="color: red">for enabled parameter of the logical type</span>] — removes the attribute <i>id</i>.</li></ul>
-<p><br />
-</p>
-<h2><span class="mw-headline" id="Service_commands-functions_of_the_Control_Interface"><span class="mw-headline-number">4</span> Service commands-functions of the Control Interface</span></h2>
+<h2><span class="mw-headline" id="Service_commands-functions_of_the_Control_Interface"><span class="mw-headline-number">3</span> Service commands-functions of the Control Interface</span></h2>
 <p>Service functions are an interface for accessing OpenSCADA from external systems through the <a href="../API.html#CntrNode" title="Special:MyLanguage/Documents/API">Control Interface</a>. This mechanism is the basis of all exchange within OpenSCADA, implemented through weak links and <a href="../Modules/SelfSystem.html" title="Special:MyLanguage/Modules/SelfSystem">OpenSCADA's own exchange protocol</a>.
 </p><p><br />
 <b><u>Getting for values of the template IO of the Logical Level parameter of the controller object</u></b><br />
@@ -154,5 +142,5 @@ REQ[<b>root-DAQ</b>]: <i>&lt;set path="/DAQ/LogicLev/<b>{CNTR}</b>/prm_<b>{PRM}<
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/LogicLev/en">Modules/LogicLev/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3030</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/LogicLev/en">Modules/LogicLev/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">July 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3033</td></tr></table></body>
 </html>

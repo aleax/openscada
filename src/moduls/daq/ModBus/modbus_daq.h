@@ -45,7 +45,7 @@ using namespace OSCADA;
 #define DAQ_NAME	trS("Client ModBus")
 #define DAQ_TYPE	SDAQ_ID
 #define DAQ_SUBVER	SDAQ_VER
-#define DAQ_MVER	"3.9.7"
+#define DAQ_MVER	"3.10.1"
 #define DAQ_AUTHORS	trS("Roman Savochenko")
 #define DAQ_DESCR	trS("Provides implementation of the client ModBus service. ModBus/TCP, ModBus/RTU and ModBus/ASCII protocols are supported.")
 #define DAQ_LICENSE	"GPL2"
@@ -80,8 +80,6 @@ class TMdPrm: public TParamContr
 
 	TElem *dynElCntr( )	{ return &pEl; }
 	TElem &elem( )		{ return pEl; }
-
-	TVariant objFuncCall( const string &id, vector<TVariant> &prms, const string &user_lang );
 
 	AutoHD<TMdPrm> at( const string &nm )	{ return TParamContr::at(nm); }
 
@@ -163,6 +161,7 @@ class TMdContr: public TController
 
 	AutoHD<TMdPrm> at( const string &nm )	{ return TController::at(nm); }
 
+	string regVal( const string &addr );	//Register value for acquisition at generic address
 	void regVal( int reg, const string &dt = "R", bool separate = false );	//Register value for acquisition
 	TVariant getVal( const string &addr, MtxString &err );		//Unified value request from string address
 	int64_t getValR( int addr, MtxString &err, bool in = false, bool isLE = false );	//Get register value

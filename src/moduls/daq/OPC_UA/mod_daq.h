@@ -46,7 +46,7 @@ using namespace OPC;
 #define DAQ_NAME	trS("Client OPC-UA")
 #define DAQ_TYPE	SDAQ_ID
 #define DAQ_SUBVER	SDAQ_VER
-#define DAQ_MVER	"2.8.11"
+#define DAQ_MVER	"2.9.1"
 #define DAQ_AUTOR	trS("Roman Savochenko")
 #define DAQ_DESCR	trS("Provides OPC-UA client service implementation.")
 #define DAQ_LICENSE	"GPL2"
@@ -83,8 +83,6 @@ class TMdPrm : public TParamContr
 
 	TElem *dynElCntr( )	{ return &pEl; }
 	TElem &elem( )		{ return pEl; }
-
-	TVariant objFuncCall( const string &id, vector<TVariant> &prms, const string &user_lang );
 
 	AutoHD<TMdPrm> at( const string &nm )	{ return TParamContr::at(nm); }
 
@@ -209,6 +207,8 @@ class TMdContr: public TController, public Client
 
 	bool cfgChange( TCfg &co, const TVariant &pc );
 	void prmEn( TMdPrm *prm, bool val );
+
+	TVariant objFuncCall( const string &id, vector<TVariant> &prms, const string &user_lang );
 
 	bool inWr( const string &addr );
 

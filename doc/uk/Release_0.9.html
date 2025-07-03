@@ -337,7 +337,7 @@
 <li> Адаптацію до роботи в оточені операційних систем QNX та MS Windows.</li></ul>
 <h2><span class="mw-headline" id=".D0.9E.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.BD.D1.8F"><span class="mw-headline-number">7</span> Оновлення</span></h2>
 <h3><span class="mw-headline" id=".5B01.01.7533.2F01.03.2025.5D_.D0.92.D0.9E.D0.A1.D0.AC.D0.9C.D0.95_.D0.BE.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.BD.D1.8F"><span class="mw-headline-number">7.1</span> [01.01.7533/01.03.2025] ВОСЬМЕ оновлення</span></h3>
-<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3027" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
+<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок та додає БАГАТО удосконалень із декількома значними-концептуальними, з якими цілком можна ознайомитися у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3032" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a></u></b><br />
 </p>
 <ul><li> актуальний (Debian) TDE-репозиторій було цілковито віддзеркалено щодо використаних частин цим проєктом із перепідписуванням усіх цих пакетів ключем OpenSCADA, і це було здійснено у теках TDE14.1 для версій &gt;= 9 і TDE14.0 для &lt; 9. Тобто разом із латаними пакетами, які було перенесено до TDE14.0 для старих версій Debian;</li>
@@ -391,10 +391,10 @@
 <li> DAQ.DAQGate: 2.13 =&gt; <b>2.14</b></li>
 <li> DAQ.ModBus: 3.8 =&gt; <b>3.9</b></li>
 <li> Archive.FSArch: 3.8 =&gt; <b>3.9</b></li>
-<li> Transport.SSL: 4.5 =&gt; <b style="color: red">5.1</b></li></ul>
-<dl><dd> (<a href="#Upd8SSLSockAddrResolv">Уніфікація і заміщення вирішення адрес різними способами</a>)</dd></dl>
-<ul><li> Transport.Sockets: 4.8 =&gt; <b style="color: red">5.0</b></li></ul>
-<dl><dd> (<a href="#Upd8SSLSockAddrResolv">Уніфікація і заміщення вирішення адрес різними способами</a>)</dd></dl>
+<li> Transport.SSL: 4.5 =&gt; <b style="color: red">5.2</b></li></ul>
+<dl><dd> (<a href="#Upd8SSLSockAddrResolv">Остаточне виправлення ефекту не входження повторно, уніфікація і заміщення вирішення адрес різними способами</a>)</dd></dl>
+<ul><li> Transport.Sockets: 4.8 =&gt; <b style="color: red">5.1</b></li></ul>
+<dl><dd> (<a href="#Upd8SSLSockAddrResolv">Остаточне виправлення ефекту не входження повторно, уніфікація і заміщення вирішення адрес різними способами</a>)</dd></dl>
 <ul><li> Protocol.OPC_UA: 2.2 =&gt; <b>2.3</b></li></ul>
 <dl><dd> (<a href="#Upd8OPC_UA">Правильна автентифікація із контролем доступу</a>)</dd></dl>
 <ul><li> Protocol.HTTP: 3.8 =&gt; <b>3.9</b></li>
@@ -462,6 +462,7 @@
 <ul><li> LibsDB.OscadaLibs: Автоматичне оновлення деяких перекладів.</li>
 <li> LibsDB.vcaBase.wlb_Main:
 <ul><li> Доповнено динамічними повідомленнями із перекладом Українською для основних у DiskSMART і UPS, протягом представлення у "Властивості об'єкту (objProps)".</li>
+<li> FIX:ElCadr,ImgLab: Атрибут "Параметр: шифр (prmShifr)", "Параметр: опис (prmDescr)" і "Параметр: команди (digComs)", "Параметр: статуси (digStts)" встановлено у тип "Рядок (переклад)".</li>
 <li> anShow,anShow1: Доповнено перекладом динамічних повідомлень із атрибутів параметрів NAME і DESCR.</li>
 <li> FIX:RootPgSo: Атрибут "Проц. програвання демо (demoPlayProc)" встановлено у тип "Текст (переклад)".</li></ul></li>
 <li> SYS,DAQ,UI.VCAEngine: Реалізація вимкнення перекладу рядків конфігураційних полів, атрибутів Збору Даних, атрибутів Користувацького Інтерфейсу при зміні у динамічному виконанні:
@@ -473,13 +474,19 @@
 <li> при виклику Користувацького API <i>TVal::set()</i>;</li>
 <li> UI.VCAEngine: при зміні атрибуту Віджету у контексті Сеансу для опрацьовуваних віджетів і при записі до атрибуту Збору Даних за посиланням.</li></ul></li>
 <li> Параметри Збору Даних додано відновленням перекладення динамічно зміненого поля при завантажені.</li></ul></li>
-<li> FIX:SYS: TMess: Додання повідомлень до таблиці "Trs" увімкнено лише у рівні повідомлень Налагодження, задля запобігання заповненню таблиці будь якими перекладеними повідомленнями і ні. TMess::translDyn() примусово встановлено у FALSE і цей прапорець встановлено у FALSE із перемиканням у ОДНОМОВНИЙ режим. FIX: Запобігання відображенню Менеджеру Проєктів у ОДНОМОВНОМУ режимі.</li>
+<li> FIX:SYS: TMess: Додання повідомлень до таблиці "Trs" увімкнено лише у рівні повідомлень "Налагодження" задля запобігання заповненню таблиці будь якими перекладеними повідомленнями і ні.
+<ul><li> FIX: Запобігання відображенню Менеджеру Проєктів у ОДНОМОВНОМУ режимі.</li>
+<li> TMess::translDyn() примусово встановлено у FALSE і цей прапорець встановлено у FALSE із перемиканням у ОДНОМОВНИЙ режим.</li>
+<li> Конфігураційне поле встановлення локалі програми розширено його очищенням при встановлені порожнього значення.</li>
+<li> Загальні функції перекладу <b>translGet()</b> і <b>translSet()</b> розширено використанням користувача "root" за відсутності контексту перекладу, тобто ви можете встановити типову мову режиму ДИНАМІЧНИЙ-БАГАТОМОВНИЙ простою зміною мови цього користувача.</li></ul></li>
 <li> DB: fieldSQLSet() доповнено попередженням щодо повного очищення деяких повідомлень при збережені полів нединамічного встановлення, а копій. Доповнено реєстрацією нових повідомлень до перекладу із попередженням реєстрації і готовності до перекладу у Менеджері Перекладів після встановлення нових базових повідомлень до порожніх полів.</li>
 <li> FIX:DAQ.OPC_UA,Protocol.HTTP,UI.{QTCfg,Vision}: Виправлення і вдосконалення деяких оригінальних повідомлень.</li>
 <li> FIX:Збір Даних: Виправлення-завершення динамічного перекладу для заголовку об'єкту контролера і параметра.
 <ul><li> FIX: Шаблони виправлено-адаптовано до динамічного перекладу у використанні назв ВВ.</li>
 <li> FIX: Виправлення-завершення динамічного перекладу запиту значень у Керувальному Запиті <b>TValue::"get:/serv/attr"</b> для неархівних елементів.</li>
+<li> FIX: messSet(),alarmSet() переписано до динамічного перекладі.</li>
 <li> Шаблони параметрів дозволено до встановлення порожніх імен задля очищення їх перекладу у режимі динамічного перекладу.</li>
+<li> LogicLev,ModBus,OPC_UA,Siemens: Доповнення перекладом конфігураційних полів "NAME" і "DESCR" під час завантаження контексту перекладі.</li>
 <li> FIX:DAQGate: Дещо виправлено переклад Українською.</li>
 <li> FIX:JavaLikeCalk: Дещо вдосконалено у перекладі.</li></ul></li>
 <li> FIX:Protocol.OPC_UA: Адаптація до динамічного перекладу у запитах даних.</li>
@@ -571,8 +578,8 @@
 <p><b><u>Транспорти</u></b><br />
 </p>
 <ul><li> Елементи Логу ВВ доповнено розміром повного пакету (або агрегацією) і типовий час агрегації встановлено у 1 секунду. Використання змін "ReqTm", "ReqMode", "ToTmOut", "InBufSz", "ReqAnsw" переміщено у власний простір об'єкту транспорту.</li>
-<li> <span id="Upd8SSLSockAddrResolv" title="#Upd8SSLSockAddrResolv">Sockets,SSL</span>: <i>TTransSock::getAddr()</i> перейменовано у <i>TTransSock::addrGet()</i> і вирішення адрес переміщено до нової функції <i>TTransSock::addrResolve()</i> із прямим вирішенням статичних адрес і динамічним вирішенням за допомогою <i>gethostbyname()</i>, оскільки <i>getaddrinfo()</i> має проблеми із повторним входженням (на старих системах), та глобальне блокування призводить до тривалих зависань на усіх адресах за проблем із DNS. Також доповнено параметром "--getaddrinfo" для увімкнення його собі.
-<ul><li> FIX: Вирішення важко-вловимої проблеми підставки помилкової адреси протягом вирішення адрес у <i>getservbyname_r()</i> від іншого потоку, тобто від GLibC 2.24 примушено використання <i>getaddrinfo()</i>, як більш коректного, або <i>inet_pton()</i> + блокований <i>getservbyname_r()</i> на старих системах.</li></ul></li>
+<li> FIX:<span id="Upd8SSLSockAddrResolv" title="#Upd8SSLSockAddrResolv">Sockets,SSL</span>: Остаточне виправлення у ефекті невходження повторно із багатьма підключеннями.
+<ul><li> <i>TTransSock::getAddr()</i> перейменовано у <i>TTransSock::addrGet()</i> і вирішення адрес переведено до нової функції <i>TTransSock::addrResolve()</i> із прямим вирішенням статичних адрес і динамічним вирішенням за допомогою <i>gethostbyname()</i>, також доповнено параметром "--getaddrinfo" для увімкнення його собі (типово увімкнено).</li></ul></li>
 <li> FIX:SSL: Виправлено опрацювання відповідей вихідних транспортів для ініціативних підключень, особливо для відсутності відповіді.
 <ul><li> Доповнено реалізацією <i>TTransportIn::writeTo()</i> із переведенням на карту у триманні структури SSockIn.</li>
 <li> Вхідну частину транспортів переключено на використання уніфікованого <i>TTransSock::addrResolve()</i> для попереднього вирішення усіх динамічних адрес і передачі готових статичних до <i>BIO_new_accept()</i>.</li></ul></li></ul>
@@ -2356,5 +2363,5 @@ FIX: Розширення вкладки "Переклади" та виправ�
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/uk">Documents/Release_0.9/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3030</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/uk">Documents/Release_0.9/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">July 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3033</td></tr></table></body>
 </html>

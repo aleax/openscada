@@ -44,7 +44,7 @@ using namespace VCA;
 //* VCASess					  *
 //*************************************************
 VCASess::VCASess( const string &iid ) :
-    toRemoveSelf(false), fStatusOrder(false), fStatusText(dataRes()), mId(iid), mUser(dataRes()), mUserOrig(dataRes())
+    toRemoveSelf(false), fStatusOrder(false), fStatusText(dataRes()), mId(iid), mUser(dataRes())
 {
     open_ses = lst_ses_req	= time(NULL);
     id_objs	= grpAdd("obj_");
@@ -305,15 +305,15 @@ void VCASess::postReq( SSess &ses )
 	    pgCacheProc(oAddr, ses.prm.find("cachePg") == ses.prm.end());
     }
     else if(wp_com == "setUser") {
-	if((cntEl=ses.prm.find("user")) != ses.prm.end() && TSYS::strDecode(TSYS::strParse(cntEl->second,0,":"),TSYS::Custom) != user()) {
-	    if(cntEl->second == "$" && userOrig().size()) cntEl->second = userOrig();
+	if((cntEl=ses.prm.find("user")) != ses.prm.end()) {
+	    if(cntEl->second == "$") cntEl->second = user();
 	    else {
 		size_t	pasSep = cntEl->second.find(":");
 		string	h_user = (pasSep == string::npos) ? cntEl->second : TSYS::strDecode(cntEl->second.substr(0,pasSep),TSYS::Custom),
 			h_pass = (pasSep == string::npos) ? "" : TSYS::strDecode(cntEl->second.substr(pasSep+1),TSYS::Custom);
 		cntEl->second = h_user;
 		// Checking the user permition to the session project
-		if((pasSep == string::npos && SYS->security().at().usrAt(userOrig().size()?userOrig():user()).at().permitCmpr(cntEl->second) > 0) ||
+		if((pasSep == string::npos && SYS->security().at().usrAt(user()).at().permitCmpr(cntEl->second) > 0) ||
 			(pasSep != string::npos && !SYS->security().at().usrAt(h_user).at().auth(h_pass)))
 		    cntEl->second = "";
 	    }
@@ -322,13 +322,9 @@ void VCASess::postReq( SSess &ses )
 		XMLNode req("connect");
 		req.setAttr("path","/%2fserv%2fsess")->setAttr("sess", mId)->setAttr("userChange", "1")->setAttr("remoteSrcAddr", ses.sender);
 		if(!mod->cntrIfCmd(req,SSess(cntEl->second))) {
-		    // Changing the session user
-		    userSet(cntEl->second, true);
-		    vector<TVariant> prms; prms.push_back(user());
+		    // Changing the session user in HTTP
+		    vector<TVariant> prms; prms.push_back(cntEl->second);
 		    ses.prt->objFuncCall("setUser", prms, "root");
-
-		    //req.clear()->setName("disconnect")->setAttr("path", "/%2fserv%2fsess")->setAttr("sess", mId)->setAttr("remoteSrcAddr", ses.sender);
-		    //mod->cntrIfCmd(req, SSess(user()));
 		}
 	    }
 	}

@@ -21,7 +21,6 @@
 #include <signal.h>
 #include <string.h>
 #include <errno.h>
-#include <algorithm>
 
 #include <tsys.h>
 #include <tmess.h>
@@ -43,7 +42,7 @@
 #define MOD_NAME	trS("Siemens DAQ and Beckhoff")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"4.5.10"
+#define MOD_VER		"4.6.1"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides for support of data sources of Siemens PLCs by means of Hilscher CIF cards (using the MPI protocol)\
  and LibnoDave library (or the own implementation) for the rest. Also there is supported the data sources of the firm Beckhoff for the\
@@ -577,6 +576,26 @@ void TMdContr::prmEn( TMdPrm *prm, bool val )
 
     if(val && iPrm >= pHd.size())	pHd.push_back(prm);
     if(!val && iPrm < pHd.size())	pHd.erase(pHd.begin()+iPrm);
+}
+
+TVariant TMdContr::objFuncCall( const string &id, vector<TVariant> &prms, const string &user_lang )
+{
+    //ElTp value( string addr, ElTp setVl = NULL ) - direct accessing a value with registering for acquisition.
+    //  addr - the value address in the standard format
+    //  setVl - setting value, NULL (not specified) only for getting
+    if(id == "value" && prms.size() >= 1) {
+	if(!startStat()) return EVAL_REAL;
+	string addr = prms[0].getS();
+	MtxString err(dataRes());
+	TVariant vl = getVal(addr, err);
+	if(vl.isEVal()) regVal(addr, true);
+	if(prms.size() >= 2 && !prms[1].isNull())
+	    setVal(vl=prms[1], addr, err);
+
+	return vl;
+    }
+
+    return TController::objFuncCall(id, prms, user_lang);
 }
 
 void TMdContr::regVal( const string &iaddr, bool wr )
@@ -2011,61 +2030,6 @@ void TMdPrm::upValLog( bool first, bool last, double frq )
 	mess_warning(err.cat.c_str(),"%s",err.mess.c_str());
 	mess_warning(nodePath().c_str(),_("Error of the calculation template."));
     }
-}
-
-TVariant TMdPrm::objFuncCall( const string &iid, vector<TVariant> &prms, const string &user_lang )
-{
-    //bool attrAdd( string id, string name, string tp = "real", string selValsNms = "" ) - attribute <id> and <name> for type <tp> add.
-    //  id, name - new attribute id and name;
-    //  tp - attribute type [boolean | integer | real | string | text | object] + selection mode [sel | seled] + read only [ro];
-    //  selValsNms - two lines with values in first and it's names in first (separated by ";").
-    if(iid == "attrAdd" && prms.size() >= 1) {
-	if(!enableStat() || !isLogic())	return false;
-	TFld::Type tp = TFld::Real;
-	string stp, stp_ = (prms.size() >= 3) ? prms[2].getS() : "real";
-	stp.resize(stp_.length());
-	std::transform(stp_.begin(), stp_.end(), stp.begin(), ::tolower);
-	if(stp.find("boolean") != string::npos)		tp = TFld::Boolean;
-	else if(stp.find("integer") != string::npos)	tp = TFld::Integer;
-	else if(stp.find("real") != string::npos)	tp = TFld::Real;
-	else if(stp.find("string") != string::npos ||
-	    stp.find("text") != string::npos)		tp = TFld::String;
-	else if(stp.find("object") != string::npos)	tp = TFld::Object;
-
-	unsigned flg = TVal::Dynamic;
-	if(stp.find("sel") != string::npos)	flg |= TFld::Selectable;
-	if(stp.find("seled") != string::npos)	flg |= TFld::SelEdit;
-	if(stp.find("text") != string::npos)	flg |= TFld::FullText;
-	if(stp.find("ro") != string::npos)	flg |= TFld::NoWrite;
-
-	string	sVals = (prms.size() >= 4) ? prms[3].getS() : "";
-	string	sNms = TSYS::strLine(sVals, 1);
-	sVals = TSYS::strLine(sVals, 0);
-
-	MtxAlloc res(elem().resEl(), true);
-	unsigned aId = elem().fldId(prms[0].getS(), true);
-	if(aId < elem().fldSize()) {
-	    if(prms.size() >= 2 && prms[1].getS().size()) elem().fldAt(aId).setDescr(prms[1].getS());
-	    elem().fldAt(aId).setFlg(elem().fldAt(aId).flg()^((elem().fldAt(aId).flg()^flg)&(TFld::Selectable|TFld::SelEdit|TFld::FullText|TFld::NoWrite)));
-	    elem().fldAt(aId).setValues(sVals);
-	    elem().fldAt(aId).setSelNames(sNms);
-	    elem().fldAt(aId).setLen(SYS->sysTm());
-	}
-	else if(!vlPresent(prms[0].getS()))
-	    elem().fldAdd(new TFld(prms[0].getS().c_str(),prms[(prms.size()>=2)?1:0].getS(),tp,flg,i2s(SYS->sysTm()).c_str(),"",sVals,sNms));
-	return true;
-    }
-    //bool attrDel( string id ) - attribute <id> remove.
-    if(iid == "attrDel" && prms.size() >= 1) {
-	if(!enableStat() || !isLogic())	return false;
-	MtxAlloc res(elem().resEl(), true);
-	unsigned aId = elem().fldId(prms[0].getS(), true);
-	if(aId == elem().fldSize())	return false;
-	try { elem().fldDel(aId); } catch(TError&) { return false; }
-	return true;
-    }
-
-    return TParamContr::objFuncCall(iid, prms, user_lang);
 }
 
 void TMdPrm::vlGet( TVal &val )

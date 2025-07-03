@@ -100,8 +100,6 @@ class TMdPrm: public TParamContr
 	TElem *dynElCntr( )	{ return &pEl; }
 	TElem &elem( )		{ return pEl; }
 
-	TVariant objFuncCall( const string &id, vector<TVariant> &prms, const string &user_lang );
-
 	AutoHD<TMdPrm> at( const string &nm )	{ return TParamContr::at(nm); }
 
 	TMdContr &owner( ) const;
@@ -220,6 +218,8 @@ class TMdContr: public TController
 
 	bool cfgChange( TCfg &co, const TVariant &pc );
 	void prmEn( TMdPrm *prm, bool val );
+
+	TVariant objFuncCall( const string &id, vector<TVariant> &prms, const string &user_lang );
 
 	// Service
 	void postDisable( int flag );

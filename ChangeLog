@@ -1,3 +1,23 @@
+2025-07-02 Roman (stable)
+- FIX:LibsDB.vcaBase: wlb_Main.storeHouse: Fixing the images overview at selecting in the file combobox.
+    The control panel appended by the selection fields.
+    Rewrote in preparing the column list for filters with using redefined names of the standard fields
+	"NAME", "DSCR", and with true sorting
+    In file sizes used new function SYS.cpct2str().
+- DAQ:
+    LogicLev,ModBus,OPC_UA,Siemens: The User API functions attrAdd() and attrDel() of managing user
+	attributes moved from LogicLev, ModBus, OPC_UA, Siemens to the core parameter object and for
+	all dynamic parameters at dynElCntr().
+    !!:ModBus,OPC_UA,Siemens: The Controller Object added by a User API function value() of direct
+	value getting and setting at the source-specific address and through the address registering
+	for getting-setting in the generic pooling cycle of the source.
+    !!:ModBus: Unified in registering values at the ModBus-specific address in other variant of
+	the function regVal().
+- !!:FIX:UI.WebVision: Restoring a function of user changing after previous preventing the connection
+    messages flooding with connection to the same session from other host or other agent,
+    that is removed spare userOrig() from the session object.
+
+
 2025-06-15 Roman (stable)
 - LibsDB.OscadaLibs: tmplib_base.DiskSMART: Improving some original messages.
     tmplib_base.initRemCntr: Shortening names of the Controller Objects with detailing in the description.
