@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"6.13.9"
+#define MOD_VER		"6.13.10"
 #define AUTHORS		trS("Roman Savochenko, Lysenko Maxim (2008-2012), Yashina Kseniya (2007)")
 #define DESCRIPTION	trS("Visual operation user interface, based on the WEB - front-end to the VCA engine.")
 #define LICENSE		"GPL2"
@@ -475,7 +475,7 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 		    if(req.childGet(iCh)->attr("user") == ses.user && req.childGet(iCh)->attr("proj") == zero_lev.substr(4) &&
 			vcaSesPresent(req.childGet(iCh)->text()) &&
 			(vs=vcaSesAt(req.childGet(iCh)->text())).at().sender() == sender &&
-			(vs.at().user() == ses.user || vs.at().userOrig() == ses.user))
+			vs.at().user() == ses.user)
 		    { sName = req.childGet(iCh)->text(); break; }
 		vs.free();
 		if(sName.empty()) {
@@ -526,7 +526,7 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 			    "401 Unauthorized", "", "", "", ses.lang);
 		}
 		// Checking for the internal session presence
-		else if(!vs.freeStat() && (!(ses.user == vs.at().user() || ses.user == vs.at().userOrig() || ses.userPrev == vs.at().user()) ||
+		else if(!vs.freeStat() && (!(ses.user == vs.at().user() || ses.userPrev == vs.at().user()) ||
 			    sender != vs.at().sender()) &&
 			!SYS->security().at().access(ses.user,SEC_WR,"root","root",RWRWR_))
 		    page = pgCreator(iprt, _("Going to the different session ..."),

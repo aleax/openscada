@@ -1,3 +1,14 @@
+2025-07-09 Roman 0.9.8.1
+- FIX:LibsDB.vcaBase: wlb_Main.storeHouse: Fixing the images overview at selecting in the file combobox.
+    The control panel appended by the selection fields.
+    Rewrote in preparing the column list for filters with using redefined names of the standard fields
+	"NAME", "DSCR", and with true sorting
+    In file sizes used new function SYS.cpct2str().
+- !!:FIX:UI.WebVision: Restoring a function of user changing after previous preventing the connection
+    messages flooding with connection to the same session from other host or other agent,
+    that is removed spare userOrig() from the session object.
+
+
 2025-06-16 Roman 0.9.8
 - LibsDB.OscadaLibs: tmplib_base.DiskSMART: Improving some original messages.
     tmplib_base.initRemCntr: Shortening names of the Controller Objects with detailing in the description.
