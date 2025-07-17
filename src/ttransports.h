@@ -142,6 +142,8 @@ class TTransportIn : public TCntrNode, public TConfig
 	int	mLogItLim	:21;
 	int	mLogTp		:3;
 	int	mLogAgrTm	:4;
+	int	mLogFSize	:8;
+	int	mLogFCnt	:8;
 	int	mLogLstDt, mLogFHD;
 	time_t	mLogLstDtTm;
 	deque<string>	mLog;
@@ -246,6 +248,8 @@ class TTransportOut : public TCntrNode, public TConfig
 	int	mLogItLim	:21;
 	int	mLogTp		:3;
 	int	mLogAgrTm	:4;
+	int	mLogFSize	:8;
+	int	mLogFCnt	:8;
 	int	mLogLstDt, mLogFHD;
 	time_t	mLogLstDtTm;
 	deque<string>	mLog;

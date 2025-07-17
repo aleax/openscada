@@ -31,7 +31,7 @@
 <td> <a href="../Modules/System.html" title="Special:MyLanguage/Modules/System">System</a> </td>
 <td> Збір даних ОС
 </td>
-<td> 3.3 </td>
+<td> 3.4 </td>
 <td> GPL2 </td>
 <td> daq_System.so </td>
 <td> en,uk,ru,de </td>
@@ -118,13 +118,15 @@
 <td> Сенсори (sensors)<br />"<b>Sensors</b>" </td>
 <td> Не використовується. </td>
 <td> Визначаються сенсорами, які доступні на обладнані. Для кожного сенсора створюється унікальний атрибут. </td>
-<td> Використовується бібліотека <b>libsensors</b> або програма <b>mbmon</b>, так само як сенсори прямо у "/sys/devices/virtual/hwmon/*/temp" і /sys/devices/virtual/hwmon/*/temp*". Найбільший пріоритет використання надається бібліотеці <b>libsensors</b> оскільки <b>mbmon</b> має проблеми на багатоядерних архітектурах і переважно застаріле.
+<td> Використовується бібліотека <b>libsensors</b> або програма <b>mbmon</b>, так само як сенсори прямо у "/sys/devices/virtual/hwmon/*/temp" і "/sys/devices/virtual/hwmon/*/temp*". Найбільший пріоритет використання надається бібліотеці <b>libsensors</b> оскільки <b>mbmon</b> має проблеми на багатоядерних архітектурах і переважно застаріле.
 </td></tr>
 <tr>
 <td> Процес (proc) </td>
 <td> Перелік команд процесів із можливістю визначення регулярного виразу до повного командного рядка у вигляді "<b>/{RE}/</b>". </td>
 <td>
-<ul><li> "Поточна кількість слотів файлових дескрипторів" (<b>FDSize</b>[integer])</li>
+<ul><li> "Користувацьке навантаження (%)" (<b>UserLoad</b>[real])</li>
+<li> "Системне навантаження (%)" (<b>SystemLoad</b>[real])</li>
+<li> "Поточна кількість слотів файлових дескрипторів" (<b>FDSize</b>[integer])</li>
 <li> "Піковий розмір віртуальної пам'яті (КіБ)" (<b>VmPeak</b>[integer])</li>
 <li> "Розмір віртуальної пам'яті (КіБ)" (<b>VmSize</b>[integer])</li>
 <li> "Розмір заблокованої пам'яті (КіБ)" (<b>VmLck</b>[integer])</li>
@@ -143,7 +145,7 @@
 <li> "Розмір порцій пам'яті hugetlb (КіБ)" (<b>HugetlbPages</b>[integer])</li>
 <li> "Кількість потоків у процесі" (<b>Threads</b>[integer])</li></ul>
 </td>
-<td> У якості джерела використано "/proc/{PID}/status".
+<td> У якості джерела використано "/proc/{PID}/status" і "/proc/{PID}/stat".
 </td></tr>
 <tr>
 <td> Сенсор Qt (QSensor)<br />"<b>{OrigName}</b>" </td>

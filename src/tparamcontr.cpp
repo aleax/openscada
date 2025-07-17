@@ -489,7 +489,7 @@ TVariant TParamContr::objFuncCall( const string &iid, vector<TVariant> &prms, co
     }
     //bool attrAdd( string id, string name, string tp = "real", string selValsNms = "" ) - attribute <id> and <name> for type <tp> add.
     //  id, name - new attribute id and name;
-    //  tp - attribute type [boolean | integer | real | string | text | object] + selection mode [sel | seled] + read only [ro];
+    //  tp - attribute type [bool[ean] | int[eger] | real | string | text | object] + selection mode [sel | seled] + read only [ro];
     //  selValsNms - two lines with values in first and it's names in first (separated by ";").
     if(iid == "attrAdd" && prms.size() >= 1 && dynElCntr()) {
 	if(!enableStat()) return false;
@@ -497,8 +497,8 @@ TVariant TParamContr::objFuncCall( const string &iid, vector<TVariant> &prms, co
 	string stp, stp_ = (prms.size() >= 3) ? prms[2].getS() : "real";
 	stp.resize(stp_.length());
 	std::transform(stp_.begin(), stp_.end(), stp.begin(), ::tolower);
-	if(stp.find("boolean") != string::npos)		tp = TFld::Boolean;
-	else if(stp.find("integer") != string::npos)	tp = TFld::Integer;
+	if(stp.find("bool") != string::npos)		tp = TFld::Boolean;
+	else if(stp.find("int") != string::npos)	tp = TFld::Integer;
 	else if(stp.find("real") != string::npos)	tp = TFld::Real;
 	else if(stp.find("string") != string::npos ||
 		stp.find("text") != string::npos)	tp = TFld::String;

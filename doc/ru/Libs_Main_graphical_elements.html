@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Библиотеки/Основные графические элементы</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Libs%2FMain+graphical+elements&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Libs/Main_graphical_elements" title="Libs/Main graphical elements">Libs/Main graphical elements</a> and the translation is 84% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/Libs_Main_graphical_elements.html" title="Libs/Main graphical elements (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/Libs_Main_graphical_elements.html" title="Бібліотеки/Основні графічні елементи (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Libs%2FMain+graphical+elements&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Libs/Main_graphical_elements" title="Libs/Main graphical elements">Libs/Main graphical elements</a> and the translation is 82% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/Libs_Main_graphical_elements.html" title="Libs/Main graphical elements (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/Libs_Main_graphical_elements.html" title="Бібліотеки/Основні графічні елементи (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -147,85 +147,85 @@ sqlite3 -init vcaBase.sql vcaBase.db .exit
 В режиме исполнения, в основном поле элемента, отображается название параметра, режим регулятора (только для регулятора) и текущее значение-переменная этого параметра; которые, в зависимости от наличия нарушения, отображаются цветом стиля: <i>labColorGood</i>, <i>labColorWarning</i>, <i>labColorAlarm</i>; и которым изображение несквитированного параметра может мигать. При аппаратных ошибках и недостоверности данных, последнее значение отображается серым цветом и перечёркивается. В подсказке пользователь может получить описание связанного параметра и его ошибки.
 </p><p>В активном режиме элемента можно получить <a href="#Passport">паспорт</a> путём нажатия правой клавиши мыши на поле виджета. В паспорте будут представлены все свойства параметра. При нажатии левой клавишей мыши в области панелей появится <a href="#ElCadr">панель управления параметром</a>, а выбор данного виджета будет отображаться мигающей рамкой.
 </p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> The widget supports now of working with very big "Periodic processing" value and that value is set now to inherit from parent widget/page/session (the value -1). That is possible by a mechanism of the events early processing and the possibility of control the processing periodicity from the procedure.
-</p><p><b><u>Свойства связывания и конфигурации</u></b><br />
+</p><p><b><u>Linking and configuring the attributes</u></b><br />
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Тип </th>
-<th> Конфигурация </th>
-<th> Конфигурационный шаблон </th>
-<th> Описание
+<th> Identifier </th>
+<th> Name </th>
+<th> Type </th>
+<th> Configuration </th>
+<th> Configuration template </th>
+<th> Description
 </th></tr>
 <tr>
 <td> pErr </td>
-<td> Параметр: ошибка </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: error </td>
+<td> String </td>
+<td> Input link </td>
 <td> Parameter|err </td>
-<td> Код и текст ошибки по параметру. Используется для формирования сигнализации о нарушении. Коды обрабатываемых ошибок:
-<ul><li> 1,2 — отказ, параметр не достоверен, отображается серым и перечёркнутым кроме случая с <i>redEVAL</i>;</li>
-<li> 3,4 — выше и ниже аварийной границы, отображается цветом стиля <i>labColorAlarm</i>;</li>
-<li> 5,6 — выше и ниже предупредительной границы, отображается цветом стиля <i>labColorWarning</i>;</li>
-<li> 10,11 — коды пользовательских нарушений статуса предупреждение и авария, соответственно отображаются цветом стиля <i>labColorWarning</i> и <i>labColorAlarm</i>.</li></ul>
+<td> Code and text of the parameter error. It is used to generate alarm. The following error codes are processed:
+<ul><li> 1,2 — failure, parameter is not valid, be shown in gray and cross out besides the case with <i>redEVAL</i>;</li>
+<li> 3,4 — above and below the alarm limit, be shown in the styled color <i>labColorAlarm</i>;</li>
+<li> 5,6 — above and below the warning limit, be shown in the styled color <i>labColorWarning</i>;</li>
+<li> 10,11 — the user alarm codes of the statuses warning and alarm, be sown accordingly in the styled color <i>labColorWarning</i> and <i>labColorAlarm</i>.</li></ul>
 </td></tr>
 <tr>
 <td> pModeA </td>
-<td> Параметр: режим регулятора: автомат </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: regulator mode: auto </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> Parameter|auto </td>
-<td> Отображается большая буква "А" слева от значения, при установке.
+<td> The large letter "A" is displayed on the left when the value checked.
 </td></tr>
 <tr>
 <td> pModeC </td>
-<td> Параметр: режим регулятора: каскад </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Parameter: regulator mode: cascade </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> Parameter|casc </td>
-<td> Отображается большая буква "К" слева от значения, при установке.
+<td> The large letter "C" is displayed on the left when the value checked.
 </td></tr>
 <tr>
 <td> pName </td>
-<td> Параметр: имя </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: name </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|NAME </td>
-<td> Короткое наименование параметра, которое отображается над значением и вставляється в сообщение про нарушение.
+<td> Short name of the parameter displayed over the value and inserted to the alarm messages.
 </td></tr>
 <tr>
 <td> pPrec </td>
-<td> Параметр: точность </td>
-<td> Целый </td>
-<td> Входная связь </td>
+<td> Parameter: precision </td>
+<td> Integer </td>
+<td> Input link </td>
 <td> Parameter|prec </td>
-<td> Количество знаков после точки, для положительный значений, и точность (знаков вообще), для негативных, для отображения конечного реального значения на экране.
+<td> Number signs after the dot, for positive values, and precision (signs in whole), for negative, to display the real end variable on the screen.
 </td></tr>
 <tr>
 <td> pVal </td>
-<td> Параметр: значение </td>
-<td> Вещественный </td>
-<td> Входная связь </td>
+<td> Parameter: value </td>
+<td> Real </td>
+<td> Input link </td>
 <td> Parameter|var </td>
-<td> Инженерное реальное значение параметра.
+<td> Engineeric real value of the parameter.
 </td></tr>
 <tr>
 <td> redEVAL </td>
-<td> Красное имя параметра в случае отказа </td>
-<td> Логический </td>
-<td> Постоянная </td>
-<td>  </td>
-<td> По умолчанию, цвет имени при "отказе" (значение EVAL) параметра серый. Для некоторых критичных для технологического процесса параметров состояние отказ должно быть ярко выражено на мнемосхеме красным цветом.
+<td> Red parameter name in case of failure </td>
+<td> Boolean </td>
+<td> Constant </td>
+<td> </td>
+<td> By default, the color of the parameter's name for the "failure" state (EVAL value) is gray. But some critical for the process parameters must have the "failure" state displayed with the red parameter's name.
 </td></tr>
 <tr>
 <td> spName </td>
-<td> Имя для синтеза </td>
-<td> Строка </td>
-<td> Постоянная </td>
+<td> Speech name </td>
+<td> String (translate) </td>
+<td> Constant </td>
 <td> </td>
-<td> Имя параметра для синтеза речи при формировании аварийных сообщений с учетом ударений слов, пауз и т.д. Пустое значение выключает уведомление речью!
+<td> The parameter name for speech synthesis during the formation of alarm messages taking into account accents of words, pauses, etc. Empty value disables the speech notification!
 </td></tr></table>
 <table class="wikitable">
 
@@ -250,77 +250,77 @@ sqlite3 -init vcaBase.sql vcaBase.db .exit
 В режиме исполнения, в основном поле элемента, отображается короткий префикс и текущее значение-переменная этого параметра; которые, в зависимости от наличия нарушения, отображаются цветом стиля: <i>labColorGood</i>, <i>labColorWarning</i>, <i>labColorAlarm</i>; и которым изображение несквитированного параметра может мигать. При аппаратных ошибках и недостоверности данных, последнее значение отображается серым цветом и перечёркивается. В подсказке пользователь может получить описание связанного параметра и его ошибки.
 </p><p>В активном режиме элемента можно получить <a href="#Passport">паспорт</a> путём нажатия правой клавиши мыши на поле виджета. В паспорте будут представлены все свойства параметра. При нажатии левой клавишей мыши в области панелей появится <a href="#ElCadr">панель управления параметром</a>, а выбор данного виджета будет отображаться мигающей рамкой.
 </p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> The widget supports now of working with very big "Periodic processing" value and that value is set now to inherit from parent widget/page/session (the value -1). That is possible by a mechanism of the events early processing and the possibility of control the processing periodicity from the procedure.
-</p><p><b><u>Свойства связывания и конфигурации</u></b><br />
+</p><p><b><u>Linking and configuring the attributes</u></b><br />
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Тип </th>
-<th> Конфигурация </th>
-<th> Конфигурационный шаблон </th>
-<th> Описание
+<th> Identifier </th>
+<th> Name </th>
+<th> Type </th>
+<th> Configuration </th>
+<th> Configuration template </th>
+<th> Description
 </th></tr>
 <tr>
 <td> pErr </td>
-<td> Параметр: ошибка </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: error </td>
+<td> String </td>
+<td> Input link </td>
 <td> Parameter|err </td>
-<td> Код и текст ошибки по параметру. Используется для формирования сигнализации о нарушении. Коды обрабатываемых ошибок:
-<ul><li> 1,2 — отказ, параметр не достоверен, отображается серым и перечёркнутым;</li>
-<li> 3,4 — выше и ниже аварийной границы, отображается цветом стиля <i>labColorAlarm</i>;</li>
-<li> 5,6 — выше и ниже предупредительной границы, отображается цветом стиля <i>labColorWarning</i>;</li>
-<li> 10,11 — коды пользовательских нарушений статуса предупреждение и авария, соответственно отображаются цветом стиля <i>labColorWarning</i> и <i>labColorAlarm</i>.</li></ul>
+<td> Code and text of the parameter error. It is used to generate alarm. The following error codes are processed:
+<ul><li> 1,2 — failure, parameter is not valid, be shown in gray and cross out;</li>
+<li> 3,4 — above and below the alarm limit, be shown in the styled color <i>labColorAlarm</i>;</li>
+<li> 5,6 — above and below the warning limit, be shown in the styled color <i>labColorWarning</i>;</li>
+<li> 10,11 — the user alarm codes of the statuses warning and alarm, be sown accordingly in the styled color <i>labColorWarning</i> and <i>labColorAlarm</i>.</li></ul>
 </td></tr>
 <tr>
 <td> pNAME </td>
-<td> Параметр: имя </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Parameter: name </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|NAME </td>
-<td> Короткое наименование параметра, которое вставляється в сообщение про нарушение.
+<td> Short name of the parameter inserted to the alarm messages.
 </td></tr>
 <tr>
 <td> prec </td>
-<td> Параметр: точность </td>
-<td> Целый </td>
-<td> Входная связь </td>
+<td> Parameter: precision </td>
+<td> Integer </td>
+<td> Input link </td>
 <td> Parameter|prec </td>
-<td> Количество знаков после точки, для положительный значений, и точность (знаков вообще), для негативных, для отображения конечного реального значения на экране.
+<td> Number signs after the dot, for positive values, and precision (signs in whole), for negative, to display the real end variable on the screen.
 </td></tr>
 <tr>
 <td> pVal </td>
-<td> Параметр: значение </td>
-<td> Вещественный </td>
-<td> Входная связь </td>
+<td> Parameter: value </td>
+<td> Real </td>
+<td> Input link </td>
 <td> Parameter|var </td>
-<td> Инженерное реальное значение параметра.
+<td> Engineeric real value of the parameter.
 </td></tr>
 <tr>
 <td> spName </td>
-<td> Имя для синтеза </td>
-<td> Строка </td>
-<td> Постоянная </td>
+<td> Speech name </td>
+<td> String (translate) </td>
+<td> Constant </td>
 <td> </td>
-<td> Имя параметра для синтеза речи при формировании аварийных сообщений с учетом ударений слов, пауз и т.д. Пустое значение выключает уведомление речью!
+<td> The parameter name for speech synthesis during the formation of alarm messages taking into account accents of words, pauses, etc. Empty value disables the speech notification!
 </td></tr>
 <tr>
 <td> pName </td>
-<td> Короткое название </td>
-<td> Строка </td>
-<td> Постоянная </td>
+<td> Short name </td>
+<td> String </td>
+<td> Constant </td>
 <td> </td>
-<td> Значение короткого названия-префикса.
+<td> Short name-prefix value.
 </td></tr>
 <tr>
 <td> pNameSz </td>
-<td> Размер короткого названия </td>
-<td> Целое </td>
-<td> Постоянная </td>
+<td> Short name size </td>
+<td> Integer </td>
+<td> Constant </td>
 <td> </td>
-<td> Размер короткого названия-префикса, используйте 0 для отключения поля.
+<td> Size of the short name-prefix in pixels, use the zero value to disable the field.
 </td></tr></table>
 <p><br />
 </p>
@@ -1080,33 +1080,33 @@ In the runtime mode, the current weather is displayed in the top and forecast di
 </p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> The frame supports now of working with very big "Periodic processing" value and that value is set now to inherit from parent page/session (the value -1). That is possible by a mechanism of the events early processing and the possibility of control the processing periodicity from the procedure.
 </p>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:902px;"><a class="image" href="http://oscada.org/wiki/File:LibMainEls_grpGraphR_ru.png"><img class="thumbimage" height="580" src="files/LibMainEls_grpGraphR_ru.png" width="900" /></a>  <div class="thumbcaption">Рис.3.1b. Кадр "Группа графиков" в режиме исполнения.</div></div></div></div>
-<p><b><u>Свойства связывания и конфигурации</u></b><br />
+<p><b><u>Linking and configuring the attributes</u></b><br />
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Тип </th>
-<th> Конфигурация </th>
-<th> Конфигурационный шаблон </th>
-<th> Описание
+<th> Identifier </th>
+<th> Name </th>
+<th> Type </th>
+<th> Configuration </th>
+<th> Configuration template </th>
+<th> Description
 </th></tr>
 <tr>
 <td> name </td>
-<td> Имя </td>
-<td> Строка </td>
-<td> Постоянная </td>
+<td> Name </td>
+<td> String (translate) </td>
+<td> Constant </td>
 <td>  </td>
-<td> Имя группы
+<td> Group name
 </td></tr>
 <tr>
 <td> allowSelLst </td>
-<td> Выбор: параметры доступные для выбора </td>
-<td> Текст </td>
-<td> Нет </td>
+<td> Select: parameters accessible to select </td>
+<td> Text </td>
+<td> No </td>
 <td> </td>
-<td> Поместите сюда параметры для выбора пользователем, списком DAQ-путей к ним (детальнее смотрите в диалоге "<a href="#graphSelPrm">Выбор параметра графика</a>"):
+<td> Place here the parameters for selection by the user in a list of the DAQ-paths to them (for more details see the "<a href="#graphSelPrm">Graph parameter selection</a>" dialog):
 <pre style="white-space:">
 /LogicLev/proc/prm_CPU/prm_load
 /LogicLev/proc/prm_MEM/prm_use
@@ -1114,18 +1114,18 @@ In the runtime mode, the current weather is displayed in the top and forecast di
 </td></tr>
 <tr>
 <td> perUserSel </td>
-<td> Выбор: сохранять выбор по пользователям </td>
-<td> Логический </td>
-<td> Нет </td>
+<td> Select: save the selection per user </td>
+<td> Boolean </td>
+<td> No </td>
 <td> </td>
-<td> Установить для сохранения пользовательского выбора отдельно
+<td> Set to save the user selection separately
 </td></tr>
 <tr>
-<td colspan="6"> <i>Элемент {n} от 1 до 8(10)</i>
+<td colspan="6"> <i>Element {n} from 1 to 8(10)</i>
 </td></tr>
 <tr>
 <td> el{n} </td>
-<td colspan="5"> <i>Перечень связываемых атрибутов соответствует перечню виджета "Элемент группы графиков (ElViewGraph)"</i>
+<td colspan="5"> <i>List of the linking parameters corresponds to the list of the "Graphics group element (ElViewGraph)" widget</i>
 </td></tr></table>
 <p><br />
 </p>
@@ -1164,175 +1164,175 @@ Though this widget is not intended for independent use in isolation from <a href
 </p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> The widget supports now of working with very big "Periodic processing" value and that value is set now to inherit from parent widget/page/session (the value -1). That is possible by a mechanism of the events early processing and the possibility of control the processing periodicity from the procedure.
 </p>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:336px;"><a class="image" href="http://oscada.org/wiki/File:LibMainEls_ElViewGraphR_ru.png"><img class="thumbimage" height="60" src="files/LibMainEls_ElViewGraphR_ru.png" width="334" /></a>  <div class="thumbcaption">Рис.3.1.1b. Виджет "Элемент группы графиков" в режиме исполнения.</div></div></div></div>
-<p><b><u>Свойства связывания и конфигурации</u></b><br />
+<p><b><u>Linking and configuring the attributes</u></b><br />
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Тип </th>
-<th> Конфигурация </th>
-<th> Конфигурационный шаблон </th>
-<th> Описание
+<th> Identifier </th>
+<th> Name </th>
+<th> Type </th>
+<th> Configuration </th>
+<th> Configuration template </th>
+<th> Description
 </th></tr>
 <tr>
 <td> name </td>
-<td> Имя </td>
-<td> Строка </td>
-<td> Входная связь </td>
-<td> Parametr|NAME </td>
-<td> Имя-шифр параметра, для отображения в поле имени.
+<td> Name </td>
+<td> String (translate) </td>
+<td> Input link </td>
+<td> Parameter|NAME </td>
+<td> Parameter name-code, to display in the name field.
 </td></tr>
 <tr>
 <td> dscr </td>
-<td> Описание </td>
-<td> Текст </td>
-<td> Входная связь </td>
+<td> Description </td>
+<td> Text (translate) </td>
+<td> Input link </td>
 <td> Parameter|DESCR </td>
-<td> Имя параметра, для помещения в tooltip и statusbar.
+<td> Parameter description, to place in the tooltip and statusbar.
 </td></tr>
 <tr>
 <td> addr </td>
-<td> Адрес </td>
-<td> Адрес </td>
-<td> Входная связь </td>
+<td> Address </td>
+<td> Address </td>
+<td> Input link </td>
 <td> Parameter|var </td>
-<td> Адрес к атрибуту значения параметра для построения графика.
+<td> Address to the parameter attribute for the trend building.
 </td></tr>
 <tr>
 <td> color </td>
-<td> Цвет графика </td>
-<td> Строка </td>
-<td> Нет </td>
+<td> Graphic color </td>
+<td> String </td>
+<td> No </td>
 <td> </td>
-<td> Рабочий цвет тренда
+<td> Working color of the trend
 </td></tr>
 <tr>
 <td> colorDef </td>
-<td> Типовой цвет из стиля </td>
-<td> Строка </td>
-<td> Нет </td>
+<td> Default color from the style </td>
+<td> String </td>
+<td> No </td>
 <td> </td>
-<td> Типовой цвет тренда на уровне кадра
+<td> Default color of the trend on the cadre level
 </td></tr>
 <tr>
-<td colspan="6"> <i>Аналоговые параметры</i>
+<td colspan="6"> <i>Analog parameters</i>
 </td></tr>
 <tr>
 <td> ed </td>
-<td> Единица измерения </td>
-<td> Строка </td>
-<td> Входная связь </td>
+<td> Dimension </td>
+<td> String (translate) </td>
+<td> Input link </td>
 <td> Parameter|ed </td>
 <td>
 </td></tr>
 <tr>
 <td> prec </td>
-<td> Точность </td>
-<td> Целый </td>
-<td> Входная связь </td>
+<td>  Precision </td>
+<td> Integer </td>
+<td> Input link </td>
 <td> Parameter|prec </td>
-<td> Количество знаков после точки, для положительный значений, и точность (знаков вообще), для негативных, для отображения конечного реального значения на экране.
+<td> Number signs after the dot, for positive values, and precision (signs in whole), for negative, to display the real end variable on the screen.
 </td></tr>
 <tr>
 <td> log </td>
-<td> Логарифмическая шкала </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Logarithmic scale </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> Parameter|log </td>
 <td>
 </td></tr>
 <tr>
 <td> max </td>
-<td> Максимум </td>
-<td> Веществен. </td>
-<td> Входная связь </td>
+<td> Maximum </td>
+<td> Real </td>
+<td> Input link </td>
 <td> Parameter|max </td>
-<td> Верхняя граница значения параметра.
+<td> Upper limit value of the parameter.
 </td></tr>
 <tr>
 <td> min </td>
-<td> Минимум </td>
-<td> Веществен. </td>
-<td> Входная связь </td>
+<td> Minimum </td>
+<td> Real </td>
+<td> Input link </td>
 <td> Parameter|min </td>
-<td> Нижняя граница значения параметра.
+<td> Minimum limit values of the parameter.
 </td></tr>
 <tr>
 <td> aMax </td>
-<td> Граница верхняя аварийная </td>
-<td> Веществен. </td>
-<td> Входная связь </td>
+<td> Border up alarm </td>
+<td> Real </td>
+<td> Input link </td>
 <td> Parameter|aMax </td>
 <td>
 </td></tr>
 <tr>
 <td> aMin </td>
-<td> Граница нижняя аварийная </td>
-<td> Веществен. </td>
-<td> Входная связь </td>
+<td> Border down alarm </td>
+<td> Real </td>
+<td> Input link </td>
 <td> Parameter|aMin </td>
 <td>
 </td></tr>
 <tr>
 <td> wMax </td>
-<td> Граница верхняя предупр. </td>
-<td> Веществен. </td>
-<td> Входная связь </td>
+<td> Border up warning </td>
+<td> Real </td>
+<td> Input link </td>
 <td> Parameter|wMax </td>
 <td>
 </td></tr>
 <tr>
 <td> wMin </td>
-<td> Граница нижняя предупр. </td>
-<td> Веществен. </td>
-<td> Входная связь </td>
+<td> Border down warning </td>
+<td> Real </td>
+<td> Input link </td>
 <td> Parameter|wMin </td>
 <td>
 </td></tr>
 <tr>
 <td> pModeA </td>
-<td> Режим регулятора: автомат </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Regulator mode: auto </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> Parameter|auto </td>
-<td> Режим регулятора "Автомат".
+<td> The regulator mode "Automatic".
 </td></tr>
 <tr>
 <td> pModeC </td>
-<td> Режим регулятора: каскад </td>
-<td> Логический </td>
-<td> Входная связь </td>
+<td> Regulator mode: cascade </td>
+<td> Boolean </td>
+<td> Input link </td>
 <td> Parameter|casc </td>
-<td> Режим регулятора "Каскад".
+<td> The regulator mode "Cascade".
 </td></tr>
 <tr>
-<td colspan="6"> <i>Дискретные параметры</i>
+<td colspan="6"> <i>Discrete parameters</i>
 </td></tr>
 <tr>
 <td> digComs </td>
-<td> Дискретный: команды </td>
-<td> Строка </td>
-<td> Постоянная </td>
+<td> Digital: commands </td>
+<td> String (translate) </td>
+<td> Constant </td>
 <td> </td>
-<td> Наименования и цвет кнопок команд в формате <b>{On}[-color]:{Off}[-color][:{Stop}[-color]]</b>. Цвета по умолчанию: зеленый, красный и жёлтый.
+<td> Names and colors of the buttons of the commands are in the format <b>{On}[-color]:{Off}[-color][:{Stop}[-color]]</b>. Default colors are: green, red and yellow.
 </td></tr>
 <tr>
 <td> digStts </td>
-<td> Дискретный: состояния </td>
-<td> Строка </td>
-<td> Постоянная </td>
+<td> Digital: states </td>
+<td> String (translate) </td>
+<td> Constant </td>
 <td> </td>
-<td> Наименования и цвет надписей состояний в формате <b>{On}[-color]:{Off}[-color]</b>. Цвета по умолчанию: зеленый и красный.
+<td> Names and colors of the labels of the states are in the format <b>{On}[-color]:{Off}[-color]</b>. Default colors are: green and red.
 </td></tr>
 <tr>
 <td> digRevers </td>
-<td> Дискретный: реверс </td>
-<td> Логический </td>
-<td> Постоянная </td>
+<td> Digital: reversion </td>
+<td> Boolean </td>
+<td> Constant </td>
 <td>  </td>
-<td> Реверс дискретного сигнала.
+<td> Discrete signal reverse.
 </td></tr></table>
 <p><br />
 </p>

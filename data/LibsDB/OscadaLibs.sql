@@ -10350,111 +10350,314 @@ INSERT INTO tmplib_base VALUES('UPS','Uninterruptible Power Supply','Джере�
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: DIYA LTD
-Version: 1.3.3
+Version: 2.1.1
 License: GPLv2','Об''єднання даних Джерела Безперебійного Живлення у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "ДБЖ" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями, сигналізацією за окремими границями та записом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано: ТОВ "ДІЯ"
-Версія: 1.3.3
+Версія: 2.1.1
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
-if(f_start)	{ srcPrm = false; items = new Object(); alDelay_ = 0; }
+//Source types:
+//null - Unknown/Disabled
+//   0 - DAQ.System parameter of the UPS type
+//   1 - Must EP2X - RS232 9600 8N1 (or through USB)
+//                  on ModBus/RTU (address 10, registers from 0x7530-operative and 0x7918-config)
+var srcTp;
+
+//Transport object of the directly requested device
+var srcTr;
+
+//Source UPS parameter from DAQ.System
+var srcPrm;
+
+//Registering item-attribute
+function reg(id, dscr, wr, vl)
+{
+	items[id] = itW = new Object();
+	itW.descr = dscr, itW.alarm = 0, itW.wr = (wr==null)?false:wr;
+	if(vl != null)	itW.val = vl;
+
+	return itW;
+}
+
+//Same request to the device
+function req(PDU) {
+	if(srcTp == 1 && srcTr != null) {
+		reqO = SYS.XMLNode("RTU").setAttr("id","UPS").setAttr("node",10).setText(PDU);
+		if((rez=srcTr.messIO(reqO,"ModBus")).length)	return "10:"+rez;
+		PDU = reqO.text();
+
+		return reqO.attr("err");
+	}
+	return "1:"+tr("Unknown device");
+}
+
+//Setting value
+function set(itId, toVal)
+{
+	var itemsO = items[itId];
+	if(itemsO == null)	return EVAL;
+
+	// ... to the internal structure and attributes
+	if(toVal != null) {
+		if(itemsO.isAttr == true)	{
+			//  Detected of the attribute changing
+			if((itemsO.wr || typeof(itemsO.wr) == "string") && this[itId].get() != itemsO.val)
+				return itemsO.val;
+			this[itId].set(toVal, 0, 0, true);
+		}
+		itemsO.val = toVal;
+		return toVal;
+	}
+
+	// ... to the device
+	if((selV=itemsO.set.match(".+\\((.+)\\)$")).length) itemsO.set = selV[1];
+
+	if(srcTp == 0)
+		srcPrm["a_"+itId].set(itemsO.set);
+	else if(srcTp == 1) {
+		rAddr = null, rVl = 0;
+		if(itId == "ups_voltage")					rAddr = 0x7919, rVl = max(220,min(230,itemsO.set.toInt()));
+		else if(itId == "battery_shutdown_voltage")	rAddr = 0x791A, rVl = max(10,min(12,itemsO.set.toReal()))*10;
+		else if(itId == "battery_charge_absorb_voltage")	rAddr = 0x791B, rVl = max(13.8,min(14.5,itemsO.set.toReal()))*10;
+		else if(itId == "battery_charge_float_voltage")	rAddr = 0x791C, rVl = max(13.5,min(14.5,itemsO.set.toReal()))*10;
+		else if(itId == "battery_charge_current")		rAddr = 0x791D, rVl = max(5,min(25,itemsO.set.toInt()));
+		else if(itId == "beeper_disable")		rAddr = 0x791E, rVl = itemsO.set.toInt()?1:0;
+		else if(itId == "grid_charge_enable")	rAddr = 0x791F, rVl = itemsO.set.toInt()?1:0;
+		else if(itId == "display_highlight_enable")	rAddr = 0x7921, rVl = itemsO.set.toInt()?1:0;
+
+		if(rAddr != null)
+			req("\x10"+SYS.strFromCharUTF("UTF-16BE",rAddr,1) + "\x02" + SYS.strFromCharUTF("UTF-16BE",rVl));
+	}
+	itemsO.set = EVAL;
+}
+
+if(f_start)	{ items = new Object(); alDelay_ = 0; srcAddr_ = srcAddr; defs_ = ""; }
 
 alLev = 0;
 tErr = "";
 
-//Connect to source
-if(typeof(srcPrm) != "TCntrNode:TValue:TParamContr") srcPrm = SYS.DAQ.nodeAt(srcAddr,".");
-if(!srcPrm) { tErr = tr("No connection to source object"); alLev = 3; }
-else if(srcPrm.err.get() != 0)	 { tErr = tr("Source error")+": "+srcPrm.err.get().parse(1,":"); alLev = 3; }
-else {
-	//Attributes list get and "items" update
-	nLst = srcPrm.nodeList("a_");
-	for(i_n = 0; i_n < nLst.length; i_n++) {
-		aId = nLst[i_n].slice(2);
-		aNd = srcPrm[nLst[i_n]];
-		if(items[aId].isEVal()) {
-			items[aId] = itW = new Object();
-			itW.descr = aNd.descr();
+//Connect to the source with detection its type
+if(srcTp == null || srcAddr != srcAddr_) {
+	srcAddr_ = srcAddr, srcTp = null;
 
-			// Writeable check
-			//SYS.messInfo("UPS test", aId+": aNd.flg()="+aNd.flg());
-			if((itW.wr=!(aNd.flg()&0x04)) && aNd.flg()&0x01) {
-				itW.wr = "";
-				for(off = 0, pos = 0; (selId=aNd.values().parse(0,";",off)).length; pos++)
-					itW.wr += ((selId==(selNm=aNd.selNames().parse(pos,";")))?selId:(selNm+" ("+selId+")"))+";";
-			}
-			itW.alarm = 0;
+	// Trying DAQ.System parameter of the UPS type firstly
+	if((srcPrm=SYS.DAQ.nodeAt(srcAddr,".")) && typeof(srcPrm) == "TCntrNode:TValue:TParamContr")
+		srcTp = 0;	//DAQ.System parameter of the UPS type
+	if(srcTp == null && (srcTr=SYS.Transport.outAt(srcAddr))) {
+		srcTp = 1;	//Must EP2X
+		if(req("\x03\x79\x18\x00\x0a").toInt()) srcTp = null;
+		else {
+			//  Initiate the items
+			reg("ups_mfr", tr("UPS manufacturer"), false, "Must");
+			reg("ups_model", tr("UPS model"), false, "EP2000");
+			reg("ups_voltage", tr("Nominal output voltage (V)"));//, "220;230");	// The writing is broken and sets 0 for 220 or 1 for 230
+			reg("ups_frequency", tr("UPS frequency (Hz)"));//, "50;60");			// It is not in the configuration block
+			reg("battery_charge_current", tr("Battery charge current (A)")); //, "5;10;15;20");	// Show 10 instead 5 - set from the front panel
+			reg("battery_charge_absorb_voltage", tr("Battery charge absorption voltage (V)"), "13.8;14.1;14.5");
+			reg("battery_charge_float_voltage", tr("Battery charge float voltage (V)"), "13.5;13.8;14.1;14.5");
+			reg("battery_shutdown_voltage", tr("Battery shutdown voltage (V)"), "10.0;10.5;11.0;11.3;12.0");
+			reg("display_highlight_enable", tr("Display highlight enable"), "Disabled (0);Enabled (1)");
+			reg("beeper_disable", tr("Beeper disable"), "Enabled (0);Disabled (1)");
+			reg("grid_charge_enable", tr("Grid charge enable"), "Disabled (0);Enabled (1)");	// Not actual on EP21
+			reg("ups_status", tr("UPS status"));
+			reg("ups_battery_voltage", tr("UPS battery voltage (V)"));
+			reg("ups_power", tr("UPS power (W)"));
+			reg("input_voltage", tr("Input voltage (V)"));
+			reg("input_frequency", tr("Input line frequency (Hz)"));
+			reg("output_voltage", tr("Output voltage (V)"));
+			reg("output_frequency", tr("Output frequency (Hz)"));
+			reg("output_current", tr("Output Current"));
+			reg("ups_load_w", tr("Load on UPS (W)"));
+			reg("ups_load_va", tr("Load on UPS (VA)"));
+			reg("ups_load", tr("Load on UPS (percent of full)"));
+			reg("battery_voltage", tr("Battery voltage (V)"));
+			reg("battery_current", tr("Battery current (A)"));
+			reg("battery_charge", tr("Battery charge (percent of full)"));
+			reg("ups_temperature", tr("UPS temperature (°С)"));
 		}
-		items[aId].val = aNd.get();
 	}
 
-	//Alarms process and mark
+	if(srcTp == null) { delete srcPrm; delete srcTr; }
+}
+
+if(srcTp == null) { tErr = tr("No connection to the source ''%1''").replace("%1",srcAddr); alLev = 3; }
+else {
+	if(srcTp == 0 && srcPrm.err.get().toInt())	{ tErr = tr("Source error")+": "+srcPrm.err.get().parse(1,":"); alLev = 3; }
+	else if(srcTp == 0) {	//DAQ.System parameter of the UPS type
+		//Attributes list get and "items" update
+		nLst = srcPrm.nodeList("a_");
+		for(iN = 0; iN < nLst.length; iN++) {
+			aId = nLst[iN].slice(2);
+			aNd = srcPrm[nLst[iN]];
+			if((itW=items[aId]) == null) {
+				// Checking the writability
+				//SYS.messInfo("UPS test", aId+": aNd.flg()="+aNd.flg());
+				if((aWr=!(aNd.flg()&0x04)) && aNd.flg()&0x01) {
+					aWr = "";
+					for(off = 0, pos = 0; (selId=aNd.values().parse(0,";",off)).length; pos++)
+						aWr += ((selId==(selNm=aNd.selNames().parse(pos,";")))?selId:(selNm+" ("+selId+")"))+";";
+				}
+				itW = reg(aId, aNd.descr(), aWr);
+			}
+			set(aId, aNd.get());
+		}
+	}
+	else if(srcTp == 1) {	//Must EP2X
+		// Configuration
+		PDU = "\x03\x79\x18\x00\x0a";
+		if((tErr=req(PDU)).toInt()) alLev = 3;
+		else {
+			io = Special.FLibSYS.IO(PDU, "", "b");
+			io.pos = 4;
+			set("ups_voltage", io.read("uint16",1));
+			set("battery_shutdown_voltage", io.read("uint16",1)/10);
+			set("battery_charge_absorb_voltage", io.read("uint16",1)/10);
+			set("battery_charge_float_voltage", io.read("uint16",1)/10);
+			set("battery_charge_current", io.read("uint16",1));
+			set("beeper_disable", io.read("uint16",1));
+			set("grid_charge_enable", io.read("uint16",1));
+			io.read("uint16", 1);	//Unknown zero
+			set("display_highlight_enable", io.read("uint16",1));
+		}
+		// Operative
+		PDU = "\x03\x75\x30\x00\x1b";
+		if(tErr.toInt() || (tErr=req(PDU)).toInt()) alLev = 3;
+		else {
+			io = Special.FLibSYS.IO(PDU, "", "b");
+			io.pos = 4;
+			set("ups_frequency", io.read("uint16",1)/10);
+			if((tVl=io.read("uint16",1)) == 4)	stVl = "OL";
+			else if(tVl == 3)	stVl = "OB";
+			else stVl = "??";
+			set("ups_battery_voltage", io.read("uint16",1));
+			set("ups_power", io.read("uint16",1));
+			set("input_voltage", io.read("uint16",1)/10);
+			set("input_frequency", io.read("uint16",1)/10);
+			set("output_voltage", io.read("uint16",1)/10);
+			set("output_frequency", io.read("uint16",1)/10);
+			set("output_current", io.read("uint16",1)/10);
+			set("ups_load_w", io.read("uint16",1));
+			set("ups_load_va", io.read("uint16",1));
+			set("ups_load", io.read("uint16",1));
+			io.read("uint16", 1);	//Unknown zero
+			set("battery_voltage", io.read("uint16",1)/10);
+			set("battery_current", io.read("uint16",1)/10);
+			io.read("uint16", 1);	//Unknown zero
+			set("battery_charge", io.read("uint16",1));
+			set("ups_temperature", io.read("uint16",1));
+			if((tVl=io.read("uint16",1)) == 1)	stVl += " TRIM";
+			else if(tVl) stVl += " BOOST";
+			set("ups_status", stVl);
+		}
+	}
+
+	//Processing the items custom definition
+	if(defs != defs_) {
+		defs_ = defs;
+		defsReg = new Object();
+
+		//Listing and adding the attributes
+		for(off = 0; (tVl=defs.parseLine(0,off)).length; ) {
+			itId = tVl.parse(0,":");
+			if((itemsO=items[itId]) == null)	continue;
+			defsReg[itId] = true;
+			itAttr = tVl.parse(1,":").toInt();
+			itDscr = tVl.parse(2,":");
+			if(itDscr.length)	itemsO.descr = itDscr;
+			if(itAttr && itemsO.isAttr != true) {
+				itemsO.isAttr = true;
+				//Selection obtaining
+				selVls = selNms = "";
+				if(typeof(itemsO.wr) == "string")
+					for(off2 = 0; (tVl=itemsO.wr.parse(0,";",off2)).length; )
+						if((tVl2=tVl.match("([^ ]+) +\\((.+)\\)$")).length) {
+							selVls += (selVls.length?";":"") + tVl2[2];
+							selNms += (selNms.length?";":"") + tVl2[1];
+						} else selVls += (selVls.length?";":"") + tVl;
+
+				//Creating
+				this.attrAdd(itId, itemsO.descr,
+						typeof(itemsO.val)+((!itemsO.wr && typeof(itemsO.wr) != "string")?"|ro":"")+
+						(selVls.length?(selNms.length?"|sel":"|seled"):""),
+					selVls+"\n"+selNms);
+			}
+		}
+
+		//Removing the attributes
+		for(var itId in items)
+			if((itemsO=items[itId]).isAttr && defsReg[itId] == null) {
+				itemsO.isAttr = null;
+				this.attrDel(itId);
+			}
+
+		delete defsReg;
+	}
+
+	//Processing the alarms and marks
 	varS = "ups_status";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl == "OB")	{ items[varS].alarm = 1; tErr += tr("Status")+" \""+tr("On battery")+"\"; "; }
-		else if(tVl == "LB")	{ items[varS].alarm = 2; tErr += tr("Status")+" \""+tr("Low battery")+"\"; "; }
-		else if(tVl == "SD")	{ items[varS].alarm = 2; tErr += tr("Status")+" \""+tr("Shutdown load")+"\"; "; }
-		else if(tVl.indexOf("ALARM") != -1)	{ items[varS].alarm = 2; tErr += tr("Status")+" \""+tr("ALARM")+"\"; "; }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		if(tVl == "OB")		{ tP.alarm = 1; tErr += tr("Status")+" \""+tr("On battery")+"\"; "; }
+		else if(tVl == "LB"){ tP.alarm = 2; tErr += tr("Status")+" \""+tr("Low battery")+"\"; "; }
+		else if(tVl == "SD"){ tP.alarm = 2; tErr += tr("Status")+" \""+tr("Shutdown load")+"\"; "; }
+		else if(tVl.indexOf("ALARM") != -1) { tP.alarm = 2; tErr += tr("Status")+" \""+tr("ALARM")+"\"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "battery_packs";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl.toInt() == 0)	{ items[varS].alarm = 2; tErr += tr("None of good battery present")+"; "; }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		if(tVl.toInt() == 0){ tP.alarm = 2; tErr += tr("None of good battery present")+"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "battery_charge";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl.toReal() < bChL) { items[varS].alarm = 1; tErr += tr("Battery charge low")+"; "; }
-		else if(tVl.toReal() < bChLL) { items[varS].alarm = 2; tErr += tr("Battery charge critical")+"; "; }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		if(tVl.toReal() < bChL) { tP.alarm = 1; tErr += tr("Battery charge low")+"; "; }
+		else if(tVl.toReal() < bChLL) { tP.alarm = 2; tErr += tr("Battery charge critical")+"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "battery_packs_bad";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl.toInt())	{ items[varS].alarm = 1; tErr += tr("Bad %1 batteries present").replace("%1",tVl); }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		if(tVl.toInt())	{ tP.alarm = 1; tErr += tr("Bad %1 batteries present").replace("%1",tVl); }
+		else tP.alarm = 0;
 	}
 	noPower = false;
 	varS = "input_voltage";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
 		tVl = tVl.toReal();
-		if(tVl < 0.1*inVL)	{ items[varS].alarm = 2; tErr += tr("No powernet")+"; "; noPower = true; }
-		else if(tVl < inVL)	{ items[varS].alarm = 1; tErr += tr("Input voltage low")+"; "; }
-		else if(tVl > inVH)	{ items[varS].alarm = 1; tErr += tr("Input voltage high")+"; "; }
-		else items[varS].alarm = 0;
+		if(tVl < 0.1*inVL)	{ tP.alarm = 2; tErr += tr("No powernet")+"; "; noPower = true; }
+		else if(tVl < inVL)	{ tP.alarm = 1; tErr += tr("Input voltage low")+"; "; }
+		else if(tVl > inVH)	{ tP.alarm = 1; tErr += tr("Input voltage high")+"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "input_frequency";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
 		tVl = tVl.toReal();
-		if(tVl < 0.1*inFLL)		{ items[varS].alarm = 2; if(!noPower) tErr += tr("No powernet")+"; "; }
-		else if(tVl < inFLL)	{ items[varS].alarm = 2; tErr += tr("Input frequency too low")+"; "; }
-		else if(tVl > inFHH)	{ items[varS].alarm = 2; tErr += tr("Input frequency too high")+"; "; }
-		else if(tVl < inFL)		{ items[varS].alarm = 1; tErr += tr("Input frequency low")+"; "; }
-		else if(tVl > inFH)		{ items[varS].alarm = 1; tErr += tr("Input frequency high")+"; "; }
-		else items[varS].alarm = 0;
+		if(tVl < 0.1*inFLL)	{ tP.alarm = 2; if(!noPower) tErr += tr("No powernet")+"; "; }
+		else if(tVl < inFLL){ tP.alarm = 2; tErr += tr("Input frequency too low")+"; "; }
+		else if(tVl > inFHH){ tP.alarm = 2; tErr += tr("Input frequency too high")+"; "; }
+		else if(tVl < inFL)	{ tP.alarm = 1; tErr += tr("Input frequency low")+"; "; }
+		else if(tVl > inFH)	{ tP.alarm = 1; tErr += tr("Input frequency high")+"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "ups_load";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
 		if(tVl.toReal() > loadHH)		{ items[varS].alarm = 2; tErr += tr("UPS overloaded")+"; "; }
-		else if(tVl.toReal() > loadH)	{ items[varS].alarm = 1; tErr += tr("UPS load high")+"; "; }
-		else items[varS].alarm = 0;
+		else if(tVl.toReal() > loadH){ tP.alarm = 1; tErr += tr("UPS load high")+"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "ups_temperature";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl.toReal() > tHH) 		{ items[varS].alarm = 2; tErr += tr("UPS overheated")+"; "; }
-		else if(tVl.toReal() > tH)	{ items[varS].alarm = 1; tErr += tr("Temperature high")+"; "; }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		if(tVl.toReal() > tHH) 	{ tP.alarm = 2; tErr += tr("UPS overheated")+"; "; }
+		else if(tVl.toReal() > tH){ tP.alarm = 1; tErr += tr("Temperature high")+"; "; }
+		else tP.alarm = 0;
 	}
 
-	//Set variables process
-	for(var aIt in items) {
-		it = items[aIt];
-		if(!it.set.isEVal()) {
-			aNd = srcPrm["a_"+aIt];
-			if(aNd.flg()&0x01 && (selV=it.set.match(".+\\((.+)\\)$")).length) it.set = selV[1];
-			aNd.set(it.set);
-			it.set = EVAL_REAL;
-		}
-		alLev = max(alLev, it.alarm);
+	//Processing the variables setting
+	for(var itId in items) {
+		itemsO = items[itId];
+		alLev = max(alLev, itemsO.alarm);
+		if(itemsO.isAttr == true && (itemsO.wr || typeof(itemsO.wr) == "string") && (tVl=this[itId].get()) != itemsO.val)
+			itemsO.set = itemsO.val = tVl;
+		if(itemsO.set != EVAL) set(itId);
 	}
 }
 
@@ -10475,7 +10678,7 @@ else {
 	else	this.alarmSet(DESCR+": "+tr("NORM"), 1);
 	f_err = tErr;
 	alDelay_ = 0;
-}','','',1711718569);
+}','','',1752433491);
 INSERT INTO tmplib_base VALUES('initConAssociateTrs','Initiative connections processing for the associated output transports','Опрацювання ініціативних підключень щодо асоційованих вихідних транспортів','Обработка инициативных подключений на предмет ассоциированных выходных транспортов','
 The template of processing input initiative connections was created to provide the last link of implementation and support for conception of data acquisition in the passive mode and the initiative connection, that is — the control of associative connections, created by the input transport at each connection.
 
@@ -16705,7 +16908,11 @@ INSERT INTO tmplib_base_io VALUES('manInUnif','this','Object',4,1,'',23,'Об''�
 INSERT INTO tmplib_base_io VALUES('manInUnif','SHIFR','Code',0,0,'',24,'Шифр','','Шифр','','');
 INSERT INTO tmplib_base_io VALUES('manInUnif','NAME','Name',0,4096,'',25,'Ім''я','','Имя','','Име');
 INSERT INTO tmplib_base_io VALUES('manInUnif','DESCR','Description',0,4100,'',26,'Опис','','Описание','','Опис');
-INSERT INTO tmplib_base_io VALUES('SNMP','srcAddr','Source object''s address',0,64,'',0,'Адреса вихідного об''єкту','','Адрес исходного объекта','','');
+INSERT INTO tmplib_base_io VALUES('SNMP','srcAddr','Source object''s address
+- "System.slow.prm_UPS" - for connecting to the [[Special:MyLanguage/Modules/System|DAQ.System]] parameter in the UPS part;
+- "Serial.ep21:/dev/ttyUSB0:9600:8N1||500:30" - for connecting to serial port of the Must EP2100 PRO.',0,64,'',0,'Адреса вихідного об''єкту
+- "System.slow.prm_UPS" - для підключення до [[Special:MyLanguage/Modules/System|DAQ.System]] параметру у частині ДБЖ;
+- "Serial.ep21:/dev/ttyUSB0:9600:8N1||500:30" - для підключення до послідовного порту Must EP2100 PRO.','','Адрес исходного объекта','','');
 INSERT INTO tmplib_base_io VALUES('SNMP','manTables','Manual tables',0,64,'',1,'Ручні таблиці','','Ручные таблицы','','');
 INSERT INTO tmplib_base_io VALUES('SNMP','items','All items',4,33,'',4,'Всі елементи','','Все элементы','','');
 INSERT INTO tmplib_base_io VALUES('SNMP','this','Object',4,0,'',5,'Об''єкт','','Объект','','');
@@ -16758,22 +16965,22 @@ INSERT INTO tmplib_base_io VALUES('codeState','digComs','Commands',0,20,'',9,'К
 INSERT INTO tmplib_base_io VALUES('UPS','srcAddr','Source object''s address',0,64,'',0,'Адреса вихідного об''єкту','','Адрес исходного объекта','','');
 INSERT INTO tmplib_base_io VALUES('UPS','items','All items',4,33,'',3,'Всі елементи','','Все элементы','','');
 INSERT INTO tmplib_base_io VALUES('UPS','alDelay','Violations delay, seconds',2,32,'0',2,'Затримка порушень, секунди','','Задержка нарушений, секунды','','');
-INSERT INTO tmplib_base_io VALUES('UPS','bChL','Battery charge low',2,32,'20',4,'Низький заряд батареї','','Низкий заряд батареи','','');
-INSERT INTO tmplib_base_io VALUES('UPS','bChLL','Battery charge critical',2,32,'5',5,'Критичний заряд батареї','','Критический заряд батареи','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inVL','Input voltage low',2,32,'210',6,'Низька вхідна напруга','','Низкое входное напряжение','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inVH','Input voltage high',2,32,'250',7,'Висока вхідна напруга','','Высокое входное напряжение','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inFLL','Input frequency too low',2,32,'40',8,'Дуже низька вхідна частота','','Очень низкая входная частота','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inFL','Input frequency low',2,32,'45',9,'Низька вхідна частота','','Низкая входная частота','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inFH','Input frequency high',2,32,'55',10,'Висока вхідна частота','','Высокая входная частота','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inFHH','Input frequency too high',2,32,'60',11,'Дуже висока вхідна частота','','Очень высокая входная частота','','');
-INSERT INTO tmplib_base_io VALUES('UPS','loadH','Load high',2,32,'80',12,'Навантаження високе','','Нагрузка высокая','','');
-INSERT INTO tmplib_base_io VALUES('UPS','loadHH','Load too high',2,32,'100',13,'Навантаження дуже високе','','Нагрузка очень высокая','','');
-INSERT INTO tmplib_base_io VALUES('UPS','tH','Temperature high',2,32,'50',14,'Висока температура','','Высокая температура','','');
-INSERT INTO tmplib_base_io VALUES('UPS','tHH','Temperature too high',2,32,'70',15,'Температура дуже висока','','Температура очень высокая','','');
-INSERT INTO tmplib_base_io VALUES('UPS','this','Object',4,0,'',16,'Об''єкт','','Объект','','');
-INSERT INTO tmplib_base_io VALUES('UPS','SHIFR','Code',0,0,'',17,'Шифр','','Шифр','','');
-INSERT INTO tmplib_base_io VALUES('UPS','NAME','Name',0,4096,'',18,'Ім''я','','Имя','','Име');
-INSERT INTO tmplib_base_io VALUES('UPS','DESCR','Description',0,4100,'',19,'Опис','','Описание','','Опис');
+INSERT INTO tmplib_base_io VALUES('UPS','bChL','Battery charge low',2,32,'20',5,'Низький заряд батареї','','Низкий заряд батареи','','');
+INSERT INTO tmplib_base_io VALUES('UPS','bChLL','Battery charge critical',2,32,'5',6,'Критичний заряд батареї','','Критический заряд батареи','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inVL','Input voltage low',2,32,'210',7,'Низька вхідна напруга','','Низкое входное напряжение','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inVH','Input voltage high',2,32,'250',8,'Висока вхідна напруга','','Высокое входное напряжение','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inFLL','Input frequency too low',2,32,'40',9,'Дуже низька вхідна частота','','Очень низкая входная частота','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inFL','Input frequency low',2,32,'45',10,'Низька вхідна частота','','Низкая входная частота','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inFH','Input frequency high',2,32,'55',11,'Висока вхідна частота','','Высокая входная частота','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inFHH','Input frequency too high',2,32,'60',12,'Дуже висока вхідна частота','','Очень высокая входная частота','','');
+INSERT INTO tmplib_base_io VALUES('UPS','loadH','Load high',2,32,'80',13,'Навантаження високе','','Нагрузка высокая','','');
+INSERT INTO tmplib_base_io VALUES('UPS','loadHH','Load too high',2,32,'100',14,'Навантаження дуже високе','','Нагрузка очень высокая','','');
+INSERT INTO tmplib_base_io VALUES('UPS','tH','Temperature high',2,32,'50',15,'Висока температура','','Высокая температура','','');
+INSERT INTO tmplib_base_io VALUES('UPS','tHH','Temperature too high',2,32,'70',16,'Температура дуже висока','','Температура очень высокая','','');
+INSERT INTO tmplib_base_io VALUES('UPS','this','Object',4,0,'',17,'Об''єкт','','Объект','','');
+INSERT INTO tmplib_base_io VALUES('UPS','SHIFR','Code',0,0,'',18,'Шифр','','Шифр','','');
+INSERT INTO tmplib_base_io VALUES('UPS','NAME','Name',0,4096,'',19,'Ім''я','','Имя','','Име');
+INSERT INTO tmplib_base_io VALUES('UPS','DESCR','Description',0,4100,'',20,'Опис','','Описание','','Опис');
 INSERT INTO tmplib_base_io VALUES('initConAssociateTrs','inTransport','Input transport',0,64,'InitiateCons',0,'Вхідний транспорт','','Входной транспорт','','');
 INSERT INTO tmplib_base_io VALUES('initConAssociateTrs','outTrTm','Output transport timeouts',0,64,'10:0.1',1,'Таймаути вихідних транспортів','','Таймауты выходных транспортов','','');
 INSERT INTO tmplib_base_io VALUES('initConAssociateTrs','prcTr','Processed transports',4,17,'',3,'Опрацьовані транспорти','','Обработанные транспорты','','');
@@ -16831,6 +17038,9 @@ Zero or negative value for disabling the control!',1,64,'24',2,'Час дост�
 і для видалення старих підключень.
 Нуль або негативне для вимкнення контролю!','','','','');
 INSERT INTO tmplib_base_io VALUES('initRemCntr','this','Object',4,0,'0',7,'Об''єкт','','','','');
+INSERT INTO tmplib_base_io VALUES('UPS','defs','Elements definition
+In form of lines - "{id}:{toAttr}:{descr}"',0,37,'',4,'Визначення елементів
+У формі рядків - "{id}:{toAttr}:{descr}"','','','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_DevLib_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"FLAGS" INTEGER DEFAULT '' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_DevLib_io VALUES('SCU750','transport','Transport',0,64,'SCU750',0,'Транспорт','','Транспорт','','');
 INSERT INTO tmplib_DevLib_io VALUES('SCU750','addr','Device address (-1...255)',1,64,'1',1,'Адрес устройства (-1...255)','','Адреса пристрою (-1...255)','','');

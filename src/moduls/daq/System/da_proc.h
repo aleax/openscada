@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.System file: da_proc.h
 /***************************************************************************
- *   Copyright (C) 2024 by Roman Savochenko, <roman@oscada.org>            *
+ *   Copyright (C) 2024-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -38,10 +38,13 @@ class Proc: public DA
 	//Data
 	// Cache object of the processed PIDs
 	struct tval {
-	    tval( ) : tmUpd(0)	{ }
+	    tval( ) : tmUpd(0), tmRd(0) { }
 
 	    time_t	tmUpd;
 	    vector<int>	prcCache;
+
+	    int64_t	tmRd;
+	    vector<unsigned long long>	userTime, sysTime;
 	};
 
 	//Methods

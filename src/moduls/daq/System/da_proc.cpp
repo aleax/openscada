@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.System file: da_proc.cpp
 /***************************************************************************
- *   Copyright (C) 2024 by Roman Savochenko, <roman@oscada.org>            *
+ *   Copyright (C) 2024-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -37,6 +37,9 @@ using namespace SystemCntr;
 Proc::Proc( )
 {
     //Process' value structure
+    fldAdd(new TFld("UserLoad",trS("User loading (%)"),TFld::Real,TFld::NoWrite));
+    fldAdd(new TFld("SystemLoad",trS("System loading (%)"),TFld::Real,TFld::NoWrite));
+
     fldAdd(new TFld("FDSize",trS("Number of file descriptor slots currently"),TFld::Integer,TFld::NoWrite));
     fldAdd(new TFld("VmPeak",trS("Peak virtual memory size (KiB)"),TFld::Integer,TFld::NoWrite));
     fldAdd(new TFld("VmSize",trS("Virtual memory size (KiB)"),TFld::Integer,TFld::NoWrite));
@@ -91,7 +94,6 @@ void Proc::getVal( TMdPrm *prm )
     char buf[256];
     string prcTmpl = prm->cfg("SUBT").getS(), comm, commL, pNm;
     long tVl;
-    map<string, bool>	rdVls;
     map<string, long>	rdSum;
     DIR *IdDir = NULL;
     FILE *f = NULL;
@@ -120,19 +122,50 @@ void Proc::getVal( TMdPrm *prm )
 	closedir(IdDir);
     }
 
+    int64_t tmCur = TSYS::curTime(CLOCK_MONOTONIC),
+	    tmDiffCentMs = (tmCur-tv->tmRd) / 10000;
+
     //Processing the PIDs list
-    for(vector<int>::iterator iPid = tv->prcCache.begin(); iPid != tv->prcCache.end(); ++iPid) {
-	rdVls.clear();
-	if((f=fopen(("/proc/"+i2s(*iPid)+"/status").c_str(),"r"))) {
+    for(unsigned iPid = 0; iPid < tv->prcCache.size(); ++iPid) {
+	//Reading /proc/{PID}/status mostly for memory data
+	if((f=fopen(("/proc/"+i2s(tv->prcCache[iPid])+"/status").c_str(),"r"))) {
 	    while(fgets(buf,sizeof(buf),f) != NULL)
-		for(int iFld = 0; iFld < (int)fldSize(); ++iFld)
-		    if(rdVls.find((pNm=fldAt(iFld).name())) == rdVls.end() && sscanf(buf,TSYS::strMess("%s: %%ld",pNm.c_str()).c_str(),&tVl))
-			rdVls[pNm] = true, rdSum[pNm] += tVl;
+		for(int iFld = 0; iFld < (int)fldSize(); ++iFld) {
+		    pNm = fldAt(iFld).name();
+		    if(sscanf(buf,TSYS::strMess("%s: %%ld",pNm.c_str()).c_str(),&tVl))
+			rdSum[pNm] += tVl;
+		}
+
+	    if(fclose(f) != 0)
+		mess_warning(prm->nodePath().c_str(), _("Closing the file %p error '%s (%d)'!"), f, strerror(errno), errno);
+	}
+
+	//Reading /proc/{PID}/stat for CPU using and other missing in /status data
+	if((f=fopen(("/proc/"+i2s(tv->prcCache[iPid])+"/stat").c_str(),"r"))) {
+	    char status;
+	    int ppid, gid, ttyNo, niceLevel;
+	    unsigned long long userTime, sysTime;
+	    // With spare fields for possible obtaining in the future
+	    if(fscanf(f,"%*d %*s %c %d %d %*d %d %*d %*u %*u %*u %*u %*u %llu %llu %*d %*d %*d %d %*u %*u %*d",
+		&status,&ppid,&gid,&ttyNo,&userTime,&sysTime,&niceLevel) == 7)
+	    {
+		while(iPid >= tv->userTime.size()) tv->userTime.push_back(userTime);
+		if(tmDiffCentMs && userTime >= tv->userTime[iPid])
+		    rdSum["UserLoad"] += 100.0*(userTime-tv->userTime[iPid])/tmDiffCentMs;
+		tv->userTime[iPid] = userTime;
+
+		while(iPid >= tv->sysTime.size()) tv->sysTime.push_back(sysTime);
+		if(tmDiffCentMs && sysTime >= tv->sysTime[iPid])
+		    rdSum["SystemLoad"] += 100.0*(sysTime-tv->sysTime[iPid])/tmDiffCentMs;
+		tv->sysTime[iPid] = sysTime;
+	    }
 
 	    if(fclose(f) != 0)
 		mess_warning(prm->nodePath().c_str(), _("Closing the file %p error '%s (%d)'!"), f, strerror(errno), errno);
 	}
     }
+
+    tv->tmRd = tmCur;
 
     //Writing all accumulated values
     for(map<string,long>::iterator iSum = rdSum.begin(); iSum != rdSum.end(); ++iSum)

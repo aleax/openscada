@@ -1668,7 +1668,7 @@ Completely identical to "<a href="#anUnif">Analog signal, unified</a>]" with the
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainPidUnifOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="959" src="files/LibsMainPidUnifOp.png" width="386" /></a></div>
 <p>Common, representative and unified template of an interface to the Proportional Integral Differential (PID) regulator based on the common analog input signal, extended by binary states of indication the violations. The template forms a structure of the analog PID-regulator which can be easily connected to some cadres and widgets of <a href="Libs_Main_graphical_elements.html" title="Special:MyLanguage/Libs/Main graphical elements">the main elements library of the user interface</a> just pointing the parameter object.
 </p>
-<ul><li> <b>Sponsored by:</b> <a class="external text" href="http://diyaorg.dp.ua" rel="nofollow noreferrer noopener" target="_blank">DIYA Ltd</a></li></ul>
+<ul><li> <b>Sponsored by:</b> DIYA Ltd</li></ul>
 <p>The representative structure of the analog PID-regulators is:
 </p>
 <ul><li> "Variable (<b>var</b>)" — end variable of the parameter — engineeric real value, allowed and suitable for archiving.</li>
@@ -2249,7 +2249,7 @@ Completely identical to "<a href="#anUnif">Analog signal, unified</a>]" with the
 </td></tr></table>
 <p>Common, representative and unified template of an interface to the Proportional Integral Differential (PID) regulator based on the common analog input signal but with the PWM-output, extended by binary states of indication the violations and mostly like to the template "<a href="#pidUnif">PID signal, unified, violation statuses</a>". The template forms a structure of the impulse PID-regulator which can be easily connected to some cadres of <a href="Libs_Main_graphical_elements.html" title="Special:MyLanguage/Libs/Main graphical elements">the main elements library of the user interface</a> just pointing the parameter object.
 </p>
-<ul><li> <b>Sponsored by:</b> <a class="external text" href="http://diyaorg.dp.ua" rel="nofollow noreferrer noopener" target="_blank">DIYA Ltd</a></li></ul>
+<ul><li> <b>Sponsored by:</b> DIYA Ltd</li></ul>
 <p>The representative structure of the impulse PID-regulators is mostly equal to the template "<a href="#pidUnif">PID signal, unified, violation statuses</a>" and contains a number of attributes specific to the pulse output and the attribute of determining the operation of this regulator in the analog mode, that is, this template is even more generalizable:
 </p>
 <ul><li> "Impulse output up (<b>impQup</b>)" and "Impulse output down (<b>impQdwn</b>)" — signals of the PWM-output.</li>
@@ -2363,17 +2363,18 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <tr>
 <td> <span id="UPS" title="#UPS"><h3><span class="mw-headline" id="Uninterruptible_Power_Supply_.28UPS.29"><span class="mw-headline-number">2.1</span> Uninterruptible Power Supply (<a href="Libs_Main.html#UPS" title="Special:MyLanguage/Libs/Main">UPS</a>)</span></h3></span>
 </td>
-<td> 1.3 </td>
+<td> 2.1 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk, ru 
 </td>
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a>
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="747" src="files/LibsMainUPSOp.png" width="402" /></a></div>
-<p>Data combination of the Uninterruptible Power Supply in a complex object of the attribute "All items". The template designed to use together with the DAQ-module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" in the part "UPS" and to represent this data by the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" as a complex object with properties, signalling at single borders and writing.
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="850" src="files/LibsMainUPSOp.png" width="385" /></a></div>
+<p>Data combination of the Uninterruptible Power Supply in a complex object of the attribute "All items". The template initially designed to use together with the DAQ-module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" in the part "UPS" and to represent this data by the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" as a complex object with properties, signalling at single borders and writing.
+</p><p>Next the template was expanded by direct implementing UPS or Power Inverters which support is missing in <a class="external text" href="https://networkupstools.org/" rel="nofollow noreferrer noopener" target="_blank">NUT</a> (in ground of the part "UPS"), and such the first device became <a class="external text" href="https://www.mustpower.com/product/ep2100-pro-series-dc12v-300-1000w/" rel="nofollow noreferrer noopener" target="_blank">Must EP2100 PRO</a>. And for that there also was appended of custom definition the device's properties to place as DAQ-Attributes with the possibility of the description redefinition.
 </p>
-<ul><li> <b>Sponsored by:</b> <a class="external text" href="http://diyaorg.dp.ua" rel="nofollow noreferrer noopener" target="_blank">DIYA Ltd</a></li></ul>
+<ul><li> <b>Sponsored by:</b> DIYA Ltd</li></ul>
 <p><b><u>Template IOs</u></b><br />
 </p>
 <table class="wikitable">
@@ -2389,7 +2390,10 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 </th></tr>
 <tr>
 <td> srcAddr </td>
-<td> Source object's address </td>
+<td> Source object's address
+<ul><li> "System.slow.prm_UPS" - for connecting to the <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> parameter in the UPS part;</li>
+<li> "Serial.ep21:/dev/ttyUSB0:9600:8N1||500:30" - for connecting to serial port of the Must EP2100 PRO.</li></ul>
+</td>
 <td> String </td>
 <td> Input </td>
 <td> Not attribute </td>
@@ -2418,6 +2422,18 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> items </td>
 <td> All items </td>
 <td> Object </td>
+<td> Output </td>
+<td> Full access </td>
+<td> Variable </td>
+<td>
+</td></tr>
+<tr>
+<td> defs </td>
+<td> Elements definition
+<p>In form of lines - "{id}:{toAttr}:{descr}"
+</p>
+</td>
+<td> Text </td>
 <td> Output </td>
 <td> Full access </td>
 <td> Variable </td>
@@ -2568,8 +2584,8 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td>
 </td></tr>
 <tr>
-<td> f_stop </td>
-<td> Function stop flag </td>
+<td> f_start </td>
+<td> Function start flag </td>
 <td> Boolean </td>
 <td> Input </td>
 <td> Not attribute </td>
@@ -2595,26 +2611,28 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> 0
 </td></tr>
 <tr>
-<td> f_start </td>
-<td> Function start flag </td>
+<td> f_stop </td>
+<td> Function stop flag </td>
 <td> Boolean </td>
 <td> Input </td>
 <td> Not attribute </td>
 <td> Variable </td>
 <td> 0
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSCfg.png" title="Configuration."><img alt="Configuration." height="172" src="files/LibsMainUPSCfg.png" width="356" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSCfg.png" title="Configuration."><img alt="Configuration." height="184" src="files/LibsMainUPSCfg.png" width="455" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
-<dl><dd>1. Create a source controller object in the module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" and set its identifier like to "SYSData".</dd>
-<dd>2. Create a source parameter object in the previous controller object and set its identifier like to "UPS".</dd>
-<dd>3. Create and start a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">logical controller object</a> or use any presented one with the need scheduling properties.</dd>
-<dd>4. Create a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">logical parameter object</a> and select the template for it. Enable the parameter.</dd>
-<dd>5. In the tab "Template configuration" of the logical parameter object you need to set:
-<ul><li> <i>Source object's address</i> — to address of the source UPS parameter object (see to step 1) like to "System.SYSData.UPS".</li></ul></dd>
-<dd>6. RESULT: When running the controller object (where this parameter was created) and if it was not started, we must obtain in the parameter attribute <i>items</i> this object with all the attributes and their properties. In case of some violations, we will get the corresponding information in the attribute of the parameter <i>err</i>, for which you can adjust the attributes of the boundaries of the corresponding violations.</dd>
-<dd>7. In the visual interfaces developing of the module <a href="Modules/Vision.html" title="Special:MyLanguage/Modules/Vision">Vision</a> place the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" to any page and link it to the parameter object, created in step 4.</dd>
-<dd>8. RESULT: In runtime of the page you get a table with data of the object, notifications about violations in the header and the possibility to set of writable properties.</dd></dl>
+<dl><dd>1. [ <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> ] Create a source controller object in the module DAQ.System and set its identifier like to "SYSData".</dd>
+<dd>2. [ <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> ] Create a source parameter object in the previous controller object and set its identifier like to "UPS".</dd>
+<dd>3. Create and start a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">Logical Controller Object</a> or use any presented with the need scheduling properties.</dd>
+<dd>4. Create a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">Logical Parameter Object</a> and select the template for it. Enable the parameter.</dd>
+<dd>5. In the tab "Template configuration" of the Logical Parameter Object you need to set:
+<ul><li> <i>Source object's address</i>:</li></ul>
+<dl><dd><ul><li> [ <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> ] — to address of the source UPS parameter object (see to step 1) like to "System.SYSData.prm_UPS";</li>
+<li> [ Must EP2100 PRO ] — to Serial address of connecting the device like to "Serial.ep21:/dev/ttyUSB0:9600:8N1||500:30".</li></ul></dd></dl></dd>
+<dd>6. RESULT: When running the controller object (where this parameter was created) and if it was not started, we must obtain in the parameter attribute <i>All items (items)</i> this object with all the attributes and their properties. In the case of some violations, we will get the corresponding information in the attribute <i>Error (err)</i>, for which you can adjust the attributes of the boundaries of the corresponding violations. To customize some item's description and to place some in DAQ-Attributes, you can edit "Elements definition (defs)" for ones. From the created DAQ-Attributes you can also control writable ones.</dd>
+<dd>7. In the visual interfaces developing of the module <a href="Modules/Vision.html" title="Special:MyLanguage/Modules/Vision">Vision</a> place the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" to any page and link its to the parameter object, created in step 4.</dd>
+<dd>8. RESULT: In the runtime of the page you'll get a table with data of the object, notifications about violations in the header and the possibility to set of writable properties.</dd></dl>
 <p><br />
 </p>
 <table class="wikitable">

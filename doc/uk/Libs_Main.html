@@ -1668,7 +1668,7 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainPidUnifOp_uk.png" title="Результат та оперативні налаштування."><img alt="Результат та оперативні налаштування." height="886" src="files/LibsMainPidUnifOp_uk.png" width="414" /></a></div>
 <p>Загальний, представницький та уніфікований шаблон інтерфейсу до Пропорційного Інтегрального Диференційного (ПІД) регулятору заснованому на аналоговому вхідному сигналі, розширеному бінарними станами індикації порушень. Шаблон формує структуру аналогового ПІД-регулятору, який може бути легко підключений до деяких кадрів та віджетів <a href="Libs_Main_graphical_elements.html" title="Special:MyLanguage/Libs/Main graphical elements">бібліотеки основних елементів інтерфейсу користувача</a>, просто вказавши об'єкт параметру.
 </p>
-<ul><li> <b>Спонсоровано:</b> <a class="external text" href="http://diyaorg.dp.ua" rel="nofollow noreferrer noopener" target="_blank">ТОВ "ДІЯ"</a></li></ul>
+<ul><li> <b>Спонсоровано:</b> ТОВ "ДІЯ"</li></ul>
 <p>Представницькою структурою аналогового ПІД-регулятору є:
 </p>
 <ul><li> "Змінна (<b>var</b>)" — кінцева змінна параметру — інженерне реальне значення, доступне та придатне до архівації.</li>
@@ -2249,7 +2249,7 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 </td></tr></table>
 <p>Загальний, представницький та уніфікований шаблон інтерфейсу до Пропорційного Інтегрального Диференційного (ПІД) регулятору заснованому на аналоговому вхідному сигналі але із ШІМ-виходом, розширеному бінарними станами індикації порушень та переважно схоже на шаблон "<a href="#pidUnif">ПІД сигнал, уніфікований, стани порушень</a>". Шаблон формує структуру імпульсного ПІД-регулятору, який може бути легко підключений до деяких кадрів та віджетів <a href="Libs_Main_graphical_elements.html" title="Special:MyLanguage/Libs/Main graphical elements">бібліотеки основних елементів інтерфейсу користувача</a>, просто вказавши об'єкт параметру.
 </p>
-<ul><li> <b>Спонсоровано:</b> <a class="external text" href="http://diyaorg.dp.ua" rel="nofollow noreferrer noopener" target="_blank">ТОВ "ДІЯ"</a></li></ul>
+<ul><li> <b>Спонсоровано:</b> ТОВ "ДІЯ"</li></ul>
 <p>Представницька структура імпульсних ПІД-регуляторів переважно еквівалентна шаблону "<a href="#pidUnif">ПІД сигнал, уніфікований, стани порушень</a>" та містить низку атрибутів, специфічних до імпульсного виходу та атрибут визначення роботи цього регулятору у аналоговому режимі, тобто цей шаблон є навіть більш узагальнювальним:
 </p>
 <ul><li> "Імпульсний вихід у гору (<b>impQup</b>)" та "Імпульсний вихід до низу (<b>impQdwn</b>)" — сигнали ШІМ-виходу.</li>
@@ -2363,17 +2363,18 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <tr>
 <td> <span id="UPS" title="#UPS"><h3><span class="mw-headline" id=".D0.94.D0.B6.D0.B5.D1.80.D0.B5.D0.BB.D0.BE_.D0.91.D0.B5.D0.B7.D0.BF.D0.B5.D1.80.D0.B5.D0.B1.D1.96.D0.B9.D0.BD.D0.BE.D0.B3.D0.BE_.D0.96.D0.B8.D0.B2.D0.BB.D0.B5.D0.BD.D0.BD.D1.8F_.28UPS.29"><span class="mw-headline-number">2.1</span> Джерело Безперебійного Живлення (<a href="Libs_Main.html#UPS" title="Special:MyLanguage/Libs/Main">UPS</a>)</span></h3></span>
 </td>
-<td> 1.3 </td>
+<td> 2.1 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk, ru 
 </td>
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Роман Савоченко</a>
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSOp_uk.png" title="Результат та оперативні налаштування."><img alt="Результат та оперативні налаштування." height="749" src="files/LibsMainUPSOp_uk.png" width="385" /></a></div>
-<p>Об'єднання даних Джерела Безперебійного Живлення у комплексному об'єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">Система</a>" у частині "ДБЖ" та представлення цих даних <a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">кадром "Властивості об'єкту"</a> як комплексний об'єкт із властивостями, сигналізацією за окремими границями та записом.
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSOp_uk.png" title="Результат і оперативні налаштування."><img alt="Результат і оперативні налаштування." height="848" src="files/LibsMainUPSOp_uk.png" width="380" /></a></div>
+<p>Об'єднання даних Джерела Безперебійного Живлення у комплексному об'єкті атрибуту "Всі елементи". Шаблон первинно розроблено для використання із модулем джерела даних "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">Система</a>" у частині "ДБЖ" та представлення цих даних <a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">кадром "Властивості об'єкту"</a>, як комплексний об'єкт із властивостями, сигналізацією за окремими границями та записом.
+</p><p>Надалі шаблон розширено прямою реалізацією ДБЖ або Інверторів Потужності підтримка яких відсутня у <a class="external text" href="https://networkupstools.org/" rel="nofollow noreferrer noopener" target="_blank">NUT</a> (у основі частини "ДБЖ"), і таким першим пристроєм став <a class="external text" href="https://www.mustpower.com/product/ep2100-pro-series-dc12v-300-1000w/" rel="nofollow noreferrer noopener" target="_blank">Must EP2100 PRO</a>. І для цього тут також додано користувацьке визначення властивостей пристрою для розташування у якості DAQ-Атрибутів із можливістю перевизначення опису.
 </p>
-<ul><li> <b>Спонсоровано:</b> <a class="external text" href="http://diyaorg.dp.ua" rel="nofollow noreferrer noopener" target="_blank">ТОВ "ДІЯ"</a></li></ul>
+<ul><li> <b>Спонсоровано:</b> ТОВ "ДІЯ"</li></ul>
 <p><b><u>ВВ шаблону</u></b><br />
 </p>
 <table class="wikitable">
@@ -2389,7 +2390,10 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 </th></tr>
 <tr>
 <td> srcAddr </td>
-<td> Адреса вихідного об'єкту </td>
+<td> Адреса вихідного об'єкту
+<ul><li> "System.slow.prm_UPS" - для підключення до <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> параметру у частині ДБЖ;</li>
+<li> "Serial.ep21:/dev/ttyUSB0:9600:8N1||500:30" - для підключення до послідовного порту Must EP2100 PRO.</li></ul>
+</td>
 <td> Рядок </td>
 <td> Вхід </td>
 <td> Не атрибут </td>
@@ -2402,7 +2406,7 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <td> Логічний </td>
 <td> Вхід </td>
 <td> Повний доступ </td>
-<td>Змінна </td>
+<td> Змінна </td>
 <td>
 </td></tr>
 <tr>
@@ -2424,8 +2428,20 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <td>
 </td></tr>
 <tr>
+<td> defs </td>
+<td> Визначення елементів
+<p>У формі рядків - "{id}:{toAttr}:{descr}"
+</p>
+</td>
+<td> Текст </td>
+<td> Вихід </td>
+<td> Повний доступ </td>
+<td> Змінна </td>
+<td>
+</td></tr>
+<tr>
 <td> bChL </td>
-<td> Заряд батареї низький </td>
+<td> Низький заряд батареї </td>
 <td> Реальний </td>
 <td> Вхід </td>
 <td> Повний доступ </td>
@@ -2434,7 +2450,7 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 </td></tr>
 <tr>
 <td> bChLL </td>
-<td> Заряд батареї критичний </td>
+<td> Критичний заряд батареї </td>
 <td> Реальний </td>
 <td> Вхід </td>
 <td> Повний доступ </td>
@@ -2515,7 +2531,7 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 </td></tr>
 <tr>
 <td> tH </td>
-<td> Температура висока </td>
+<td> Висока температура </td>
 <td> Реальний </td>
 <td> Вхід </td>
 <td> Повний доступ </td>
@@ -2568,8 +2584,8 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <td>
 </td></tr>
 <tr>
-<td> f_stop </td>
-<td> Прапорець зупинки функції </td>
+<td> f_start </td>
+<td> Прапорець запуску функції </td>
 <td> Логічний </td>
 <td> Вхід </td>
 <td> Не атрибут </td>
@@ -2595,26 +2611,28 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <td> 0
 </td></tr>
 <tr>
-<td> f_start </td>
-<td> Прапорець запуску функції </td>
+<td> f_stop </td>
+<td> Прапорець зупинки функції </td>
 <td> Логічний </td>
 <td> Вхід </td>
 <td> Не атрибут </td>
 <td> Змінна </td>
 <td> 0
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSCfg_uk.png" title="Конфігурація."><img alt="Конфігурація." height="170" src="files/LibsMainUPSCfg_uk.png" width="382" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSCfg_uk.png" title="Конфігурація."><img alt="Конфігурація." height="188" src="files/LibsMainUPSCfg_uk.png" width="461" /></a></div>
 <p><b><u>Конфігурація та використання</u></b><br />
 </p>
-<dl><dd>1. Створити об'єкт контролеру джерела у модулі "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">Система</a>" та встановити його Ідентифікатор на кшталт "SYSData".</dd>
-<dd>2. Створити об'єкт параметру джерела у попередньо створеному об'єкті контролера та встановити його Ідентифікатор на кшталт "UPS".</dd>
-<dd>3. Створити та запустити <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">об'єкт логічного контролеру</a> або використати будь який наявний з потрібними властивостями планування.</dd>
-<dd>4. Створити <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">об'єкт логічного параметру</a> та обрати цей шаблон для нього. Ввімкнути параметр.</dd>
-<dd>5. У вкладці "Конфігурація шаблону" об'єкту логічного параметру ви маєте встановити:
-<ul><li> <i>Адреса вихідного об'єкту</i> — у адресу об'єкту вихідного параметру ДБЖ (дивіться крок 1), на кшталт "System.SYSData.UPS".</li></ul></dd>
-<dd>6. РЕЗУЛЬТАТ: Запустивши об'єкт контролеру (де створено цей параметр) та якщо він не був запущений, маємо отримати у атрибуті параметру <i>items</i> цей об'єкт з усіма атрибутами та їх властивостями. У випадку деяких порушень отримаємо відповідну інформацію у атрибуті параметру <i>err</i>, стосовно чого ви можете налаштувати атрибути границь відповідних порушень.</dd>
-<dd>7. У візуальному інтерфейсі розробки модуля <a href="Modules/Vision.html" title="Special:MyLanguage/Modules/Vision">Vision</a> розташуйте кадр "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Властивості об'єкту</a>" до будь-якої сторінки та зв'яжіть його із об'єктом цього параметру, створеного на кроці 4.</dd>
-<dd>8. РЕЗУЛЬТАТ: При виконанні сторінки ви отримаєте таблицю з даними об'єкту, повідомленням про порушення у заголовку та об'єкті сигналізації та можливістю встановлення властивостей доступних до запису.</dd></dl>
+<dl><dd>1. [ <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> ] Створити об'єкт контролеру джерела у модулі DAQ.System і встановити його ідентифікатор на кшталт "SYSData".</dd>
+<dd>2. [ <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> ] Створити об'єкт параметру джерела у попередньо створеному об'єкті контролера і встановити його ідентифікатор на кшталт "UPS".</dd>
+<dd>3. Створити і запустити <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">Об'єкт Логічного Контролеру</a> або використати будь який наявний з потрібними властивостями планування.</dd>
+<dd>4. Створити <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">Об'єкт Логічного Параметру</a> і обрати цей шаблон для нього. Ввімкнути параметр.</dd>
+<dd>5. У вкладці "Конфігурація шаблону" Об'єкту Логічного Параметру маєте встановити:
+<ul><li> <i>Адреса вихідного об'єкту</i></li></ul>
+<dl><dd><ul><li> [ <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> ] — у адресу об'єкту вихідного параметру ДБЖ (дивіться крок 1), на кшталт "System.SYSData.prm_UPS";</li>
+<li> [ Must EP2100 PRO ] — у Послідовну адресу підключення пристрою на кшталт "Serial.ep21:/dev/ttyUSB0:9600:8N1||500:30".</li></ul></dd></dl></dd>
+<dd>6. РЕЗУЛЬТАТ: Запустивши об'єкт контролеру (де створено цей параметр) і якщо він не запущений, маємо отримати у атрибуті параметру <i>Всі елементи (items)</i> цей об'єкт з усіма атрибутами і їх властивостями. У випадку деяких порушень отримаємо відповідну інформацію у атрибуті <i>Помилка (err)</i>, стосовно чого можете налаштувати атрибути границь відповідних порушень. Для адаптації до користувача деяких описів елементів і для розташування деяких у DAQ-Атрибутах, можете відредагувати "Визначення елементів (defs)" щодо них. Зі створених DAQ-Атрибутів можете також контролювати доступні до запису.</dd>
+<dd>7. У візуальному інтерфейсі розробки модуля <a href="Modules/Vision.html" title="Special:MyLanguage/Modules/Vision">Vision</a> розташуйте кадр "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Властивості об'єкту</a>" до будь-якої сторінки і зв'яжіть його із об'єктом цього параметру, створеного на кроці 4.</dd>
+<dd>8. РЕЗУЛЬТАТ: При виконанні сторінки отримаєте таблицю з даними об'єкту, повідомленням про порушення у заголовку та об'єкті сигналізації і можливістю встановлення доступних до запису властивостей.</dd></dl>
 <p><br />
 </p>
 <table class="wikitable">

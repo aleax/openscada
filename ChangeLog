@@ -1,4 +1,19 @@
 2025-07-16 Roman (stable)
+- !!!!:LibsDB.OscadaLibs: tmplib_base.UPS: Expanding by implementing devices directly in this template
+	starting from Must EP2X.
+    !!!: Appending of attributes transferring in parameters on the template base with their definition
+	in the new attribute "Elements definition (defs)".
+- SYS: The file's User API functions appended by fileRotate() for files rotation mostly the logging type.
+- DAQ: The User API functions attrAdd() of the DAQ-Parameter Object expanded in detection short form
+	of the attribute type - "bool" and "int".
+    !!:System.DA.proc: Appended by obtaining the field "User loading (%)" and "System loading (%)"
+	    from the file "/proc/{PID}/stat" also with the value concatenation for group selection.
+	Removing the spare mechanism of setting single value since missing such attributes right now,
+	    only concatenated.
+- !!:Transports: The traffic logging in the file appended by rotation the files.
+
+
+2025-07-16 Roman (stable)
 - !:FIX:LibsDB.OscadaLibs: tmplib_base.{tmplib_DevLib}.UPS: Fixing of writing to the writeable attributes.
 - FIX:LibsDB.vcaBase: wlb_Main.objProps: Appending of tracing the user changing.
 	Appending for support real properties.

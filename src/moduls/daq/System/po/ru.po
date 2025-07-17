@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.DAQ.System 1.7.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-15 14:32+0200\n"
+"POT-Creation-Date: 2025-07-16 16:37+0300\n"
 "PO-Revision-Date: OpenSCADA.DAQ.System 1.2.0\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: LANGUAGE <ru@li.org>\n"
@@ -225,6 +225,14 @@ msgstr ""
 msgid "Charge control threshold start, end"
 msgstr ""
 
+#, fuzzy
+msgid "User loading (%)"
+msgstr "Пользователь (%)"
+
+#, fuzzy
+msgid "System loading (%)"
+msgstr "Система (%)"
+
 msgid "Number of file descriptor slots currently"
 msgstr ""
 
@@ -441,12 +449,6 @@ msgstr ""
 
 #~ msgid "Load (%)"
 #~ msgstr "Загрузка (%)"
-
-#~ msgid "System (%)"
-#~ msgstr "Система (%)"
-
-#~ msgid "User (%)"
-#~ msgstr "Пользователь (%)"
 
 #~ msgid "Idle (%)"
 #~ msgstr "Простой (%)"

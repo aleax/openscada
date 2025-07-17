@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.DAQ.System 3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-15 14:32+0200\n"
+"POT-Creation-Date: 2025-07-16 16:37+0300\n"
 "PO-Revision-Date: 2009-08-18 09:59+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: de <>\n"
@@ -246,6 +246,12 @@ msgstr "Ladeschwelle Start, Stopp"
 msgid "Charge control threshold start, end"
 msgstr "Ladekontrollschwelle Anfang, Ende"
 
+msgid "User loading (%)"
+msgstr "Benutzerauslastung (%)"
+
+msgid "System loading (%)"
+msgstr "Systemauslastung (%)"
+
 msgid "Number of file descriptor slots currently"
 msgstr "Anzahl der aktuellen Dateideskriptor-Slots"
 
@@ -292,7 +298,9 @@ msgid "Page table entries size (KiB)"
 msgstr "Größe der Seitentabelleneinträge (KiB)"
 
 msgid "Swapped-out virtual memory size by anonymous private pages (KiB)"
-msgstr "Größe des ausgelagerten virtuellen Speichers nach anonymen privaten Seiten (KiB)"
+msgstr ""
+"Größe des ausgelagerten virtuellen Speichers nach anonymen privaten Seiten "
+"(KiB)"
 
 msgid "Size of hugetlb memory portions (KiB)"
 msgstr "Größe der Hugetlb-Speicherportionen (KiB)"
