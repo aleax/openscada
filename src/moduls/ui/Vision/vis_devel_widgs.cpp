@@ -1124,8 +1124,8 @@ void InspLnk::setWdg( const string &iwdg )
     for(unsigned iL = 0; iL < rootel->childSize(); iL++) {
 	lnid  = rootel->childGet(iL)->attr("id");
 	lngrp = rootel->childGet(iL)->attr("elGrp");
-	lnwdg = TSYS::strSepParse(lnid.substr(3),0,'.');
-	lnatr = TSYS::strSepParse(lnid.substr(3),1,'.');
+	lnwdg = TSYS::strSepParse(lnid.substr(3), 0, '.');
+	lnatr = TSYS::strSepParse(lnid.substr(3), 1, '.');
 	if(lnatr.empty()) { lnatr = lnwdg; lnwdg = "."; }
 
 	//Search widget item

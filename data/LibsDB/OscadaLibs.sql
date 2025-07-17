@@ -924,7 +924,7 @@ INSERT INTO tmplib_DevLib VALUES('UPS','UPS (moved)','','','!!!!: Moved to the t
 Uninterruptible power supply unifying data for provide all the data into single attribute of object type "All items" for next the control as the object with the data provide as table, alarming and allowing set writable attributes. The template aimed for using with module "System" data source as "UPS" and widget "Main.objProps" as the data presenter. The template also you can use as example for create like other data unification as complex object with properties, alarming and writing.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.2.1','','',10,0,'JavaLikeCalc.JavaScript
+Version: 1.2.2','','',10,0,'JavaLikeCalc.JavaScript
 if(f_start)	{ srcPrm = false; items = new Object(); conDelay_ = 0; }
 
 alLev = 0;
@@ -1012,7 +1012,7 @@ else {
 	for(var aIt in items) {
 		it = items[aIt];
 		if(!it.set.isEVal()) {
-			aNd = srcPrm["a_"+it.id];
+			aNd = srcPrm["a_"+aIt];
 			if(aNd.flg()&0x01 && (selV=it.set.match(".+\\((.+)\\)$")).length) it.set = selV[1];
 			aNd.set(it.set);
 			it.set = EVAL_REAL;
@@ -10350,12 +10350,12 @@ INSERT INTO tmplib_base VALUES('UPS','Uninterruptible Power Supply','Джере�
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: DIYA LTD
-Version: 1.3.1
+Version: 1.3.3
 License: GPLv2','Об''єднання даних Джерела Безперебійного Живлення у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "ДБЖ" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями, сигналізацією за окремими границями та записом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано: ТОВ "ДІЯ"
-Версія: 1.3.2
+Версія: 1.3.3
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start)	{ srcPrm = false; items = new Object(); alDelay_ = 0; }
 
@@ -10449,7 +10449,7 @@ else {
 	for(var aIt in items) {
 		it = items[aIt];
 		if(!it.set.isEVal()) {
-			aNd = srcPrm["a_"+it.id];
+			aNd = srcPrm["a_"+aIt];
 			if(aNd.flg()&0x01 && (selV=it.set.match(".+\\((.+)\\)$")).length) it.set = selV[1];
 			aNd.set(it.set);
 			it.set = EVAL_REAL;

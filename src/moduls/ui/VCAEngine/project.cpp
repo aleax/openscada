@@ -359,8 +359,8 @@ void Project::resourceDataList( vector<string> &list, const string &idb ) const
 
 bool Project::resourceDataGet( const string &iid, string &mimeType, string *mimeData, const string &idb, int off, int *size ) const
 {
-    bool is_file = (iid.find("file:") == 0);
-    bool is_res  = (iid.find("res:") == 0);
+    bool is_file = iid.starts_with("file:");
+    bool is_res  = iid.starts_with("res:");
 
     if(!is_file) {
 	//Get resource file from DB
@@ -566,7 +566,7 @@ void Project::pageEnable( const string &pg, bool vl )
     string pPg, pPath;
     for(int off = 0; (pPg=TSYS::pathLev(pg,0,false,&off)).size() && off < (int)pg.size(); pL++)
 	if(pL) pPath += "/" + pPg;
-    if(pPg.compare(0,3,"pg_") == 0)	pPg = pPg.substr(3);
+    if(pPg.starts_with("pg_"))	pPg = pPg.substr(3);
 
     //Call the connected sessions for add-remove a page
     MtxAlloc res(mHeritRes, true);
@@ -1448,13 +1448,13 @@ void Page::wdgAdd( const string &wid, const string &name, const string &ipath, b
 AutoHD<Widget> Page::wdgAt( const string &wdg, int lev, int off ) const
 {
     //Check for global
-    if(lev == 0 && off == 0 && wdg.compare(0,1,"/") == 0)
+    if(lev == 0 && off == 0 && wdg.starts_with("/"))
 	try { return (AutoHD<Widget>)ownerProj()->nodeAt(wdg,1); }
 	catch(TError &err) { return AutoHD<Widget>(); }
 
     int offt = off;
     string iw = TSYS::pathLev(wdg, lev, true, &offt);
-    if(iw.compare(0,3,"pg_") == 0) {
+    if(iw.starts_with("pg_")) {
 	if(pagePresent(iw.substr(3))) return pageAt(iw.substr(3)).at().wdgAt(wdg, 0, offt);
 	else return AutoHD<Widget>();
     }
@@ -1716,14 +1716,14 @@ bool Page::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 
     //Process command to page
     string a_path = opt->attr("path");
-    if((a_path.find("/links/lnk/pl_") == 0 || a_path.find("/links/lnk/ls_") == 0) && ctrChkNode(opt)) {
+    if((a_path.starts_with("/links/lnk/pl_") || a_path.starts_with("/links/lnk/ls_")) && ctrChkNode(opt)) {
 	AutoHD<Widget> srcwdg(this);
 	string nwdg = TSYS::strSepParse(a_path.substr(14),0,'.');
 	string nattr = TSYS::strSepParse(a_path.substr(14),1,'.');
 	if(nattr.size()) srcwdg = wdgAt(nwdg);
 	else nattr = nwdg;
 
-	bool is_pl = (a_path.find("/links/lnk/pl_") == 0);
+	bool is_pl = a_path.starts_with("/links/lnk/pl_");
 	if(!(srcwdg.at().attrAt(nattr).at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut))) {
 	    if(!is_pl) throw TError(nodePath(), _("The variable is not a link"));
 	    vector<string> a_ls;
@@ -1741,8 +1741,7 @@ bool Page::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 
 	// Link interface process
 	int c_lv = 0;
-	string obj_tp = (m_prm.size() >= 4) ? m_prm.substr(0,4) : "";  //  TSYS::strSepParse(m_prm,0,':')+":";
-	if(obj_tp.empty() || !(obj_tp == "val:" || obj_tp == "prm:" || obj_tp == "wdg:" || obj_tp == "arh:")) {
+	if(!(m_prm.starts_with("val:") || m_prm.starts_with("prm:") || m_prm.starts_with("wdg:") || m_prm.starts_with("arh:"))) {
 	    if(!is_pl) opt->childAdd("el")->setText(_("val:Constant value"));
 	    opt->childAdd("el")->setText("prm:");
 	    opt->childAdd("el")->setText("wdg:");
@@ -1751,25 +1750,25 @@ bool Page::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 	}
         // Link elements process
 	else {
-	    int c_off = obj_tp.size();
+	    int c_off = 4;
 	    vector<string> ls;
-	    string c_path = obj_tp, cEl;
+	    string c_path = m_prm.substr(0,c_off), cEl;
 	    opt->childAdd("el")->setText("");
 
 	    try {
-		if(obj_tp == "prm:") {
+		if(m_prm.starts_with("prm:")) {
 		    m_prm = m_prm.substr(4);
 		    if(is_pl && !SYS->daq().at().attrAt(m_prm,0,true).freeStat()) m_prm = m_prm.substr(0,m_prm.rfind("/"));
 		    SYS->daq().at().ctrListPrmAttr(opt, m_prm, is_pl, 0, "prm:");
 		}
-		else if(obj_tp == "wdg:") {
+		else if(m_prm.starts_with("wdg:")) {
 		    opt->childAdd("el")->setText(c_path);
-		    bool isAbs = (m_prm.compare(obj_tp.size(),1,"/") == 0);
+		    bool isAbs = (m_prm.compare(4,1,"/") == 0);
 		    for( ;(cEl=TSYS::pathLev(m_prm,0,true,&c_off)).size(); c_lv++) {
 			c_path += ((c_lv||isAbs)?"/":"") + cEl;
 			opt->childAdd("el")->setText(c_path);
 		    }
-		    if(!c_lv)  opt->childAdd("el")->setText(c_path+"/prj_"+ownerProj()->id());
+		    if(!c_lv) opt->childAdd("el")->setText(c_path+"/prj_"+ownerProj()->id());
 		    else if(c_lv == 1 && isAbs) {
 			ownerProj()->list(ls);
 			if(ls.size()) opt->childAdd("el")->setText(_("=== Pages ==="));
@@ -1891,7 +1890,7 @@ void PageWdg::postDisable( int flag )
 AutoHD<Widget> PageWdg::wdgAt( const string &wdg, int lev, int off ) const
 {
     //Check for global
-    if(lev == 0 && off == 0 && wdg.compare(0,1,"/") == 0)
+    if(lev == 0 && off == 0 && wdg.starts_with("/"))
 	try { return (AutoHD<Widget>)ownerPage().ownerProj()->nodeAt(wdg,1); }
 	catch(TError &err) { return AutoHD<Widget>(); }
 

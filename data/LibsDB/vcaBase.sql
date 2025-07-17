@@ -11147,7 +11147,7 @@ if(abs(toCalcCycles) > 0.1) {
 	this.attrSet("event", this.attr("event")+"usr_calcIn\n");	//!!!! Just to calc in the next session cycle for update
 	toCalcCycles = (sign(toCalcCycles) < 0 && lb_sfr_color != "grey") ? 0 : max(0, abs(toCalcCycles)-1)*sign(toCalcCycles);
 }
-if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',2000,'path;perm;name;dscr;en;active;geomW;geomH;tipTool;tipStatus;contextMenu;evProc;backColor;bordWidth;bordColor;bordStyle;',1712346094);
+if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',2000,'path;perm;name;dscr;en;active;geomW;geomH;tipTool;tipStatus;contextMenu;evProc;backColor;bordWidth;bordColor;bordStyle;',1752165631);
 INSERT INTO wlb_Main VALUES('prescrEdit','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAqCAIAAACMZMq1AAAACXBIWXMAAAx1AAAMdQEteJR1AAAF
 gUlEQVRYhe1ZTW8TRxh+52N37fVXDLGd1FEUEomQEqGmUpB66YkjvfYf9HfAkUt/Ab+BUwuX0N4L
 QUV1cdzg2ASEnQTbWcf27uzXTA/TLmaduhslrlUpz2G1fuaZ1/PMzM6+M4vu378Pn6Ldbuu6rmka
@@ -12147,8 +12147,11 @@ VH+Ttad79Aw+u+WdrY1eu0/vtOfnspqmZbPZaDRKe9e2jk6Kt6fXu9ubE9Mzng9hdnTFO6OVSiXZ
 P5xOj5hSqH3RoFyIUOi6PTBsDwz5vq/l8/mxdFroMgh8IUQQBELotVrVMAwpJfVt27gtP1w+Vlvv
 Ydybiw8wdHLT/ZDoJgAAAABJRU5ErkJggg==','/wlb_originals/wdg_Box',0,'JavaLikeCalc.JavaScript
 using Special.FLibSYS;
+var wUser;
 
-if(f_start) {
+if(f_start || wUser != this.ownerSess().reqUser()) {
+	wUser = this.ownerSess().reqUser(), f_start = true;
+
 	props_value = "";
 	props_geomH = geomH-props_geomY;
 	objErrCode = 0;
@@ -12196,7 +12199,8 @@ if(!objItems.isEVal()) {
 		if(it.alarm == 1)	tbl += "<r color=''yellow''>";
 		else if(it.alarm == 2)	tbl += "<r color=''red''>";
 		else tbl += "<r>";
-		if(typeof(tVl=it.val) != "string") tVl = it.val.toString();
+		if(typeof(tVl=it.val) == "int") tVl = it.val.toString();
+		else if(typeof(tVl) == "real") tVl = it.val.toPrecision();
 		tbl +=	"<s>"+aIt+"</s><s>"+strEnc2HTML(tr(it.descr.trim()))+"</s>"
 			"<s>"+strEnc2HTML(tr(tVl.trim()))+"</s></r>\n";
 	}
@@ -12218,7 +12222,7 @@ for(ev_rez = "", off = 0; (sval=event.parse(0,"\n",off)).length; ) {
 	else if(sval == "ws_LnAccept:/set" && (it=objItems[props_value])) it.set = set_value;
 	else ev_rez += sval+"\n";
 }
-event = ev_rez;','','',1000,'perm;name;dscr;geomW;geomH;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1570377057);
+event = ev_rez;','','',1000,'perm;name;dscr;geomW;geomH;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1752299262);
 INSERT INTO wlb_Main VALUES('grpGraph10','','/wlb_Main/wdg_grpGraph',0,'','','',-1,'name;geomW;',1712985511);
 INSERT INTO wlb_Main VALUES('anShow1s','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAWCAIAAAD/3A1jAAAAA3NCSVQICAjb4U/gAAAACXBIWXMA
 AA7EAAAOxAGVKw4bAAAG50lEQVRYhdVXWWwb1xW9bxYOOdzERRTFVbtEWRIlWY5dWbHdqI2auC3Q
@@ -18307,6 +18311,8 @@ INSERT INTO Trs VALUES('Internal UPS clock date','Дата внутрішньо�
 INSERT INTO Trs VALUES('Interval to wait after shutdown with delay command (seconds)','Інтервал очікування після вимкнення із затримкою команди (секунд)','','');
 INSERT INTO Trs VALUES('Interval to wait before (re)starting the load (seconds)','Інтервал очікування до (пере)запуску навантаження (секунд)','','');
 INSERT INTO Trs VALUES('Load on UPS (percent of full)','Навантаження на ДБЖ (відсоток від повного)','','');
+INSERT INTO Trs VALUES('Load on UPS (W)','Навантаження на ДБЖ (Вати)','','');
+INSERT INTO Trs VALUES('UPS temperature (°С)','Температура ДБЖ (°С)','','');
 INSERT INTO Trs VALUES('UPS manufacturer','Виробник ДБЖ','','');
 INSERT INTO Trs VALUES('UPS model','Модель ДБЖ','','');
 INSERT INTO Trs VALUES('Product ID for USB devices','ІД продукту USB пристрою','','');
@@ -20686,15 +20692,15 @@ INSERT INTO wlb_Main_io VALUES('prescrRunSimple','name','',32,'','','btPass','',
 INSERT INTO wlb_Main_io VALUES('ElViewGraph','dscr','Element is provided to create graphics groups. Element contains information about a parameter, the regulator mode, if the parameter is such, the units of analog parameter, as well as the color corresponding to the parameter''s trend. The element commonly uses and represents the representative structure of the DAQ-templates "Analog signal" and "Discrete block".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.5.0
+Version: 1.5.1
 License: GPLv2',42,'Parameter|DESCR','','','Елемент слугує для створення груп графіків. Елемент містить інформацію про параметр, режим регулятору, якщо параметр є таким, одиницю виміру аналогового параметру, а також колір, що відповідає параметру тренда. Елемент загалом використовує та представляє представницьку структуру DAQ-шаблонів "Аналоговий сигнал" та "Дискретний блок".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.5.0
+Версія: 1.5.1
 Ліцензія: GPLv2','','Элемент служит для создания групп графиков. Элемент содержит информацию о параметре, режиме регулятора, если параметр является таковым, единице измерения аналогового параметра, а также цвет, соответствующий параметру тренда. Элемент в целом использует и представляет представительскую структуру DAQ-шаблонов "Аналоговый сигнал" и "Дискретный блок".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 1.5.0
+Версия: 1.5.1
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('ElViewGraph','tipStatus','',40,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('prescrRunSimple','geomX','71.508',32,'','','btPass','','','','','','','');
@@ -23171,17 +23177,17 @@ INSERT INTO wlb_Main_io VALUES('objProps','dscr','The element serves to display 
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: PAC HARTRON
-Version: 1.2.0
+Version: 1.2.2
 License: GPLv2',32,'','','','Елемент слугує для відображення властивостей джерела даних у табличному вигляді та із виділенням їх кольором, як об''єкт, та надання можливості зміни значення властивостей із правом запису. Також цей елемент генерує повідомлення про порушення згідно до особливостей об''єкту. Елемент загалом використовує та представляє представницьку структуру DAQ-шаблонів "Комплексний об''єкт".
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано: ПАТ ХАРТРОН
-Версія: 1.2.0
+Версія: 1.2.2
 Ліцензія: GPLv2','','Элемент служит для отображения свойств источника данных в табличном виде и с выделением их цветом, как объект, и предоставления возможности изменения значения свойств с правом записи. Также этот элемент генерирует сообщения про нарушения согласно особенностям объекта. Элемент в целом использует и предоставляет представительскую структуру DAQ-шаблонов "Комплексный объект".
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсировано: ПАТ ХАРТРОН
-Версия: 1.2.0
+Версия: 1.2.2
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('RootPgSo','geomW','78.1',32,'','','h_line','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('RootPgSo','perm','438',32,'','','pgSel','','','','','','','');
@@ -29363,7 +29369,7 @@ INSERT INTO wlb_Main_uio VALUES('ElViewGraph','aMax','Border up alarm',131076,'<
 INSERT INTO wlb_Main_uio VALUES('ElViewGraph','aMin','Border down alarm',131076,'<EVAL>|',10,'Parameter|aMin','','','Границя нижня аварійна','','','Граница нижняя аварийная','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElViewGraph','color','Graphic color',131077,NULL,8,'','','','Колір графіку','','','Цвет графика','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElViewGraph','digRevers','Digital: reversion',131072,'0',9,'','','','Дискретний: реверс','','','Дискретный: реверс','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('ElViewGraph','ed','Dimension',131077,NULL,10,'Parameter|ed','','','Одиниця виміру','','','Единица измерения','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('ElViewGraph','ed','Dimension',131333,NULL,10,'Parameter|ed','','','Одиниця виміру','','','Единица измерения','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElViewGraph','enMode','Show regulator mode',131072,NULL,8,'','','','Відображати режим регулятору','','','Отображать режим регулятора','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElViewGraph','max','Maximum',131076,'<EVAL>|',10,'Parameter|max','','','Максимум','','','Максимум','','','','','Максимум','');
 INSERT INTO wlb_Main_uio VALUES('ElViewGraph','min','Minimum',131076,'<EVAL>|',10,'Parameter|min','','','Мінімум','','','Минимум','','','','','Минимум','');

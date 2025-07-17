@@ -68,16 +68,18 @@ class Attr
 
 	// Link types
 	enum SelfAttrFlgs {
-	    CfgConst	= 0x01,		//Constant
-	    CfgLnkIn	= 0x02,		//Input link
-	    CfgLnkOut	= 0x04,		//Output link
-	    ProcAttr	= 0x08,		//Process attribute
-	    FromStyle	= 0x40,		//Get value from style
-	    VizerSpec	= 0x80,		//Visualizer specified attribute, for allow it to modification control and transmit to the visualizer.
+	    CfgConst	= 0x001,	//Constant
+	    CfgLnkIn	= 0x002,	//Input link
+	    CfgLnkOut	= 0x004,	//Output link
+	    ProcAttr	= 0x008,	//Process attribute
+	    FromStyle	= 0x040,	//Get value from style
+	    VizerSpec	= 0x080,	//Visualizer specified attribute, for allow it to modification control and transmit to the visualizer.
 					//Sets at and by a session of running project activation.
-	    SessAttrInh	= 0x10,		//Inherited attribute into the running session
-	    IsInher	= 0x20,		//Inherited attribute
-	    NoTransl	= 0x40		//No text translation, mostly to disable the dynamic translation and in sessions
+	    SessAttrInh	= 0x010,	//Inherited attribute into the running session
+	    IsInher	= 0x020,	//Inherited attribute
+
+	    NoTransl	= 0x100,	//No text translation, mostly to disable the dynamic translation and in sessions
+	    IsCfgTransl	= 0x200		//The mark of the configuration translation by the prefix "val:"
 	};
 
 	//Methods

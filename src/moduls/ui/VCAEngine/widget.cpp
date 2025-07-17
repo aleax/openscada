@@ -116,8 +116,8 @@ TCntrNode &Widget::operator=( const TCntrNode &node )
     for(unsigned iA = 0; iA < els.size(); iA++)
 	if((attr=attrAt(els[iA])).at().flgGlob()&Attr::Image || (rootId() == "Media" && els[iA] == "src")) {
 	    string rId = attr.at().getS(), mime, data;
-	    if(rId.find("file:") == 0 || rId.find("stream:") == 0 || rId.find("data:") == 0) continue;
-	    if(rId.find("res:") == 0)	rId = rId.substr(4);
+	    if(rId.starts_with("file:") || rId.starts_with("stream:") || rId.starts_with("data:")) continue;
+	    if(rId.starts_with("res:"))	rId = rId.substr(4);
 	    data = srcN->resourceGet(rId, &mime, -1, NULL, true);
 	    if(data.size()) resourceSet(rId, mime, data);
 	}
@@ -426,6 +426,7 @@ void Widget::inheritAttr( const string &iattr )
 	}
 
 	attr = attrAt(ls[iL]);
+
 	if(loadDef) {
 	    if(!(attr.at().flgGlob()&Attr::NotStored))
 		attr.at().setS(attr.at().fld().def(), attr.at().flgGlob()&Attr::Active);
@@ -453,6 +454,7 @@ void Widget::inheritAttr( const string &iattr )
 	if(isLink() && !parent().at().isLink())	// No inherit calc flag for links
 	    attr.at().setFlgSelf((Attr::SelfAttrFlgs)(attr.at().flgSelf()&(~Attr::ProcAttr)));
 	attr.at().setCfgTempl(pattr.at().cfgTempl());
+	//if(pattr.at().cfgVal().size())	//!!!! Rewrite only by not empty
 	attr.at().setCfgVal(pattr.at().cfgVal());
 
 	//The value in the end
@@ -640,7 +642,7 @@ void Widget::attrAdd( TFld *attr, int pos, bool inher, bool forceMdf, bool allIn
 	    if(p->second->mOi >= pos) p->second->mOi++;
 	mAttrs.insert(std::pair<string,Attr*>(a->id(),a));
 
-	if(a->id().find("vs_") == 0)
+	if(a->id().starts_with("vs_"))
 	    a->setFlgSelf((Attr::SelfAttrFlgs)(a->flgSelf()|Attr::VizerSpec), true);
 
 	//Set modif for new attribute reload allow
@@ -710,7 +712,7 @@ AutoHD<Attr> Widget::attrAt( const string &attr, int lev ) const
     AutoHD<Attr> an;
     size_t waSep = attr.rfind("/");
     string anm = (waSep == string::npos) ? attr : attr.substr(waSep+1);
-    if(anm.compare(0,2,"a_") == 0) anm = anm.substr(2);
+    if(anm.starts_with("a_")) anm = anm.substr(2);
     if(waSep == string::npos) return attrPresent(anm) ? attrAt(anm) : an;
     AutoHD<Widget> wn = wdgAt(attr.substr(0,waSep),lev);
     if(wn.freeStat() || !wn.at().attrPresent(anm)) return an;
@@ -780,7 +782,7 @@ AutoHD<Widget> Widget::wdgAt( const string &wdg, int lev, int off ) const
 
     AutoHD<Widget> rez;
     string iw = TSYS::pathLev(wdg, lev, true, &off);
-    if(iw.compare(0,4,"wdg_") == 0) iw = iw.substr(4);
+    if(iw.starts_with("wdg_")) iw = iw.substr(4);
     if(iw.empty())	rez = AutoHD<Widget>(const_cast<Widget*>(this));
     else if(iw == "..") {
 	if(dynamic_cast<Widget*>(nodePrev())) rez = ((Widget*)nodePrev())->wdgAt(wdg, 0, off);
@@ -1182,7 +1184,7 @@ bool Widget::cntrCmdAttributes( XMLNode *opt, Widget *src )
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path.find("/attr/") == 0) {
+    if(a_path.starts_with("/attr/")) {
 	AutoHD<Attr> attr = src->attrAt(TSYS::pathLev(a_path,1));
 	if(ctrChkNode(opt,"get",(attr.at().fld().flg()&TFld::NoWrite)?R_R_R_:RWRWR_,"root",SUI_ID,SEC_RD))
 	    opt->setText(attr.at().isTransl()?trD(attr.at().getS()):attr.at().getS());
@@ -1201,7 +1203,7 @@ bool Widget::cntrCmdAttributes( XMLNode *opt, Widget *src )
 	    opt->childAdd("rule")->setAttr("expr","^[^:]*:")->setAttr("color","darkorange");
 	}
     }
-    else if(a_path.find("/attrImg/sel_") == 0 && ctrChkNode(opt)) {
+    else if(a_path.starts_with("/attrImg/sel_") && ctrChkNode(opt)) {
 	string a_val = src->attrAt(a_path.substr(13)).at().getS();
 	if(a_val == "res:") {
 	    vector<string> ls;
@@ -1209,7 +1211,7 @@ bool Widget::cntrCmdAttributes( XMLNode *opt, Widget *src )
 	    for(unsigned iT = 0; iT < ls.size(); iT++)
 		opt->childAdd("el")->setText("res:"+ls[iT]);
 	}
-	else if(a_val.find("file:") == 0) {
+	else if(a_val.starts_with("file:")) {
 	    TSYS::ctrListFS(opt, a_val.substr(5), "png;webp;jpeg;jpg;gif;pcx;mng;svg;mp3;ogg;wav;avi;mov;mpg4;ogm;mp4;webm;");
 	    for(unsigned iT = 0; iT < opt->childSize(); iT++)
 		opt->childGet(iT)->setText("file:"+opt->childGet(iT)->text());
@@ -1242,19 +1244,20 @@ bool Widget::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 		    for(unsigned iA = 0; iA < alist.size(); iA++) {
 			string grpprm;
 			string idprm = alist[iA];
-			string nprm  = wdg.at().attrAt(alist[iA]).at().id();
+			AutoHD<Attr> attr = wdg.at().attrAt(idprm);
+			string nprm  = attr.at().id();
 			if(iW >= 0) {
 			    idprm.insert(0,incllist[iW]+".");
 			    nprm.insert(0,wdg.at().id()+".");
 			}
 
-			if(!(wdg.at().attrAt(alist[iA]).at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut|Attr::CfgConst))) continue;
-			    //|| (!shwAttr && wdg.at().attrAt(alist[iA]).at().flgSelf()&Attr::CfgConst)) continue;
+			if(!(attr.at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut|Attr::CfgConst))) continue;
+			    //|| (!shwAttr && attr.at().flgSelf()&Attr::CfgConst)) continue;
 			// Get attributes
-			bool shwTmpl = trD(wdg.at().attrAt(alist[iA]).at().cfgTempl()).size();
-			if(shwTmpl)	grpprm = TSYS::strSepParse(trD(wdg.at().attrAt(alist[iA]).at().cfgTempl()), 0, '|');
+			bool shwTmpl = trD(attr.at().cfgTempl()).size();
+			if(shwTmpl)	grpprm = TSYS::strSepParse(trD(attr.at().cfgTempl()), 0, '|');
 
-			if(!shwAttr && wdg.at().attrAt(alist[iA]).at().flgSelf()&Attr::CfgConst && shwTmpl)	continue;
+			if(!shwAttr && attr.at().flgSelf()&Attr::CfgConst && shwTmpl)	continue;
 
 			// Check select param
 			if(shwTmpl && !shwAttr) {
@@ -1273,18 +1276,22 @@ bool Widget::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 			}
 			else {
 			    XMLNode *nel = NULL;
-			    if(wdg.at().attrAt(alist[iA]).at().flgSelf()&Attr::CfgConst)
+			    if(attr.at().flgSelf()&Attr::CfgConst)
 				nel = ctrMkNode("fld",opt,-1,(string("/links/lnk/el_")+idprm).c_str(),nprm,(lnk_ro?R_R_R_:RWRWR_),"root",SUI_ID,
 					2,"tp","str","elGrp",grpprm.c_str());
 			    else
 				nel = ctrMkNode("fld",opt,-1,(string("/links/lnk/el_")+idprm).c_str(),nprm,(lnk_ro?R_R_R_:RWRWR_),"root",SUI_ID,
 					4,"tp","str","dest","sel_ed","select",(string("/links/lnk/ls_")+idprm).c_str(),"elGrp",grpprm.c_str());
 			    if(nel && s2i(opt->attr("inclValue"))) {
-				nel->setText(wdg.at().attrAt(alist[iA]).at().cfgVal());
-				if(wdg.at().attrAt(alist[iA]).at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut) &&
-				    ((nel->text().compare(0,4,"prm:") == 0 && !SYS->daq().at().attrAt(TSYS::strParse(nel->text().substr(4),0,"#"),0,true).freeStat()) ||
-				     (nel->text().compare(0,4,"wdg:") == 0 && !wdg.at().attrAt(nel->text().substr(4),0).freeStat()) ||
-				     (nel->text().compare(0,4,"arh:") == 0 && SYS->archive().at().valPresent(nel->text().substr(4)))))
+				if(attr.at().isTransl() && (attr.at().flgSelf()&Attr::CfgConst ||
+							    (attr.at().flgSelf()&Attr::CfgLnkIn && attr.at().cfgVal().starts_with("val:"))))
+				    nel->setText(trD(attr.at().cfgVal()));
+				else nel->setText(attr.at().cfgVal());
+
+				if(attr.at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut) &&
+				    ((nel->text().starts_with("prm:") && !SYS->daq().at().attrAt(TSYS::strParse(nel->text().substr(4),0,"#"),0,true).freeStat()) ||
+				     (nel->text().starts_with("wdg:") && !wdg.at().attrAt(nel->text().substr(4),0).freeStat()) ||
+				     (nel->text().starts_with("arh:") && SYS->archive().at().valPresent(nel->text().substr(4)))))
 				    nel->setText(nel->text() + " (+)");
 			    }
 			}
@@ -1303,7 +1310,7 @@ bool Widget::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 	if(ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR))
 	    TBDS::genPrmSet(mod->nodePath()+"showAttr",opt->text(),opt->attr("user"));
     }
-    else if(a_path.find("/links/lnk/pr_") == 0) {
+    else if(a_path.starts_with("/links/lnk/pr_")) {
 	vector<string> aLs;
 	AutoHD<Widget> srcwdg(this);
 	string nwdg = TSYS::strSepParse(a_path.substr(14), 0, '.');
@@ -1324,13 +1331,12 @@ bool Widget::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SUI_ID,SEC_RD)) {
 	    string cfg_val = srcwdg.at().attrAt(nattr).at().cfgVal();
-	    string obj_tp  = (cfg_val.size() >= 4) ? cfg_val.substr(0,4) : ""; //TSYS::strSepParse(cfg_val,0,':')+":";
 
 	    bool custom = false, lnkOK = false;
-	    if(obj_tp == "prm:" || obj_tp == "wdg:") {
+	    if(cfg_val.starts_with("prm:") || cfg_val.starts_with("wdg:")) {
 		if(cfg_val.rfind("/") != string::npos &&
-		    ((obj_tp == "prm:" && !SYS->daq().at().attrAt(cfg_val.substr(4),0,true).freeStat()) ||
-		    (obj_tp == "wdg:" && !srcwdg.at().attrAt(cfg_val.substr(4),0).freeStat())))
+		    ((cfg_val.starts_with("prm:") && !SYS->daq().at().attrAt(cfg_val.substr(4),0,true).freeStat()) ||
+		    (cfg_val.starts_with("wdg:") && !srcwdg.at().attrAt(cfg_val.substr(4),0).freeStat())))
 		{ cfg_val.resize(cfg_val.rfind("/")); lnkOK = true; }
 	    } else custom = true;
 
@@ -1363,13 +1369,11 @@ bool Widget::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 	if(ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR)) {
 	    string no_set;
 	    string cfg_val = TSYS::strParse(opt->text(), 0, " ");
-	    string obj_tp  = (cfg_val.size() >= 4) ? cfg_val.substr(0,4) : ""; //TSYS::strSepParse(cfg_val,0,':')+":";
-	    string cfg_addr = (obj_tp.size()<cfg_val.size()) ? cfg_val.substr(obj_tp.size()) : "";
 
 	    AutoHD<TValue> prm;
-	    if(obj_tp == "prm:") prm = SYS->daq().at().prmAt(cfg_addr,0,true);
+	    if(cfg_val.starts_with("prm:")) prm = SYS->daq().at().prmAt(cfg_val.substr(4), 0, true);
 	    AutoHD<Widget> dstwdg;
-	    if(obj_tp == "wdg:" && cfg_addr.size()) dstwdg = srcwdg.at().wdgAt(cfg_addr,0);
+	    if(cfg_val.starts_with("wdg:") && cfg_val.size() > 4) dstwdg = srcwdg.at().wdgAt(cfg_val.substr(4), 0);
 
 	    srcwdg.at().attrList(aLs);
 	    for(unsigned iA = 0; iA < aLs.size(); iA++)
@@ -1381,20 +1385,20 @@ bool Widget::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 		    if(!prm.freeStat() || !dstwdg.freeStat()) {
 			if((!prm.freeStat() && prm.at().vlPresent(p_attr)) ||
 				(!dstwdg.freeStat() && dstwdg.at().attrPresent(p_attr)))
-			    srcwdg.at().attrAt(aLs[iA]).at().setCfgVal(cfg_val+((obj_tp == "wdg:")?"/a_":"/")+p_attr);
+			    srcwdg.at().attrAt(aLs[iA]).at().setCfgVal(cfg_val+((cfg_val.starts_with("wdg:"))?"/a_":"/")+p_attr);
 			else no_set += p_attr+",";
 		    }
 		}
 	}
     }
-    else if((a_path.find("/links/lnk/pl_") == 0 || a_path.find("/links/lnk/ls_") == 0) && ctrChkNode(opt)) {
+    else if((a_path.starts_with("/links/lnk/pl_") || a_path.starts_with("/links/lnk/ls_")) && ctrChkNode(opt)) {
 	AutoHD<Widget> srcwdg(this);
 	string nwdg = TSYS::strSepParse(a_path.substr(14),0,'.');
 	string nattr = TSYS::strSepParse(a_path.substr(14),1,'.');
 	if(nattr.size()) srcwdg = wdgAt(nwdg);
 	else nattr = nwdg;
 
-	bool is_pl = (a_path.find("/links/lnk/pl_") == 0);
+	bool is_pl = (a_path.starts_with("/links/lnk/pl_"));
 	if(!(srcwdg.at().attrAt(nattr).at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut))) {
 	    if(!is_pl) throw TError(nodePath(), _("The variable is not a link"));
 	    vector<string> aLs;
@@ -1412,8 +1416,7 @@ bool Widget::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 
 	// Link interface process
 	int c_lv = 0;
-	string obj_tp = (m_prm.size() >= 4) ? m_prm.substr(0,4) : ""; //TSYS::strSepParse(m_prm,0,':')+":";
-	if(obj_tp.empty() || !(obj_tp == "val:" || obj_tp == "prm:" || obj_tp == "wdg:" || obj_tp == "arh:")) {
+	if(!(m_prm.starts_with("val:") || m_prm.starts_with("prm:") || m_prm.starts_with("wdg:") || m_prm.starts_with("arh:"))) {
 	    if(!is_pl) opt->childAdd("el")->setText(_("val:Constant value"));
 	    opt->childAdd("el")->setText("prm:");
 	    opt->childAdd("el")->setText("wdg:");
@@ -1422,18 +1425,18 @@ bool Widget::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 	}
 	// Link elements process
 	else {
-	    int c_off = obj_tp.size();
+	    int c_off = 4;
 	    vector<string> ls;
-	    string c_path = obj_tp, c_el;
+	    string c_path = m_prm.substr(0,c_off), c_el;
 	    opt->childAdd("el")->setText("");
 
 	    try {
-		if(obj_tp == "prm:") {
+		if(m_prm.starts_with("prm:")) {
 		    m_prm = m_prm.substr(4);
 		    if(is_pl && !SYS->daq().at().attrAt(m_prm,0,true).freeStat()) m_prm = m_prm.substr(0,m_prm.rfind("/"));
 		    SYS->daq().at().ctrListPrmAttr(opt, m_prm, is_pl, 0, "prm:");
 		}
-		else if(obj_tp == "wdg:") {
+		else if(m_prm.starts_with("wdg:")) {
 		    opt->childAdd("el")->setText(c_path);
 		    for( ;(c_el=TSYS::pathLev(m_prm,0,true,&c_off)).size(); c_lv++) {
 			c_path += (c_lv?"/":"") + c_el;
@@ -1463,26 +1466,33 @@ bool Widget::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 	    } catch(TError &err) { }
 	}
     }
-    else if(a_path.compare(0,14,"/links/lnk/el_") == 0) {
+    else if(a_path.starts_with("/links/lnk/el_")) {
 	AutoHD<Widget> srcwdg(this);
-	string nwdg = TSYS::strSepParse(a_path.substr(14),0,'.');
-	string nattr = TSYS::strSepParse(a_path.substr(14),1,'.');
+	string nwdg = TSYS::strSepParse(a_path.substr(14), 0, '.');
+	string nattr = TSYS::strSepParse(a_path.substr(14), 1, '.');
 	if(nattr.size())	srcwdg = wdgAt(nwdg);
 	else nattr = nwdg;
+	AutoHD<Attr> attr = srcwdg.at().attrAt(nattr);
 
 	if(ctrChkNode(opt,"get",RWRWR_,"root","UI",SEC_RD)) {
-	    opt->setText(srcwdg.at().attrAt(nattr).at().cfgVal());
-	    if(srcwdg.at().attrAt(nattr).at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut) &&
-		    ((opt->text().compare(0,4,"prm:") == 0 && !SYS->daq().at().attrAt(TSYS::strParse(opt->text().substr(4),0,"#"),0,true).freeStat()) ||
-		     (opt->text().compare(0,4,"wdg:") == 0 && !srcwdg.at().attrAt(opt->text().substr(4),0).freeStat()) ||
-		     (opt->text().compare(0,4,"arh:") == 0 && SYS->archive().at().valPresent(opt->text().substr(4)))))
+	    if(attr.at().isTransl() && (attr.at().flgSelf()&Attr::CfgConst ||
+				        (attr.at().flgSelf()&Attr::CfgLnkIn && attr.at().cfgVal().starts_with("val:"))))
+		opt->setText(trD(attr.at().cfgVal()));
+	    else opt->setText(attr.at().cfgVal());
+
+	    if(attr.at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut) &&
+		    ((opt->text().starts_with("prm:") && !SYS->daq().at().attrAt(TSYS::strParse(opt->text().substr(4),0,"#"),0,true).freeStat()) ||
+		     (opt->text().starts_with("wdg:") && !srcwdg.at().attrAt(opt->text().substr(4),0).freeStat()) ||
+		     (opt->text().starts_with("arh:") && SYS->archive().at().valPresent(opt->text().substr(4)))))
 		opt->setText(opt->text() + " (+)");
 	}
 	else if(ctrChkNode(opt,"set",RWRWR_,"root","UI",SEC_WR)) {
-	    srcwdg.at().attrAt(nattr).at().setCfgVal(opt->text());
-	    if(srcwdg.at().attrAt(nattr).at().flgSelf()&Attr::CfgConst)	srcwdg.at().attrAt(nattr).at().setS(opt->text());
-	    else if(srcwdg.at().attrAt(nattr).at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut))
-		srcwdg.at().attrAt(nattr).at().setCfgVal((opt->text().compare(0,4,"val:")==0)?opt->text():TSYS::strParse(opt->text(),0," "));
+	    if(attr.at().isTransl() && (attr.at().flgSelf()&Attr::CfgConst ||
+				        (attr.at().flgSelf()&Attr::CfgLnkIn && opt->text().starts_with("val:"))))
+		attr.at().setCfgVal(trDSet(attr.at().cfgVal(),opt->text()));
+	    else if(attr.at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut) && !(opt->text().starts_with("val:")))
+		attr.at().setCfgVal(TSYS::strParse(opt->text(),0," "));
+	    else attr.at().setCfgVal(opt->text());
 	}
     }
     else return false;
@@ -1609,23 +1619,24 @@ bool Widget::cntrCmdProcess( XMLNode *opt )
 	    // Request data
 	    string idattr = opt->attr("key_id");
 	    string idcol  = opt->attr("col");
-	    AutoHD<Widget> wdg = (wattr==".")?AutoHD<Widget>(this):wdgAt(wattr);
+	    AutoHD<Widget> wdg = (wattr==".") ? AutoHD<Widget>(this) : wdgAt(wattr);
+	    AutoHD<Attr> attr = wdg.at().attrAt(idattr);
 
-	    if(idcol == "id" || idcol == "type") {
+	    if(!(!(attr.at().flgSelf()&Attr::IsInher) && attr.at().fld().flg()&Attr::IsUser) &&
+		    (idcol == "id" || idcol == "type" || idcol == "name"))
+		throw TError(nodePath().c_str(), _("Unable to change non-user attribute '%s'."), idattr.c_str());
+	    if(idcol == "id" || (idcol == "type" && attr.at().fld().type() != (TFld::Type)(s2i(opt->text())&TFld::GenMask))) {
 		string		tid	= idattr;
-		string		tnm	= wdg.at().attrAt(idattr).at().name();
-		TFld::Type	ttp	= wdg.at().attrAt(idattr).at().fld().type();
-		unsigned	tflg	= wdg.at().attrAt(idattr).at().fld().flg();
-		string		tvals	= wdg.at().attrAt(idattr).at().fld().values();
-		string		tsels	= wdg.at().attrAt(idattr).at().fld().selNames();
-		Attr::SelfAttrFlgs sflgs = wdg.at().attrAt(idattr).at().flgSelf();
+		string		tnm	= attr.at().name();
+		TFld::Type	ttp	= attr.at().fld().type();
+		unsigned	tflg	= attr.at().fld().flg();
+		string		tvals	= attr.at().fld().values();
+		string		tsels	= attr.at().fld().selNames();
+		Attr::SelfAttrFlgs sflgs = attr.at().flgSelf();
 
-		if(!(!(sflgs&Attr::IsInher) && tflg&Attr::IsUser))
-		    throw TError(nodePath().c_str(), _("Unable to change non-user attribute '%s'."), idattr.c_str());
-
-		string tvl	= wdg.at().attrAt(idattr).at().getS();
-		string tmpl	= wdg.at().attrAt(idattr).at().cfgTempl();
-		string cfgval	= wdg.at().attrAt(idattr).at().cfgVal();
+		string tvl	= attr.at().getS();
+		string tmpl	= attr.at().cfgTempl();
+		string cfgval	= attr.at().cfgVal();
 
 		if(idcol == "id") {
 		    tid = opt->text();
@@ -1636,38 +1647,40 @@ bool Widget::cntrCmdProcess( XMLNode *opt )
 		    ttp = (TFld::Type)(s2i(opt->text())&0x0f);
 		    tflg = tflg^((tflg^((s2i(opt->text())>>4)|Attr::IsUser))&(TFld::FullText|TFld::TransltText|TFld::Selectable|Attr::Color|Attr::Image|Attr::Font|Attr::Address));
 		}
+		attr.free();
 		wdg.at().attrDel(idattr);
 		wdg.at().attrAdd(new TFld(tid.c_str(),tnm,ttp,tflg,"","",tvals,tsels), -1, false, false, true);
-		wdg.at().attrAt(tid).at().setS(tvl);
-		wdg.at().attrAt(tid).at().setFlgSelf((Attr::SelfAttrFlgs)((sflgs&(~Attr::VizerSpec))|(wdg.at().attrAt(tid).at().flgSelf()&Attr::VizerSpec)));
-		wdg.at().attrAt(tid).at().setCfgVal(cfgval);
-		wdg.at().attrAt(tid).at().setCfgTempl(tmpl);
-		wdg.at().attrAt(tid).at().setAModif_(1);
+		attr = wdg.at().attrAt(tid);
+		attr.at().setS(tvl);
+		attr.at().setFlgSelf((Attr::SelfAttrFlgs)((sflgs&(~Attr::VizerSpec))|(attr.at().flgSelf()&Attr::VizerSpec)));
+		attr.at().setCfgVal(cfgval);
+		attr.at().setCfgTempl(tmpl);
+		attr.at().setAModif_(1);
 	    }
-	    else {
-		if(idcol == "name") {
-		    if(!(!(wdg.at().attrAt(idattr).at().flgSelf()&Attr::IsInher) && wdg.at().attrAt(idattr).at().fld().flg()&Attr::IsUser))
-			throw TError(nodePath().c_str(), _("Unable to change non-user attribute '%s'."), idattr.c_str());
-		    wdg.at().attrAt(idattr).at().fld().setDescr(trDSet(wdg.at().attrAt(idattr).at().name(),opt->text()));
-		}
-		else if(idcol == "wa") {
-		    wdg.at().attrAt(idattr).at().fld().setValues(TSYS::strSepParse(trDSet(wdg.at().attrAt(idattr).at().fld().values(),opt->text()),0,'|'));
-		    wdg.at().attrAt(idattr).at().fld().setSelNames(TSYS::strSepParse(trDSet(wdg.at().attrAt(idattr).at().fld().selNames(),opt->text()),1,'|'));
-		}
-		else if(idcol == "proc") {
-		    Attr::SelfAttrFlgs sflg =  wdg.at().attrAt(idattr).at().flgSelf();
-		    Attr::SelfAttrFlgs stflg = s2i(opt->text())?Attr::ProcAttr:(Attr::SelfAttrFlgs)0;
-		    wdg.at().attrAt(idattr).at().setFlgSelf((Attr::SelfAttrFlgs)(sflg^((sflg^stflg)&Attr::ProcAttr)));
-		}
-		else if(idcol == "cfg") {
-		    Attr::SelfAttrFlgs sflg =  wdg.at().attrAt(idattr).at().flgSelf();
-		    Attr::SelfAttrFlgs stflg = (Attr::SelfAttrFlgs)s2i(opt->text());
-		    if((sflg^stflg)&(Attr::CfgLnkIn|Attr::CfgLnkOut|Attr::CfgConst|Attr::FromStyle))
-			wdg.at().attrAt(idattr).at().setFlgSelf((Attr::SelfAttrFlgs)(sflg^((sflg^stflg)&(Attr::CfgLnkIn|Attr::CfgLnkOut|Attr::CfgConst|Attr::FromStyle))));
-		}
-		else if(idcol == "cfgtmpl")
-		    wdg.at().attrAt(idattr).at().setCfgTempl(trDSet(wdg.at().attrAt(idattr).at().cfgTempl(),opt->text()));
+	    else if(idcol == "type")
+		attr.at().fld().setFlg(attr.at().fld().flg()^(
+		    (attr.at().fld().flg()^((s2i(opt->text())>>4)|Attr::IsUser))
+		    &(TFld::FullText|TFld::TransltText|TFld::Selectable|Attr::Color|Attr::Image|Attr::Font|Attr::Address)));
+	    else if(idcol == "name")
+		attr.at().fld().setDescr(trDSet(attr.at().name(),opt->text()));
+	    else if(idcol == "wa") {
+		attr.at().fld().setValues(TSYS::strSepParse(trDSet(attr.at().fld().values(),opt->text()),0,'|'));
+		attr.at().fld().setSelNames(TSYS::strSepParse(trDSet(attr.at().fld().selNames(),opt->text()),1,'|'));
 	    }
+	    else if(idcol == "proc") {
+		Attr::SelfAttrFlgs sflg =  attr.at().flgSelf();
+		Attr::SelfAttrFlgs stflg = s2i(opt->text())?Attr::ProcAttr:(Attr::SelfAttrFlgs)0;
+		attr.at().setFlgSelf((Attr::SelfAttrFlgs)(sflg^((sflg^stflg)&Attr::ProcAttr)));
+	    }
+	    else if(idcol == "cfg") {
+		Attr::SelfAttrFlgs sflg =  attr.at().flgSelf();
+		Attr::SelfAttrFlgs stflg = (Attr::SelfAttrFlgs)s2i(opt->text());
+		if((sflg^stflg)&(Attr::CfgLnkIn|Attr::CfgLnkOut|Attr::CfgConst|Attr::FromStyle))
+		    attr.at().setFlgSelf((Attr::SelfAttrFlgs)(sflg^((sflg^stflg)&(Attr::CfgLnkIn|Attr::CfgLnkOut|Attr::CfgConst|Attr::FromStyle))));
+	    }
+	    else if(idcol == "cfgtmpl")
+		attr.at().setCfgTempl(trDSet(attr.at().cfgTempl(),opt->text()));
+
 	    wdg.at().modif();
 	}
     }

@@ -1,3 +1,19 @@
+2025-07-16 Roman (stable)
+- !:FIX:LibsDB.OscadaLibs: tmplib_base.{tmplib_DevLib}.UPS: Fixing of writing to the writeable attributes.
+- FIX:LibsDB.vcaBase: wlb_Main.objProps: Appending of tracing the user changing.
+	Appending for support real properties.
+    FIX:wlb_Main.ElViewGraph: The attribute "Dimension (ed)" set to the type "String (translate)" to restore
+	the transitive translation of the DAQ-Source messages at the links in the DYNAMIC-MULTILANGUAGE mode.
+- SYS,UI.VCAEngine: Appending the definition "starts_with" as link to the STL::String function
+	"compare(0,strlen(str),str) == 0" to replace compare() and find() in this role.
+- FIX:UI.VCAEngine: The configuration value fixed in translation on the tab "Links" and processing
+	the field translation for values with the prefix "val:" and switching to its.
+    Changing type of the user attribute is made soft (without re-creation) when we change only
+	flags-options to the generic types, to prevent of cleaning the configuration values in inheritants.
+    The service request "info:/links/lnk", "{get,set}:/links/lnk/pr_*", "{get,set}:/links/lnk/el_",
+	"set:/proc/attr" rewrote optimal in connection to the attributes and spare variable "obj_tp".
+
+
 2025-07-02 Roman (stable)
 - FIX:LibsDB.vcaBase: wlb_Main.storeHouse: Fixing the images overview at selecting in the file combobox.
     The control panel appended by the selection fields.
