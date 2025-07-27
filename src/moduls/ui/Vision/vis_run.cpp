@@ -1188,7 +1188,7 @@ void VisRun::userChanged( const QString &oldUser, const QString &oldPass )
     if(cntrIfCmd(req)) {
 	mWUser->setUser(oldUser.toStdString());
 	mWUser->setPass(oldPass.toStdString());
-	mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+	mod->postMess(req, this);
 	return;
     }
     if(req.attr("userIsRoot").size()) setWinMenu(s2i(req.attr("userIsRoot")));
@@ -1225,10 +1225,7 @@ void VisRun::styleChanged( )
     //Get current style
     XMLNode req("set");
     req.setAttr("path","/ses_"+work_sess+"/%2fobj%2fcfg%2fstyle")->setText(i2s(style()));
-    if(cntrIfCmd(req)) {
-	mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
-	return;
-    }
+    if(cntrIfCmd(req)) { mod->postMess(req, this); return; }
     fullUpdatePgs();
     pgCacheClear();
 }
@@ -1393,7 +1390,7 @@ void VisRun::initSess( const string &iprjSes_it, bool icrSessForce )
     else req.setAttr("sess", work_sess);
     if(cntrIfCmd(req)) {
 	if(!(conErr && s2i(req.attr("rez")) == TError::Tr_Connect)) {	//Need check for prevent the warning dialog and the run closing by the session creation wait
-	    mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+	    mod->postMess(req, this);
 	    close();
 	}
 	return;

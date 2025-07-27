@@ -157,15 +157,15 @@ void UPS::getVal( TMdPrm *prm )
 
     if(als.size()) {
 	prm->daErr = "";
-	//Check for delete DAQ parameter's attributes
-	for(int i_p = 0; i_p < (int)fldSize(); i_p++) {
-	    unsigned i_l;
-	    for(i_l = 0; i_l < als.size(); i_l++)
-		if(fldAt(i_p).name() == als[i_l])
+	//Checking to delete DAQ parameter's attributes
+	for(int iP = 0; iP < (int)fldSize(); ++iP) {
+	    unsigned iL;
+	    for(iL = 0; iL < als.size(); ++iL)
+		if(fldAt(iP).name() == als[iL])
 		    break;
-	    if(i_l >= als.size())
-		try { fldDel(i_p); i_p--; }
-		catch(TError &err) { mess_warning(err.cat.c_str(),err.mess.c_str()); }
+	    if(iL >= als.size())
+		try{ fldDel(iP); --iP; }
+		catch(TError &err) { mess_warning(err.cat.c_str(), err.mess.c_str()); }
 	}
     }
     else if(!prm->daErr.getVal().size()) {

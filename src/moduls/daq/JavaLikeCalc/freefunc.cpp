@@ -2918,7 +2918,7 @@ void Func::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TFunction::cntrCmdProc(opt);
-	ctrMkNode3("oscada_cntr",opt,-1,"/",_("Function: ")+name(),R_R_R_, "doc","User_API|Documents/User_API");
+	ctrMkNode3("oscada_cntr",opt,-1,"/",_("Function: ")+name(),SEC_RD|SEC_WR, "doc","User_API|Documents/User_API");
 	if(owner().DB().size())
 	    ctrMkNode3("fld",opt,-1,"/func/st/timestamp",_("Date of modification"),R_R_R_, "tp","time");
 	if(startStat())

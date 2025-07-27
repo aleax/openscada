@@ -4781,7 +4781,7 @@ INSERT INTO tmplib_DevLib VALUES('mbBase','ModBus base','','','ModBus base templ
 Author: Roman Savochenko <roman@oscada.org>
 Total complexity: 0.5 HD
 Sponsored by, for whole complexity: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 1.3.0
+Version: 1.3.1
 License: GPLv2','','',30,0,'JavaLikeCalc.JavaScript
 //Same request to the device
 function req(PDU) {
@@ -4818,8 +4818,7 @@ if(items != items_) {
 		off1 = 0;
 		itO = new Object();
 		itO.tp = sIt.parse(0, ":", off1);
-		tmpAddr = sIt.parse(0, ":", off1);
-		itO.addr = tmpAddr.toInt();
+		itO.addr = sIt.parse(0, ":", off1).toInt(0);
 		itO.md = sIt.parse(0, ":", off1);
 		itO.id = sIt.parse(0, ":", off1);
 		itO.nm = sIt.slice(off1);
@@ -4839,7 +4838,6 @@ if(items != items_) {
 			this.attrAdd(itO.id, itO.nm, wTp);
 			if(itO.wr)	itO.val = this[itO.id].get();
 			itO.mark = true;
-			//SYS.messInfo("/MB/"+this.cfg("SHIFR"),"itO="+itO.id+"; tmpAddr="+tmpAddr+"; addr="+itO.addr);
 		}
 	}
 	dt["10000"] = EVAL; dtI["10000"] = EVAL;
@@ -11118,7 +11116,7 @@ Data model of the representative Logical Controller can contain both the generat
 The aggregated data in DAQ.GAQGate can be lifted to up, or used in derivative DAQ objects, or whether directly on custom frames, or in future on a Dynamic Frame, which scheduled to implement; and without any additional action you will get notification about violations on the hosts.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.1.2
+Version: 1.1.3
 License: GPLv2','Шаблон опрацювання вхідних ініціативних підключень розширює попередній шаблон опрацювання ініціативних підключень щодо асоційованих вихідних транспортів повним представлення даних віддалених хостів OpenSCADA на деякому агрегувальному сервері, чим завершуючи концепцію збору даних у пасивному режимі та ініціативного підключення.
 
 Шаблон загалом здійснює:
@@ -11146,7 +11144,7 @@ License: GPLv2','Шаблон опрацювання вхідних ініціа
 Агреговані дані у DAQ.GAQGate можуть бути підняті на гору, або використані у похідних DAQ об''єктах, або прямо на користувацьких кадрах, або у майбутньому на Динамічному Кадрі, який заплановано до реалізації; та без жодних додаткових дій ви отримаєте сповіщення про порушення на хостах.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.1.2
+Версія: 1.1.3
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 function prmAdd(req, path, pId, pNm, pTp, pSrc, pLogLnk) {
 	req.childAdd("add").setAttr("path",path+"/%2fbr%2fprm_").setAttr("id",pId).setText(pNm);
@@ -11365,6 +11363,7 @@ else {
 				req = SYS.XMLNode("CntrReqs").setAttr("path","/");
 				req.childAdd("del").setAttr("path","/DAQ/DAQGate/%2fbr%2fcntr_").setAttr("id",daqID);
 				req.childAdd("del").setAttr("path","/Transport/%2fsub%2fehost").setAttr("key_id",daqID);
+				req.childAdd("save").setAttr("path","/Transport/%2fobj");
 				SYS.cntrReq(req);
 			}
 		delete daqO;
@@ -21366,13 +21365,92 @@ else {
 }
 
 f_err = tErr;','',1743749567);
-CREATE TABLE IF NOT EXISTS 'Security_user' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"PASS" TEXT DEFAULT '' ,"LANG" TEXT DEFAULT '' ,"PICTURE" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
-INSERT INTO Security_user VALUES('RemCntr','','','$1$RemCntr$zHNN3UJtPPDtt4oUCPcyS1','','');
 CREATE TABLE IF NOT EXISTS 'Security_grp' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"USERS" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
 INSERT INTO Security_grp VALUES('DAQ','Data Acquisition','','root;RemCntr;');
-CREATE TABLE IF NOT EXISTS 'Transport_in' ("ID" TEXT DEFAULT '' ,"MODULE" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"DESCRIPT" TEXT DEFAULT '' ,"ADDR" TEXT DEFAULT '' ,"PROT" TEXT DEFAULT '' ,"START" INTEGER DEFAULT '0' ,"A_PRMS" TEXT DEFAULT '' , PRIMARY KEY ("ID","MODULE"));
-INSERT INTO Transport_in VALUES('RemCntr','Sockets','Remote Control','','oscada:3142:2','SelfSystem',0,'<prms InBufLen="0" MSS="0" MaxQueue="10" MaxClients="20" MaxClientsPerHost="0" KeepAliveReqs="0" KeepAliveTm="60" TaskPrior="0" />
+CREATE TABLE IF NOT EXISTS 'Security_user' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"uk#LONGDESCR" TEXT DEFAULT '' ,"PASS" TEXT DEFAULT '' ,"LANG" TEXT DEFAULT '' ,"PICTURE" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
+INSERT INTO Security_user VALUES('RemCntr','Remote Control','Віддалений Контроль','The user is used by a remote station to control this one in creation System
+DAQ-Sources for further their data transfer to the remote station.
+
+The remote station of aggregation such data by default is the OpenSCADA Server
+on the domain oscada.org and it connects to your host only back through your
+initiative connection from the input transport "RemCntr"!
+
+You can take away the user from any permissions and save her together the DAQ group
+in your own storage if you worry of some vulnerability through him!','Користувач використовується віддаленою станцією у контролі цією при створені
+Системних Джерел Даних для подальшого передавання їх даних на віддалену-ж
+станцію.
+
+По замовченю цією віддаленою станцією агрегації є Сервер OpenSCADA на домені
+oscada.org і він підключається до вашого хоста лише назад за вашим ініціативним
+підключенняміз вхідного транспорту "RemCntr"!
+
+Ви можете забрати у користувача всі права та зберегти його разом із групою DAQ
+у власному сховищі, якщо переймаєтеся певною вразливістю через нього!','$1$RemCntr$zHNN3UJtPPDtt4oUCPcyS1','','');
+CREATE TABLE IF NOT EXISTS 'Transport_in' ("ID" TEXT DEFAULT '' ,"MODULE" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"DESCRIPT" TEXT DEFAULT '' ,"uk#DESCRIPT" TEXT DEFAULT '' ,"ADDR" TEXT DEFAULT '' ,"PROT" TEXT DEFAULT '' ,"START" INTEGER DEFAULT '0' ,"A_PRMS" TEXT DEFAULT '' , PRIMARY KEY ("ID","MODULE"));
+INSERT INTO Transport_in VALUES('RemCntr','Sockets','Remote Control','Віддалений Контроль','The transport is used for connection to a remote station to control this one in creation
+System DAQ-Sources for further their data transfer to the remote station.
+
+The remote station of aggregation such data by default is the OpenSCADA Server on
+the domain oscada.org and it connects to your host only back through your initiative
+connection from this input transport and the user "RemCntr"! Also the connection can
+be used by the OpenSCADA developers to administrate your host or develop here
+some projects under an order.
+
+The remote station maybe your own when you configure some for such function and
+set here the address of her.
+
+So, if you want to enable the connection, you set here "Connect", "To connect", change
+the address at the need and save in your own storage.
+
+!!!! To work this function with the OpenSCADA Server, this station must be connected to Internet !!!','Транспорт використовується для підключення до віддаленої станції у контролі
+цією при створені Системних Джерел Даних для подальшого передавання їх
+даних на віддалену-ж станцію.
+
+По замовченю цією віддаленою станцією агрегації є Сервер OpenSCADA на домені
+oscada.org і він підключається до вашого хоста лише назад за вашим ініціативним
+підключенняміз від цього вхідного транспорту і користувача "RemCntr"! Також це
+підключення може бути використане розробниками OpenSCADA для адміністрування
+вашого хоста або розробки тут певних проєктів на замовлення.
+
+Віддалена станція може бути вашою власною коли ви сконфігуруєте якусь для таких
+функцій і встановите тут її адресу.
+
+Тож, якщо бажаєте увімкнути це підключення, встановіть тут "Підключення",
+"Підключатися", змініть адресу у потрібну і збережіть у вашому власному сховищі.
+
+!!!! Для роботи цієї функції із Сервером OpenSCADA, ця станція мусить бути підключена до Інтернет !!!','oscada.org:3142:2','SelfSystem',0,'<prms InBufLen="0" MSS="0" MaxQueue="10" MaxClients="20" MaxClientsPerHost="0" KeepAliveReqs="0" KeepAliveTm="60" TaskPrior="0" />
 ');
-INSERT INTO Transport_in VALUES('RemCntr','SSL','Remote Control','','oscada:3145:2','SelfSystem',0,'<prms MaxClients="20" MaxClientsPerHost="0" InBufLen="0" MSS="0" KeepAliveReqs="0" KeepAliveTm="60" TaskPrior="0" />
+INSERT INTO Transport_in VALUES('RemCntr','SSL','Remote Control','Віддалений Контроль','The transport is used for connection to a remote station to control this one in creation
+System DAQ-Sources for further their data transfer to the remote station.
+
+The remote station of aggregation such data by default is the OpenSCADA Server on
+the domain oscada.org and it connects to your host only back through your initiative
+connection from this input transport and the user "RemCntr"! Also the connection can
+be used by the OpenSCADA developers to administrate your host or develop here
+some projects under an order.
+
+The remote station maybe your own when you configure some for such function and
+set here the address of her.
+
+So, if you want to enable the connection, you set here "Connect", "To connect", change
+the address at the need and save in your own storage.
+
+!!!! To work this function with the OpenSCADA Server, this station must be connected to Internet !!!','Транспорт використовується для підключення до віддаленої станції у контролі
+цією при створені Системних Джерел Даних для подальшого передавання їх
+даних на віддалену-ж станцію.
+
+По замовченю цією віддаленою станцією агрегації є Сервер OpenSCADA на домені
+oscada.org і він підключається до вашого хоста лише назад за вашим ініціативним
+підключенняміз від цього вхідного транспорту і користувача "RemCntr"! Також це
+підключення може бути використане розробниками OpenSCADA для адміністрування
+вашого хоста або розробки тут певних проєктів на замовлення.
+
+Віддалена станція може бути вашою власною коли ви сконфігуруєте якусь для таких
+функцій і встановите тут її адресу.
+
+Тож, якщо бажаєте увімкнути це підключення, встановіть тут "Підключення",
+"Підключатися", змініть адресу у потрібну і збережіть у вашому власному сховищі.
+
+!!!! Для роботи цієї функції із Сервером OpenSCADA, ця станція мусить бути підключена до Інтернет !!!','oscada.org:3145:2','SelfSystem',0,'<prms MaxClients="20" MaxClientsPerHost="0" InBufLen="0" MSS="0" KeepAliveReqs="0" KeepAliveTm="60" TaskPrior="0" />
 ');
 COMMIT;

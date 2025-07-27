@@ -66,20 +66,24 @@ class Attr
 	    NotStored	= 0x80000	//Not stored and loaded - only dynamically
 	};
 
-	// Link types
+	// Own flags
 	enum SelfAttrFlgs {
-	    CfgConst	= 0x001,	//Constant
-	    CfgLnkIn	= 0x002,	//Input link
-	    CfgLnkOut	= 0x004,	//Output link
-	    ProcAttr	= 0x008,	//Process attribute
-	    FromStyle	= 0x040,	//Get value from style
-	    VizerSpec	= 0x080,	//Visualizer specified attribute, for allow it to modification control and transmit to the visualizer.
-					//Sets at and by a session of running project activation.
-	    SessAttrInh	= 0x010,	//Inherited attribute into the running session
-	    IsInher	= 0x020,	//Inherited attribute
+	    //  ... storing
+	    CfgConst	= 0x01,		//Link Type: Constant
+	    CfgLnkIn	= 0x02,		//Link Type: Input
+	    CfgLnkOut	= 0x04,		//Link Type: Output
+	    ProcAttr	= 0x08,		//Process attribute
+	    FromStyle	= 0x40,		//Get value from style
+	    StoreMask	= 0xFF,		//Mask of storing flags
 
-	    NoTransl	= 0x100,	//No text translation, mostly to disable the dynamic translation and in sessions
-	    IsCfgTransl	= 0x200		//The mark of the configuration translation by the prefix "val:"
+	    //  ... operative
+	    NoTransl	= 0x0100,	//No text translation, mostly to disable the dynamic translation and in sessions
+	    IsCfgTransl	= 0x0200,	//The mark of the configuration translation by the prefix "val:"
+	    ToReload	= 0x0400,	//Force reloading that one attribute, often after changing the generic type
+	    VizerSpec	= 0x0800,	//Visualizer specified attribute for allowing its to modification control and transmit to the visualizer.
+					//Sets at and by a session of running project activation.
+	    SessAttrInh	= 0x1000,	//Inherited attribute in the running session
+	    IsInher	= 0x2000	//Inherited attribute in common
 	};
 
 	//Methods

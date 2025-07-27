@@ -30,7 +30,7 @@
 <td> <a href="../Modules/VCAEngine.html" title="Special:MyLanguage/Modules/VCAEngine">VCAEngine</a> </td>
 <td> Движок Среды Визуализации и Управления
 </td>
-<td> 7.18 </td>
+<td> 7.19 </td>
 <td> GPL2 </td>
 <td> ui_VCAEngine.so </td>
 <td> en,uk,ru,de </td>
@@ -2712,85 +2712,83 @@ Where:
 <li> "vCur == -1" — выбор следующего документа для отображения, выбранный документ копируется в атрибут <i>doc</i>.</li>
 <li> "vCur == -2" — выбор предыдущего документа для отображений, выбранный документ копируется в атрибут <i>doc</i>.</li></ul>
 <p>Как было указано выше, динамика шаблона документа определяется вставками исполняемых инструкций вида "<b>&lt;?dp {procedure}&nbsp;?&gt;</b>". В процедурах могут использоваться одноимённые атрибуты виджета и функции пользовательского интерфейса программирования OpenSCADA. Кроме атрибутов виджета, зарезервированы специальные атрибуты, смотри таблицу.
-</p><p><b>Таблица.</b> Специальные и зарезервированные элементы шаблона.
+</p><p><b>Table 3.8.7.a.</b> Special and reserved elements of the template.
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Имя </th>
-<th> Назначение
+<th> Name </th>
+<th> Assignment
 </th></tr>
 <tr>
-<td colspan="2"> <i>Атрибуты</i>
+<td colspan="2"> <i>Attributes</i>
 </td></tr>
 <tr>
 <td> rez </td>
-<td> Атрибут результата исполнения процедуры, содержимое которого помещается в дерево документа.
+<td> Attribute of the result of the procedure, the contents of which is placed in the document tree.
 </td></tr>
 <tr>
 <td> lTime </td>
-<td> Время последнего формирования. Если документ формируется впервые то <i>lTime</i> равен <i>bTime</i>.
+<td> Last formation time. If the document is formed for the first time, <i>lTime</i> is equal to the <i>bTime</i>.
 </td></tr>
 <tr>
 <td> rTime </td>
-<td> Содержит время перебираемых значений, секунды, определяется внутри тегов с атрибутом "docRept".
+<td> Contains the time of look through values, seconds, defined within tags with the attribute docRept.
 </td></tr>
 <tr>
 <td> rTimeU </td>
-<td> Содержит время перебираемых значений, микросекунды, определяется внутри тегов с атрибутом "docRept".
+<td> Contains the time of look through values, microseconds, defined within tags with the attribute docRept.
 </td></tr>
 <tr>
 <td> rPer </td>
-<td> Содержит период перебора значений, атрибут "docRept".
+<td> Contains the period of look through values, the attribute "docRept".
 </td></tr>
 <tr>
 <td> mTime, mTimeU, mLev, mCat, mVal </td>
-<td>
-<p>Определяются внутри тегов с атрибутом "docAMess" при разборе сообщений архива сообщений:
-</p>
-<dl><dd><i>mTime</i> — время сообщения, секунды;</dd>
-<dd><i>mTimeU</i> — время сообщения, микросекунды;</dd>
-<dd><i>mLev</i> — уровень сообщения;</dd>
-<dd><i>mCat</i> — категория сообщения;</dd>
-<dd><i>mVal</i> — значение сообщения.</dd></dl>
+<td> Defined inside tags with the attribute "docAMess" when parsing messages of the message archive:
+<dl><dd><i>mTime</i> — time of the message, seconds;</dd>
+<dd><i>mTimeU</i> — time of the message, microseconds;</dd>
+<dd><i>mLev</i> — level of the message;</dd>
+<dd><i>mCat</i> — category of the message;</dd>
+<dd><i>mVal</i> — value of the message.</dd></dl>
 </td></tr>
 <tr>
-<td colspan="2"> <i>Специальные теги</i>
+<td colspan="2"> <i>Special tags</i>
 </td></tr>
 <tr>
-<td colspan="2"> <i>Специальные атрибуты стандартных тегов</i>
+<td colspan="2"> <i>Special attributes of the standard tags</i>
 </td></tr>
 <tr>
 <td> body.docProcLang </td>
-<td> Язык исполняемых процедур документа, по умолчанию это "JavaLikeCalc.JavaScript".
+<td> Language of the executable procedures of the document, by defaults it is "JavaLikeCalc.JavaScript".
 </td></tr>
 <tr>
 <td> *.docRept="1s" </td>
-<td> Тег с указанным атрибутом размножается, при формировании, путём смещения времени в атрибуте "rTime" на значение, указанное в данном атрибуте.
+<td> Tag with the specified attribute multiplies, during the formation, by shifting the time in the attribute "rTime" to the value specified in this attribute.
 </td></tr>
 <tr>
 <td> *.docAMess="1:PLC*" </td>
-<td> Указывает на необходимость размножения тега с атрибутом, сообщениями из архива сообщений за указанный интервал времени, согласно уровня "1" и шаблона запроса "PLC*", по категории сообщения. В шаблоне запроса могут указываться <a class="extiw" href="https://en.wikipedia.org/wiki/Regular_expression" title="wikipedia:Regular expression">регулярные выражения</a> в виде "<b>/{re}/</b>". Для данного тега, в процессе размножения, определяются атрибуты: "mTime", "mTimeU", "mLev", "mCat" и "mVal".
+<td> Indicates the need for multiplication a tag with the attribute, by messages from the message archive for the specified time interval, according to the level "1" and the query template "PLC*", by the message category. In the query template, <a class="extiw" href="https://en.wikipedia.org/wiki/Regular_expression" title="wikipedia:Regular expression">regular expressions</a> can be specified "<b>/{re}/</b>". For this tag, in the process of multiplication, the following attributes are defined: mTime, mTimeU, mLev, mCat and mVal.
 </td></tr>
 <tr>
-<td> *.docAMessArchs="ArchMod0.Archivator0[;ArchModN.ArchivatorN]" </td>
-<td> Дополняет атрибут "*.docAMess" перечнем архиваторов для чтения сообщений.
+<td> *.docAMessArchs="AMod.Archiver[;AModN.ArchiverN]" </td>
+<td> Appends the attribute "*.docAMessArchs" by a list of archivers for reading messages from.
 </td></tr>
 <tr>
 <td> *.docRevers="1" </td>
-<td> Указывает на инвертирование порядка размножения — последний сверху.
+<td> Indicates the inverting of the multiplication order — the last one above.
 </td></tr>
 <tr>
 <td> *.docAppend="1" </td>
-<td> Признак необходимости добавления результата выполнения процедуры в тег процедуры. Иначе результат исполнения заменяет содержимое тега.
+<td> Indication of the need to add the result of the procedure to the procedure tag. Otherwise, the result will replace the tag content.
 </td></tr>
 <tr>
 <td> body.docTime </td>
-<td> Время формирования документа, используется для установки атрибута <i>lTime</i> при следующем формировании документа. Не устанавливается пользователем!
+<td> Time of formation of the document. Used to set the attribute <i>lTime</i> in the time of the next formation of the document. It is not set by the user!
 </td></tr>
 <tr>
 <td> table.export="1" </td>
-<td> Включение возможности экспорта содержимого указанной таблицы в CSV-файл и другие табличные форматы.
+<td> Enable the ability to export the contents of the specified table to a CSV-file or other spreadsheet formats.
 </td></tr></table>
 <h4><span class="mw-headline" id=".D0.9A.D0.BE.D0.BD.D1.82.D0.B5.D0.B9.D0.BD.D0.B5.D1.80_.28Box.29"><span class="mw-headline-number">3.9.8</span> <span id="Box" title="#Box">Контейнер (Box)</span></span></h4>
 <p>Примитив контейнера, используется для формирования составных виджетов и/или страниц пользовательского интерфейса.

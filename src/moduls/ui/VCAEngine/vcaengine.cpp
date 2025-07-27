@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define MOD_SUBTYPE	"VCAEngine"
-#define MOD_VER		"7.18.1"
+#define MOD_VER		"7.19.4"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("The main engine of the visual control area.")
 #define LICENSE		"GPL2"
@@ -497,7 +497,7 @@ void Engine::attrsLoad( Widget &w, const string &fullDB, const string &idw, cons
 
 	if(!TBDS::dataGet(fullDB+"_io",nodePath()+tbl+"_io",cEl,TBDS::NoException)) continue;
 
-	unsigned selfFlg = cEl.cfg("SELF_FLG").getI() & ~Attr::IsCfgTransl;
+	unsigned selfFlg = cEl.cfg("SELF_FLG").getI() & Attr::StoreMask;
 	attr.at().setFlgSelf((Attr::SelfAttrFlgs)selfFlg);
 
 	tCfgVal = cEl.cfg("CFG_VAL").getS(TCfg::ExtValOne);
@@ -533,7 +533,7 @@ void Engine::attrsLoad( Widget &w, const string &fullDB, const string &idw, cons
 	unsigned flg = type >> 4;
 	type = type&0x0f;
 
-	unsigned selfFlg = cEl.cfg("SELF_FLG").getI() & ~Attr::IsCfgTransl;
+	unsigned selfFlg = cEl.cfg("SELF_FLG").getI() & Attr::StoreMask;
 
 	if(!w.attrPresent(sid)) w.attrAdd(new TFld(sid.c_str(),cEl.cfg("NAME").getS().c_str(),(TFld::Type)type,flg));
 
@@ -598,7 +598,7 @@ string Engine::attrsSave( Widget &w, const string &fullDB, const string &idw, co
 				!(/*attr.at().flgSelf()&(Attr::CfgLnkIn|Attr::FromStyle) ||*/ (attr.at().flgSelf()&Attr::CfgConst && attr.at().cfgVal().size()))));
 		cEl.cfg("IO_VAL").setS(attr.at().getS());
 	    }
-	    cEl.cfg("SELF_FLG").setI((selfFlg=attr.at().flgSelf())&(~Attr::IsCfgTransl));
+	    cEl.cfg("SELF_FLG").setI((selfFlg=attr.at().flgSelf())&Attr::StoreMask);
 	    cEl.cfg("CFG_TMPL").setNoTransl(attr.at().flgSelf()&Attr::FromStyle);
 	    cEl.cfg("CFG_TMPL").setS(attr.at().cfgTempl());
 	    isCfgTr = (attr.at().isTransl(true) && (attr.at().flgSelf()&Attr::CfgConst ||
@@ -621,7 +621,7 @@ string Engine::attrsSave( Widget &w, const string &fullDB, const string &idw, co
 	    }
 	    cElu.cfg("NAME").setS(attr.at().name());
 	    cElu.cfg("IO_TYPE").setI(attr.at().fld().type()+(attr.at().fld().flg()<<4));
-	    cElu.cfg("SELF_FLG").setI((selfFlg=attr.at().flgSelf())&(~Attr::IsCfgTransl));
+	    cElu.cfg("SELF_FLG").setI((selfFlg=attr.at().flgSelf())&Attr::StoreMask);
 	    cElu.cfg("CFG_TMPL").setNoTransl(attr.at().flgSelf()&Attr::FromStyle);
 	    cElu.cfg("CFG_TMPL").setS(attr.at().cfgTempl());
 	    isCfgTr = (attr.at().isTransl(true) && (attr.at().flgSelf()&Attr::CfgConst ||
@@ -715,7 +715,7 @@ void Engine::cntrCmdProc( XMLNode *opt )
 	    else if(!prj.empty()) {
 		//  Prepare session name
 		sess = prj;
-		for(int p_cnt = 0; sesPresent(sess); p_cnt++) sess = prj + i2s(p_cnt);
+		for(int p_cnt = 2; sesPresent(sess); p_cnt++) sess = prj + i2s(p_cnt);
 		sesAdd(sess, prj);
 		sesAt(sess).at().setUser(opt->attr("user"));
 		sesAt(sess).at().setReqUser(opt->attr("user"));

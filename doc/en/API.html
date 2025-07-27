@@ -474,8 +474,8 @@ Types (levels) of messages (enum — TMess::Type):
 <p>The structure of the message (class — TMess::SRec):
 </p>
 <ul><li> <i>SRec( ); SRec( time_t itm, int iutime = 0, const string &amp;icat = "", int8_t ilev = 0, const string &amp;imess = "" );</i> — the class constructors;</li>
-<li> <i>bool operator==( SRec &amp;vl );</i> — the object comparing;</li>
-<li> <i>time_t time; </i> — time of the message;</li>
+<li> <i>bool operator==( SRec &amp;vl );</i> — the message <i>vl</i> comparing;</li>
+<li> <i>time_t time;</i> — time of the message;</li>
 <li> <i>int utime;</i> — microsecond of the message time;</li>
 <li> <i>string categ;</i> — category of messages (usually the way inside the system);</li>
 <li> <i>int8_t level;</i> — the level of the message;</li>
@@ -1440,6 +1440,12 @@ The data acquisition mode/source (enumeration — TVArchive::SrcMode):
 <td><b>Inherited:</b></td>
 <td>By the objects of the archivers of messages of modules of the subsystem "Archives".
 </td></tr></table>
+<p><b>Data:</b><br />
+Re-implementation the structure of the message <a href="#TMess">TMess::SRec</a> (class — TMArchivator::SMRecDbl):
+</p>
+<ul><li> <i>SMRecDbl &amp;operator=( const TMess::SRec mess );</i> — the message <i>mess</i> assigning with filling double messages in <i>extM</i> for equal second of <i>time</i>;</li>
+<li> <i>bool operator==( SRec &amp;vl );</i> — the message <i>vl</i> comparing including double messages in <i>extM</i>;</li>
+<li> <i>map&lt;string, bool&gt; extM;</i> — double messages in the form "<b>&lt;lev&gt;:&lt;cat&gt;::&lt;mess&gt;</b>" for equal second of <i>time</i>.</li></ul>
 <p><b>Public methods:</b>
 </p>
 <ul><li> <i>TMArchivator( const string &amp;id, const string &amp;db, TElem *cf_el );</i> — Initializing constructor of the messages' archiver with the ID <i>id</i>, for the storage in the database <i>db</i> with the structure <i>&lt;cf_el&gt;</i>.</li>

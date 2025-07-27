@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.System file: da_smart.cpp
 /***************************************************************************
- *   Copyright (C) 2005-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -48,11 +48,11 @@ void HddSmart::getVal( TMdPrm *prm )
     unsigned long val;
     char buf[256];
     char name[31];
-    bool devOK = false;
 
     string dev = prm->cfg("SUBT").getS();
 
     //SMART attributes
+    vector<string> als;
     string cmd = TSYS::strMess(smartval_cmd,("/dev/"+dev+((dev.size()&&dev[0]=='s')?" -d ata":"")).c_str());
     FILE *fp = popen(cmd.c_str(),"r");
     while(fp && fgets(buf,sizeof(buf),fp) != NULL) {
@@ -60,13 +60,25 @@ void HddSmart::getVal( TMdPrm *prm )
 	string sId = i2s(id);
 	if(!prm->vlPresent(sId))
 	    ((TElem*)prm->daData)->fldAdd(new TFld(sId.c_str(),(string(name)+" ("+sId+")").c_str(),TFld::Integer,TFld::NoWrite));
-	prm->vlAt(sId).at().setI(val,0,true);
-	devOK = true;
+	prm->vlAt(sId).at().setI(val, 0, true);
+	als.push_back(sId);
     }
     if(fp && pclose(fp) == -1)
 	mess_warning(prm->nodePath().c_str(), _("Closing the pipe %p error '%s (%d)'!"), fp, strerror(errno), errno);
 
-    if(devOK) prm->daErr = "";
+    if(als.size()) {
+	prm->daErr = "";
+	//Checking to delete DAQ parameter's attributes
+	for(int iP = 0; iP < (int)fldSize(); ++iP) {
+	    unsigned iL;
+	    for(iL = 0; iL < als.size(); iL++)
+		if(fldAt(iP).name() == als[iL])
+		    break;
+	    if(iL >= als.size())
+		try{ fldDel(iP); --iP; }
+		catch(TError &err) { mess_warning(err.cat.c_str(), err.mess.c_str()); }
+	}
+    }
     else if(!prm->daErr.getVal().size()) {
 	prm->setEval();
 	prm->daErr = _("10:Device is not available.");

@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tarchives.h
 /***************************************************************************
- *   Copyright (C) 2003-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -50,6 +50,20 @@ class TMArchivator : public TCntrNode, public TConfig
     friend class TArchiveS;
 
     public:
+	//Data
+	// SMRecDbl - Reimplementation of structure of message to control completely
+	//            for double messages in the one-last second.
+	class SMRecDbl : public TMess::SRec
+	{
+	    public:
+		SMRecDbl &operator=( const TMess::SRec mess );
+		bool operator==( SRec &vl );
+
+	    private:
+		map<string, bool> extM;	//Extra messages in the same second
+					//  in form "<lev>:<cat>::<mess>"
+	};
+
 	//Public methods
 	TMArchivator( const string &id, const string &db, TElem *cf_el );
 
@@ -133,7 +147,7 @@ class TMArchivator : public TCntrNode, public TConfig
 
 	unsigned mRdUse  : 1;
 	unsigned mRdFirst: 1;
-	TMess::SRec lstRdMess;
+	SMRecDbl lstRdMess;
 };
 
 //************************************************

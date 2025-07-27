@@ -271,7 +271,7 @@ class TTransSock: public TTypeTransport
 
     private:
 	//Methods
-	void preDisable( int flag );
+	//void preDisable( int flag );
 	string optDescr( );
 
 	void cntrCmdProc( XMLNode *opt );	//Control interface command process

@@ -1,3 +1,35 @@
+2025-07-26 Roman (stable)
+- FIX:LibsDB.OscadaLibs: tmplib_base.initRemCntr: Fixing of saving the table of the remote OpenSCADA
+	hosts after removing old ones.
+    tmplib_DevLib.mbBase: Allowing to specify address of the register in HEX and OCTAL.
+    Security_user,Transport_in.{Sockets,SSL}::RemCntr: Appending detailed description of the objects
+	target and using.
+- !!!:LibsDB.vcaBase: wlb_Main.storeHouse: Moving the Control Panel formation and updating to
+	    the table updating code.
+	!: Appending to processing the event ws_TableEdit of checking validity row and column.
+	!: The retry cycles and updating rewrote for specifying time in toCalcCycles in seconds
+	    and updating after its elapsing.
+	Specifying the transaction mode in all SQLReq() calls.
+    wlb_doc.docUsersSet: Expanding by a possibility to specify-configure of used archivers.
+- !!:FIX:Archives,DAQ.DAQGate: The TMArchivator object appended by a reimplementation TMess::SRec with a container
+    of storing double messages in one second. And that was used in preventing double messages of
+    the redundancy and DAQ.DAQGate.
+- !!:FIX:DAQ.JavaLikeCalc: Fixing permission to the Function node after moving under ACL.
+- !!:FIX:DAQ.LogicLev: Improving the parameter reflection mode by a possibility to connect later the missing
+    at the start sources, also as unlinking-unlocking disabled sources.
+- DAQ.System: The SMART DA expanded by cleaning attributes, which missing on disk at its switch.
+- Transport.SSL: The function of holding the module connected was disabled to prevent of storring SSL-transports
+    at switching OpenSCADA-Projects. The function will be restored on systems with crashable SSL_library_init()
+    and appended of removing all own transports.
+- !:FIX:UI.VCAEngine: Implemented saving the configuration value in heritor attributes after its generic type change,
+	by single reloading. For Widget Libraries and Projects.
+    Unification the Attribute's self flags by separation to storing and operative.
+    Finished in switching from "compare(0,...) == 0" and "find() == 0" to tarts_with().
+    FIX: Fixing the syntax highlight rules of HTML in empty attributes of the tags.
+    Session indexes more than the first started from 2 not from 0.
+- UI.Vision: Unified of notifying errors of the Control Interface in a new variant the function postMess().
+
+
 2025-07-16 Roman (stable)
 - !!!!:LibsDB.OscadaLibs: tmplib_base.UPS: Expanding by implementing devices directly in this template
 	starting from Must EP2X.

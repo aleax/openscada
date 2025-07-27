@@ -758,10 +758,10 @@ void Project::cntrCmdProc( XMLNode *opt )
     else if(a_path == "/page/nmb" && ctrChkNode(opt)) {
 	vector<string> c_list;
 	list(c_list);
-	unsigned e_c = 0;
+	unsigned eC = 0;
 	for(unsigned iP = 0; iP < c_list.size(); iP++)
-	    if(at(c_list[iP]).at().enable()) e_c++;
-	opt->setText(TSYS::strMess(_("All: %d; Enabled: %d"),c_list.size(),e_c));
+	    if(at(c_list[iP]).at().enable()) eC++;
+	opt->setText(TSYS::strMess(_("All: %d; Enabled: %d"),c_list.size(),eC));
     }
     else if(a_path == "/obj/u_lst" && ctrChkNode(opt)) {
 	vector<string> ls;
@@ -1679,10 +1679,10 @@ bool Page::cntrCmdGeneric( XMLNode *opt )
     else if(a_path == "/page/nmb" && ctrChkNode(opt)) {
 	vector<string> c_list;
 	pageList(c_list);
-	unsigned e_c = 0;
+	unsigned eC = 0;
 	for(unsigned iP = 0; iP < c_list.size(); iP++)
-	    if(pageAt(c_list[iP]).at().enable()) e_c++;
-	opt->setText(TSYS::strMess(_("All: %d; Enabled: %d"),c_list.size(),e_c));
+	    if(pageAt(c_list[iP]).at().enable()) eC++;
+	opt->setText(TSYS::strMess(_("All: %d; Enabled: %d"),c_list.size(),eC));
     }
     else return Widget::cntrCmdGeneric(opt);
 
@@ -2010,11 +2010,18 @@ void PageWdg::wClear( )
     cfg("ATTRS").setS("");
 }
 
-void PageWdg::inheritAttr( const string &attr )
+void PageWdg::inheritAttr( const string &aId )
 {
     bool mdf = isModify();
-    Widget::inheritAttr(attr);
+    Widget::inheritAttr(aId);
     if(!mdf && !(nodeFlg()&ModifiedS)) modifClr();
+
+    AutoHD<Attr> attr;
+    if(aId.size() && (attr=attrAt(aId)).at().flgSelf()&Attr::ToReload) {
+	attr.at().setFlgSelf((Attr::SelfAttrFlgs)(attr.at().flgSelf()&(~Attr::ToReload)), true);
+	try { mod->attrsLoad(*this, ownerPage().ownerProj()->DB()+"."+ownerPage().ownerProj()->tbl(), ownerPage().addr(), id(), aId); }
+	catch(TError&) { }
+    }
 }
 
 void PageWdg::resourceList( vector<string> &ls )

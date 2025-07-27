@@ -309,7 +309,7 @@ void Widget::setEnable( bool val, bool force )
     if(!val) {
 	mess_sys(TMess::Debug, _("Disabling the widget."));
 
-	//Disable heritors widgets.
+	//Disable heritor widgets.
 	//!!!! Before all but else the heritors lose some attributes
 	for(unsigned iH = 0; iH < herit().size(); )
 	    if(herit()[iH].at().enable())
@@ -1632,7 +1632,7 @@ bool Widget::cntrCmdProcess( XMLNode *opt )
 		unsigned	tflg	= attr.at().fld().flg();
 		string		tvals	= attr.at().fld().values();
 		string		tsels	= attr.at().fld().selNames();
-		Attr::SelfAttrFlgs sflgs = attr.at().flgSelf();
+		unsigned	sflgs	= attr.at().flgSelf();
 
 		string tvl	= attr.at().getS();
 		string tmpl	= attr.at().cfgTempl();
@@ -1652,7 +1652,10 @@ bool Widget::cntrCmdProcess( XMLNode *opt )
 		wdg.at().attrAdd(new TFld(tid.c_str(),tnm,ttp,tflg,"","",tvals,tsels), -1, false, false, true);
 		attr = wdg.at().attrAt(tid);
 		attr.at().setS(tvl);
-		attr.at().setFlgSelf((Attr::SelfAttrFlgs)((sflgs&(~Attr::VizerSpec))|(attr.at().flgSelf()&Attr::VizerSpec)));
+		sflgs = (sflgs&(~Attr::VizerSpec))|(attr.at().flgSelf()&Attr::VizerSpec);
+		if(idcol == "type" && wdg.at().herit().size() && sflgs&(Attr::CfgConst|Attr::CfgLnkIn|Attr::CfgLnkOut))
+		    sflgs |= Attr::ToReload;
+		attr.at().setFlgSelf((Attr::SelfAttrFlgs)sflgs);
 		attr.at().setCfgVal(cfgval);
 		attr.at().setCfgTempl(tmpl);
 		attr.at().setAModif_(1);

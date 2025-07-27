@@ -1457,7 +1457,8 @@ void TMArchivator::redntDataUpdate( )
     /*if(isInitial && end() > lstRdMess.time) {
 	get(lstRdMess.time, end(), mess);
 	owner().owner().messPut(mess, ARCH_ALRM_CH);
-    }*/
+    }
+    mess.clear();*/
 
     //Preparing and call the request for messages
     // end()+1 used for decrease traffic by request end() messages in each cycle. The messages in <= end() will transfer direct.
@@ -1473,21 +1474,19 @@ void TMArchivator::redntDataUpdate( )
     mRdFirst = false;
 
     //Processing the result
-    mess.clear();
     XMLNode *mO = NULL;
-    TMess::SRec lstRdMess_;
     for(unsigned iM = 0; iM < req.childSize(); ++iM)
 	if((mO=req.childGet(iM)) && mO->name() == "it") {
 	    mess.push_back(TMess::SRec(s2ll(mO->attr("tm")),s2i(mO->attr("tmu")),mO->attr("cat"),s2i(mO->attr("lev")),mO->text()));
-	    if(mess.back().time >= lstRdMess_.time) {
-		lstRdMess_ = mess.back();
-		if(lstRdMess_ == lstRdMess) mess.pop_back();
+	    if(mess.back().time >= lstRdMess.time) {
+		if(lstRdMess == mess.back()) mess.pop_back();	//Removing double message which received already in the previous cycle
+		else lstRdMess = mess.back();			//Updating the last message
 	    }
 	}
 
-    // The bottom time border processing
-    if(lstRdMess_.time > lstRdMess.time) lstRdMess = lstRdMess_;
-    else if(lstRdMess_.time) lstRdMess = TMess::SRec(lstRdMess_.time+1);
+    // Time step down in some reasons on the remote station - just correcting the time here
+    if(mess.size() && mess.back().time < lstRdMess.time)
+	lstRdMess = TMess::SRec(mess.back().time+1);
 
     if(mess_lev() == TMess::Debug)
 	mess_debug(nodePath().c_str(), "Redundancy %s: %d", TSYS::atime2str(lstRdMess.time).c_str(), req.childSize());
@@ -1728,4 +1727,24 @@ void TMArchivator::cntrCmdProc( XMLNode *opt )
 	    mess_sys(TMess::Debug, _("Requested %d records for time %s."), rec.size(), tm2s(1e-6*(TSYS::curTime()-stTm)).c_str());
     }
     else TCntrNode::cntrCmdProc(opt);
+}
+
+//*****************************************************************************
+//* SMRecDbl - Reimplementation of structure of message to control completely *
+//*            for double messages in the one-last second.                    *
+//*****************************************************************************
+TMArchivator::SMRecDbl &TMArchivator::SMRecDbl::operator=( const TMess::SRec vl )
+{
+    if(vl.time != time) { extM.clear(); SRec::operator=(vl); }
+    else extM[i2s(vl.level)+":"+vl.categ+"::"+vl.mess] = true;
+
+    return *this;
+}
+
+bool TMArchivator::SMRecDbl::operator==( SRec &vl )
+{
+    if(SRec::operator==(vl) || (vl.time == time && extM.find(i2s(vl.level)+":"+vl.categ+"::"+vl.mess) != extM.end()))
+	return true;
+
+    return false;
 }

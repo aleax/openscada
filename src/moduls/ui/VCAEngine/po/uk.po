@@ -166,7 +166,7 @@ msgid "Base widget '%s'."
 msgstr "Базовий віджет '%s'."
 
 msgid "Parent"
-msgstr "Батько"
+msgstr "Предок"
 
 msgid "Elementary figure"
 msgstr "Елементарна фігура"
@@ -1883,7 +1883,7 @@ msgid "Parent item is empty or equal to itself!"
 msgstr "Батьківський елемент порожній або дорівнює собі!"
 
 msgid "Parent is identical to the owner for the link!"
-msgstr "Батько ідентичний до власника для посилання!"
+msgstr "Предок ідентичний до власника для посилання!"
 
 #, c-format
 msgid ""

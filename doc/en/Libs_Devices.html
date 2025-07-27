@@ -368,16 +368,16 @@ Coils (1);Input Coils (2);Registers (3);Input Registers (4)
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsMbBaseCfg.png" title="Configuration."><img alt="Configuration." height="283" src="files/LibsDevsMbBaseCfg.png" width="379" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
-<dl><dd>1. Create an output transport of the type "<a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Serial</a>" or "<a href="Modules/Sockets.html" title="Special:MyLanguage/Modules/Sockets">Sockets</a>", and set its Identifier like to "mbbase", one for each the devices' used serial bus.</dd>
-<dd>2. Set proper address and timeouts of the device.</dd>
+<dl><dd>1. [ <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">NonAutomatic</a> ] Create an output transport of the type "<a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Serial</a>" or "<a href="Modules/Sockets.html" title="Special:MyLanguage/Modules/Sockets">Sockets</a>", and set its Identifier like to "mbbase", one for each the devices' used serial bus.</dd>
+<dd>2. [ <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">NonAutomatic</a> ] Set proper address and timeouts of the device.</dd>
 <dd>3. Create and start <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">a logical controller object</a> or <a href="Modules/ModBus.html" title="Special:MyLanguage/Modules/ModBus">a ModBus controller object</a> or use any present one with need scheduling properties.</dd>
 <dd>4. Create a logical parameter object and select the template for that, one for the devices on one bus — enable the parameter.</dd>
 <dd>5. Into the tab "Template configuration" of the logical parameter object you need to set:
 <ul><li> <i>Transport</i> — to the address of the automatically created transport with its parameters after ":", accordingly to the <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">function SYS.Transport.outAt() address format</a>. Leave the field empty for <a href="Modules/ModBus.html" title="Special:MyLanguage/Modules/ModBus">the ModBus controller object</a>. Tracing for the address changing is supported.</li>
-<li> <i>Device address</i> (for <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">the logical controller object</a>) — to logical address of the device on the bus under the transport in step 1. Tracing for the address changing is supported.</li>
-<li> <i>ModBus type</i> (for <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">the logical controller object</a>) — to the ModBus protocol type/variant from the list: RTU, ASCII, TCP.</li>
-<li> <i>ModBus maximum block size</i> (for <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">the logical controller object</a>) — to the ModBus protocol package data maximum size in the range [10...200].</li>
-<li> <i>ModBus blocks merging</i> (for <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">the logical controller object</a>) — for allowance of merging the ModBus protocol fragmented blocks of the registers.</li></ul></dd>
+<li> <i>Device address</i> [ <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">LogicLevel</a> ] — to logical address of the device on the bus under the transport in step 1. Tracing for the address changing is supported.</li>
+<li> <i>ModBus type</i> [ <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">LogicLevel</a> ] — to the ModBus protocol type/variant from the list: RTU, ASCII, TCP.</li>
+<li> <i>ModBus maximum block size</i> [ <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">LogicLevel</a> ] — to the ModBus protocol package data maximum size in the range [10...200].</li>
+<li> <i>ModBus blocks merging</i> [ <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">LogicLevel</a> ] — for allowance of merging the ModBus protocol fragmented blocks of the registers.</li></ul></dd>
 <dd>6. RESULT: The logical parameter object will: dynamically create needed attributes accordingly to the attribute "Items set" value and perform interaction and placing of gathered data to the parameter attributes. Also you are able to change for writable attributes.</dd></dl>
 <p><br />
 </p>

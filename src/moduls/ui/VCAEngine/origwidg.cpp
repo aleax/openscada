@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VCAEngine file: origwidg.cpp
 /***************************************************************************
- *   Copyright (C) 2006-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -645,7 +645,7 @@ bool OrigFormEl::eventProc( const string &ev, Widget *src )
     int elTp = 0;
     switch((elTp=src->attrAt("elType").at().getI())) {
 	case F_TABLE: {
-	    if(ev.compare(0,13,"ws_TableEdit_") != 0 ||
+	    if(!ev.starts_with("ws_TableEdit_") ||
 		    src->attrAt("items").at().getS().size() > limUserFile_SZ)	//Do not apply to the representer after some size
 		break;
 	    bool setOK = false;
@@ -1482,7 +1482,7 @@ bool OrigDocument::cntrCmdAttributes( XMLNode *opt, Widget *src )
 	} catch(...) { }
 	tag = opt->childAdd("blk")->setAttr("beg","<\\w+")->setAttr("end","\\/?>")->setAttr("font_weight","1");
 	    tag->childAdd("rule")->setAttr("expr","\\b\\w+[ ]*(?==)")->setAttr("color","blue");
-	    tag->childAdd("rule")->setAttr("expr","[ ]?\"[^\"]+\"")->setAttr("color","darkgreen");
+	    tag->childAdd("rule")->setAttr("expr","[ ]?\"[^\"]*\"")->setAttr("color","darkgreen");
 	    tag->childAdd("rule")->setAttr("expr","[ ]?'[^']+'")->setAttr("color","darkgreen");
 	opt->childAdd("rule")->setAttr("expr","<\\/[\\w]+>")->setAttr("font_weight","1");
 	opt->childAdd("rule")->setAttr("expr","&([a-zA-Z]*|#\\d*);")->setAttr("color","#AF7E00");
@@ -1639,13 +1639,13 @@ void OrigDocument::nodeProcess( Widget *wdg, XMLNode *xcur, TValFunc &funcV, TFu
     if(xcur->childGet("<?dp",0,true)) {
 	if(!s2i(xcur->attr("docAppend")))
 	    for(unsigned iT = 0; iT < xcur->childSize(); ) {
-		if(xcur->childGet(iT)->name().compare(0,4,"<?dp") != 0) xcur->childDel(iT);
+		if(!xcur->childGet(iT)->name().starts_with("<?dp")) xcur->childDel(iT);
 		else iT++;
 	    }
 	//Call procedures
 	for(int iT = 0; iT < (int)xcur->childSize(); iT++) {
 	    XMLNode *curPrc = xcur->childGet(iT);
-	    if(curPrc->name().compare(0,4,"<?dp") != 0) continue;
+	    if(!curPrc->name().starts_with("<?dp")) continue;
 	    try {
 		// Compile for new instruction
 		SYS->daq().at().at(TSYS::strSepParse(iLang,0,'.')).
@@ -1801,7 +1801,7 @@ void OrigDocument::nodeClear( XMLNode *xcur )
     xcur->attrDel("docAMess");
 
     for(unsigned iC = 0; iC < xcur->childSize(); )
-	if(xcur->childGet(iC)->name().compare(0,4,"<?dp") == 0) xcur->childDel(iC);
+	if(xcur->childGet(iC)->name().starts_with("<?dp")) xcur->childDel(iC);
 	else nodeClear(xcur->childGet(iC++));
 }
 

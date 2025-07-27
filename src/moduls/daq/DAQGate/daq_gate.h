@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.DAQGate file: daq_gate.h
 /***************************************************************************
- *   Copyright (C) 2007-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -162,8 +162,8 @@ class TMdContr: public TController
 
 	    float cntr;
 	    map<string, map<string,string> > asynchWrs;	//Asynchronous writings list: [prm][attr][vl]
-							//   for the ready requests that is: ["<ReadyReqs>"][req][cmd]
-	    map<string, TMess::SRec>	lstMess;
+							//  for the ready requests that is: ["<ReadyReqs>"][req][cmd]
+	    map<string, TMArchivator::SMRecDbl>	lstMess;
 	    string err;					//!!!! MtxString there causes for deadlocks
 
 	    ResMtx reqM, aWrRes, dataRes;

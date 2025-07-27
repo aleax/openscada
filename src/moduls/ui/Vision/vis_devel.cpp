@@ -1221,7 +1221,7 @@ void VisDevelop::itDBLoad( )
 	    // Send load request
 	    XMLNode req("load");
 	    req.setAttr("path",cur_wdg+"/%2fobj")->setAttr("force", (sender()==actDBLoadF)?"1":"");
-	    if(cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+	    if(cntrIfCmd(req)) mod->postMess(req, this);
 	    else emit modifiedItem(cur_wdg);
 	}
     }
@@ -1247,11 +1247,7 @@ void VisDevelop::itDBSave( )
 		// Sending the saving request
 		XMLNode req("save");
 		req.setAttr("path", cur_wdg+"/%2fobj")->setAttr("force", (sender()==actDBSaveF)?"1":"");
-		if(cntrIfCmd(req)) {
-		    if(req.attr("mtxt").size())
-			mod->postMess(req.attr("mcat").c_str(), req.attr("mtxt").c_str(), TVision::Warning, this);
-		    else mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
-		}
+		if(cntrIfCmd(req)) mod->postMess(req);
 	    }
 	}
     }
@@ -1282,7 +1278,7 @@ void VisDevelop::prjNew( )
     if(dlg.exec() == QDialog::Accepted) {
 	XMLNode req("add");
 	req.setAttr("path", "/%2fprm%2fcfg%2fprj")->setAttr("id", dlg.id().toStdString())->setText(dlg.name().toStdString());
-	if(cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+	if(cntrIfCmd(req)) mod->postMess(req, this);
 	else {
 	    string nId = req.attr("id");
 	    // Set enable for item container
@@ -1300,7 +1296,7 @@ void VisDevelop::libNew( )
     if(dlg.exec() == QDialog::Accepted) {
 	XMLNode req("add");
 	req.setAttr("path", "/%2fprm%2fcfg%2fwlb")->setAttr("id",dlg.id().toStdString())->setText(dlg.name().toStdString());
-	if(cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+	if(cntrIfCmd(req)) mod->postMess(req, this);
 	else {
 	    string nId = req.attr("id");
 	    // Set enable for item container
@@ -1337,7 +1333,7 @@ void VisDevelop::visualItAdd( QAction *cact, const QPointF &pnt, const string &i
 	//  Present include widgets list request
 	if(!sid1.compare(0,4,"prj_") && pnt.isNull()) req.setAttr("path", own_wdg+"/%2fpage%2fpage");
 	else req.setAttr("path", own_wdg+"/%2finclwdg%2fwdg");
-	if(cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+	if(cntrIfCmd(req)) mod->postMess(req, this);
 	else {
 	    //  Get parent widget id
 	    string baseNm = "item";
@@ -1374,7 +1370,7 @@ void VisDevelop::visualItAdd( QAction *cact, const QPointF &pnt, const string &i
 
 	// Create widget
 	int err = cntrIfCmd(req);
-	if(err) mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+	if(err) mod->postMess(req, this);
 	if(err == 1)	emit modifiedItem(new_wdg+req.attr("id"));					//Warning
 	else if(!err) {
 	    new_wdg += req.attr("id");
@@ -1403,7 +1399,7 @@ void VisDevelop::visualItAdd( QAction *cact, const QPointF &pnt, const string &i
 		if(actSubW) actSubW->setFocus(Qt::MouseFocusReason);	//To set the focus to target subwindow and the new widget selecting
 		//work_space->setActiveSubWindow(actSubW);
 	    }
-	    if(err) mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+	    if(err) mod->postMess(req, this);
 
 	    emit modifiedItem(new_wdg);
 	}
@@ -1469,8 +1465,7 @@ void VisDevelop::visualItDel( const string &itms, bool chNoWr )
 
 	//Send remove context
 	int reqRez = 0;
-	if((reqRez=cntrIfCmd(req)))
-	    mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), (reqRez==TError::Core_CntrWarning)?TVision::Warning:TVision::Error, this);
+	if((reqRez=cntrIfCmd(req))) mod->postMess(req, this);
 
 	if(reqRez == TError::NoError || reqRez == TError::Core_CntrWarning) {
 	    if(pElCnt < 3)	emit modifiedItem(del_wdg);
@@ -1595,7 +1590,7 @@ void VisDevelop::visualItClear( const string &elWa )
     for(int w_off = 0; (clrW=TSYS::strSepParse(workWdgLoc,0,';',&w_off)).size(); ) {
 	XMLNode req("set");
 	req.setAttr("path",clrW+"/%2fwdg%2fcfg%2fclear")->setAttr("attr",workAttr);
-	if(cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+	if(cntrIfCmd(req)) mod->postMess(req, this);
 	else emit modifiedItem(clrW);
     }
 }
@@ -1627,7 +1622,7 @@ void VisDevelop::visualItDownParent( const string &elWa )
     for(int w_off = 0; (clrW=TSYS::strSepParse(workWdgLoc,0,';',&w_off)).size(); ) {
 	XMLNode req("set");
 	req.setAttr("path",clrW+"/%2fwdg%2fcfg%2fchDown")->setAttr("attr", workAttr);
-	if(cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+	if(cntrIfCmd(req)) mod->postMess(req, this);
 	else emit modifiedItem(req.attr("chParent"));
     }
 }
@@ -1744,7 +1739,7 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 	}
 	// Prepare new widget identifier
 	if(wdst.empty()) {
-	    if(cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+	    if(cntrIfCmd(req)) mod->postMess(req, this);
 	    else {
 		zLev = req.childSize();
 		for(unsigned iW = 0; iW < req.childSize(); )
@@ -1794,7 +1789,7 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 		    setAttr("src", s_elp+"/"+s_el)->setAttr("dst", d_elp+"/"+d_el);
 		int err = cntrIfCmd(req);
 		if(err) {
-		    mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+		    mod->postMess(req, this);
 		    copy_els.push_back(d_elp+"/"+d_el);	//!!!! Update the item in any case at errors due to the possible restoring of it
 		}
 		if(!err || err == 1) {	//Not errors or warnings

@@ -30,7 +30,7 @@
 <td> <a href="../Modules/VCAEngine.html" title="Special:MyLanguage/Modules/VCAEngine">VCAEngine</a> </td>
 <td> Рушій Середовища Візуалізації та Управління
 </td>
-<td> 7.18 </td>
+<td> 7.19 </td>
 <td> GPL2 </td>
 <td> ui_VCAEngine.so </td>
 <td> en,uk,ru,de </td>
@@ -2752,11 +2752,11 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 </td></tr>
 <tr>
 <td> rTime </td>
-<td> Містить час перебируваних значень, секунди, визначається всередині тегів з атрибутом "docRept".
+<td> Містить час перебирання значень, секунди, визначається всередині тегів з атрибутом "docRept".
 </td></tr>
 <tr>
 <td> rTimeU </td>
-<td> Містить час перебируваних значень, мікросекунди, визначається всередині тегів з атрибутом "docRept".
+<td> Містить час перебирання значень, мікросекунди, визначається всередині тегів з атрибутом "docRept".
 </td></tr>
 <tr>
 <td> rPer </td>
@@ -2792,8 +2792,8 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> Вказує на необхідність розмноження тегу з атрибутом, повідомленнями з архіву повідомлень за вказаний інтервал часу, згідно рівня "1" та шаблону запиту "PLC*", за категорією повідомлення. У шаблоні запиту можуть вказуватися <a class="extiw" href="https://en.wikipedia.org/wiki/Regular_expression" title="wikipedia:Regular expression">регулярні вирази</a> у вигляді "<b>/{re}/</b>". Для даного тегу, у процесі розмноження, визначаються атрибути: "mTime", "mTimeU", "mLev", "mCat" и "mVal".
 </td></tr>
 <tr>
-<td> *.docAMessArchs="ArchMod0.Archivator0[;ArchModN.ArchivatorN]" </td>
-<td> Доповнює атрибут "*.docAMess" переліком архіваторів для читання повідомлень.
+<td> *.docAMessArchs="AMod.Archiver[;AModN.ArchiverN]" </td>
+<td> Доповнює атрибут "*.docAMessArchs" переліком архіваторів для читання повідомлень звідти.
 </td></tr>
 <tr>
 <td> *.docRevers="1" </td>
