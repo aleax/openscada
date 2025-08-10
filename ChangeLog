@@ -1,3 +1,11 @@
+2025-08-10 Roman (stable)
+- !!:LibsDB.OscadaLibs: tmplib_DevLib.mbBase: Expanding in support by the types "Int8 (i8)" and "Double (d)",
+    also as by recreation attributes with changed type and removing attributes are missing in the items list.
+- !!:SYS.Building: configure.ac: Core library version risen to 4:12:0.
+- DAQ: Appending the Parameter object by copying dynamic attributes with archives on the source attributes.
+    System: Renaming the message "Voltage minimum" to "Voltage minimum design" of the "Power" DA.
+
+
 2025-07-26 Roman (stable)
 - FIX:LibsDB.OscadaLibs: tmplib_base.initRemCntr: Fixing of saving the table of the remote OpenSCADA
 	hosts after removing old ones.
@@ -12,8 +20,9 @@
 	Specifying the transaction mode in all SQLReq() calls.
     wlb_doc.docUsersSet: Expanding by a possibility to specify-configure of used archivers.
 - !!:FIX:Archives,DAQ.DAQGate: The TMArchivator object appended by a reimplementation TMess::SRec with a container
-    of storing double messages in one second. And that was used in preventing double messages of
-    the redundancy and DAQ.DAQGate.
+	of storing double messages in one second. And that was used in preventing double messages of
+	the redundancy and DAQ.DAQGate.
+    Appending name of the controller object to the remote messages is set conditional from its missing in the message.
 - !!:FIX:DAQ.JavaLikeCalc: Fixing permission to the Function node after moving under ACL.
 - !!:FIX:DAQ.LogicLev: Improving the parameter reflection mode by a possibility to connect later the missing
     at the start sources, also as unlinking-unlocking disabled sources.

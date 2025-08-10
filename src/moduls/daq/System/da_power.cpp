@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.System file: da_power.cpp
 /***************************************************************************
- *   Copyright (C) 2023-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2023-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -81,7 +81,7 @@ void Power::getVal( TMdPrm *prm )
 	if(devChkAccess(trg,lab="voltage_now"))
 	    ((TElem*)prm->daData)->fldAdd(new TFld(lab,trS("Voltage"),TFld::Real,TFld::NoWrite));
 	if(devChkAccess(trg,lab="voltage_min_design"))
-	    ((TElem*)prm->daData)->fldAdd(new TFld(lab,trS("Voltage minimum"),TFld::Real,TFld::NoWrite));
+	    ((TElem*)prm->daData)->fldAdd(new TFld(lab,trS("Voltage minimum design"),TFld::Real,TFld::NoWrite));
 	if(devChkAccess(trg,lab="cycle_count"))
 	    ((TElem*)prm->daData)->fldAdd(new TFld(lab,trS("Cycle count"),TFld::Integer,TFld::NoWrite));
 	if(devChkAccess(trg,lab="power_now"))

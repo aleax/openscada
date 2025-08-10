@@ -4781,7 +4781,7 @@ INSERT INTO tmplib_DevLib VALUES('mbBase','ModBus base','','','ModBus base templ
 Author: Roman Savochenko <roman@oscada.org>
 Total complexity: 0.5 HD
 Sponsored by, for whole complexity: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 1.3.1
+Version: 1.4.0
 License: GPLv2','','',30,0,'JavaLikeCalc.JavaScript
 //Same request to the device
 function req(PDU) {
@@ -4801,6 +4801,7 @@ if(f_start) {
 	tr = EVAL;
 	dt = new Object(); dtI = new Object();
 	items_ = "";
+	itemsO = new Object();
 }
 
 //Parse the items set and create user attributes
@@ -4813,6 +4814,7 @@ if(items != items_) {
 			if(iDt != "10000") dtW[iDt].mark = false;
 	}
 	// Append/Update present ones
+	itemsCurO = new Object();
 	for(off = 0; (sIt=items.parseLine(0,off)).length || off < items.length; ) {
 		if(!sIt.length || sIt[0] == "#")	continue;
 		off1 = 0;
@@ -4828,20 +4830,25 @@ if(items != items_) {
 		else dt[itO.addr.toString(16,5)] = itO;
 		if(itO.tp == "u" || itO.tp == "i" || itO.tp == "u2" || itO.tp == "i2")	{ wTp = "integer"; itO.sz = 2; }
 		else if(itO.tp == "u4" || itO.tp == "i4")	{ wTp = "integer"; itO.sz = 4; }
+		else if(itO.tp == "i8")	{ wTp = "integer"; itO.sz = 8; }
 		else if(itO.tp == "s")	{ wTp = "string"; itO.sz = 16; }
+		else if(itO.tp == "d") { wTp = "real"; itO.sz = 8; }
 		else { wTp = "real"; itO.sz = 4; }
 		itO.rd = (itO.md.indexOf("r") >= 0);
 		itO.wr = (itO.md.indexOf("w") >= 0);
 		itO.rev = (itO.md.indexOf("~") >= 0);
 		if(!itO.wr)	wTp += "|ro";
+		if(itemsO[itO.id] != null && itemsO[itO.id] != wTp) { this.attrDel(itO.id); delete itemsO[itO.id]; }
 		if(itO.rd || itO.wr) {
 			this.attrAdd(itO.id, itO.nm, wTp);
 			if(itO.wr)	itO.val = this[itO.id].get();
 			itO.mark = true;
+			itemsO[itO.id] = itemsCurO[itO.id] = wTp;
 		}
 	}
 	dt["10000"] = EVAL; dtI["10000"] = EVAL;
-	// Check, remove item and set to EVAL the attribute
+
+	// Checking, removing item and setting to EVAL the attribute
 	for(iSp = 0; iSp < 2; iSp++) {
 		dtW = (iSp == 1) ? dtI : dt;
 		for(var iDt in dtW) {
@@ -4850,6 +4857,13 @@ if(items != items_) {
 			delete dtW[iDt];
 		}
 	}
+
+	// Removing attributes
+	for(var itId in itemsO)
+		if(itemsCurO[itId] == null)
+		{ this.attrDel(itId); delete itemsO[itId]; }
+
+	delete itemsCurO;
 }
 
 if(f_start || f_stop) return;
@@ -4947,7 +4961,11 @@ else {
 					else if(itO1.tp == "i4")
 						tVl = itO1.rev ? io.read("int16", 1)*65536 + io.read("uint16", 1) :
 											io.read("uint16", 1) + io.read("int16", 1)*65536;
+					else if(itO1.tp == "i8")
+						tVl = itO1.rev ? io.read("int16",1)*pow(2,6*8) + io.read("uint16",1)*pow(2,4*8) + io.read("int16",1)*pow(2,2*8) + io.read("uint16",1) :
+											io.read("uint16",1) + io.read("int16",1)*pow(2,2*8) + io.read("int16",1)*pow(2,4*8) + io.read("int16",1)*pow(2,6*8);
 					else if(itO1.tp == "s")	tVl = io.read("char", blk[0].sz);
+					else if(itO1.tp == "d")	tVl = io.read("double", 1);
 					else {
 						w1 = io.read("uint16", 1); w2 = io.read("uint16", 1);
 						tVl = itO1.rev ? Special.FLibSYS.floatMergeWord(w2, w1) :
@@ -4977,7 +4995,7 @@ if(tErr.toInt()) {
 			}
 		}
 }
-f_err = tErr;','','',1726384559);
+f_err = tErr;','','',1753792471);
 INSERT INTO tmplib_DevLib VALUES('SLOT','Slot LTD devices','','','The template implements support for counters and correctors of the "SLOT" LTD production. The devices protocol is flexible and uniform for implementation of reading all available archives also as setting the configuration fields, but currently there was need only for reading the hourly archives, so the template reads the daily and hourly archives and some set of the instantaneous parameters.
 
 The template includes also code for connect the counters through modems using the AT-commands.
@@ -17585,11 +17603,9 @@ INSERT INTO tmplib_DevLib_io VALUES('mbBase','mbType','ModBus type [RTU|ASCII|TC
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','maxBlkSz','ModBus maximum block size [10...200]',1,64,'200',3,'Максимальный размер блока ModBus [10...200]','','Максимальний розмір блоку ModBus [10...200]','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','fragMerge','ModBus blocks merging',3,64,'1',4,'Объединение блоков ModBus','','Поєднання блоків ModBus','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','items','Items set
-Rows in the form "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u|i|u2|i2|u4|i4|r|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>
-
-',5,'Набор элементов
-Строки в формате "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','Набір елементів
-Рядки у форматі "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','');
+Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u|i|u2|i2|u4|i4|i8|r|d|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>',5,'Набор элементов
+Строки в формате "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','Набір елементів
+Рядки у форматі "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','tr','Output transport',4,0,'',6,'Выходной транспорт','','Вихідний транспорт','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','this','Object',4,0,'',7,'Объект','','Об''єкт','','');
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','zeroP','Set zero',3,32,'',4,'Установить ноль','','Встановити нуль','','');

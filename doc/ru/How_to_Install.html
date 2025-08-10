@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Документы/Как/Установить</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Documents%2FHow+to%2FInstall&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Documents/How_to/Install" title="Documents/How to/Install">Documents/How to/Install</a> and the translation is 100% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/How_to_Install.html" title="Documents/How to/Install (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/How_to_Install.html" title="Документи/Як/Встановити (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Documents%2FHow+to%2FInstall&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Documents/How_to/Install" title="Documents/How to/Install">Documents/How to/Install</a> and the translation is 96% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/How_to_Install.html" title="Documents/How to/Install (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/How_to_Install.html" title="Документи/Як/Встановити (100% translated)">Українська</a></div></div>
 <div style="float:right; border:1px solid gray; width:300px; padding:2px; margin-left: 10pt; margin-bottom: 10pt;">
 <ul><li> <b>Автор:</b> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Роман Савоченко</a></li></ul>
 </div>
@@ -48,24 +48,29 @@
 <li> <b>openscada</b> — типовая-полная установка OpenSCADA.</li></ul>
 <p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> В случае с <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутивом Автоматизации</a> и пакетами версии продолжительной поддержки (LTS), к основному названию пакетов добавляется суффикс "-lts" — "openscada-lts", поскольку репозиторий один и он содержит пакеты обоих ветвей, Рабочей и LTS.
 </p><p>Установка-обновление из репозитория является простым, но специфичным для дистрибутива Linux, оконного менеджера или отдельной программы работы с репозиториями и пакетами, поэтому отошлём читателя к соответствующей документации на дистрибутив или программу, которые он использует. Здесь-же вкратце рассмотрим добавление репозитория и установку OpenSCADA с помощью типовых инструментов командной строки:
-</p><p><b><span id="ReadyPacksRepoDeb" title="#ReadyPacksRepoDeb">Репозитории пакетов, основанные на менеджере APT (Debian, Ubuntu, ALTLinux)</span></b> — добавляются помещением загруженного файла "openscada.list" в директорию "/etc/apt/sources.list.d" или редактированием файла /etc/apt/sources.list, вставкой одной строки:<br />
-<i>Debian (LTS и Work, <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#Debian" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">репозиторий Linux автоматизації</a>):</i> "deb <a class="external free" href="http://ftp.oscada.org/Debian/12/openscada" rel="nofollow noreferrer noopener" target="_blank">http://ftp.oscada.org/Debian/12/openscada</a> ./"<br />
+</p><p><b><span id="ReadyPacksRepoDeb" title="#ReadyPacksRepoDeb">Package repositories based on the package manager APT (Debian, Ubuntu, ALTLinux)</span></b> — are added by the location of the downloaded file "openscada.list" to the /etc/apt/sources.list.d folder or by editing the /etc/apt/sources.list file by inserting one line:<br />
+<i>Debian (LTS and Work, <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#Debian" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Automation Linux repository</a>):</i> "deb <a class="external free" href="http://ftp.oscada.org/Debian/12/openscada" rel="nofollow noreferrer noopener" target="_blank">http://ftp.oscada.org/Debian/12/openscada</a> ./"<br />
 <i>Ubuntu (LTS):</i> "deb <a class="external free" href="http://ftp.oscada.org/OpenSCADA/LTS/Ubuntu/22.04" rel="nofollow noreferrer noopener" target="_blank">http://ftp.oscada.org/OpenSCADA/LTS/Ubuntu/22.04</a> ./"<br />
 <i>Ubuntu (Work):</i> "deb <a class="external free" href="http://ftp.oscada.org/OpenSCADA/Work/Ubuntu/22.04" rel="nofollow noreferrer noopener" target="_blank">http://ftp.oscada.org/OpenSCADA/Work/Ubuntu/22.04</a> ./"<br />
-Установка:
+Installing:
 </p>
 <div class="mw-highlight mw-content-ltr" dir="ltr"><pre>apt-get update
-apt-get install openscada-model-aglks
+apt-get purge openscada*                   <span class="c"># Completely removing before installing other branch</span>
+apt-get install openscada-model-aglks      <span class="c"># Installing Work</span>
+apt-get install openscada-lts-model-aglks  <span class="c"># Installing LTS</span>
 </pre></div>
-<p><i>ALTLinux (LTS и Work, <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#ALTLinux" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">репозиторий Linux автоматизації</a>):</i> "rpm <a class="external free" href="http://ftp.oscada.org/ALTLinux/7" rel="nofollow noreferrer noopener" target="_blank">http://ftp.oscada.org/ALTLinux/7</a> openscada main"<br />
-Установка:
+<p><i>ALTLinux (LTS and Work, <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#ALTLinux" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Automation Linux repository</a>):</i> "rpm <a class="external free" href="http://ftp.oscada.org/ALTLinux/7" rel="nofollow noreferrer noopener" target="_blank">http://ftp.oscada.org/ALTLinux/7</a> openscada main"<br />
+Installing:
 </p>
 <div class="mw-highlight mw-content-ltr" dir="ltr"><pre>apt-get update
-apt-get install openscada-Model.AGLKS
+apt-get install openscada-Model.AGLKS      <span class="c"># Installing Work</span>
+apt-get install openscada_LTS-Model.AGLKS  <span class="c"># Installing LTS</span>
 </pre></div>
-<p>Добавление ключа проверки подписи (подлинности) репозитория и пакетов в нём (необязательно и используется не во всех репозиториях):
+<p>Adding the signature verification key (the authenticity) of the repository and packages in it (not necessarily and not in all repositories):
 </p>
-<div class="mw-highlight mw-content-ltr" dir="ltr"><pre>wget -O - http://ftp.oscada.org/Misc/pkgSignKey <span class="p">|</span> sudo apt-key add -
+<div class="mw-highlight mw-content-ltr" dir="ltr"><pre>wget -P /etc/apt/trusted.gpg.d http://ftp.oscada.org/Misc/openscada-archive-keyring.asc
+<span class="c"># or on old Debian systems</span>
+wget -O - http://ftp.oscada.org/Misc/pkgSignKey <span class="p">|</span> sudo apt-key add -
 </pre></div>
 <p><b><span id="ReadyPacksRepoRH" title="#ReadyPacksRepoRH">Репозитории пакетов, основанные на менеджере пакетов YUM (RedHat, Fedora, CentOs)</span></b> — добавляются загрузкой или созданием файла /etc/yum.repos.d/openscada.repo с содержимым:
 </p>
@@ -154,5 +159,5 @@ apt-get install openscada-Model.AGLKS
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/How_to/Install/ru">Documents/How_to/Install/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">July 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3033</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/How_to/Install/ru">Documents/How_to/Install/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">August 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3038</td></tr></table></body>
 </html>

@@ -158,7 +158,7 @@ TTransSock::~TTransSock( )
 {
     //!!!! Due to SSL_library_init() is some time crashable at second call, saw on Ubuntu 16.04
     if(SYS->stopSignal() == SIGUSR2) {
-	//???? Closing all transports then
+	//???? Removing all transports then
 
 	throw err_sys("Hold when overloaded to another project.");
     }
