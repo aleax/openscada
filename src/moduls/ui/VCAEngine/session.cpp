@@ -2333,14 +2333,15 @@ void SessWdg::calc( bool first, bool last, int pos )
 			// ... to source Widget/Page of opening this one Page
 			if((sev_path=attrAt("pgOpenSrc").at().getS()).size()) {
 			    AutoHD<SessWdg> swdg = ownerSess()->nodeAt(sev_path, 1, 0, 0, true);
-			    if(!swdg.freeStat()) swdg.at().eventAdd(sevup);
+			    if(!swdg.freeStat() && !TSYS::strParse(sevup,1,":").starts_with(sev_path.c_str()))
+				swdg.at().eventAdd(sevup);
 			}
 			// ... to the upper page
 			vector<string> lst = ownerSess()->openList();
 			string prev;
 			for(unsigned iF = 0; iF < lst.size(); iF++)
 			    if(lst[iF] == addr()) {
-				if(prev.size() && prev != sev_path)
+				if(prev.size() && prev != sev_path && !TSYS::strParse(sevup,1,":").starts_with(prev.c_str()))
 				    ((AutoHD<SessWdg>)mod->nodeAt(prev)).at().eventAdd(sevup);
 				break;
 			    } else prev = lst[iF];

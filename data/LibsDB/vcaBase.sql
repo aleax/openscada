@@ -13477,6 +13477,7 @@ GAANA6BhADQMgIYB0DAAGgZAwwBoGAANA6BhADQMgIYB0DAAGgZA+/cBXGudpin0jD3lef4BCBlp
 var wUser;
 var termPanel;			//Terminator panel, used to control complex fields
 var itEdPanelOff;		//Height offset of the last item of the panel
+var fClrToEd;
 
 if(f_start || wUser != this.ownerSess().reqUser()) {
 	wUser = this.ownerSess().reqUser(), f_start = true;
@@ -13498,6 +13499,7 @@ if(f_start || wUser != this.ownerSess().reqUser()) {
 	geomH = geomHOrig;
 	dataTbl_geomY = fltrCol0_geomY + fltrCol0_geomH;
 	dataTbl_geomH = itDel_geomY - dataTbl_geomY + itDel_geomH;
+	fClrToEd = null;
 }
 
 //Functions
@@ -14156,7 +14158,6 @@ for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
 	if(sval == "ws_BtToggleChange:/btItEdit")	{
 		toCalcCycles = 0.5;
 		// Dynamic filter fields hide/show
-		var fClrToEd;
 		for(iF = 1; iF < fMax; iF++) {
 			tVal = (fClrToEd && iF <= fClrToEd);
 			if(this["fltr"+iF].attr("en"))	fClrToEd = iF;
@@ -24789,7 +24790,7 @@ The frame provides currently and in future for next features:
   - fast control and accessing data of the complex fields through the dynamic Control Panel based on the Terminator frame.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.3.3
+Version: 2.3.4
 License: GPLv2',32,'','','','Елемент-кадр слугує для контролю складу зі зберігання-керування речами різних класів-категорій. Початково його розроблено та перевірено на класі "Бібліотека". Кадр передбачає прямий доступ до БД за SQL та наразі підтримує лише MySQL/MariaDB.
 
 Кадр надає наразі, та надасть у майбутньому, наступні властивості:
@@ -24804,7 +24805,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для кон�
   - швидкий контроль і доступ до даних складних полів через динамічну Панель Керування, засновану на Термінальному кадрі.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.3.3
+Версія: 2.3.4
 Лицензия: GPLv2','','','','','','');
 INSERT INTO wlb_Main_io VALUES('storeHouse','geomX','6',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('storeHouse','geomY','62',32,'','','','','','','','','','');

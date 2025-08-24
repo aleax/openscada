@@ -1,3 +1,15 @@
+2025-08-24 Roman (stable)
+- FIX:LibsDB.vcaBase: wlb_Main.storeHouse: Preventing of show second filter field in the item form
+    after change the user.
+- Archives.Value: The diagram building function on the configuration page of the value archive switched
+    to limit the vertical-value space in the specified space.
+- FIX:UI.VCAEngine: The events transition algorithm was prevented from the events ping pong by checking
+    the global path of the event with the target page.
+- UI.WebVision: Text fields of the FormEl primitive:
+    - buttons were set to "lineHeight = 1.0" for text;
+    - FireFox: appended by some workaround in preventing of loss the keyboard events during network activity.
+
+
 2025-08-10 Roman (stable)
 - !!:LibsDB.OscadaLibs: tmplib_DevLib.mbBase: Expanding in support by the types "Int8 (i8)" and "Double (d)",
     also as by recreation attributes with changed type and removing attributes are missing in the items list.
