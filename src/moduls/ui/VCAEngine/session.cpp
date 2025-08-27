@@ -364,7 +364,7 @@ void Session::uiCmd( const string &com, const string &prm, const string &src )
     for(int iOp = opLs.size()-1; iOp >= 0; iOp--) {
 	string curPtEl, curEl;
 	for(int iEl = 0; (curPtEl=TSYS::pathLev(prm,iEl++)).size(); )
-	    if((curEl=TSYS::pathLev(opLs[iOp],iEl)).empty() || (curPtEl.find("pg_") == 0 && curPtEl != curEl)) break;
+	    if((curEl=TSYS::pathLev(opLs[iOp],iEl)).empty() || (curPtEl.starts_with("pg_") && curPtEl != curEl)) break;
 	if(curPtEl.empty()) { oppg = opLs[iOp]; break; }
     }
 
@@ -378,7 +378,7 @@ void Session::uiCmd( const string &com, const string &prm, const string &src )
 	AutoHD<SessPage> cpg, cpg_;
 	for(unsigned iEl = 0; (curPtEl=TSYS::pathLev(prm,iEl++)).size(); ) {
 	    string opPg;
-	    if(curPtEl.find("pg_") == 0) opPg = curPtEl.substr(3);
+	    if(curPtEl.starts_with("pg_")) opPg = curPtEl.substr(3);
 	    else if(curPtEl == "*" || (curPtEl == "$" && (com == "next" || com == "prev"))) {
 		vector<string> pls;
 		int iL;
@@ -878,10 +878,10 @@ Session::Notify::Notify( uint8_t itp, const string &ipgProps, Session *iown ) : 
     string iLn, iOpt, iProps = props();
     bool hasLang  = false, hasFlags = false;
     for(int off = 0, lCnt = 0, fPos; (!hasLang || !hasFlags) && (iLn=TSYS::strLine(iProps,0,&off)).size(); lCnt++)
-	if(!hasLang && !lCnt && iLn.find("#!") == 0) { hasLang = comIsExtScript = true; continue; }
+	if(!hasLang && !lCnt && iLn.starts_with("#!")) { hasLang = comIsExtScript = true; continue; }
 	else if(!hasFlags && (size_t)(fPos=iLn.find("flags=")) != string::npos) {
 	    for(fPos += 6; (iOpt=TSYS::strParse(iLn,0,"|",&fPos)).size(); )
-		if(iOpt.compare(0,10,"notifyServ") == 0) {
+		if(iOpt.starts_with("notifyServ")) {
 		    f_notify = true;
 		    repDelay = (iOpt.size() > 10) ? vmax(0,vmin(100,atoi(iOpt.c_str()+10))) : -1;
 		}
@@ -1357,13 +1357,13 @@ AutoHD<TCntrNode> SessPage::chldAt( int8_t igr, const string &name, const string
 AutoHD<Widget> SessPage::wdgAt( const string &wdg, int lev, int off ) const
 {
     //Check for global
-    if(lev == 0 && off == 0 && wdg.compare(0,1,"/") == 0)
+    if(lev == 0 && off == 0 && wdg.starts_with("/"))
 	try { return (AutoHD<Widget>)ownerSess()->nodeAt(wdg,1); }
 	catch(TError &err) { return AutoHD<Widget>(); }
 
     int offt = off;
     string iw = TSYS::pathLev(wdg, lev, true, &offt);
-    if(iw.compare(0,3,"pg_") == 0) {
+    if(iw.starts_with("pg_")) {
 	if(pagePresent(iw.substr(3))) return pageAt(iw.substr(3)).at().wdgAt(wdg, 0, offt);
 	else return AutoHD<Widget>();
     }
@@ -1457,7 +1457,7 @@ bool SessPage::attrChange( Attr &cfg, TVariant prev )
 			      TSYS::strParse(attr.at().cfgTempl(),0,"|") == "<page>")) continue;
 			atrId = TSYS::strParse(attr.at().cfgTempl(),1,"|");
 			if(src.at().attrPresent(atrId)) {
-			    if((sCfgVal=src.at().attrAt(atrId).at().cfgVal()).compare(0,4,"prm:") == 0 &&
+			    if((sCfgVal=src.at().attrAt(atrId).at().cfgVal()).starts_with("prm:") &&
 				!SYS->daq().at().attrAt(sCfgVal.substr(4),0,true).freeStat())
 			    {
 				if(prmLnk.empty()) prmLnk = sCfgVal.substr(4);
@@ -1479,7 +1479,7 @@ bool SessPage::attrChange( Attr &cfg, TVariant prev )
 			for(unsigned iAl = 0; iAl < sAtrLs.size(); iAl++) {
 			    AutoHD<Attr> attr = src.at().attrAt(sAtrLs[iAl]);
 			    if(attr.at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut) &&
-				attr.at().cfgVal().find("prm:") == 0 && !SYS->daq().at().attrAt(attr.at().cfgVal().substr(4),0,true).freeStat())
+				attr.at().cfgVal().starts_with("prm:") && !SYS->daq().at().attrAt(attr.at().cfgVal().substr(4),0,true).freeStat())
 			    {
 				prmLnk = attr.at().cfgVal().substr(4);
 				break;
@@ -1967,7 +1967,7 @@ void SessWdg::attrAdd( TFld *attr, int pos, bool inher, bool forceMdf, bool allI
 AutoHD<Widget> SessWdg::wdgAt( const string &wdg, int lev, int off ) const
 {
     //Check for global
-    if(lev == 0 && off == 0 && wdg.compare(0,1,"/") == 0)
+    if(lev == 0 && off == 0 && wdg.starts_with("/"))
 	try { return (AutoHD<Widget>)ownerSess()->nodeAt(wdg,1); }
 	catch(TError &err) { return AutoHD<Widget>(); }
 
@@ -2314,12 +2314,12 @@ void SessWdg::calc( bool first, bool last, int pos )
 			if(sprc_ev == sev_ev && (sprc_path == "*" || sprc_path == sev_path)) {
 			    sprc_path = TSYS::strSepParse(sprc, 0, ':', &t_off);
 			    ownerSess()->uiCmd(sprc_path, TSYS::strSepParse(sprc,0,':',&t_off),
-				(sev_path.find("/ses_") == 0) ? sev_path : addr()+sev_path);
+				(sev_path.starts_with("/ses_")) ? sev_path : addr()+sev_path);
 			    evProc = true;
 			}
 		    }
 		    if(!evProc) {
-			if(sev_path.find("/ses_") == 0) sevup += sev_ev + ":" + sev_path + "\n";//Do not change the absolute path
+			if(sev_path.starts_with("/ses_")) sevup += sev_ev + ":" + sev_path + "\n";//Do not change the absolute path
 			else if(!isPg) sevup += sev_ev + ":/" + id() + sev_path + "\n";		//Insert source widget ID
 			else sevup += sev_ev + ":" + addr() + sev_path + "\n";			//Insert whole source page address
 		    }
@@ -2333,14 +2333,15 @@ void SessWdg::calc( bool first, bool last, int pos )
 			// ... to source Widget/Page of opening this one Page
 			if((sev_path=attrAt("pgOpenSrc").at().getS()).size()) {
 			    AutoHD<SessWdg> swdg = ownerSess()->nodeAt(sev_path, 1, 0, 0, true);
-			    if(!swdg.freeStat()) swdg.at().eventAdd(sevup);
+			    if(!swdg.freeStat() && !TSYS::strParse(sevup,1,":").starts_with(sev_path.c_str()))
+				swdg.at().eventAdd(sevup);
 			}
 			// ... to the upper page
 			vector<string> lst = ownerSess()->openList();
 			string prev;
 			for(unsigned iF = 0; iF < lst.size(); iF++)
 			    if(lst[iF] == addr()) {
-				if(prev.size() && prev != sev_path)
+				if(prev.size() && prev != sev_path && !TSYS::strParse(sevup,1,":").starts_with(prev.c_str()))
 				    ((AutoHD<SessWdg>)mod->nodeAt(prev)).at().eventAdd(sevup);
 				break;
 			    } else prev = lst[iF];
@@ -2661,13 +2662,13 @@ bool SessWdg::cntrCmdServ( XMLNode *opt )
 	    }
 	}
     }
-    else if(a_path.find("/serv/attrSess/") == 0) {	//Session attribute's value operations
+    else if(a_path.starts_with("/serv/attrSess/")) {	//Session attribute's value operations
 	if(ctrChkNode(opt,"get",R_R_R_,"root","UI",SEC_RD))
 	    opt->setText(sessAttr(TSYS::pathLev(a_path,2)));
 	else if(ctrChkNode(opt,"set",permit(),owner().c_str(),grp().c_str(),SEC_WR))
 	    sessAttrSet(TSYS::pathLev(a_path,2), opt->text());
     }
-    else if(a_path.find("/serv/attr/") == 0 && ctrChkNode(opt,"activate")) {
+    else if(a_path.starts_with("/serv/attr/") && ctrChkNode(opt,"activate")) {
 	string tStr = TSYS::pathLev(a_path, 2);
 	//Visualizer specific attributes creation at the request
 	if(!attrPresent(tStr) && opt->attr("aNm").size()) {
@@ -2732,7 +2733,7 @@ bool SessWdg::cntrCmdAttributes( XMLNode *opt, Widget *src )
 
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path.compare(0,6,"/attr/") == 0) {
+    if(a_path.starts_with("/attr/")) {
 	AutoHD<Attr> attr = attrAt(TSYS::pathLev(a_path,1));
 	if(ctrChkNode(opt,"get",((attr.at().fld().flg()&TFld::NoWrite)?(permit()&~_W_W_W):permit())|R_R_R_,owner().c_str(),grp().c_str(),SEC_RD))
 	    opt->setText(attr.at().isTransl()?trD(attr.at().getS()):attr.at().getS());

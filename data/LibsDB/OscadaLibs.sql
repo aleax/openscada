@@ -925,7 +925,7 @@ INSERT INTO tmplib_DevLib VALUES('UPS','UPS (moved)','','','!!!!: Moved to the t
 Uninterruptible power supply unifying data for provide all the data into single attribute of object type "All items" for next the control as the object with the data provide as table, alarming and allowing set writable attributes. The template aimed for using with module "System" data source as "UPS" and widget "Main.objProps" as the data presenter. The template also you can use as example for create like other data unification as complex object with properties, alarming and writing.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.2.1','','',10,0,'JavaLikeCalc.JavaScript
+Version: 1.2.2','','',10,0,'JavaLikeCalc.JavaScript
 if(f_start)	{ srcPrm = false; items = new Object(); conDelay_ = 0; }
 
 alLev = 0;
@@ -1013,7 +1013,7 @@ else {
 	for(var aIt in items) {
 		it = items[aIt];
 		if(!it.set.isEVal()) {
-			aNd = srcPrm["a_"+it.id];
+			aNd = srcPrm["a_"+aIt];
 			if(aNd.flg()&0x01 && (selV=it.set.match(".+\\((.+)\\)$")).length) it.set = selV[1];
 			aNd.set(it.set);
 			it.set = EVAL_REAL;
@@ -4782,7 +4782,7 @@ INSERT INTO tmplib_DevLib VALUES('mbBase','ModBus base','','','ModBus base templ
 Author: Roman Savochenko <roman@oscada.org>
 Total complexity: 0.5 HD
 Sponsored by, for whole complexity: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 1.3.0
+Version: 1.4.0
 License: GPLv2','','',30,0,'JavaLikeCalc.JavaScript
 //Same request to the device
 function req(PDU) {
@@ -4802,6 +4802,7 @@ if(f_start) {
 	tr = EVAL;
 	dt = new Object(); dtI = new Object();
 	items_ = "";
+	itemsO = new Object();
 }
 
 //Parse the items set and create user attributes
@@ -4814,13 +4815,13 @@ if(items != items_) {
 			if(iDt != "10000") dtW[iDt].mark = false;
 	}
 	// Append/Update present ones
+	itemsCurO = new Object();
 	for(off = 0; (sIt=items.parseLine(0,off)).length || off < items.length; ) {
 		if(!sIt.length || sIt[0] == "#")	continue;
 		off1 = 0;
 		itO = new Object();
 		itO.tp = sIt.parse(0, ":", off1);
-		tmpAddr = sIt.parse(0, ":", off1);
-		itO.addr = tmpAddr.toInt();
+		itO.addr = sIt.parse(0, ":", off1).toInt(0);
 		itO.md = sIt.parse(0, ":", off1);
 		itO.id = sIt.parse(0, ":", off1);
 		itO.nm = sIt.slice(off1);
@@ -4830,21 +4831,25 @@ if(items != items_) {
 		else dt[itO.addr.toString(16,5)] = itO;
 		if(itO.tp == "u" || itO.tp == "i" || itO.tp == "u2" || itO.tp == "i2")	{ wTp = "integer"; itO.sz = 2; }
 		else if(itO.tp == "u4" || itO.tp == "i4")	{ wTp = "integer"; itO.sz = 4; }
+		else if(itO.tp == "i8")	{ wTp = "integer"; itO.sz = 8; }
 		else if(itO.tp == "s")	{ wTp = "string"; itO.sz = 16; }
+		else if(itO.tp == "d") { wTp = "real"; itO.sz = 8; }
 		else { wTp = "real"; itO.sz = 4; }
 		itO.rd = (itO.md.indexOf("r") >= 0);
 		itO.wr = (itO.md.indexOf("w") >= 0);
 		itO.rev = (itO.md.indexOf("~") >= 0);
 		if(!itO.wr)	wTp += "|ro";
+		if(itemsO[itO.id] != null && itemsO[itO.id] != wTp) { this.attrDel(itO.id); delete itemsO[itO.id]; }
 		if(itO.rd || itO.wr) {
 			this.attrAdd(itO.id, itO.nm, wTp);
 			if(itO.wr)	itO.val = this[itO.id].get();
 			itO.mark = true;
-			//SYS.messInfo("/MB/"+this.cfg("SHIFR"),"itO="+itO.id+"; tmpAddr="+tmpAddr+"; addr="+itO.addr);
+			itemsO[itO.id] = itemsCurO[itO.id] = wTp;
 		}
 	}
 	dt["10000"] = EVAL; dtI["10000"] = EVAL;
-	// Check, remove item and set to EVAL the attribute
+
+	// Checking, removing item and setting to EVAL the attribute
 	for(iSp = 0; iSp < 2; iSp++) {
 		dtW = (iSp == 1) ? dtI : dt;
 		for(var iDt in dtW) {
@@ -4853,6 +4858,13 @@ if(items != items_) {
 			delete dtW[iDt];
 		}
 	}
+
+	// Removing attributes
+	for(var itId in itemsO)
+		if(itemsCurO[itId] == null)
+		{ this.attrDel(itId); delete itemsO[itId]; }
+
+	delete itemsCurO;
 }
 
 if(f_start || f_stop) return;
@@ -4950,7 +4962,11 @@ else {
 					else if(itO1.tp == "i4")
 						tVl = itO1.rev ? io.read("int16", 1)*65536 + io.read("uint16", 1) :
 											io.read("uint16", 1) + io.read("int16", 1)*65536;
+					else if(itO1.tp == "i8")
+						tVl = itO1.rev ? io.read("int16",1)*pow(2,6*8) + io.read("uint16",1)*pow(2,4*8) + io.read("int16",1)*pow(2,2*8) + io.read("uint16",1) :
+											io.read("uint16",1) + io.read("int16",1)*pow(2,2*8) + io.read("int16",1)*pow(2,4*8) + io.read("int16",1)*pow(2,6*8);
 					else if(itO1.tp == "s")	tVl = io.read("char", blk[0].sz);
+					else if(itO1.tp == "d")	tVl = io.read("double", 1);
 					else {
 						w1 = io.read("uint16", 1); w2 = io.read("uint16", 1);
 						tVl = itO1.rev ? Special.FLibSYS.floatMergeWord(w2, w1) :
@@ -4980,7 +4996,7 @@ if(tErr.toInt()) {
 			}
 		}
 }
-f_err = tErr;','','',1726384559);
+f_err = tErr;','','',1753792471);
 INSERT INTO tmplib_DevLib VALUES('SLOT','Slot LTD devices','','','The template implements support for counters and correctors of the "SLOT" LTD production. The devices protocol is flexible and uniform for implementation of reading all available archives also as setting the configuration fields, but currently there was need only for reading the hourly archives, so the template reads the daily and hourly archives and some set of the instantaneous parameters.
 
 The template includes also code for connect the counters through modems using the AT-commands.
@@ -10351,12 +10367,12 @@ INSERT INTO tmplib_base VALUES('UPS','Uninterruptible Power Supply','Джере�
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: DIYA LTD
-Version: 1.3.1
+Version: 1.3.3
 License: GPLv2','Об''єднання даних Джерела Безперебійного Живлення у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "ДБЖ" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями, сигналізацією за окремими границями та записом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано: ТОВ "ДІЯ"
-Версія: 1.3.2
+Версія: 1.3.3
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start)	{ srcPrm = false; items = new Object(); alDelay_ = 0; }
 
@@ -10450,7 +10466,7 @@ else {
 	for(var aIt in items) {
 		it = items[aIt];
 		if(!it.set.isEVal()) {
-			aNd = srcPrm["a_"+it.id];
+			aNd = srcPrm["a_"+aIt];
 			if(aNd.flg()&0x01 && (selV=it.set.match(".+\\((.+)\\)$")).length) it.set = selV[1];
 			aNd.set(it.set);
 			it.set = EVAL_REAL;
@@ -10916,7 +10932,7 @@ Data model of the representative Logical Controller can contain both the generat
 The aggregated data in DAQ.GAQGate can be lifted to up, or used in derivative DAQ objects, or whether directly on custom frames, or in future on a Dynamic Frame, which scheduled to implement; and without any additional action you will get notification about violations on the hosts.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.1.2
+Version: 1.1.3
 License: GPLv2','Шаблон опрацювання вхідних ініціативних підключень розширює попередній шаблон опрацювання ініціативних підключень щодо асоційованих вихідних транспортів повним представлення даних віддалених хостів OpenSCADA на деякому агрегувальному сервері, чим завершуючи концепцію збору даних у пасивному режимі та ініціативного підключення.
 
 Шаблон загалом здійснює:
@@ -10944,7 +10960,7 @@ License: GPLv2','Шаблон опрацювання вхідних ініціа
 Агреговані дані у DAQ.GAQGate можуть бути підняті на гору, або використані у похідних DAQ об''єктах, або прямо на користувацьких кадрах, або у майбутньому на Динамічному Кадрі, який заплановано до реалізації; та без жодних додаткових дій ви отримаєте сповіщення про порушення на хостах.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.1.2
+Версія: 1.1.3
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 function prmAdd(req, path, pId, pNm, pTp, pSrc, pLogLnk) {
 	req.childAdd("add").setAttr("path",path+"/%2fbr%2fprm_").setAttr("id",pId).setText(pNm);
@@ -11163,6 +11179,7 @@ else {
 				req = SYS.XMLNode("CntrReqs").setAttr("path","/");
 				req.childAdd("del").setAttr("path","/DAQ/DAQGate/%2fbr%2fcntr_").setAttr("id",daqID);
 				req.childAdd("del").setAttr("path","/Transport/%2fsub%2fehost").setAttr("key_id",daqID);
+				req.childAdd("save").setAttr("path","/Transport/%2fobj");
 				SYS.cntrReq(req);
 			}
 		delete daqO;
@@ -17377,11 +17394,9 @@ INSERT INTO tmplib_DevLib_io VALUES('mbBase','mbType','ModBus type [RTU|ASCII|TC
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','maxBlkSz','ModBus maximum block size [10...200]',1,64,'200',3,'Максимальный размер блока ModBus [10...200]','','Максимальний розмір блоку ModBus [10...200]','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','fragMerge','ModBus blocks merging',3,64,'1',4,'Объединение блоков ModBus','','Поєднання блоків ModBus','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','items','Items set
-Rows in the form "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u|i|u2|i2|u4|i4|r|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>
-
-',5,'Набор элементов
-Строки в формате "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','Набір елементів
-Рядки у форматі "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','');
+Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u|i|u2|i2|u4|i4|i8|r|d|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>',5,'Набор элементов
+Строки в формате "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','Набір елементів
+Рядки у форматі "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','tr','Output transport',4,0,'',6,'Выходной транспорт','','Вихідний транспорт','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','this','Object',4,0,'',7,'Объект','','Об''єкт','','');
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','zeroP','Set zero',3,32,'',4,'Установить ноль','','Встановити нуль','','');
@@ -21157,13 +21172,92 @@ else {
 }
 
 f_err = tErr;','',1743749567);
-CREATE TABLE IF NOT EXISTS 'Security_user' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"PASS" TEXT DEFAULT '' ,"LANG" TEXT DEFAULT '' ,"PICTURE" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
-INSERT INTO Security_user VALUES('RemCntr','','','$1$RemCntr$zHNN3UJtPPDtt4oUCPcyS1','','');
 CREATE TABLE IF NOT EXISTS 'Security_grp' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"USERS" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
 INSERT INTO Security_grp VALUES('DAQ','Data Acquisition','','root;RemCntr;');
-CREATE TABLE IF NOT EXISTS 'Transport_in' ("ID" TEXT DEFAULT '' ,"MODULE" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"DESCRIPT" TEXT DEFAULT '' ,"ADDR" TEXT DEFAULT '' ,"PROT" TEXT DEFAULT '' ,"START" INTEGER DEFAULT '0' ,"A_PRMS" TEXT DEFAULT '' , PRIMARY KEY ("ID","MODULE"));
-INSERT INTO Transport_in VALUES('RemCntr','Sockets','Remote Control','','oscada:3142:2','SelfSystem',0,'<prms InBufLen="0" MSS="0" MaxQueue="10" MaxClients="20" MaxClientsPerHost="0" KeepAliveReqs="0" KeepAliveTm="60" TaskPrior="0" />
+CREATE TABLE IF NOT EXISTS 'Security_user' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"uk#LONGDESCR" TEXT DEFAULT '' ,"PASS" TEXT DEFAULT '' ,"LANG" TEXT DEFAULT '' ,"PICTURE" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
+INSERT INTO Security_user VALUES('RemCntr','Remote Control','Віддалений Контроль','The user is used by a remote station to control this one in creation System
+DAQ-Sources for further their data transfer to the remote station.
+
+The remote station of aggregation such data by default is the OpenSCADA Server
+on the domain oscada.org and it connects to your host only back through your
+initiative connection from the input transport "RemCntr"!
+
+You can take away the user from any permissions and save her together the DAQ group
+in your own storage if you worry of some vulnerability through him!','Користувач використовується віддаленою станцією у контролі цією при створені
+Системних Джерел Даних для подальшого передавання їх даних на віддалену-ж
+станцію.
+
+По замовченю цією віддаленою станцією агрегації є Сервер OpenSCADA на домені
+oscada.org і він підключається до вашого хоста лише назад за вашим ініціативним
+підключенняміз вхідного транспорту "RemCntr"!
+
+Ви можете забрати у користувача всі права та зберегти його разом із групою DAQ
+у власному сховищі, якщо переймаєтеся певною вразливістю через нього!','$1$RemCntr$zHNN3UJtPPDtt4oUCPcyS1','','');
+CREATE TABLE IF NOT EXISTS 'Transport_in' ("ID" TEXT DEFAULT '' ,"MODULE" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"DESCRIPT" TEXT DEFAULT '' ,"uk#DESCRIPT" TEXT DEFAULT '' ,"ADDR" TEXT DEFAULT '' ,"PROT" TEXT DEFAULT '' ,"START" INTEGER DEFAULT '0' ,"A_PRMS" TEXT DEFAULT '' , PRIMARY KEY ("ID","MODULE"));
+INSERT INTO Transport_in VALUES('RemCntr','Sockets','Remote Control','Віддалений Контроль','The transport is used for connection to a remote station to control this one in creation
+System DAQ-Sources for further their data transfer to the remote station.
+
+The remote station of aggregation such data by default is the OpenSCADA Server on
+the domain oscada.org and it connects to your host only back through your initiative
+connection from this input transport and the user "RemCntr"! Also the connection can
+be used by the OpenSCADA developers to administrate your host or develop here
+some projects under an order.
+
+The remote station maybe your own when you configure some for such function and
+set here the address of her.
+
+So, if you want to enable the connection, you set here "Connect", "To connect", change
+the address at the need and save in your own storage.
+
+!!!! To work this function with the OpenSCADA Server, this station must be connected to Internet !!!','Транспорт використовується для підключення до віддаленої станції у контролі
+цією при створені Системних Джерел Даних для подальшого передавання їх
+даних на віддалену-ж станцію.
+
+По замовченю цією віддаленою станцією агрегації є Сервер OpenSCADA на домені
+oscada.org і він підключається до вашого хоста лише назад за вашим ініціативним
+підключенняміз від цього вхідного транспорту і користувача "RemCntr"! Також це
+підключення може бути використане розробниками OpenSCADA для адміністрування
+вашого хоста або розробки тут певних проєктів на замовлення.
+
+Віддалена станція може бути вашою власною коли ви сконфігуруєте якусь для таких
+функцій і встановите тут її адресу.
+
+Тож, якщо бажаєте увімкнути це підключення, встановіть тут "Підключення",
+"Підключатися", змініть адресу у потрібну і збережіть у вашому власному сховищі.
+
+!!!! Для роботи цієї функції із Сервером OpenSCADA, ця станція мусить бути підключена до Інтернет !!!','oscada.org:3142:2','SelfSystem',0,'<prms InBufLen="0" MSS="0" MaxQueue="10" MaxClients="20" MaxClientsPerHost="0" KeepAliveReqs="0" KeepAliveTm="60" TaskPrior="0" />
 ');
-INSERT INTO Transport_in VALUES('RemCntr','SSL','Remote Control','','oscada:3145:2','SelfSystem',0,'<prms MaxClients="20" MaxClientsPerHost="0" InBufLen="0" MSS="0" KeepAliveReqs="0" KeepAliveTm="60" TaskPrior="0" />
+INSERT INTO Transport_in VALUES('RemCntr','SSL','Remote Control','Віддалений Контроль','The transport is used for connection to a remote station to control this one in creation
+System DAQ-Sources for further their data transfer to the remote station.
+
+The remote station of aggregation such data by default is the OpenSCADA Server on
+the domain oscada.org and it connects to your host only back through your initiative
+connection from this input transport and the user "RemCntr"! Also the connection can
+be used by the OpenSCADA developers to administrate your host or develop here
+some projects under an order.
+
+The remote station maybe your own when you configure some for such function and
+set here the address of her.
+
+So, if you want to enable the connection, you set here "Connect", "To connect", change
+the address at the need and save in your own storage.
+
+!!!! To work this function with the OpenSCADA Server, this station must be connected to Internet !!!','Транспорт використовується для підключення до віддаленої станції у контролі
+цією при створені Системних Джерел Даних для подальшого передавання їх
+даних на віддалену-ж станцію.
+
+По замовченю цією віддаленою станцією агрегації є Сервер OpenSCADA на домені
+oscada.org і він підключається до вашого хоста лише назад за вашим ініціативним
+підключенняміз від цього вхідного транспорту і користувача "RemCntr"! Також це
+підключення може бути використане розробниками OpenSCADA для адміністрування
+вашого хоста або розробки тут певних проєктів на замовлення.
+
+Віддалена станція може бути вашою власною коли ви сконфігуруєте якусь для таких
+функцій і встановите тут її адресу.
+
+Тож, якщо бажаєте увімкнути це підключення, встановіть тут "Підключення",
+"Підключатися", змініть адресу у потрібну і збережіть у вашому власному сховищі.
+
+!!!! Для роботи цієї функції із Сервером OpenSCADA, ця станція мусить бути підключена до Інтернет !!!','oscada.org:3145:2','SelfSystem',0,'<prms MaxClients="20" MaxClientsPerHost="0" InBufLen="0" MSS="0" KeepAliveReqs="0" KeepAliveTm="60" TaskPrior="0" />
 ');
 COMMIT;

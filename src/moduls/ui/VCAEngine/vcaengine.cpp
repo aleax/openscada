@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define MOD_SUBTYPE	"VCAEngine"
-#define MOD_VER		"7.17.3"
+#define MOD_VER		"7.19.5"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("The main engine of the visual control area.")
 #define LICENSE		"GPL2"
@@ -497,12 +497,13 @@ void Engine::attrsLoad( Widget &w, const string &fullDB, const string &idw, cons
 
 	if(!TBDS::dataGet(fullDB+"_io",nodePath()+tbl+"_io",cEl,TBDS::NoException)) continue;
 
-	unsigned selfFlg = cEl.cfg("SELF_FLG").getI();
+	unsigned selfFlg = cEl.cfg("SELF_FLG").getI() & Attr::StoreMask;
 	attr.at().setFlgSelf((Attr::SelfAttrFlgs)selfFlg);
 
 	tCfgVal = cEl.cfg("CFG_VAL").getS(TCfg::ExtValOne);
-	attr.at().setCfgVal((!cEl.cfg("CFG_VAL").noTransl() && (selfFlg&Attr::CfgConst ||
-				(selfFlg&Attr::CfgLnkIn && tCfgVal.find("val:") == 0))) ? cEl.cfg("CFG_VAL").getS() : tCfgVal);
+	if(!cEl.cfg("CFG_VAL").noTransl() && (selfFlg&Attr::CfgConst || (selfFlg&Attr::CfgLnkIn && tCfgVal.starts_with("val:"))))
+	    selfFlg |= Attr::IsCfgTransl;
+	attr.at().setCfgVal((selfFlg&Attr::IsCfgTransl) ? cEl.cfg("CFG_VAL").getS() : tCfgVal);
 
 	if(!(attr.at().flgGlob()&Attr::NotStored)) {
 	    if(selfFlg&Attr::CfgConst && tCfgVal.size()) attr.at().setS(attr.at().cfgVal());
@@ -532,7 +533,7 @@ void Engine::attrsLoad( Widget &w, const string &fullDB, const string &idw, cons
 	unsigned flg = type >> 4;
 	type = type&0x0f;
 
-	unsigned selfFlg = cEl.cfg("SELF_FLG").getI();
+	unsigned selfFlg = cEl.cfg("SELF_FLG").getI() & Attr::StoreMask;
 
 	if(!w.attrPresent(sid)) w.attrAdd(new TFld(sid.c_str(),cEl.cfg("NAME").getS().c_str(),(TFld::Type)type,flg));
 
@@ -541,8 +542,10 @@ void Engine::attrsLoad( Widget &w, const string &fullDB, const string &idw, cons
 	if(!(!(attr.at().flgSelf()&Attr::IsInher) && attr.at().flgGlob()&Attr::IsUser)) continue;
 
 	tCfgVal = cEl.cfg("CFG_VAL").getS(TCfg::ExtValOne);
-	attr.at().setCfgVal((Attr::isTransl(TFld::Type(type),flg,selfFlg) && (selfFlg&Attr::CfgConst ||
-				(selfFlg&Attr::CfgLnkIn && tCfgVal.compare(0,4,"val:") == 0))) ? cEl.cfg("CFG_VAL").getS() : tCfgVal);
+	if(Attr::isTransl(TFld::Type(type),flg,selfFlg) &&
+		    (selfFlg&Attr::CfgConst || (selfFlg&Attr::CfgLnkIn && tCfgVal.starts_with("val:"))))
+	    selfFlg |= Attr::IsCfgTransl;
+	attr.at().setCfgVal((selfFlg&Attr::IsCfgTransl) ? cEl.cfg("CFG_VAL").getS() : tCfgVal);
 
 	string IO_VAL = attr.at().isTransl() /*&& !(selfFlg&(Attr::CfgLnkIn|Attr::FromStyle) || (selfFlg&Attr::CfgConst && tCfgVal.size()))*/ ?
 					cEl.cfg("IO_VAL").getS() : cEl.cfg("IO_VAL").getS(TCfg::ExtValOne);
@@ -561,7 +564,7 @@ void Engine::attrsLoad( Widget &w, const string &fullDB, const string &idw, cons
 
 	attr.at().setCfgTempl((selfFlg&Attr::FromStyle)?cEl.cfg("CFG_TMPL").getS(TCfg::ExtValOne):cEl.cfg("CFG_TMPL").getS());
 
-	attr.at().setCfgVal(Attr::isTransl(TFld::Type(type),flg,selfFlg)?cEl.cfg("CFG_VAL").getS():cEl.cfg("CFG_VAL").getS(TCfg::ExtValOne));
+	//attr.at().setCfgVal(Attr::isTransl(TFld::Type(type),flg,selfFlg)?cEl.cfg("CFG_VAL").getS():cEl.cfg("CFG_VAL").getS(TCfg::ExtValOne));
     }
 }
 
@@ -570,6 +573,8 @@ string Engine::attrsSave( Widget &w, const string &fullDB, const string &idw, co
     string tbl = TSYS::strParseEnd(fullDB, 0, ".");
     string m_attrs = "";
     vector<string> als;
+    bool isCfgTr = false;
+    unsigned selfFlg;
 
     w.attrList(als);
     TConfig cEl(&mod->elWdgIO()); cEl.cfg("IDW").setS(idw, true);
@@ -593,12 +598,15 @@ string Engine::attrsSave( Widget &w, const string &fullDB, const string &idw, co
 				!(/*attr.at().flgSelf()&(Attr::CfgLnkIn|Attr::FromStyle) ||*/ (attr.at().flgSelf()&Attr::CfgConst && attr.at().cfgVal().size()))));
 		cEl.cfg("IO_VAL").setS(attr.at().getS());
 	    }
-	    cEl.cfg("SELF_FLG").setI(attr.at().flgSelf());
+	    cEl.cfg("SELF_FLG").setI((selfFlg=attr.at().flgSelf())&Attr::StoreMask);
 	    cEl.cfg("CFG_TMPL").setNoTransl(attr.at().flgSelf()&Attr::FromStyle);
 	    cEl.cfg("CFG_TMPL").setS(attr.at().cfgTempl());
-	    cEl.cfg("CFG_VAL").setNoTransl(!(attr.at().isTransl(true) && (attr.at().flgSelf()&Attr::CfgConst ||
-						(attr.at().flgSelf()&Attr::CfgLnkIn && attr.at().cfgVal().compare(0,4,"val:") == 0))));
+	    isCfgTr = (attr.at().isTransl(true) && (attr.at().flgSelf()&Attr::CfgConst ||
+				(attr.at().flgSelf()&Attr::CfgLnkIn && attr.at().cfgVal().starts_with("val:"))));
+	    cEl.cfg("CFG_VAL").setNoTransl(!(isCfgTr && selfFlg&Attr::IsCfgTransl));
 	    cEl.cfg("CFG_VAL").setS(attr.at().cfgVal());
+	    attr.at().setFlgSelf((Attr::SelfAttrFlgs)(isCfgTr ? selfFlg|Attr::IsCfgTransl : selfFlg&(~Attr::IsCfgTransl)), true);
+
 	    TBDS::dataSet(fullDB+"_io", nodePath()+tbl+"_io", cEl);
 	}
 	//User attributes storing
@@ -613,11 +621,13 @@ string Engine::attrsSave( Widget &w, const string &fullDB, const string &idw, co
 	    }
 	    cElu.cfg("NAME").setS(attr.at().name());
 	    cElu.cfg("IO_TYPE").setI(attr.at().fld().type()+(attr.at().fld().flg()<<4));
-	    cElu.cfg("SELF_FLG").setI(attr.at().flgSelf());
+	    cElu.cfg("SELF_FLG").setI((selfFlg=attr.at().flgSelf())&Attr::StoreMask);
 	    cElu.cfg("CFG_TMPL").setNoTransl(attr.at().flgSelf()&Attr::FromStyle);
 	    cElu.cfg("CFG_TMPL").setS(attr.at().cfgTempl());
-	    cElu.cfg("CFG_VAL").setNoTransl(!(attr.at().isTransl(true) && (attr.at().flgSelf()&Attr::CfgConst ||
-						(attr.at().flgSelf()&Attr::CfgLnkIn && attr.at().cfgVal().compare(0,4,"val:") == 0))));
+	    isCfgTr = (attr.at().isTransl(true) && (attr.at().flgSelf()&Attr::CfgConst ||
+				(attr.at().flgSelf()&Attr::CfgLnkIn && attr.at().cfgVal().starts_with("val:"))));
+	    cElu.cfg("CFG_VAL").setNoTransl(!(isCfgTr && (selfFlg&Attr::IsCfgTransl)));
+	    attr.at().setFlgSelf((Attr::SelfAttrFlgs)(isCfgTr ? selfFlg|Attr::IsCfgTransl : selfFlg&(~Attr::IsCfgTransl)), true);
 	    cElu.cfg("CFG_VAL").setS(attr.at().cfgVal());
 	    TBDS::dataSet(fullDB+"_uio", nodePath()+tbl+"_uio", cElu);
 	}
@@ -705,7 +715,7 @@ void Engine::cntrCmdProc( XMLNode *opt )
 	    else if(!prj.empty()) {
 		//  Prepare session name
 		sess = prj;
-		for(int p_cnt = 0; sesPresent(sess); p_cnt++) sess = prj + i2s(p_cnt);
+		for(int p_cnt = 2; sesPresent(sess); p_cnt++) sess = prj + i2s(p_cnt);
 		sesAdd(sess, prj);
 		sesAt(sess).at().setUser(opt->attr("user"));
 		sesAt(sess).at().setReqUser(opt->attr("user"));
@@ -734,7 +744,7 @@ void Engine::cntrCmdProc( XMLNode *opt )
 	bool disIconsW	= s2i(opt->attr("disIconsW"));
 	string item = opt->attr("item"), tVl;
 	string upd_lb   = TSYS::pathLev(item, 0);
-	if(upd_lb.size() && upd_lb.find("wlb_") != 0)	return;
+	if(upd_lb.size() && !upd_lb.starts_with("wlb_"))	return;
 	if(upd_lb.size() > 4)	upd_lb = upd_lb.substr(4);
 	string upd_wdg  = TSYS::pathLev(item, 1);
 	if(upd_wdg.size() > 4)	upd_wdg = upd_wdg.substr(4);

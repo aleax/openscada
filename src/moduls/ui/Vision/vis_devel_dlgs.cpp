@@ -884,10 +884,7 @@ void LibProjProp::isModify( QObject *snd )
     else return;
 
     req.setAttr("path", ed_it+"/"+TSYS::strEncode(oname.toStdString(),TSYS::PathEl));
-    if(owner()->cntrIfCmd(req)) {
-	mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
-	showDlg(ed_it, true);
-    }
+    if(owner()->cntrIfCmd(req)) { mod->postMess(req, this); showDlg(ed_it, true); }
     else if(update)	showDlg(ed_it, true);
 
     is_modif = true;
@@ -935,7 +932,7 @@ void LibProjProp::addMimeData( )
 {
     XMLNode req("add");
     req.setAttr("path",ed_it+"/"+TSYS::strEncode("/mime/mime",TSYS::PathEl));
-    if(owner()->cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+    if(owner()->cntrIfCmd(req)) mod->postMess(req, this);
 
     tabChanged(1);
 }
@@ -948,7 +945,7 @@ void LibProjProp::delMimeData( )
     XMLNode req("del");
     req.setAttr("path",ed_it+"/"+TSYS::strEncode("/mime/mime",TSYS::PathEl))->
 	setAttr("key_id",mimeDataTable->item(row,0)->text().toStdString());
-    if(owner()->cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+    if(owner()->cntrIfCmd(req)) mod->postMess(req, this);
 
     tabChanged(1);
 }
@@ -983,7 +980,7 @@ void LibProjProp::loadMimeData( )
 	    QFileInfo(fileName).fileName().toStdString() :
 	    mimeDataTable->selectedItems()[0]->text().toStdString())->
 		setText(TSYS::strEncode(string(data.data(),data.size()),TSYS::base64,"\n"));
-    if(owner()->cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+    if(owner()->cntrIfCmd(req)) mod->postMess(req, this);
 
     tabChanged(1);
 }
@@ -1010,7 +1007,7 @@ void LibProjProp::unloadMimeData( )
 	setAttr("data","1")->
 	setAttr("col","dt")->
 	setAttr("key_id",mimeDataTable->item(row,0)->text().toStdString());
-    if(owner()->cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
+    if(owner()->cntrIfCmd(req)) mod->postMess(req, this);
     else {
 	string mimeData = TSYS::strDecode(req.text(),TSYS::base64);
 	if(file.write(mimeData.data(),mimeData.size()) < 0)
@@ -1028,7 +1025,7 @@ void LibProjProp::mimeDataChange( int row, int column )
 	setAttr("col",(column==0)?"id":(column==1)?"tp":"")->
 	setAttr("key_id",mimeDataTable->item(row,0)->data(Qt::UserRole).toString().toStdString())->
 	setText(mimeDataTable->item(row,column)->text().toStdString());
-    if(owner()->cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+    if(owner()->cntrIfCmd(req)) mod->postMess(req, this);
 
     tabChanged(1);
 }
@@ -1041,7 +1038,7 @@ void LibProjProp::delStlItem( )
     XMLNode req("del");
     req.setAttr("path",ed_it+"/"+TSYS::strEncode(stl_table->objectName().toStdString(),TSYS::PathEl))->
 	setAttr("key_id",stl_table->item(row,0)->text().toStdString());
-    if(owner()->cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+    if(owner()->cntrIfCmd(req)) mod->postMess(req, this);
 
     showDlg(ed_it, true);
 }
@@ -1055,7 +1052,7 @@ void LibProjProp::stlTableChange( int row, int column )
 	setAttr("col","vl")->
 	setAttr("key_id",stl_table->item(row,0)->text().toStdString())->
 	setText(stl_table->item(row,column)->text().toStdString());
-    if(owner()->cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+    if(owner()->cntrIfCmd(req)) mod->postMess(req, this);
 
     showDlg(ed_it, true);
 }
@@ -1828,10 +1825,7 @@ void VisItProp::isModify( QObject *snd )
     else return;
 
     //Send command
-    if(owner()->cntrIfCmd(req)) {
-	mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, this);
-	showDlg(ed_it, true);
-    }
+    if(owner()->cntrIfCmd(req)) { mod->postMess(req, this); showDlg(ed_it, true); }
     //Post command updating
     else if(update) showDlg(ed_it, true);
 
@@ -1893,7 +1887,7 @@ void VisItProp::addAttr( )
     XMLNode req("add");
     req.setAttr("path",ed_it+"/"+TSYS::strEncode(obj_attr_cfg->objectName().toStdString(),TSYS::PathEl))->
 	setAttr("wdg",swdg);
-    if(owner()->cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+    if(owner()->cntrIfCmd(req)) mod->postMess(req, this);
     else {
 	tabChanged(2);
 	is_modif = true;
@@ -1914,7 +1908,7 @@ void VisItProp::delAttr( )
     req.setAttr("path",ed_it+"/"+TSYS::strEncode(obj_attr_cfg->objectName().toStdString(),TSYS::PathEl))->
 	setAttr("wdg",obj_attr_cfg->currentItem()->parent()->text(0).toStdString())->
 	setAttr("key_id",obj_attr_cfg->currentItem()->text(0).toStdString());
-    if(owner()->cntrIfCmd(req)) mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+    if(owner()->cntrIfCmd(req)) mod->postMess(req, this);
     else {
 	delete obj_attr_cfg->currentItem();
 	is_modif = true;
@@ -1951,7 +1945,7 @@ void VisItProp::changeAttr(QTreeWidgetItem *it, int col)
 	setAttr("key_id",it->data(0,Qt::UserRole).toString().toStdString())->
 	setAttr("col",scol.toStdString())->setText(sval.toStdString());
     if(owner()->cntrIfCmd(req)) {
-	mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+	mod->postMess(req, this);
 	if(scol == "id") {
 	    show_init = true;
 	    it->setText(0,it->data(0,Qt::UserRole).toString());

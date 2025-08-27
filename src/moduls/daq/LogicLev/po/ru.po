@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.DAQ.LogicLev 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-11-29 09:53+0200\n"
+"POT-Creation-Date: 2025-07-26 23:23+0300\n"
 "PO-Revision-Date: 2007-10-29 09:45+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -77,6 +77,12 @@ msgstr "1:Параметр отключен."
 
 msgid "2:Calculation stopped."
 msgstr "2:Вычисление остановлено."
+
+msgid "The source is not accessible or disabled."
+msgstr ""
+
+msgid "The source is empty."
+msgstr ""
 
 #, c-format
 msgid "Spent time %s[%s]"

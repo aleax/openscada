@@ -574,8 +574,7 @@ bool ModInspAttr::setData( const QModelIndex &index, const QVariant &ivl, int ro
 	    }
 
 	    int reqRez = 0;
-	    if((reqRez=mainWin()->cntrIfCmd(req)))
-		mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), (reqRez==TError::Core_CntrWarning)?TVision::Warning:TVision::Error, mainWin());
+	    if((reqRez=mainWin()->cntrIfCmd(req))) mod->postMess(req, mainWin());
 
 	    if(reqRez == TError::NoError || reqRez == TError::Core_CntrWarning) {
 		string reqVal = req.text();
@@ -1124,8 +1123,8 @@ void InspLnk::setWdg( const string &iwdg )
     for(unsigned iL = 0; iL < rootel->childSize(); iL++) {
 	lnid  = rootel->childGet(iL)->attr("id");
 	lngrp = rootel->childGet(iL)->attr("elGrp");
-	lnwdg = TSYS::strSepParse(lnid.substr(3),0,'.');
-	lnatr = TSYS::strSepParse(lnid.substr(3),1,'.');
+	lnwdg = TSYS::strSepParse(lnid.substr(3), 0, '.');
+	lnatr = TSYS::strSepParse(lnid.substr(3), 1, '.');
 	if(lnatr.empty()) { lnatr = lnwdg; lnwdg = "."; }
 
 	//Search widget item
@@ -1227,8 +1226,7 @@ void InspLnk::changeLnk( QTreeWidgetItem *index, int col )
     XMLNode req("set");
     req.setAttr("path", it_wdg+"/%2flinks%2flnk%2f"+(index->childCount()?"pr_":"el_")+attr_id)->
 	setText(index->text(1).toStdString());
-    if(mainWin()->cntrIfCmd(req))
-	mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, mainWin());
+    if(mainWin()->cntrIfCmd(req)) mod->postMess(req, mainWin());
     setWdg(it_wdg);
 }
 
@@ -1868,10 +1866,7 @@ void ProjTree::updateTree( QTreeWidgetItem *it )
 	// Get the projects list
 	XMLNode prj_req("get");
 	prj_req.setAttr("path", "/%2fprm%2fcfg%2fprj")->setAttr("getChPgN","1");//->setAttr("conTm", i2s(initial?mod->restoreTime()*1000:0));
-	if(owner()->cntrIfCmd(prj_req)) {
-	    mod->postMess(prj_req.attr("mcat").c_str(), prj_req.text().c_str(), TVision::Error, this);
-	    return;
-	}
+	if(owner()->cntrIfCmd(prj_req)) { mod->postMess(prj_req, this); return; }
 	for(unsigned iCh = 0; iCh < prj_req.childSize(); iCh++)
 	    list_pr.push_back(prj_req.childGet(iCh)->attr("id"));
 
@@ -1930,10 +1925,7 @@ void ProjTree::updateTree( QTreeWidgetItem *it )
     //  Get page's list
     XMLNode pg_req("get");
     pg_req.setAttr("path", work_wdg+"/%2fpage%2fpage")->setAttr("getChPgN","1");
-    if(owner()->cntrIfCmd(pg_req)) {
-	mod->postMess(pg_req.attr("mcat").c_str(), pg_req.text().c_str(), TVision::Error, this);
-	return;
-    }
+    if(owner()->cntrIfCmd(pg_req)) { mod->postMess(pg_req, this); return; }
     for(unsigned iCh = 0; iCh < pg_req.childSize(); iCh++)
 	list_pg.push_back(pg_req.childGet(iCh)->attr("id"));
 
@@ -2615,8 +2607,7 @@ void DevelWdgView::makeIcon( )
     XMLNode req("set");
     req.setAttr("path",id()+"/%2fwdg%2fcfg%2fico")->
 	setText(TSYS::strEncode(string(ba.data(),ba.size()),TSYS::base64,"\n"));
-    if(mainWin()->cntrIfCmd(req))
-	mod->postMess(req.attr("mcat").c_str(),req.text().c_str(),TVision::Error,this);
+    if(mainWin()->cntrIfCmd(req)) mod->postMess(req, this);
     else emit apply(id());
 }
 

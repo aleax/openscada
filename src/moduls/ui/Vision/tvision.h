@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VISION file: tvision.h
 /***************************************************************************
- *   Copyright (C) 2006-2023 by Roman Savochenko (roman@oscada.org)
+ *   Copyright (C) 2006-2025 by Roman Savochenko (roman@oscada.org)
  *                 2005-2006 by Evgen Zaichuk
  *
  *   This program is free software; you can redistribute it and/or modify
@@ -105,6 +105,7 @@ class TVision : public TUI
 
 	// Put message
 	void postMess( const QString &cat, const QString &mess, MessLev type = Info, QWidget *parent = NULL );
+	void postMess( const XMLNode &req, QWidget *parent = NULL );
 
 	static QWidget *getFocusedWdg( QWidget *wcntr );
 

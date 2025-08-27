@@ -1620,6 +1620,11 @@ function makeEl( pgBr, inclPg, full, FullTree )
 			    }
 			    if(e.keyCode == 27) this.nextSibling.nextSibling.onclick();
 			}
+
+			//!!!! Some workaround in preventing of loss the keyboard events during network activity.
+			if(mainTmId) clearTimeout(mainTmId);
+			mainTmId = setTimeout(makeUI, 1000);
+
 			return true;
 		    };
 		    formObj.onkeydown = function(e) { e.stopImmediatePropagation(); return true; }
@@ -3111,7 +3116,7 @@ function makeUI( callBackRez )
 	    "Period: "+prcTm.toPrecision(3)+"<"+planePer.toPrecision(3)+"("+(1e-3*modelPer).toPrecision(3)+")s, "+
 	    "Time elapsed: "+elTm.toPrecision(3)+"s, sleep: "+sleepTm.toPrecision(3)+"s.", true);
 
-    setTimeout(makeUI, sleepTm*1e3);
+    mainTmId = setTimeout(makeUI, sleepTm*1e3);
 
     //Execution the performance test
     /*var startChkTm = (new Date()).getTime();
@@ -3246,6 +3251,7 @@ function getButton( imgFile, textLab, bHeight )
     imgObj.style.cssText = 'float: left;';
     butObj.appendChild(imgObj);
     var spanObj = document.createElement('span');
+    spanObj.style.lineHeight = 1.0;
     spanObj.innerText = textLab;
     butObj.appendChild(spanObj);
 

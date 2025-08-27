@@ -31,7 +31,7 @@
 #define MOD_NAME	trS("Data sources gate")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.14.13"
+#define MOD_VER		"2.14.14"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows to locate data sources of the remote OpenSCADA stations to local ones.")
 #define LICENSE		"GPL2"
@@ -791,17 +791,16 @@ void *TMdContr::Task( void *icntr )
 			string pId	= TSYS::pathLev(prmNd->attr("path"), 2);
 			string tVl;
 			if(pId == "/serv/mess") {
-			    TMess::SRec &lstRdMess = stO.lstMess[aMod+"/"+aCntr];
-			    TMess::SRec lstRdMess_;
+			    TMArchivator::SMRecDbl &lstRdMess = stO.lstMess[aMod+"/"+aCntr];
 			    vector<TMess::SRec> mess;
 			    for(unsigned iM = 0; iM < prmNd->childSize(); iM++) {
 				XMLNode *m = prmNd->childGet(iM);
 				mess.push_back(TMess::SRec(s2i(m->attr("time")),s2i(m->attr("utime")),
 						    st->first+":"+m->attr("cat"),s2i(m->attr("lev")),
-						    (cntrNm.size()?cntrNm+" > ":"")+m->text()));
-				if(mess.back().time >= lstRdMess_.time) {
-				    lstRdMess_ = mess.back();
-				    if(lstRdMess_ == lstRdMess) mess.pop_back();
+						    ((cntrNm.size() && m->text().find(cntrNm) == string::npos)?cntrNm+" > ":"")+m->text()));
+				if(mess.back().time >= lstRdMess.time) {
+				    if(lstRdMess == mess.back()) mess.pop_back(); //Removing double message which received already in the previous cycle
+				    else lstRdMess = mess.back();		  //Updating the last message
 				}
 			    }
 
@@ -812,9 +811,9 @@ void *TMdContr::Task( void *icntr )
 			    else {
 				//  First initial request for not active alarms
 				if((isHistReq=(lstRdMess.categ.empty() && !lstRdMess.mess.empty()))) lstRdMess.mess = "";
-
-				if(lstRdMess_.time > lstRdMess.time) lstRdMess = lstRdMess_;
-				else if(lstRdMess_.time) lstRdMess = TMess::SRec(lstRdMess_.time+1);
+				//  Time step down in some reasons on the remote station - just correcting the time here
+				if(mess.size() && mess.back().time < lstRdMess.time)
+				    lstRdMess = TMess::SRec(mess.back().time+1);
 
 				if(mess_lev() == TMess::Debug)
 				    mess_debug(cntr.nodePath().c_str(), "Gate proceeding for '%s': %s: %d",

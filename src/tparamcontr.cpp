@@ -70,7 +70,7 @@ string TParamContr::ownerPath( bool inclSelf )
 
 TCntrNode &TParamContr::operator=( const TCntrNode &node )
 {
-    const TParamContr *src_n = dynamic_cast<const TParamContr*>(&node);
+    TParamContr *src_n = const_cast<TParamContr*>(dynamic_cast<const TParamContr*>(&node));
     if(!src_n) return *this;
 
     if(enableStat()) disable();
@@ -85,6 +85,17 @@ TCntrNode &TParamContr::operator=( const TCntrNode &node )
     //Enable new parameter
     if(src_n->enableStat() && toEnable() && !enableStat()) {
 	enable();
+
+	//Copying dynamic attributes
+	if(dynElCntr() && src_n->dynElCntr()) {
+	    MtxAlloc res(dynElCntr()->resEl(), true);
+	    MtxAlloc resSrc(src_n->dynElCntr()->resEl(), true);
+	    for(unsigned aId = 0; aId < src_n->dynElCntr()->fldSize(); ++aId) {
+		string aIdNm = src_n->dynElCntr()->fldAt(aId).name();
+		if(vlPresent(aIdNm) || src_n->vlAt(aIdNm).at().arch().freeStat()) continue;
+		dynElCntr()->fldAdd(new TFld(src_n->dynElCntr()->fldAt(aId)));
+	    }
+	}
 
 	//Archives creation and copy
 	vector<string> aLs;

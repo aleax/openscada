@@ -71,6 +71,8 @@
 #define vmin(a,b) ((a) < (b) ? (a) : (b))
 #define vmax(a,b) ((a) > (b) ? (a) : (b))
 
+#define starts_with(str) compare(0,strlen(str),str) == 0
+
 #ifndef UINT16_MAX
 # define UINT16_MAX (65535)
 #endif

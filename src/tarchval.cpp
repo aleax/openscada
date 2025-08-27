@@ -1630,11 +1630,11 @@ string TVArchive::makeTrendImg( int64_t ibeg, int64_t iend, const string &iarch,
 	v_max += wnt_dp/2;
     }
     if(valmax > valmin) {
-	v_max = vmax(v_max, valmax);
-	v_min = vmin(v_min, valmin);
+	v_max = valmax; // vmax(v_max, valmax);
+	v_min = valmin; // vmin(v_min, valmin);
     }
 
-    if(TSYS::realRound(v_max,3) == TSYS::realRound(v_min,3))	{ v_max+=1.0; v_min-=1.0; }
+    if(TSYS::realRound(v_max,3) == TSYS::realRound(v_min,3))	{ v_max += 1.0; v_min -= 1.0; }
     double v_div = 1;
     double v_len = v_max - v_min;
     while(v_len > 10)	{ v_div *= 10; v_len /= 10; }
@@ -1671,6 +1671,7 @@ string TVArchive::makeTrendImg( int64_t ibeg, int64_t iend, const string &iarch,
 	int c_pos;
 	if(c_tm <= buf.end()) {
 	    c_val = buf.getR(&c_tm, true);
+	    if(c_val != EVAL_REAL) c_val = vmax(v_min, vmin(v_max,c_val));
 	    c_pos = h_w_start+h_w_size*(vmax(vmin(c_tm,h_max),h_min)-h_min)/(h_max-h_min);
 	} else c_pos = 0;
 	//Square Average

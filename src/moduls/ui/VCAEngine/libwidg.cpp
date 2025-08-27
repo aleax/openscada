@@ -901,11 +901,18 @@ void LWidget::procChange( bool src )
 	    mHerit[iH].at().procChange(false);
 }
 
-void LWidget::inheritAttr( const string &attr )
+void LWidget::inheritAttr( const string &aId )
 {
     bool mdf = isModify();
-    Widget::inheritAttr(attr);
+    Widget::inheritAttr(aId);
     if(!mdf)	modifClr();
+
+    AutoHD<Attr> attr;
+    if(aId.size() && (attr=attrAt(aId)).at().flgSelf()&Attr::ToReload) {
+	attr.at().setFlgSelf((Attr::SelfAttrFlgs)(attr.at().flgSelf()&(~Attr::ToReload)), true);
+	try { mod->attrsLoad(*this, ownerLib().DB()+"."+ownerLib().tbl(), id(), "", aId); }
+	catch(TError&) { }
+    }
 }
 
 bool LWidget::cfgChange( TCfg &co, const TVariant &pc )
@@ -1181,11 +1188,18 @@ void CWidget::procChange( bool src )
 	    mHerit[iH].at().procChange(false);
 }
 
-void CWidget::inheritAttr( const string &attr )
+void CWidget::inheritAttr( const string &aId )
 {
     bool mdf = isModify();
-    Widget::inheritAttr(attr);
-    if(!mdf) modifClr( );
+    Widget::inheritAttr(aId);
+    if(!mdf) modifClr();
+
+    AutoHD<Attr> attr;
+    if(aId.size() && (attr=attrAt(aId)).at().flgSelf()&Attr::ToReload) {
+	attr.at().setFlgSelf((Attr::SelfAttrFlgs)(attr.at().flgSelf()&(~Attr::ToReload)), true);
+	try { mod->attrsLoad(*this, ownerLWdg().ownerLib().DB()+"."+ownerLWdg().ownerLib().tbl(), ownerLWdg().id(), id(), aId); }
+	catch(TError&) { }
+    }
 }
 
 void CWidget::cntrCmdProc( XMLNode *opt )

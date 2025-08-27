@@ -46,7 +46,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"Qt"
-#define MOD_VER		"9.5.4"
+#define MOD_VER		"9.5.5"
 #define AUTHORS		trS("Roman Savochenko, Maxim Lysenko (2006-2012), Kseniya Yashina (2006-2007), Evgen Zaichuk (2005-2006)")
 #define DESCRIPTION	trS("Visual operation user interface, based on the Qt library - front-end to the VCA engine.")
 #define LICENSE		"GPL2"
@@ -499,6 +499,13 @@ void TVision::postMess( const QString &cat, const QString &mess, TVision::MessLe
 	case TVision::Error:	QMessageBox::critical(parent, MOD_NAME.c_str(), mess);	break;
 	case TVision::Crit:	QErrorMessage::qtHandler()->showMessage(mess);	break;
     }
+}
+
+void TVision::postMess( const XMLNode &req, QWidget *parent )
+{
+    if(req.attr("mtxt").size())
+	mod->postMess(req.attr("mcat").c_str(), req.attr("mtxt").c_str(), TVision::Warning, parent);
+    else mod->postMess(req.attr("mcat").c_str(), req.text().c_str(), TVision::Error, parent);
 }
 
 int TVision::cntrIfCmd( XMLNode &node, const string &user, const string &password, const string &VCAStat, bool glob )

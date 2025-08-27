@@ -39,7 +39,7 @@
 #define MOD_NAME	trS("Logical level")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.9.6"
+#define MOD_VER		"2.9.7"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides the pure logical level of the DAQ parameters.")
 #define LICENSE		"GPL2"
@@ -381,22 +381,24 @@ void TMdPrm::enable( )
 
     vector<string> als;
     try {
-	if(isPRefl()) {
-	    if(prmRefl->freeStat()) *prmRefl = SYS->daq().at().prmAt(cfg("PSRC").getS(), '.');
+	if(isPRefl() && prmRefl->freeStat()) {
+	    *prmRefl = SYS->daq().at().prmAt(cfg("PSRC").getS(), '.', true);
 
-	    vector<string> list;
-	    prmRefl->at().vlList(list);
-	    for(unsigned iL = 0; iL < list.size(); iL++) {
-		if(!vlPresent(list[iL])) {
-		    pEl.fldAdd(new TFld(prmRefl->at().vlAt(list[iL]).at().fld()));
-		    AutoHD<TVal> pVal = vlAt(list[iL]);
-		    pVal.at().fld().setFlg(pVal.at().fld().flg()|TVal::DirWrite|TVal::DirRead);
+	    if(!prmRefl->freeStat()) {
+		vector<string> list;
+		prmRefl->at().vlList(list);
+		for(unsigned iL = 0; iL < list.size(); iL++) {
+		    if(!vlPresent(list[iL])) {
+			pEl.fldAdd(new TFld(prmRefl->at().vlAt(list[iL]).at().fld()));
+			AutoHD<TVal> pVal = vlAt(list[iL]);
+			pVal.at().fld().setFlg(pVal.at().fld().flg()|TVal::DirWrite|TVal::DirRead);
+		    }
+		    als.push_back(list[iL]);
 		}
-		als.push_back(list[iL]);
-	    }
-	    if(!AutoHD<TParamContr>(*prmRefl).at().enableStat()) prmRefl->free();
+		if(!AutoHD<TParamContr>(*prmRefl).at().enableStat()) prmRefl->free();
 
-	    isProc = true;
+		isProc = true;
+	    }
 	}
 	else if(isStd() && !tmpl->func()) {
 	    string prm = cfg("PRM").getS();
@@ -540,7 +542,9 @@ void TMdPrm::vlGet( TVal &val )
     if(owner().redntUse()) return;
 
     if(val.name() == "err") {
-	if(isStd() && tmpl->func() && idErr >= 0) {
+	if(isPRefl() && (!prmRefl || prmRefl->freeStat()))
+	    val.setS(string("3:")+(cfg("PSRC").getS().size()?_("The source is not accessible or disabled."):_("The source is empty.")), 0, true);
+	else if(isStd() && tmpl->func() && idErr >= 0) {
 	    if(tmpl->getS(idErr) != EVAL_STR) val.setS(tmpl->getS(idErr), 0, true);
 	} else val.setS("0", 0, true);
 	if(owner().messLev() == TMess::Debug && (idErr < 0 || tmpl->getS(idErr) != EVAL_STR))
@@ -640,7 +644,9 @@ void TMdPrm::calc( bool first, bool last, double frq )
 	if(owner().messLev() == TMess::Debug) stTm = TSYS::curTime();
 
 	if(isPRefl()) {
-	    if(prmRefl->freeStat()) enable();
+	    if(!prmRefl->freeStat() && !AutoHD<TParamContr>(*prmRefl).at().enableStat()) prmRefl->free();
+	    else if(prmRefl->freeStat()) enable();
+
 	    if(!prmRefl->freeStat()) {
 		//Reading the remote attributes
 		AutoHD<TVal> pVal, pValRem;

@@ -56,7 +56,7 @@
 #define MOD_NAME	trS("SSL")
 #define MOD_TYPE	STR_ID
 #define VER_TYPE	STR_VER
-#define MOD_VER		"5.2.0"
+#define MOD_VER		"5.2.1"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides transport based on the secure sockets' layer.\
  OpenSSL is used and supported SSL-TLS depending on the library version.")
@@ -154,11 +154,15 @@ TTransSock::~TTransSock( )
     free(bufRes);
 }
 
-void TTransSock::preDisable( int flag )
+/*void TTransSock::preDisable( int flag )
 {
     //!!!! Due to SSL_library_init() is some time crashable at second call, saw on Ubuntu 16.04
-    if(SYS->stopSignal() == SIGUSR2) throw err_sys("Hold when overloaded to another project.");
-}
+    if(SYS->stopSignal() == SIGUSR2) {
+	//???? Removing all transports then
+
+	throw err_sys("Hold when overloaded to another project.");
+    }
+}*/
 
 string TTransSock::optDescr( )
 {
