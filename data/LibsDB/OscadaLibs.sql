@@ -4781,7 +4781,7 @@ INSERT INTO tmplib_DevLib VALUES('mbBase','ModBus base','','','ModBus base templ
 Author: Roman Savochenko <roman@oscada.org>
 Total complexity: 0.5 HD
 Sponsored by, for whole complexity: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 1.4.0
+Version: 1.4.1
 License: GPLv2','','',30,0,'JavaLikeCalc.JavaScript
 //Same request to the device
 function req(PDU) {
@@ -5457,7 +5457,7 @@ INSERT INTO tmplib_DevLib VALUES('ergomera625','Ergomera 625','','','The templat
 Author: Roman Savochenko <roman@oscada.org>
 Total complexity: 0.3 HD
 Sponsored by: Vinnica Poultry Farm
-Version: 0.1.0
+Version: 0.1.1
 License: GPLv2','','',30,0,'JavaLikeCalc.JavaScript
 //Same request to the device
 function req(PDU) {
@@ -9082,7 +9082,7 @@ Functions:
 ￼ !!!! In the absence of the "Input/Output" connection, the writing is not performed and there is the stand-alone operation.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.2.2
+Version: 1.2.3
 License: GPLv2','Загальний, представницький та уніфікований шаблон ручного вводу та сигналу аналогового виходу. Шаблон формує структуру параметру (складного тегу) ручного вводу, який може бути легко підключений до більшості віджетів та кадрів бібліотеки основних елементів інтерфейсу користувача просто вказавши об''єкт параметру, контроль переважно можна здійснювати через панель контролю Елемент кадр.
 
 Представницькою структурою параметру (складного тегу) ручного вводу є:
@@ -9118,36 +9118,40 @@ License: GPLv2','Загальний, представницький та уні�
 ￼ !!!! За відсутності підключення "Входу/Виходу" запису не здійснюється та відбувається автономна робота.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.2.2
+Версія: 1.2.3
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
-if(f_start)	{ f_err = "0"; alDelay_ = 0; }
+if(f_start)	{ f_err = "0"; alDelay_ = 0; validInCnt = 0; }
+
+if(inout.isEVal()) validInCnt = 0; else validInCnt++;
 
 pMax = plcMax; pMin = plcMin;	//Copy for local modifies using
 if(passIn=(pMax==pMin)) { pMax = max/iMult - iAdd; pMin = min/iMult - iAdd; }
 
 //Manual input set process
+inout_ = inout;
 if(!varIn.isEVal() && (varIn != var || inout.isEVal())) {
 	if(passIn) { pMin = iMult*(pMin+iAdd); pMax = iMult*(pMax+iAdd); }
 	vCalibr = (varIn-min)/(max-min);
 	if(scSqr)	vCalibr = pow(vCalibr,2);
 	if(pMax < pMin) vCalibr = 1-vCalibr;
 	vCalibr = min(pMax,pMin)+vCalibr*abs(pMax-pMin);
-	inout = vCalibr/iMult - iAdd;
+	inout_ = vCalibr/iMult - iAdd;
+	if(validInCnt > 3)	inout = inout_;
 }
 
 levErr = 0;
 tErr = "0";
 //Input data check and postprocess
-if(inout > (max(pMax,pMin)+plcExcess*abs(pMax-pMin)/100)) {
+if(inout_ > (max(pMax,pMin)+plcExcess*abs(pMax-pMin)/100)) {
 	tErr = "1:"+tr("The signal exceed to upper hardware border"); levErr = -5;
 	var = max + plcExcess*(max-min)/100;
 }
-else if(inout < (min(pMax,pMin)-plcExcess*abs(pMax-pMin)/100)) {
+else if(inout_ < (min(pMax,pMin)-plcExcess*abs(pMax-pMin)/100)) {
 	tErr = "2:"+tr("The signal exceed to bottom hardware border"); levErr = -5;
 	var = min - plcExcess*(max-min)/100;
 }
 if(!tErr) {
-	vCalibr = iMult*(inout+iAdd);
+	vCalibr = iMult*(inout_+iAdd);
 	if(passIn) { pMin = iMult*(pMin+iAdd); pMax = iMult*(pMax+iAdd); }
 	if(!passIn || scSqr) {
 		vCalibr = (vCalibr-min(pMax,pMin))/abs(pMax-pMin);
@@ -9185,7 +9189,7 @@ else {
 	else	this.alarmSet(DESCR+": "+tr("NORM"), 1);
 	f_err = tErr;
 	alDelay_ = 0;
-}','','',1686917547);
+}','','',1757077780);
 INSERT INTO tmplib_base VALUES('anUnif','Analog signal, unified','Аналоговий сигнал, уніфікований','Аналоговый сигнал, унифицированный','Common, representative and unified template of analog input signals processing. The template forms a structure of complex analog parameter (tag) which can be easily connected to most widgets and cadres of the main elements library of the user interface just pointing the parameter object.
 
 Functions:
@@ -17603,7 +17607,7 @@ INSERT INTO tmplib_DevLib_io VALUES('mbBase','mbType','ModBus type [RTU|ASCII|TC
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','maxBlkSz','ModBus maximum block size [10...200]',1,64,'200',3,'Максимальный размер блока ModBus [10...200]','','Максимальний розмір блоку ModBus [10...200]','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','fragMerge','ModBus blocks merging',3,64,'1',4,'Объединение блоков ModBus','','Поєднання блоків ModBus','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','items','Items set
-Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u|i|u2|i2|u4|i4|i8|r|d|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>',5,'Набор элементов
+Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u2|i2|u4|i4|i8|u|i|r|d|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>',5,'Набор элементов
 Строки в формате "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','Набір елементів
 Рядки у форматі "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','tr','Output transport',4,0,'',6,'Выходной транспорт','','Вихідний транспорт','','');
@@ -17712,7 +17716,7 @@ INSERT INTO tmplib_DevLib_io VALUES('ergomera625','mbType','ModBus type [RTU|ASC
 INSERT INTO tmplib_DevLib_io VALUES('ergomera625','maxBlkSz','ModBus maximum block size [10...200]',1,64,'200',3,'Максимальный размер блока ModBus [10...200]','','Максимальний розмір блоку ModBus [10...200]','','');
 INSERT INTO tmplib_DevLib_io VALUES('ergomera625','fragMerge','ModBus blocks merging',3,64,'1',4,'Объединение блоков ModBus','','Поєднання блоків ModBus','','');
 INSERT INTO tmplib_DevLib_io VALUES('ergomera625','items','Items set
-Rows in the form "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u|i|u2|i2|u4|i4|r|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>
+Rows in the form "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u2|i2|u4|i4|u|i|r|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>
 
 ',5,'Набор элементов
 Строки в формате "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~}:{id}[:{nm}]".','','Набір елементів

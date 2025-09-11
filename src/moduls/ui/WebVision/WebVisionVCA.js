@@ -1622,8 +1622,10 @@ function makeEl( pgBr, inclPg, full, FullTree )
 			}
 
 			//!!!! Some workaround in preventing of loss the keyboard events during network activity.
-			if(mainTmId) clearTimeout(mainTmId);
-			mainTmId = setTimeout(makeUI, 1000);
+			if(isNN) {
+			    if(mainTmId) clearTimeout(mainTmId);
+			    mainTmId = setTimeout(makeUI, 5000);
+			}
 
 			return true;
 		    };

@@ -490,6 +490,7 @@ retry:
 	try {
 	    bool isPath = (addr.find("prm:") == 0);
 	    if(isPath) addr = addr.substr(4);
+
 	    con = SYS->daq().at().attrAt((aAddr=TSYS::strParse(addr,0,"#",&objOff)), isPath?0:'.', true, obj);
 	    if(!con.freeStat()) {
 		if(con.at().fld().type() == TFld::Object && objOff < (int)addr.size())
@@ -497,6 +498,9 @@ retry:
 		else setS(num, con.at().getS());
 		toCheckRes = false;
 	    }
+	    //!!!! For relative attribute links like "../test" with presence this one as "test" parameter also,
+	    //     there is better to relink try for parameters without attributes in this case
+	    else if(isPath && addr.find("..") != string::npos) ;
 	    else if(!SYS->daq().at().prmAt(aAddr,isPath?0:'.',true,obj).freeStat()) toCheckRes = false;	//just a parameter
 	    if(isPath) addr = "prm:" + addr;
 	} catch(TError &err) { }

@@ -211,10 +211,11 @@ string UPS::reqUPS( const string &addr, const string &req, const string &debCat 
     //Check connect and start
     AutoHD<TTransportOut> tr;
     if(!SYS->transport().at().at(tTr).at().outPresent(nTr)) {
-	SYS->transport().at().at(tTr).at().outAdd(nTr);
+	SYS->transport().at().at(tTr).at().outAdd(nTr, "");
 	tr = SYS->transport().at().at(tTr).at().outAt(nTr);
 	tr.at().setName(_("UPS"));
 	tr.at().setTimings("3:0.1");
+	tr.at().modifClr();
     }
     else tr = SYS->transport().at().at(tTr).at().outAt(nTr);
 

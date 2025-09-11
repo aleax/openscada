@@ -1,3 +1,18 @@
+2025-09-10 Roman (stable)
+- !!:FIX:LibsDB.OscadaLibs: tmplib_base.manInUnif: Preventing of setting stored value to PLC at start,
+	so overwriting actual one.
+    tmplib_DevLib.{mbBase,ergomera625}: Improving the syntax highlight rules for types like to "u4".
+- !!:FIX:LibsDB.vcaBase: wlb_Main.storeHouse: Separating data preparing part from formation the visual data
+	for early preparing the lists and with limiting time of processed items.
+    wlb_Main.{alarmsAct,alarmsSt}: Adaptation to human-readable names in messages.
+- FIX:DAQ: Preventing of freezing no connection to relative attribute links like "../test" with presence
+	this one as "test" parameter also.
+    System: Clearing the modification state of the transports, created by the UPS DA.
+- FIX:Transport.SSL.Input: Preventing of appearing hash code of the certificate file in the status at error connections.
+- UI.WebVision: The workaround in preventing of loss the keyboard events during network activity
+    is set only for FireFox and the delay time increased up to 5 seconds.
+
+
 2025-08-24 Roman (stable)
 - FIX:LibsDB.vcaBase: wlb_Main.storeHouse: Preventing of show second filter field in the item form
     after change the user.
@@ -67,7 +82,7 @@
 
 
 2025-07-16 Roman (stable)
-- !:FIX:LibsDB.OscadaLibs: tmplib_base.{tmplib_DevLib}.UPS: Fixing of writing to the writeable attributes.
+- !:FIX:LibsDB.OscadaLibs: tmplib_base.tmplib_DevLib.UPS: Fixing of writing to the writeable attributes.
 - FIX:LibsDB.vcaBase: wlb_Main.objProps: Appending of tracing the user changing.
 	Appending for support real properties.
     FIX:wlb_Main.ElViewGraph: The attribute "Dimension (ed)" set to the type "String (translate)" to restore
