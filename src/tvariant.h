@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tvariant.h
 /***************************************************************************
- *   Copyright (C) 2010-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2010-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -267,7 +267,7 @@ class TRegExp : public TVarObj
 
     private:
 	//Methods
-	string substExprRepl( const string &str, const string &val, int *capv, int n );
+	string substExprRepl( const string &str, const string &val, void *capv, int n );
 
 	//Attributes
 	string	pattern;
@@ -279,8 +279,12 @@ class TRegExp : public TVarObj
 	unsigned UTF8		: 1;
 
 	void	*regex;
-	int	vSz, *capv;
 	char	md;
+#if HAVE_PCRE_2
+	void	*mDt;
+#else
+	int	*capv;
+#endif
 };
 
 //*************************************************

@@ -203,6 +203,7 @@ ConfApp::ConfApp( string open_user ) : winClose(false), reqPrgrs(NULL),
     actDBLoad = new QAction(QPixmap::fromImage(ico_t), "", this);
     actDBLoad->setEnabled(false);
     connect(actDBLoad, SIGNAL(triggered()), this, SLOT(itDBLoad()));
+    if(!ico_t.load(TUIS::icoGet("load_f",NULL,true).c_str())) ico_t.load(":/images/load_f.png");
     actDBLoadF = new QAction(QPixmap::fromImage(ico_t), "", this);
     connect(actDBLoadF, SIGNAL(triggered()), this, SLOT(itDBLoad()));
     // Save item to db
@@ -211,6 +212,7 @@ ConfApp::ConfApp( string open_user ) : winClose(false), reqPrgrs(NULL),
     actDBSave->setShortcut(QKeySequence("Ctrl+S"));
     actDBSave->setEnabled(false);
     connect(actDBSave, SIGNAL(triggered()), this, SLOT(itDBSave()));
+    if(!ico_t.load(TUIS::icoGet("save_f",NULL,true).c_str())) ico_t.load(":/images/save_f.png");
     actDBSaveF = new QAction(QPixmap::fromImage(ico_t), "", this);
     connect(actDBSaveF, SIGNAL(triggered()), this, SLOT(itDBSave()));
     // Add an item

@@ -49,6 +49,7 @@ class TUser : public TCntrNode, public TConfig
 	string	longDescr( )	{ return cfg("LONGDESCR").getS(); }
 	string	picture( )	{ return cfg("PICTURE").getS(); }
 	string	lang( )		{ return mLang; }
+	bool	alowRemAuth( )	{ return cfg("REM_AUTH").getB(); }
 	bool	sysItem( )	{ return mSysIt; }
 
 	bool	auth( const string &pass, string *hash = NULL );
@@ -62,6 +63,7 @@ class TUser : public TCntrNode, public TConfig
 	void setLongDescr( const string &vl )	{ cfg("LONGDESCR").setS(vl); }
 	void setPicture( const string &pct )	{ cfg("PICTURE").setS(pct); }
 	void setLang( const string &vl )	{ mLang = vl; }
+	void setAlowRemAuth( bool vl )		{ cfg("REM_AUTH").setB(vl); }
 	void setPass( const string &n_pass );
 	void setSysItem( bool vl )		{ mSysIt = vl; }
 

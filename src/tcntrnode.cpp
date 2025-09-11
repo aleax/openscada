@@ -1344,9 +1344,9 @@ void TCntrNode::cntrCmdProc( XMLNode *opt )
 		}
 	}
     }
-    else if((a_path.find("/db/list") == 0 || a_path.find("/db/tblList") == 0) && ctrChkNode(opt)) {
+    else if((a_path.starts_with("/db/list") || a_path.starts_with("/db/tblList")) && ctrChkNode(opt)) {
 	string tblList = "";
-	if(a_path.find("/db/tblList") == 0 && !(tblList=TSYS::strParse(a_path,1,":")).size())
+	if(a_path.starts_with("/db/tblList") && !(tblList=TSYS::strParse(a_path,1,":")).size())
 	    tblList = _("[TableName]");
 	vector<string> c_list;
 	TBDS::dbList(c_list);
@@ -1363,6 +1363,11 @@ void TCntrNode::cntrCmdProc( XMLNode *opt )
 	for(unsigned iDB = 0; iDB < c_list.size(); iDB++)
 	    if(tblList.size()) opt->childAdd("el")->setText(c_list[iDB]+"."+tblList);
 	    else opt->childAdd("el")->setAttr("id",c_list[iDB])->setText(TMess::labStorFromCode(c_list[iDB]));
+
+	if(TSYS::strParse(a_path,1,":").find("nostor") != string::npos) {
+	    if(tblList.size()) opt->childAdd("el")->setText("");
+	    else opt->childAdd("el")->setAttr("id","")->setText("");
+	}
     }
     else if(a_path == "/plang/list" && ctrChkNode(opt)) {
 	opt->childAdd("el")->setText("");

@@ -159,12 +159,19 @@ AC_CHECK_HEADERS([crypt.h], AC_SEARCH_LIBS(crypt,[crypt]), AC_MSG_NOTICE([crypt.
 AC_SEARCH_LIBS(deflate, [z], [], AC_MSG_ERROR([Z library isn't found. Install or check the libz package!]))
 
 # Check for the PCRE library using in the OpenSCADA core
-CXXFLAGS="$CXXFLAGS $($PKG_CONFIG --cflags libpcre)"
-AC_CHECK_HEADERS([pcre.h], [], AC_MSG_ERROR([The PCRE header isn't found. Install or check the PCRE developing package!]))
-AC_SEARCH_LIBS(pcre_compile, [pcre], [
-    AC_SEARCH_LIBS(pcre16_compile, [pcre16], AC_DEFINE(HAVE_PCRE16, 1, [PCRE16 is allowed]))
-    AC_SEARCH_LIBS(pcre32_compile, [pcre32], AC_DEFINE(HAVE_PCRE32, 1, [PCRE32 is allowed]))
-], AC_MSG_ERROR([The PCRE library isn't found. Install or check the PCRE package!]))
+PKG_CHECK_MODULES([libpcre2], [libpcre2-8 > 10.0], [
+    CXXFLAGS="$CXXFLAGS $($PKG_CONFIG --cflags libpcre2-8)"
+    AC_SEARCH_LIBS(pcre2_compile_8, [pcre2-8], AC_DEFINE(HAVE_PCRE_2, 1, [PCRE2 is allowed]))
+    AC_SEARCH_LIBS(pcre2_compile_16, [pcre2-16], AC_DEFINE(HAVE_PCRE16, 1, [PCRE2-16 is allowed]))
+    AC_SEARCH_LIBS(pcre2_compile_32, [pcre2-32], AC_DEFINE(HAVE_PCRE32, 1, [PCRE2-32 is allowed]))
+], [
+    CXXFLAGS="$CXXFLAGS $($PKG_CONFIG --cflags libpcre)"
+    AC_CHECK_HEADERS([pcre.h], [], AC_MSG_ERROR([The PCRE header isn't found. Install or check the PCRE developing package!]))
+    AC_SEARCH_LIBS(pcre_compile, [pcre], [
+	AC_SEARCH_LIBS(pcre16_compile, [pcre16], AC_DEFINE(HAVE_PCRE16, 1, [PCRE16 is allowed]))
+	AC_SEARCH_LIBS(pcre32_compile, [pcre32], AC_DEFINE(HAVE_PCRE32, 1, [PCRE32 is allowed]))
+    ], AC_MSG_ERROR([The PCRE library isn't found. Install or check the PCRE package!]))
+])
 
 # Check for the GD library using into the OpenSCADA core
 if test $enable_LibGD = yes; then

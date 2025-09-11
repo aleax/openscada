@@ -2056,18 +2056,18 @@ function pageCyclRefrStop( )
 /**************************************************
  * itDBLoad - Load current page from DB.           *
  **************************************************/
-function itDBLoad( )
+function itDBLoad( force )
 {
-    var rez = servSet(selPath+'/%2fobj', 'com=com', '<load/>', true);
+    var rez = servSet(selPath+'/%2fobj', 'com=com', '<load force="'+((force==true)?'1':'')+'" />', true);
     if(rez && parseInt(rez.getAttribute('rez')) != Er_NoError) alertCntr(rez);
     else pageRefresh(pgRefrTmDef);
 }
 /**************************************************
  * itDBSave - Save current page to DB.             *
  **************************************************/
-function itDBSave( )
+function itDBSave( force )
 {
-    var rez = servSet(selPath+'/%2fobj', 'com=com', '<save/>', true);
+    var rez = servSet(selPath+'/%2fobj', 'com=com', '<save force="'+((force==true)?'1':'')+'" />', true);
     if(rez && parseInt(rez.getAttribute('rez')) != Er_NoError) alertCntr(rez);
     else pageRefresh(pgRefrTmDef);
 }
@@ -2421,8 +2421,12 @@ if(actStop) actStop.onclick = function()	{ if(this.className=='active') pageCycl
 //  DB actions
 var actLoad = document.getElementById('actLoad');
 if(actLoad) actLoad.onclick = function()	{ if(this.className=='active') itDBLoad(); return false; }
+var actLoad_f = document.getElementById('actLoad_f');
+if(actLoad_f) actLoad_f.onclick = function()	{ itDBLoad(true); return false; }
 var actSave = document.getElementById('actSave');
 if(actSave) actSave.onclick = function()	{ if(this.className=='active') itDBSave(); return false; }
+var actSave_f = document.getElementById('actSave_f');
+if(actSave_f) actSave_f.onclick = function()	{ itDBSave(true); return false; }
 //  Navigate actions
 var actUp = document.getElementById('actUp');
 if(actUp) actUp.onclick = function()		{ if(this.className=='active') pageUp(); return false; }

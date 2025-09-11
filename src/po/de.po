@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-16 16:33+0300\n"
+"POT-Creation-Date: 2025-09-10 12:02+0300\n"
 "PO-Revision-Date: 2011-07-24 22:47+0400\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: German <de@li.org>\n"
@@ -1755,6 +1755,9 @@ msgstr "Sprache"
 
 msgid "User picture"
 msgstr "Bild des Benutzers"
+
+msgid "Allow remote authentication"
+msgstr "Remote-Authentifizierung zulassen"
 
 msgid "Users"
 msgstr "Benutzer"

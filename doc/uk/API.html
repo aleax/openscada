@@ -1954,6 +1954,7 @@ Requests parameters (enum — GetOpts):
 <li> <i>string longDescr( );</i> — User long description.</li>
 <li> <i>string picture( );</i> — User image.</li>
 <li> <i>string lang( );</i> — User language, only into the dynamic translation text variables mode.</li>
+<li> <i>bool alowRemAuth( );</i> — Allowing of the remote authenticate.</li>
 <li> <i>bool sysItem( );</i> — Sign of the system user.</li>
 <li> <i>bool auth( const string &amp;pass, string *hash = NULL );</i> — Check the authenticity of the user by the password <i>pass</i>. The password hash, if it is supports, placing into the <i>hash</i>.</li>
 <li> <i>int permitCmpr( const string &amp;user );</i> — Comparing the <i>user</i> permition with the user object. Returns -1 for lesser, 1 for greater and 0 for even permition.</li>
@@ -1964,6 +1965,7 @@ Requests parameters (enum — GetOpts):
 <li> <i>void setLongDescr( const string &amp;vl );</i> — Setting user's long description to <i>vl</i>.</li>
 <li> <i>void setPicture( const string &amp;pct );</i> — Setting user's image to <i>pct</i>.</li>
 <li> <i>void setLang( const string &amp;vl );</i> — Setting user's language to <i>vl</i>.</li>
+<li> <i>void setAlowRemAuth( bool vl );</i> — Setting the allowing of the remote authenticate to <i>vl</i>.</li>
 <li> <i>void setPass( const string &amp;pass );</i> — Setting user's password to <i>pass</i>.</li>
 <li> <i>void setSysItem( bool vl );</i> — Setting the sign of system user to <i>vl</i>.</li>
 <li> <i>void setDB( const string &amp;vl, bool qTop = false );</i> — Setting the user's storage address, <i>qTop</i> for the storage queue top.</li>
@@ -5026,5 +5028,5 @@ Error codes (enum — TError::Codes):
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/uk">Documents/API/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">August 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3038</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/uk">Documents/API/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">September 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3043</td></tr></table></body>
 </html>

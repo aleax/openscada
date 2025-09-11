@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_devel.cpp
 /***************************************************************************
- *   Copyright (C) 2006-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -123,6 +123,7 @@ VisDevelop::VisDevelop( const string &open_user, const string &user_pass, const 
     actDBLoad = new QAction(QPixmap::fromImage(ico_t), "", this);
     actDBLoad->setEnabled(false);
     connect(actDBLoad, SIGNAL(triggered()), this, SLOT(itDBLoad()));
+    if(!ico_t.load(TUIS::icoGet("load_f",NULL,true).c_str())) ico_t.load(":/images/load_f.png");
     actDBLoadF = new QAction(QPixmap::fromImage(ico_t), "", this);
     actDBLoadF->setEnabled(false);
     connect(actDBLoadF, SIGNAL(triggered()), this, SLOT(itDBLoad()));
@@ -132,6 +133,7 @@ VisDevelop::VisDevelop( const string &open_user, const string &user_pass, const 
     actDBSave->setShortcut(QKeySequence("Ctrl+S"));
     actDBSave->setEnabled(false);
     connect(actDBSave, SIGNAL(triggered()), this, SLOT(itDBSave()));
+    if(!ico_t.load(TUIS::icoGet("save_f",NULL,true).c_str())) ico_t.load(":/images/save_f.png");
     actDBSaveF = new QAction(QPixmap::fromImage(ico_t), "", this);
     actDBSaveF->setEnabled(false);
     connect(actDBSaveF, SIGNAL(triggered()), this, SLOT(itDBSave()));
@@ -1005,6 +1007,11 @@ void VisDevelop::userChanged( const QString &oldUser, const QString &oldPass )
     attrInsp->messUpd();
     lnkInsp->messUpd();
     setWdgScale(wdgScale());
+
+    //Refresh all opened widgets
+    QList<QMdiSubWindow *> windows = work_space->subWindowList();
+    for(int iW = 0; iW < windows.size(); ++iW)
+	((DevelWdgView*)((QScrollArea*)windows.at(iW)->widget())->widget())->load("");
 }
 
 bool VisDevelop::exitModifChk( )

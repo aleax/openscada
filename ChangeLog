@@ -1,4 +1,22 @@
 2025-09-10 Roman (stable)
+- !!!!:SYS,DAQ.Siemens: Generic adaption for building on Debian 13,
+	adaption for support PCRE2 since missing old PCRE libraries on Debian 13,
+	with moving the variable "vSz" to a definition TRegExp_vSz for old libraries.
+- SYS.CntrNode,Protocol.HTTP: Adding the service requests "select:/db/list" by an option "nostor"
+    for the empty item.
+- Security.User: The users appended by an option of allowing the remote authentication,
+    also as the empty storage of the changed groups is set to storage of this user at saving.
+- Protocol.{HTTP,SelfSystem}: Adaptation for using the User option of allowing remote authentication.
+- Protocol.HTTP: Mark the field "List of users allowed for authentication..." as removed with using before cleaning.
+- UI.{QTCfg,Vision}: Adding separate images for buttons of forcibly loading and saving.
+- UI.Vision: In the development mode and in the context menu of the opened Widget added an item of refreshing
+	the view from the VCAEngine.
+    Adding of refreshing view of Widgets, opened to developing, at changing the user, when the language
+	also can be changed.
+- UI.WebCfgD: The toolbar appended by forcibly variants of loading and saving.
+
+
+2025-09-10 Roman (stable)
 - !!:FIX:LibsDB.OscadaLibs: tmplib_base.manInUnif: Preventing of setting stored value to PLC at start,
 	so overwriting actual one.
     tmplib_DevLib.{mbBase,ergomera625}: Improving the syntax highlight rules for types like to "u4".

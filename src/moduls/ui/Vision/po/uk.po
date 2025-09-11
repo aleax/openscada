@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.Vision 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-15 19:47+0300\n"
+"POT-Creation-Date: 2025-09-10 12:27+0300\n"
 "PO-Revision-Date: 2007-11-06 20:42+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <uk@li.org>\n"
@@ -1399,6 +1399,12 @@ msgstr "Вихід з редагування віджету"
 
 msgid "Press to exit the widget editing."
 msgstr "Натиснути для виходу з редагування віджету."
+
+msgid "Refresh the widget"
+msgstr "Освіжити віджет"
+
+msgid "Press for refreshing the widget from VCAEngine."
+msgstr "Натиснути для освіження віджету із VCAEngine."
 
 msgid "Enter the widget editing"
 msgstr "Вхід до редагування віджету"

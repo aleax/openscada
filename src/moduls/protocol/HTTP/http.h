@@ -1,7 +1,7 @@
 
 //OpenSCADA module Protocol.HTTP file: http.h
 /***************************************************************************
- *   Copyright (C) 2003-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -169,7 +169,9 @@ class TProt: public TProtocol
 	void cntrCmdProc( XMLNode *opt );	//Control interface command process
 
 	//Attributes
-	MtxString	mDeny, mAllow, mTmpl, mTmplMainPage, mAllowUsersAuth, mAuthSessDB;
+	MtxString	mDeny, mAllow, mTmpl, mTmplMainPage,
+			mAllowUsersAuth,	//????[v1.0] Remove, due to replacing by {User}.allowUsersAuth()
+			mAuthSessDB;
 	TElem		elAuth;		//Elements of the external authentication sessions
 	map<int, SAuth>	mAuth;
 	int		mTAuth;
