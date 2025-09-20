@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.System file: da_smart.h
 /***************************************************************************
- *   Copyright (C) 2005-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -52,7 +52,7 @@ class HddSmart: public DA
 	void dList( vector<string> &list, TMdPrm *prm = NULL );
 
 	//Attributes
-	static const char *smartval_cmd;
+	static const char *smartval_cmd, *stdRE_str, *logRE_str;
 };
 
 } //End namespace

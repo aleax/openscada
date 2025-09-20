@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-28 21:13+0300\n"
+"POT-Creation-Date: 2025-09-20 10:27+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -359,6 +359,9 @@ msgid "Acquisition schedule"
 msgstr ""
 
 msgid "Priority of the acquisition task"
+msgstr ""
+
+msgid "In cycle call for slow sources"
 msgstr ""
 
 msgid "Standard"

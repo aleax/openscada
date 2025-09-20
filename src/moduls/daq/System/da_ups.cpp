@@ -220,7 +220,7 @@ string UPS::reqUPS( const string &addr, const string &req, const string &debCat 
     else tr = SYS->transport().at().at(tTr).at().outAt(nTr);
 
     MtxAlloc resN(tr.at().reqRes(), true);
-    if(tr.at().addr() != host) tr.at().setAddr(host);
+    if(tr.at().addr() != host) { tr.at().setAddr(host); tr.at().modifClr(); }
     if(!tr.at().startStat()) tr.at().start();
 
     if(debCat.size()) mess_debug(debCat.c_str(), _("REQ -> '%s'"), req.c_str());

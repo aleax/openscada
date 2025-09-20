@@ -31,7 +31,7 @@
 <td> <a href="../Modules/System.html" title="Special:MyLanguage/Modules/System">System</a> </td>
 <td> System DA
 </td>
-<td> 3.4 </td>
+<td> 3.5 </td>
 <td> GPL2 </td>
 <td> daq_System.so </td>
 <td> en,uk,ru,de </td>
@@ -56,14 +56,15 @@
 <h2><span class="mw-headline" id="Controller_object"><span class="mw-headline-number">1</span> Controller object</span></h2>
 <p>To add a data source of OS there is created and configured a controller object in OpenSCADA. An example of the configuration tab of the controller object of the given type shown in Figure 1.
 </p>
-<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:776px;"><a class="image" href="http://oscada.org/wiki/File:System_cntr.png"><img class="thumbimage" height="639" src="../files/System_cntr.png" width="774" /></a>  <div class="thumbcaption">Fig.1. Configuration tab of the controller object.</div></div></div></div>
+<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:764px;"><a class="image" href="http://oscada.org/wiki/File:System_cntr.png"><img class="thumbimage" height="733" src="../files/System_cntr.png" width="762" /></a>  <div class="thumbcaption">Fig.1. Configuration tab of the controller object.</div></div></div></div>
 <p>From this tab you can set:
 </p>
 <ul><li> State of the controller object, as follows: status, "Enabled", "Running" and the storage name containing the configuration.</li>
 <li> Identifier, name and description of the controller.</li>
 <li> The state "Enabled" and "Running", in which the controller object must be translated at start up.</li>
 <li> Automatic searching the active data sources and creation of the parameters for them for modes: "Manual", "Fast sources", "Slow sources", "All sources".</li>
-<li> Policy of scheduling and priority of the data acquisition task.</li></ul>
+<li> Policy of scheduling and priority of the data acquisition task.</li>
+<li> In cycle call for slow sources, to prevent of constant shunting the main cycle of fast sources.</li></ul>
 <h2><span class="mw-headline" id="Parameters"><span class="mw-headline-number">2</span> Parameters</span></h2>
 <p>The module provides only one the "Standard (std)" type of the parameters with the parameters table name "OSPrm_{CntrId}". Additional configuration fields of the parameters of the module (Fig. 2) are:
 </p>
@@ -161,8 +162,8 @@
 <tr>
 <td> Disk SMART (hddsmart)<br />"<b>DiskSMART{DEV}</b>" </td>
 <td> Devices <i>DEV</i> of disks, available in the system. </td>
-<td> Defined by SMART-fields, available for this disk. For each field the unique attribute is created. </td>
-<td> That is the slow source. The source is dynamic, so the available attributes dependent from the disk type. The <b>smartctl</b> program must be installed and available.
+<td> Defined by SMART-fields (also as entries of the NVMe Log), available for this disk. For each field the unique attribute is created. </td>
+<td> It is a slow source. The source is dynamic, so the available attributes dependent from the disk type. The <b>smartctl</b> program must be installed and available.
 </td></tr>
 <tr>
 <td> HDD temperature (hddtemp)<br />"<b>Temperature_hd{DEV}</b>" </td>

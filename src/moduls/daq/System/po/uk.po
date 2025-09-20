@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.DAQ.System 3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-28 21:13+0300\n"
+"POT-Creation-Date: 2025-09-20 10:27+0300\n"
 "PO-Revision-Date: 2007-10-29 11:52+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: LANGUAGE <uk@li.org>\n"
@@ -293,8 +293,7 @@ msgid "Page table entries size (KiB)"
 msgstr "Розмір таблиці записів (КіБ)"
 
 msgid "Swapped-out virtual memory size by anonymous private pages (KiB)"
-msgstr ""
-"Розмір віртуальної пам'яті, вилучений анонімними приватними сторінками (КіБ)"
+msgstr "Розмір віртуальної пам'яті, вилучений анонімними приватними сторінками (КіБ)"
 
 msgid "Size of hugetlb memory portions (KiB)"
 msgstr "Розмір порцій пам'яті hugetlb (КіБ)"
@@ -384,6 +383,9 @@ msgstr "Планування збору"
 msgid "Priority of the acquisition task"
 msgstr "Пріоритет задачі збору даних"
 
+msgid "In cycle call for slow sources"
+msgstr "Цикл виклику повільних джерел"
+
 msgid "Standard"
 msgstr "Стандартний"
 
@@ -453,3 +455,4 @@ msgstr "SMART Диску"
 
 msgid "Up Time"
 msgstr "Час Дії"
+

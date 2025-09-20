@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.System file: os_contr.h
 /***************************************************************************
- *   Copyright (C) 2005-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -54,6 +54,8 @@ class TMdPrm : public TParamContr
 	//Methods
 	TMdPrm( string name, TTypeParam *tp_prm );
 	~TMdPrm( );
+
+	bool isSlow( )	{ return mDA->isSlow(); }
 
 	void enable( );
 	void disable( );
@@ -113,6 +115,7 @@ class TMdContr: public TController
 	double period( ){ return mPer; }
 	string cron( )	{ return cfg("SCHEDULE").getS(); }
 	int64_t prior( ){ return mPrior; }
+	int inCycleSlow( ) { return cfg("IN_CYCLE_SLOW").getI(); }
 
 	AutoHD<TMdPrm> at( const string &nm )	{ return TController::at(nm); }
 

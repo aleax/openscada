@@ -52,7 +52,7 @@
 #define MOD_NAME	trS("System DA")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"3.4.5"
+#define MOD_VER		"3.5.4"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides data acquisition from Operation System. Supported OS Linux data sources: CPU, Memory,\
  Sensors, Disk SMART, Disk Statistic, File System, Network, Power, UPS, Up Time etc.")
@@ -133,7 +133,8 @@ void TTpContr::postEnable( int flag )
 			"0;1;2;3",trS("Manual;Fast sources;Slow sources;All sources")));
     fldAdd(new TFld("PRM_BD",trS("Table of system parameters"),TFld::String,TFld::NoFlag,"30","system"));	//????[v1.0] Remove
     fldAdd(new TFld("SCHEDULE",trS("Acquisition schedule"),TFld::String,TFld::NoFlag,"100","1"));
-    fldAdd(new TFld("PRIOR",trS("Priority of the acquisition task"),TFld::Integer,TFld::NoFlag,"2","0","-1;199"));
+    fldAdd(new TFld("PRIOR",trS("Priority of the acquisition task"),TFld::Integer,TFld::NoFlag,"3","0","-1;199"));
+    fldAdd(new TFld("IN_CYCLE_SLOW",trS("In cycle call for slow sources"),TFld::Integer,TFld::NoFlag,"3","10","1;100"));
 
     //Parameter type bd structure
     int t_prm = tpParmAdd("std", "PRM_BD", _("Standard"));
@@ -275,7 +276,7 @@ void *TMdContr::Task( void *icntr )
 
     mod->daList(daL);
 
-    while(!cntr.endrunReq) {
+    for(unsigned cycle = 0; !cntr.endrunReq; ++cycle) {
 	if(!cntr.redntUse()) {
 	    //Generic update the Data Sources
 	    for(unsigned iLs = 0; iLs < daL.size(); iLs++)
@@ -285,8 +286,12 @@ void *TMdContr::Task( void *icntr )
 	    cntr.enRes.resRequestR();
 	    cntr.callSt = true;
 	    for(unsigned iP = 0; iP < cntr.pHd.size(); iP++)
-		try { cntr.pHd[iP].at().getVal(); }
-		catch(TError &err) { mess_err(err.cat.c_str(), "%s", err.mess.c_str()); }
+		try {
+		    if(cntr.period() && cntr.inCycleSlow() > 1 && cntr.pHd[iP].at().isSlow() &&
+				     cycle && (cycle%cntr.inCycleSlow()))
+			continue;
+		    cntr.pHd[iP].at().getVal();
+		} catch(TError &err) { mess_err(err.cat.c_str(), "%s", err.mess.c_str()); }
 	    cntr.callSt = false;
 	    cntr.enRes.resRelease();
 	}
@@ -305,7 +310,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
     if(opt->name() == "info") {
 	TController::cntrCmdProc(opt);
 	ctrRemoveNode(opt,"/cntr/cfg/PERIOD");
-	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR),
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|SEC_WR,
 	    "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PRIOR",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR), "help",TMess::labTaskPrior().c_str());
 	return;
@@ -436,7 +441,9 @@ void TMdPrm::vlArchMake( TVal &val )
 
     if(val.arch().freeStat()) return;
     val.arch().at().setSrcMode(TVArchive::DAQAttr);
-    val.arch().at().setPeriod(owner().period() ? (int64_t)owner().period()/1000 : 1000000);
+    val.arch().at().setPeriod(owner().period()
+	    ? (int64_t)owner().period()*(isSlow()?owner().inCycleSlow():1)/1000
+	    : 1000000);
     val.arch().at().setHardGrid(true);
     val.arch().at().setHighResTm(true);
 }
@@ -517,7 +524,8 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	if(mDA) mDA->init(this, true);
 	TParamContr::cntrCmdProc(opt);
 	ctrRemoveNode(opt,"/prm/cfg/ADD_PRMS");
-	ctrMkNode3("fld",opt,-1,"/prm/cfg/TYPE",EVAL_STR,SEC_RD|SEC_WR, "tp","str", "dest","select", "select","/prm/cfg/lsTYPE");
+	ctrMkNode3("fld",opt,-1,"/prm/cfg/TYPE",EVAL_STR,SEC_RD|SEC_WR,
+		   "tp","str", "dest","select", "select","/prm/cfg/lsTYPE");
 	if(mDA) mDA->cntrCmdProc(this, opt);
 	return;
     }

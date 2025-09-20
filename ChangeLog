@@ -1,4 +1,14 @@
 2025-09-20 Roman (stable)
+- !!!:DAQ.System: Adding the data acquisition of the slow sources per some cycle
+	by the new configuration field "In cycle call for slow sources".
+    Allowing of changing the scheduling configuration field in running.
+    !!!:DA_SMART: Adding for support reading the NVMe Log with moving on parsing by RE
+	    and reading string fields, like to temperature.
+	Unification of devices detection with support by SMART.
+    DA_UPS: Finishing of clearing the modification state of the transports, created by the UPS DA.
+
+
+2025-09-20 Roman (stable)
 - data/{oscada_plc.xml,oscada_server.xml}: Simplifying the station name for short remote identifiers.
 - FIX:SYS: TCntrNode: Treating the renamed IDs by TSYS::Code::oscdID before copying the Control Nodes.
     FIX:TMess: Adding of processing prestored I18N messages in the long TMess::translGet() variant,

@@ -30,10 +30,13 @@
 #include "da_smart.h"
 
 #define SCSI_MAJOR 8
+#define NVME_MAJOR 259
 
 using namespace SystemCntr;
 
-const char *HddSmart::smartval_cmd = "smartctl -A -v N,raw48 %s 2> /dev/null";
+const char *HddSmart::smartval_cmd = "smartctl -A %s 2> /dev/null",	// "smartctl -A -v N,raw48 %s 2> /dev/null";
+	*HddSmart::stdRE_str = "^\\s*(\\d+)\\s+([^\\s]+)\\s+0x[0-9a-fA-F]{4}\\s+\\d{3}\\s+\\d{3}\\s+\\d{3}\\s+[^\\s]+\\s+[^\\s]+\\s+[^\\s]+\\s+([^\\n]+)",
+	*HddSmart::logRE_str = "^(.+):\\s+([^\\n]+)";
 
 //*************************************************
 //* HddSmart                                      *
@@ -45,23 +48,56 @@ HddSmart::~HddSmart( )	{ }
 void HddSmart::getVal( TMdPrm *prm )
 {
     int id;
-    unsigned long val;
     char buf[256];
-    char name[31];
+    TRegExp stdRE(stdRE_str), logRE(logRE_str), replRE(",", "g");
 
     string dev = prm->cfg("SUBT").getS();
 
     //SMART attributes
     vector<string> als;
-    string cmd = TSYS::strMess(smartval_cmd,("/dev/"+dev+((dev.size()&&dev[0]=='s')?" -d ata":"")).c_str());
+    string cmd = TSYS::strMess(smartval_cmd,("/dev/"+dev+((dev.size()&&dev[0]=='s')?" -d ata":"")).c_str()),
+	sId, sName, sVal;
     FILE *fp = popen(cmd.c_str(),"r");
+    TArrayObj *stdEntr = NULL, *logEntr = NULL;
     while(fp && fgets(buf,sizeof(buf),fp) != NULL) {
-	if(sscanf(buf,"%d %30s %*x %*d %*d %*d %*s %*s %*s %lu\n",&id,name,&val) != 3) continue;
-	string sId = i2s(id);
-	if(!prm->vlPresent(sId))
-	    ((TElem*)prm->daData)->fldAdd(new TFld(sId.c_str(),(string(name)+" ("+sId+")").c_str(),TFld::Integer,TFld::NoWrite));
-	prm->vlAt(sId).at().setI(val, 0, true);
-	als.push_back(sId);
+	stdEntr = logEntr = NULL;
+	if(((stdEntr=stdRE.match(buf)) && stdEntr->arSize() >= 3) ||	// Typical mode
+	    ((logEntr=logRE.match(buf)) && logEntr->arSize() >= 2))	// NVMe Log and other log entries
+	{
+	    if(stdEntr && stdEntr->arSize() >= 3) {
+		sId = stdEntr->arGet(1).getS();
+		sName = stdEntr->arGet(2).getS()+" ("+sId+")";
+		sVal = stdEntr->arGet(3).getS();
+	    }
+	    else if(logEntr && logEntr->arSize() >= 2) {
+		sName = logEntr->arGet(1).getS();
+		sId = TSYS::strEncode(sName, TSYS::oscdID);
+		sVal = logEntr->arGet(2).getS();
+	    }
+	    if(!prm->vlPresent(sId)) {
+		//Checking for no number symbols presence
+		unsigned iCh = 0;
+		for( ; iCh < sVal.size(); ++iCh) {
+		    switch(sVal[iCh]) {
+			case ',': case '0' ... '9': case 'x': case 'X': continue;
+		    }
+		    break;
+		}
+		((TElem*)prm->daData)->fldAdd(new TFld(sId.c_str(),sName.c_str(),
+					(iCh<sVal.size())?TFld::String:TFld::Integer,TFld::NoWrite));
+	    }
+
+	    sVal = replRE.replace(sVal, "");
+
+	    if(prm->vlAt(sId).at().fld().type() == TFld::Integer)
+		prm->vlAt(sId).at().setI(strtoll(sVal.c_str(),NULL,0), 0, true);
+	    else prm->vlAt(sId).at().setS(sVal, 0, true);
+
+	    als.push_back(sId);
+	}
+
+	if(stdEntr) delete stdEntr;
+	if(logEntr) delete logEntr;
     }
     if(fp && pclose(fp) == -1)
 	mess_warning(prm->nodePath().c_str(), _("Closing the pipe %p error '%s (%d)'!"), fp, strerror(errno), errno);
@@ -90,28 +126,30 @@ void HddSmart::dList( vector<string> &list, TMdPrm *prm )
     int major, minor;
     char name[11];
     char buf[256];
+    TRegExp stdRE(stdRE_str), logRE(logRE_str);
 
     FILE *f = fopen("/proc/partitions","r");
     if(f == NULL) return;
 
     while(fgets(buf,sizeof(buf),f) != NULL) {
 	if(sscanf(buf,"%d %d %*d %10s",&major,&minor,name) != 3) continue;
-	if(/*!part &&*/ ((major != SCSI_MAJOR && minor != 0) || (major == SCSI_MAJOR && (minor%16)) || !strncmp(name,"md",2)))
-	    continue;
+	if((major != SCSI_MAJOR && major != NVME_MAJOR) || (minor%16)) continue;
 
 	string cmd = TSYS::strMess(smartval_cmd,(string("/dev/")+name+((major==SCSI_MAJOR)?" -d ata":"")).c_str());
-	FILE *fp = popen(cmd.c_str(),"r");
+	FILE *fp = popen(cmd.c_str(), "r");
 	if(fp) {
 	    int val;
 	    bool access_true = false;
 	    while(fgets(buf,sizeof(buf),fp) != NULL) {
-		if(sscanf(buf,"%*d %*s %*x %*d %*d %*d %*s %*s %*s %d\n",&val) != 1) continue;
+		if(!stdRE.test(buf) && !logRE.test(buf)) continue;
 		access_true = true;
 		break;
 	    }
-	    if(pclose(fp) == -1) mess_warning(mod->nodePath().c_str(), _("Closing the pipe %p error '%s (%d)'!"), fp, strerror(errno), errno);
+	    if(pclose(fp) == -1)
+		mess_warning(mod->nodePath().c_str(), _("Closing the pipe %p error '%s (%d)'!"), fp, strerror(errno), errno);
 	    if(access_true) list.push_back(name);
 	}
     }
-    if(fclose(f) != 0) mess_warning(mod->nodePath().c_str(), _("Closing the file %p error '%s (%d)'!"), f, strerror(errno), errno);
+    if(fclose(f) != 0)
+	mess_warning(mod->nodePath().c_str(), _("Closing the file %p error '%s (%d)'!"), f, strerror(errno), errno);
 }

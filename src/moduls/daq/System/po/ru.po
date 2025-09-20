@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.DAQ.System 1.7.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-28 21:13+0300\n"
+"POT-Creation-Date: 2025-09-20 10:27+0300\n"
 "PO-Revision-Date: OpenSCADA.DAQ.System 1.2.0\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: LANGUAGE <ru@li.org>\n"
@@ -368,6 +368,9 @@ msgstr "Планирование сбора"
 
 msgid "Priority of the acquisition task"
 msgstr "Приоритет задачи получения данных"
+
+msgid "In cycle call for slow sources"
+msgstr ""
 
 msgid "Standard"
 msgstr "Стандартный"

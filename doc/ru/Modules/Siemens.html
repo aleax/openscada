@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Модули/Siemens</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FSiemens&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/Siemens" title="Modules/Siemens">Modules/Siemens</a> and the translation is 96% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/Siemens.html" title="Modules/Siemens (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/Siemens.html" title="Модулі/Siemens (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FSiemens&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/Siemens" title="Modules/Siemens">Modules/Siemens</a> and the translation is 91% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/Siemens.html" title="Modules/Siemens (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/Siemens.html" title="Модулі/Siemens (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -30,7 +30,7 @@
 <td> <a href="../Modules/Siemens.html" title="Special:MyLanguage/Modules/Siemens">Siemens</a> </td>
 <td> Сбор данных Siemens и Beckhoff
 </td>
-<td> 4.6 </td>
+<td> 4.7 </td>
 <td> GPL2 </td>
 <td> daq_Siemens.so </td>
 <td> en,uk,ru,de </td>
@@ -71,7 +71,7 @@
 <li class="toclevel-1 tocsection-6"><a href="#.D0.90.D1.81.D0.B8.D0.BD.D1.85.D1.80.D0.BE.D0.BD.D0.BD.D1.8B.D0.B9_.D1.80.D0.B5.D0.B6.D0.B8.D0.BC_.D0.B7.D0.B0.D0.BF.D0.B8.D1.81.D0.B8"><span class="tocnumber">4</span> <span class="toctext">Асинхронный режим записи</span></a></li>
 <li class="toclevel-1 tocsection-7"><a href="#User_programming_API"><span class="tocnumber">5</span> <span class="toctext"><span>User programming API</span></span></a></li>
 <li class="toclevel-1 tocsection-8"><a href="#.D0.9F.D1.80.D0.B8.D0.BB.D0.BE.D0.B6.D0.B5.D0.BD.D0.B8.D0.B5_A._.D0.9E.D0.B1.D0.BB.D0.B0.D1.81.D1.82.D0.B8_.D0.94.D0.B0.D0.BD.D0.BD.D1.8B.D1.85_.D0.BF.D0.BE.D0.B4.D0.BA.D0.BB.D1.8E.D1.87.D0.B5.D0.BD.D0.B8.D0.B9_ISO_TCP_.28.D0.B8.D1.81.D1.85.D0.BE.D0.B4.D0.BD.D0.B0.D1.8F_.D1.82.D0.B0.D0.B1.D0.BB.D0.B8.D1.86.D0.B0_LibnoDave.29"><span class="tocnumber">6</span> <span class="toctext"><span>Приложение A. Области Данных подключений ISO_TCP</span> (исходная таблица LibnoDave)</span></a></li>
-<li class="toclevel-1 tocsection-9"><a href="#.D0.97.D0.B0.D0.BC.D0.B5.D1.87.D0.B0.D0.BD.D0.B8.D1.8F"><span class="tocnumber">7</span> <span class="toctext"><span>Замечания</span></span></a></li>
+<li class="toclevel-1 tocsection-9"><a href="#Notes"><span class="tocnumber">7</span> <span class="toctext"><span>Notes</span></span></a></li>
 <li class="toclevel-1 tocsection-10"><a href="#.D0.A1.D1.81.D1.8B.D0.BB.D0.BA.D0.B8"><span class="tocnumber">8</span> <span class="toctext">Ссылки</span></a></li>
 </ul>
 </div>
@@ -98,17 +98,19 @@
 <li> Mode of asynchronous writing to the remote controller.</li>
 <li> Connection type, supported ones:
 <ul><li> <i>CIF_PB</i> — connection to S7 controllers of the firm Siemens via CIF-50PB communication processor or similar;</li>
-<li> <i>ISO_TCP</i>, <i>ISO_TCP243</i> — connection to S7 controllers of the firm Siemens via the Ethernet network (TCP243 by CP243);</li>
+<li> <i>ISO_TCP</i>, <i>ISO_TCP243</i> — connection to S7 controllers of the firm Siemens via the Ethernet network (TCP243 by CP243) whether by LibnoDave or own implementation;</li>
 <li> <i>ADS</i> — TwinCAT ADS/AMS protocol for connecting to controllers of the firm Beckhoff.</li></ul></li>
 <li> Remote controller address, for the connections:
 <ul><li> <i>CIF_PB</i> — controller address in the ProfiBus network, one digit 0-255;</li>
-<li> <i>ISO_TCP</i>, <i>ISO_TCP243</i> — IP-address into the Ethernet network;</li>
+<li> <i>ISO_TCP</i>, <i>ISO_TCP243</i> — IP-address in the Ethernet network for LibnoDave;</li>
 <li> <i>ADS</i> — network identifier and port for the target and source stations, in view <b>{Target_AMSNetId}:{Target_AMSPort}|{Source_AMSNetId}:{Source_AMSPort}</b> (for example: "192.168.0.1.1.1:801|82.207.88.73.1.1:801"), where:
 <ul><li> <i>AMSNetId</i> — network identifier, writes in view of six digits 0-255, for example: "192.168.0.1.1.1";</li>
 <li> <i>AMSPort</i> — port, writes in view of one digit 0-65535.</li></ul></li></ul></li>
 <li> CPU slot of the PLC in which the central processor of the controller is placed.</li>
 <li> CIF card used for access to the industrial controller through CIF communication processors.</li>
-<li> <a href="../Program_manual.html#Transports" title="Special:MyLanguage/Documents/Program manual">OpenSCADA output transport</a> for the protocol ADS (port 48898, 801 for AMS) and ISO_TCP (port 102) for sending requests.</li>
+<li> <a href="../Program_manual.html#TransportOut" title="Special:MyLanguage/Documents/Program manual">Output transport</a> for the protocol ADS (port <b>48898</b>, <b>801</b> for AMS) and ISO_TCP (port <b>102</b>) for sending requests, using the unified connection with navigation. The field may be set to empty and be changed at the runtime. Format of the address is:
+<ul><li> "<b>{TrModule}.[out_]{TrID}[:{TrAddr}]</b>" — typical output with automatic creation <i>TrID</i> at it missing and providing <i>TrAddr</i>;</li>
+<li> "<b>{TrModule}.in_{TrID}:{RemConId}</b>" — initiative input with the connection identifier in <i>RemConId</i>.</li></ul></li>
 <li> Maximum size of the request block in bytes, useful for controllers with such limits.</li></ul>
 <h2><span class="mw-headline" id=".D0.9F.D0.B0.D1.80.D0.B0.D0.BC.D0.B5.D1.82.D1.80.D1.8B"><span class="mw-headline-number">3</span> <span id="Parameters" title="#Parameters">Параметры</span></span></h2>
 <p>Модуль сбора данных предоставляет два типа параметра: "Логический (Prm)" и "Простой (PrmS)". Дополнительными конфигурационными полями параметров данного модуля являются:
@@ -296,27 +298,30 @@
 <td> Z2 </td>
 <td> C2
 </td></tr></table>
-<h2><span class="mw-headline" id=".D0.97.D0.B0.D0.BC.D0.B5.D1.87.D0.B0.D0.BD.D0.B8.D1.8F"><span class="mw-headline-number">7</span> <span id="Notes" title="#Notes">Замечания</span></span></h2>
-<p>После целенаправленного поиска было обнаружено несколько решений проблемы коммуникации с промышленными контроллерами фирмы Siemens посредством различных коммуникационных интерфейсов:
+<h2><span class="mw-headline" id="Notes"><span class="mw-headline-number">7</span> <span id="Notes" title="#Notes">Notes</span></span></h2>
+<p>After a targeted search was found a few solutions of the problem of communication with industrial controllers of firm Siemens through various communication interfaces:
 </p>
-<ul><li> Обнаружено достаточно много решений от фирмы Siemens, которые поставляются с решениями поддерживающими открытую ОС "Linux" (<a class="external free" href="http://www.automation.siemens.com/net/html_76/produkte/040_cp_1616.htm" rel="nofollow noreferrer noopener" target="_blank">http://www.automation.siemens.com/net/html_76/produkte/040_cp_1616.htm</a>, ...).</li></ul>
-<p>Некоторые специфические проблемы и их решения около коммуникаций с ПЛК Siemens:
+<ul><li> found some commercial solutions from the company Siemens for the operating system "Linux" (CP1616, ...).</li></ul>
+<p>Some specific problems and their resolving about the communication with the Siemens PLCs:
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Проблема </th>
-<th> Решение
+<th> Connection </th>
+<th> Problem </th>
+<th> Resolving
 </th></tr>
 <tr>
-<td> Подключение сбрасывается в ПЛК </td>
-<td> Ошибочно определённый слот ЦП ПЛК, попробуйте какой-то другой.
+<td> ISO_TCP </td>
+<td> The connection is rejected by the PLC </td>
+<td> The specified CPU slot of the PLC is wrong — try some other starting from one(1), which is tested as actual for S7-1200, S7-1500.
 </td></tr>
 <tr>
-<td> Подключение похоже установлено, но данные с ПЛК не читаются. </td>
-<td> Похоже на то, что Вы используете S7-1200, который имеет различные изменения в политике безопасности:
-<ul><li> Создайте блок данных в совместимости с S7-300/400 и/или выключите оптимизацию этого блока для появления колонки смещения. Отключите любую защиту этого блока данных. </li>
-<li> Если Вы имеете LibnoDave сообщение "error 33028 context is not supported. Step7 says: Function not implemented or error in telegram.", то Вы имеете S7-1200 V4.0 и должны <a class="external text" href="https://sourceforge.net/p/libnodave/discussion/205657/thread/7ec9f370/?limit=25" rel="nofollow noreferrer noopener" target="_blank">предоставить доступ для функций интерфейса Get/Put</a> в конфигурации ПЛК.</li></ul>
+<td> ISO_TCP </td>
+<td> The connection seems established but the data is not read from the PLC. </td>
+<td> It looks like you are using S7-1200, S7-1500 which has different changes in the security policy:
+<ul><li> Create a data block with the compatibility to S7-300/400 and/or disable this block optimization to appear the offset column. Disable any protection of this data block.</li>
+<li> If you have the message "error 33028 context is not supported. Step7 says: Function not implemented or error in telegram.", you have S7-1200 (FW4.0), S7-1500 and you must <a class="external text" href="https://sourceforge.net/p/libnodave/discussion/205657/thread/7ec9f370/?limit=25" rel="nofollow noreferrer noopener" target="_blank">grant access for the interface functions Get/Put</a> in the PLC configuration.</li></ul>
 </td></tr></table>
 <h2><span class="mw-headline" id=".D0.A1.D1.81.D1.8B.D0.BB.D0.BA.D0.B8"><span class="mw-headline-number">8</span> Ссылки</span></h2>
 <ul><li> <a class="external" href="http://oscada.org/wiki/File:Siemens_cif2621.tgz" title="File:Siemens cif2621.tgz">Драйвер фирмы Hilscher для плат семейства CIF</a></li>
