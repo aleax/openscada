@@ -496,13 +496,15 @@ bool XMLNode::parseAttr( LoadCtx &ctx, unsigned &pos, char sep )
     // Pass spaces
     while(isSpace(ctx.vl[pos])) pos++;
     if(sep) {
-	if(ctx.vl[pos] != sep) throw TError("XMLNode", _("Unfinished attribute. Pos: %d"), bpos);
+	if(ctx.vl[pos] != sep)
+	    throw TError("XMLNode", _("Unfinished attribute '%s'. Pos: %d"), ctx.vl.substr(bpos,pos-bpos).c_str(), bpos);
 	pos++;
     }
     //Get symbol "'" or '"'
     // Pass spaces
     while(isSpace(ctx.vl[pos])) pos++;
-    if(ctx.vl[pos] != '\'' && ctx.vl[pos] != '"') throw TError("XMLNode", _("Unfinished attribute. Pos: %d"), bpos);
+    if(ctx.vl[pos] != '\'' && ctx.vl[pos] != '"')
+	throw TError("XMLNode", _("Unfinished attribute '%s'. Pos: %d"), ctx.vl.substr(bpos,pos-bpos).c_str(), bpos);
     char brc = ctx.vl[pos];
     //Get value
     ctx.aVl.clear();

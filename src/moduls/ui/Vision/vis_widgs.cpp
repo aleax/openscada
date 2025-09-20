@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_widgs.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -376,8 +376,11 @@ void UserStBar::setPass( const string &val )
 
 bool UserStBar::event( QEvent *event )
 {
-    if(event->type() == QEvent::MouseButtonDblClick)	userSel();
-    else if(event->type() == QEvent::PaletteChange) setUser(user());
+    //!!!!: Can change user only at local or direct connection
+    if(event->type() == QEvent::MouseButtonDblClick && VCAStation().find(".") == string::npos)
+	userSel();
+    else if(event->type() == QEvent::PaletteChange)
+	setUser(user());
 
     return QLabel::event(event);
 }

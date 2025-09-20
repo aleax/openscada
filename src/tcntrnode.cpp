@@ -544,10 +544,12 @@ void TCntrNode::nodeCopy( const string &src, const string &dst, const string &us
 	else brReq.setText(dEl);
 	dstN.at().cntrCmd(&brReq);
 	if(s2i(brReq.attr("rez")))	throw TError(brReq.attr("mcat"), brReq.text());
+	else dEl = idm ? brReq.attr("id") : brReq.text();
     }
 
     //Same copy call
-    dstN.at().chldAt(iB, dEl).at() = srcN.at();
+    if(dstN.at().chldAt(iB,dEl).at().nodePath() != srcN.at().nodePath())
+	dstN.at().chldAt(iB, dEl).at() = srcN.at();
 }
 
 unsigned TCntrNode::grpAdd( const string &iid, bool iordered )

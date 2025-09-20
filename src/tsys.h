@@ -123,7 +123,8 @@ class TSYS : public TCntrNode
 
     public:
 	//Data
-	enum Code	{ PathEl, HttpURL, Html, JavaSc, SQL, Custom, base64, FormatPrint, oscdID, Bin, Reverse, ToLower, Limit, ShieldSymb, ShieldBin };
+	enum Code	{ PathEl, HttpURL, Html, JavaSc, SQL, Custom, base64, FormatPrint, oscdID,
+			  Bin, Reverse, ToLower, Limit, ShieldSymb, ShieldBin };
 	enum IntView	{ Dec, Oct, Hex };
 
 	// Task structure

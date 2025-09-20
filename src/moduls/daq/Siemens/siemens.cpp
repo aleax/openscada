@@ -42,7 +42,7 @@
 #define MOD_NAME	trS("Siemens DAQ and Beckhoff")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"4.6.2"
+#define MOD_VER		"4.7.3"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides for support of data sources of Siemens PLCs by means of Hilscher CIF cards (using the MPI protocol)\
  and LibnoDave library (or the own implementation) for the rest. Also there is supported the data sources of the firm Beckhoff for the\
@@ -482,7 +482,7 @@ void TMdContr::postDisable( int flag )
 
 string TMdContr::getStatus( )
 {
-    string rez = TController::getStatus( );
+    string rez = TController::getStatus();
     if(startStat() && !redntUse()) {
 	if(!prcSt) rez += TSYS::strMess(_("Task terminated! "));
 	if(tmDelay > -1) {
@@ -685,6 +685,8 @@ void TMdContr::regVal( const string &iaddr, bool wr )
 
 void TMdContr::connectRemotePLC( bool initOnly )
 {
+    try {
+
     switch(mType) {
 	case CIF_PB:
 	    if(!(owner().cif_devs[0].present||owner().cif_devs[1].present||owner().cif_devs[2].present||owner().cif_devs[3].present))
@@ -718,13 +720,16 @@ void TMdContr::connectRemotePLC( bool initOnly )
 	}
 	case ADS:
 	case SELF_ISO_TCP:
-	    tr = SYS->transport().at().at(TSYS::strParse(addrTr(),0,".")).at().outAt(TSYS::strParse(addrTr(),1,"."));
+	    tr = SYS->transport().at().outAt(addrTr());
+            //SYS->transport().at().at(TSYS::strParse(addrTr(),0,".")).at().outAt(TSYS::strParse(addrTr(),1,"."));
 	    //try { tr.at().start(); }
 	    //catch(TError &err) { throw TError(nodePath(), _("Error connecting.")); }
 	    reset();
 	    break;
 	default: throw TError(nodePath().c_str(), _("The connection type '%d' is not supported."), mType);
     }
+
+    } catch(TError &er) { er.cod = TError::Tr_Connect; throw er; }
 }
 
 void TMdContr::disconnectRemotePLC( )
@@ -827,13 +832,13 @@ void TMdContr::getDB( int n_db, long offset, string &buffer )
 	    }
 	    case ISO_TCP:
 	    case ISO_TCP243: {
-		//Reconnect for lost connection
-		if(!dc || tmDelay >= 0) connectRemotePLC();
+		if(!dc || tmDelay >= 0) connectRemotePLC();	//Reconnect for lost connection
+
 		int rez;
 		MtxAlloc res1(reqAPIRes, true);
 		ResAlloc res2(mod->resAPI, false);
 		if((rez=daveReadBytes(dc,((n_db>=0)?daveDB:-n_db),((n_db>=0)?n_db:0),offset,buffer.size(),NULL))) {
-		    if(rez == daveResTimeout) throw TError("ReadDB", _("Error connecting."));
+		    if(rez == daveResTimeout) throw TError(TError::Tr_Connect, "ReadDB", _("Error connecting."));
 		    if(messLev() == TMess::Debug) mess_debug(nodePath().c_str(), _("Error reading the block %d: %s."), n_db, daveStrerror(rez));
 		    throw TError(TError::EXT+1, "ReadDB", _("Error the DB %d: %s."), n_db, daveStrerror(rez));
 		}
@@ -903,17 +908,18 @@ void TMdContr::getDB( int n_db, long offset, string &buffer )
 		req.setAttr("id", "read")->setAttr("db", i2s(n_db))->setAttr("off", i2s(offset))->setAttr("size", i2s(buffer.size()));
 		reqService(req);
 		if(req.attr("err").size()) throw TError(s2i(req.attr("errCod")), "", req.attr("err"));
-		if(req.text().size() != buffer.size()) throw TError("read", _("Size of the response data block %d != %d."), req.text().size(), buffer.size());
+		if(req.text().size() != buffer.size())
+		    throw TError("read", _("Size of the response data block %d != %d."), req.text().size(), buffer.size());
 		buffer.replace(0, buffer.size(), req.text());	//!!!! But assign() temporary the block size changes
 		break;
 	    }
 	}
 	numR += buffer.size();
     } catch(TError &er) {
-	if(er.cat.size()) er.mess = er.cat + ":" + er.mess;
-	if(!er.cod) er.cod = TError::Tr_Connect;
+	//if(er.cat.size()) er.mess = er.cat + ":" + er.mess;
+	//if(!er.cod) er.cod = TError::Tr_Connect;
 	//if(er.cod == TError::Tr_Connect) setCntrDelay(er.mess);
-	er.mess = i2s(er.cod) + ":" + er.mess;
+	//er.mess = i2s(er.cod) + ":" + er.mess;
 	if(messLev() == TMess::Debug) mess_debug(nodePath().c_str(), "%s", er.mess.c_str());
 	throw er;
     }
@@ -978,13 +984,13 @@ void TMdContr::putDB( int n_db, long offset, const string &buffer )
 	    }
 	    case ISO_TCP:
 	    case ISO_TCP243: {
-		//Reconnect for lost connection
-		if(!dc || tmDelay >= 0) connectRemotePLC();
+		if(!dc || tmDelay >= 0) connectRemotePLC();	//Reconnect for lost connection
+
 		int rez;
 		MtxAlloc res1(reqAPIRes, true);
 		ResAlloc res2(mod->resAPI, false);
 		if((rez=daveWriteBytes(dc,((n_db>=0)?daveDB:-n_db),((n_db>=0)?n_db:0),offset,buffer.size(),(char*)buffer.c_str()))) {
-		    if(rez == daveResTimeout) throw TError("WriteDB", _("Error connecting."));
+		    if(rez == daveResTimeout) throw TError(TError::Tr_Connect, "WriteDB", _("Error connecting."));
 		    if(messLev() == TMess::Debug) mess_debug(nodePath().c_str(), _("Error writing the block %d: %s."), n_db, daveStrerror(rez));
 		    throw TError(TError::EXT+1, "WriteDB", _("Error the DB %d: %s."), n_db, daveStrerror(rez));
 		}
@@ -1055,10 +1061,10 @@ void TMdContr::putDB( int n_db, long offset, const string &buffer )
 	}
 	numW += buffer.size();
     } catch(TError &er) {
-	if(er.cat.size()) er.mess = er.cat + ":" + er.mess;
-	if(!er.cod) er.cod = TError::Tr_Connect;
+	//if(er.cat.size()) er.mess = er.cat + ":" + er.mess;
+	//if(!er.cod) er.cod = TError::Tr_Connect;
 	//if(er.cod == TError::Tr_Connect) setCntrDelay(er.mess);
-	er.mess = i2s(er.cod) + ":" + er.mess;
+	//er.mess = i2s(er.cod) + ":" + er.mess;
 	if(messLev() == TMess::Debug) mess_debug(nodePath().c_str(), "%s", er.mess.c_str());
 	throw er;
     }
@@ -1069,23 +1075,25 @@ void TMdContr::reqService( XMLNode &io )
     MtxAlloc res(reqAPIRes, true);
     try {
 	//Reconnect for lost connection
-	if(tmDelay >= 0) connectRemotePLC();
-	if(!tr.at().startStat()) tr.at().start(enableStat() ? 0 : 1000);
+	try {
+	    if(tmDelay >= 0) connectRemotePLC();
+	    if(!tr.at().startStat()) tr.at().start(enableStat() ? 0 : 1000);
+	} catch(TError &er) { er.cod = TError::Tr_Connect; throw er; }
 
 	io.setAttr("err", "");
 	if(!isInitiated) {
 	    XMLNode req("ISO-TCP"); req.setAttr("id", "connect");
 	    protIO(req);
-	    if(!req.attr("err").empty()) throw TError(req.attr("id"), req.attr("err"));
+	    //if(!req.attr("err").empty()) throw TError(req.attr("id"), req.attr("err"));
 
 	    req.clear()->setAttr("id", "OpenS7Connection");
 	    protIO(req);
-	    if(!req.attr("err").empty()) throw TError(req.attr("id"), req.attr("err"));
+	    //if(!req.attr("err").empty()) throw TError(req.attr("id"), req.attr("err"));
 
 	    isInitiated = true;
 	}
 	protIO(io);
-    } catch(TError &er) { io.setAttr("err", (er.cat.empty()?"":er.cat+":")+er.mess)->setAttr("errCod", i2s(er.cod)); }
+    } catch(TError &er) { io.setAttr("err", er.mess)->setAttr("errCod", i2s(er.cod)); }
 }
 
 void TMdContr::protIO( XMLNode &io )
@@ -1095,7 +1103,7 @@ void TMdContr::protIO( XMLNode &io )
     char buf[1000];
 
     MtxAlloc resN(tr.at().reqRes(), true);
-    try {
+    //try {
 	if(io.name() != "ISO-TCP")	throw TError("", _("Unknown target protocol '%s'."), io.name().c_str());
 
 						//>TPKT (RFC-1006)
@@ -1197,13 +1205,16 @@ void TMdContr::protIO( XMLNode &io )
 	oN(tpkt, tpkt.size(), 2, tpktLenOff);			//>TPTK real length
 
 	//Send request and wait respond
-	int resp_len = messIO(tpkt.data(), tpkt.size(), buf, sizeof(buf));
-	tpkt.assign(buf, resp_len);
 	int off = 2;
-	for( ; tpkt.size() < 4 || tpkt.size() < iN(tpkt,off,2); off = 2) {
-	    if(!(resp_len=messIO(NULL,0,buf,sizeof(buf)))) throw TError("", _("Not full response."));
-	    tpkt.append(buf, resp_len);
-	}
+	try {
+	    int resp_len = messIO(tpkt.data(), tpkt.size(), buf, sizeof(buf));
+	
+	    tpkt.assign(buf, resp_len);
+	    for( ; tpkt.size() < 4 || tpkt.size() < iN(tpkt,off,2); off = 2) {
+		if(!(resp_len=messIO(NULL,0,buf,sizeof(buf)))) throw TError("", _("Not full response."));
+		tpkt.append(buf, resp_len);
+	    }
+	} catch(TError &er) { er.cod = TError::Tr_Connect; throw er; }
 
 	off = 2;
 	if(tpkt.size() < 4 || iN(tpkt,off,2) != tpkt.size())	//<TPKT length
@@ -1282,11 +1293,14 @@ void TMdContr::protIO( XMLNode &io )
 		    // Data part
 		    uint8_t iDErr = iN(tpkt, off, 1);
 		    if(iDErr != 0xFF) {
-			if(iDErr == 3)		throw TError(TError::EXT+2, io.attr("id").c_str(), _("An attempt to access outside the DB '%s' (200 family), %s(%s)."),
-					io.attr("db").c_str(), io.attr("off").c_str(), io.attr("size").c_str());
-			else if(iDErr == 5)	throw TError(TError::EXT+2, io.attr("id").c_str(), _("An attempt to access outside the DB '%s', %s(%s)."),
-					io.attr("db").c_str(), io.attr("off").c_str(), io.attr("size").c_str());
-			else if(iDErr == 10)	throw TError(TError::EXT+1, io.attr("id").c_str(), _("The DB '%s' doesn't exist."), io.attr("db").c_str());
+			if(iDErr == 3) throw TError(TError::EXT+2, io.attr("id").c_str(),
+			   			_("An attempt to access outside the DB '%s' (200 family), %s(%s)."),
+						io.attr("db").c_str(), io.attr("off").c_str(), io.attr("size").c_str());
+			else if(iDErr == 5) throw TError(TError::EXT+2, io.attr("id").c_str(),
+						_("An attempt to access outside the DB '%s', %s(%s)."),
+						io.attr("db").c_str(), io.attr("off").c_str(), io.attr("size").c_str());
+			else if(iDErr == 10) throw TError(TError::EXT+1, io.attr("id").c_str(),
+						_("The DB '%s' doesn't exist."), io.attr("db").c_str());
 			else throw TError(TError::EXT+3, io.attr("id").c_str(), _("Unknown error accessing to DB, %xh."), iDErr);
 		    }
 		    char iDLenTp = iN(tpkt, off, 1);
@@ -1296,8 +1310,8 @@ void TMdContr::protIO( XMLNode &io )
 		    else if(iDLenTp == 3) ;		//len is in bits, but there is a byte per result bit, ok
 		    else throw TError(TError::EXT+4, io.attr("id").c_str(), _("Unknown data encoding type, %d."), iDLenTp);
 		    if((off+iDLen) != (int)tpkt.size())
-			throw TError(TError::EXT+5, io.attr("id").c_str(), _("Inconsistency in the size of the data block to the response size, %d(%d)."),
-								    (off+iDLen), tpkt.size());
+			throw TError(TError::EXT+5, io.attr("id").c_str(),
+				     _("Inconsistency in the size of the data block to the response size, %d(%d)."), (off+iDLen), tpkt.size());
 		    io.setText(tpkt.substr(off));
 		    break;
 		}
@@ -1308,16 +1322,19 @@ void TMdContr::protIO( XMLNode &io )
 		    // Data part
 		    uint8_t iDErr = iN(tpkt, off, 1);
 		    if(iDErr != 0xFF) {
-			if(iDErr == 5) throw TError(TError::EXT+2, io.attr("id").c_str(), _("An attempt to access outside the DB '%s', %s(%s)."),
+			if(iDErr == 5)
+			    throw TError(TError::EXT+2, io.attr("id").c_str(),
+					 _("An attempt to access outside the DB '%s', %s(%s)."),
 					io.attr("db").c_str(), io.attr("off").c_str(), io.attr("size").c_str());
-			else if(iDErr == 10) throw TError(TError::EXT+1, io.attr("id").c_str(), _("The DB '%s' doesn't exist."), io.attr("db").c_str());
+			else if(iDErr == 10)
+			    throw TError(TError::EXT+1, io.attr("id").c_str(), _("The DB '%s' doesn't exist."), io.attr("db").c_str());
 			else throw TError(TError::EXT+3, io.attr("id").c_str(), _("Unknown error accessing to DB, %xh."), iDErr);
 		    }
 		    break;
 		}
 	    }
 	}
-    } catch(TError &er) { io.setAttr("err", (er.cat.empty()?"":er.cat+":")+er.mess)->setAttr("errCod", i2s(er.cod)); }
+    //} catch(TError &er) { io.setAttr("err", er.mess)->setAttr("errCod", i2s(er.cod)); }
 }
 
 int TMdContr::messIO( const char *oBuf, int oLen, char *iBuf, int iLen )
@@ -1327,6 +1344,8 @@ int TMdContr::messIO( const char *oBuf, int oLen, char *iBuf, int iLen )
 
 void TMdContr::reset( )
 {
+    if(!tr.freeStat())	tr.at().stop();	//!!!! At some errors we need to disconnect
+
     isInitiated = false;
     mInvokeID = -1;
 }
@@ -1334,8 +1353,7 @@ void TMdContr::reset( )
 TVariant TMdContr::getVal( const string &iaddr, MtxString &err )
 {
     if(tmDelay > 0) {
-	if(err.getVal().empty())
-	    err = TSYS::strMess("%d:%s", TError::Tr_Connect, conErr.getVal().c_str());
+	if(err.getVal().empty()) err = conErr; //TSYS::strMess("%d:%s", TError::Tr_Connect, conErr.getVal().c_str());
 	return EVAL_REAL;
     }
 
@@ -1393,7 +1411,7 @@ TVariant TMdContr::getVal( const string &iaddr, MtxString &err )
 bool TMdContr::setVal( const TVariant &ivl, const string &iaddr, MtxString &err )
 {
     if(tmDelay > 0) {
-	if(err.getVal().empty()) err = TSYS::strMess("%d:%s", TError::Tr_Connect, conErr.getVal().c_str());
+	if(err.getVal().empty()) err = conErr;	//TSYS::strMess("%d:%s", TError::Tr_Connect, conErr.getVal().c_str());
 	return false;
     }
     if(ivl.isEVal())	return true;
@@ -1645,9 +1663,16 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 		     "    AMSNetId - network identifier, writes in view of six digits 0-255, for example: \"192.168.0.1.1.1\";\n"
 		     "    AMSPort - port, writes in view of one digit 0-65535."));
 	else ctrRemoveNode(opt, "/cntr/cfg/ADDR");
-	if(type() == ADS || type() == SELF_ISO_TCP)
-	    ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR_TR",EVAL_STR,SEC_RD|SEC_WR, "dest","select", "select","/cntr/cfg/trLst",
-		"help",_("OpenSCADA output transport for the protocol ADS (port 48898, 801 for AMS) and ISO_TCP (port 102) for sending requests."));
+    	if(type() == ADS || type() == SELF_ISO_TCP) {
+	    string outHelp, tVl;
+	    if((tVl=TSYS::strParse(addrTr(),1,".")).size() && tVl.find(STR_IN_PREF) != 0 &&
+		    SYS->transport().at().modPresent((tVl=TSYS::strParse(addrTr(),0,"."))))
+		outHelp = SYS->transport().at().at(tVl).at().outAddrHelp();
+	    ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR_TR",EVAL_STR,SEC_RD|SEC_WR, "dest","sel_ed", "select","/cntr/cfg/trLst",
+		"help",(TMess::labStdOutTrs()+(outHelp.size()?"\n\n"+outHelp+"\n\n"+
+		        _("OpenSCADA output transport for the protocol ADS (port 48898, 801 for AMS) and "
+		          "ISO_TCP (port 102) for sending requests.")+"\n":"")).c_str());
+	}
 	else ctrRemoveNode(opt, "/cntr/cfg/ADDR_TR");
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/MAX_BLKSZ",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
 	return;
@@ -1672,11 +1697,37 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	start();
     }
     else if(a_path == "/cntr/cfg/trLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
-	vector<string> sls;
-	SYS->transport().at().outTrList(sls);
-	for(unsigned iS = 0; iS < sls.size(); iS++)
-	    opt->childAdd("el")->setText(sls[iS]);
-    } else TController::cntrCmdProc(opt);
+        int cLv = 0;
+        string  cPath = "", cEl, pAddr = TSYS::strParse(addrTr(), 0, ":");
+        vector<string> list;
+        for(int cOff = 0; (cEl=TSYS::strParse(pAddr,0,".",&cOff)).size(); ++cLv) {
+            cPath += cLv ? "."+cEl : cEl;
+            opt->childAdd("el")->setText(cPath);
+        }
+
+        switch(cLv) {
+            case 0:
+                SYS->transport().at().modList(list);
+                for(unsigned iS = 0; iS < list.size(); iS++)
+                    opt->childAdd("el")->setText(list[iS]);
+                break;
+            case 1:
+                if(!SYS->transport().at().modPresent(cEl=TSYS::strParse(pAddr,0,"."))) break;
+                SYS->transport().at().at(cEl).at().outList(list);
+                for(unsigned iS = 0; iS < list.size(); iS++)
+                    opt->childAdd("el")->setText(cPath+"."+list[iS]);
+                SYS->transport().at().at(cEl).at().inList(list);
+                for(unsigned iS = 0; iS < list.size(); iS++)
+                    opt->childAdd("el")->setText(cPath+"."+STR_IN_PREF+list[iS]);
+                break;
+            case 2:
+                if(TSYS::strParse(pAddr,1,".").find(STR_IN_PREF) == 0)
+                    opt->childAdd("el")->setText(cPath+":RemConId");
+                //else ?!?!
+                break;
+        }
+    }
+    else TController::cntrCmdProc(opt);
 }
 
 const char *TMdContr::iVal( const string &rb, int &off, char vSz )
@@ -2151,11 +2202,11 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	modif();
     }
     else if(isLogic() && enableStat() && lCtx->cntrCmdProc(opt)) {
-	if(owner().period()) opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
+	if(owner().period() && a_path != "/prm/cfg/attr_only") opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
     }
     else {
 	TParamContr::cntrCmdProc(opt);
-	if(a_path.find("/val/") == 0 && owner().period())
+	if(a_path.starts_with("/val/") && owner().period())
 	    opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
     }
 }
@@ -2177,7 +2228,8 @@ bool TMdPrm::TLogCtx::lnkInit( int num, bool toRecnt )
     map<int,SLnk>::iterator it = lnks.find(num);
     if(it == lnks.end() || it->second.addrSpec.size())	return false;
 
-    if(mess_lev() == TMess::Debug) mess_debug(((TMdPrm*)obj)->owner().nodePath().c_str(), "Requesting the link %d for value '%s'", num, it->second.addr.c_str());
+    if(mess_lev() == TMess::Debug)
+	mess_debug(((TMdPrm*)obj)->owner().nodePath().c_str(), "Requesting the link %d for value '%s'", num, it->second.addr.c_str());
 
     it->second.addrSpec = "";
     int rez = 0, db = -1, off = -1;
@@ -2189,7 +2241,8 @@ bool TMdPrm::TLogCtx::lnkInit( int num, bool toRecnt )
     else return false;
     if(off < 0)	return false;
 
-    if(mess_lev() == TMess::Debug) mess_debug(((TMdPrm*)obj)->owner().nodePath().c_str(), "Initiation the link %d value '%s'", num, it->second.addr.c_str());
+    if(mess_lev() == TMess::Debug)
+	mess_debug(((TMdPrm*)obj)->owner().nodePath().c_str(), "Initiation the link %d value '%s'", num, it->second.addr.c_str());
 
     string stp = isShort ? TSYS::strParse(TSYS::strLine(func()->io(num)->def(),0),2,"|") : tp;
     if(stp.empty() || isdigit(stp[0]))

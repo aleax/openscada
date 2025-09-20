@@ -599,6 +599,8 @@ int TTransportS::cntrIfCmd( XMLNode &node, const string &isenderPref, const stri
     //Connection to the transport
     off = 0;
     string user = TSYS::strLine(iuser, 0, &off), rqUser = TSYS::strLine(iuser, 0, &off), rqPass = TSYS::strLine(iuser, 0, &off);
+    if(node.attr("reforwardHost").size()) user = rqUser = rqPass = "";	//!!!!: Ignore any custom authentication at reforwarding,
+									//      due to that performing in cascade by remote transports
     TTransportS::ExtHost host = extHostGet((user.empty()?"*":user), station);
     bool rqDir = (rqUser.size() && rqUser != host.user) || (rqUser == host.user && rqPass.size());
     node./*setAttr("rqDir", i2s(rqDir))->*/setAttr("rqUser", (rqDir?rqUser:host.user))->setAttr("rqPass", rqDir?rqPass:host.pass);

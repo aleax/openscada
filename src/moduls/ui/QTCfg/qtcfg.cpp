@@ -1190,7 +1190,7 @@ void ConfApp::pageRefresh( int tm )
 	autoUpdTimer->setSingleShot(true);
 	autoUpdTimer->start(tm);
 
-	return;
+	if(tm < 2000) return;	//!!!! Updating right now only for times greater 2000 ms
     }
 
     try {

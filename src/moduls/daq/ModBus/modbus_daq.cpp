@@ -144,7 +144,8 @@ string TMdContr::getStatus( )
 	    int errCode = TError::Tr_Connect;
 	    if(addr().empty())	{ val += TSYS::strMess(_("No transport. ")); errCode = TError::Tr_ErrTransport; }
 	    else try {
-		    AutoHD<TTransportOut> tr = SYS->transport().at().at(TSYS::strParse(addr(),0,".")).at().outAt(TSYS::strParse(addr(),1,"."));
+		    AutoHD<TTransportOut> tr = SYS->transport().at().outAt(addr());
+			//SYS->transport().at().at(TSYS::strParse(addr(),0,".")).at().outAt(TSYS::strParse(addr(),1,"."));
 		    if(tr.at().addr().empty()) { val += TSYS::strMess(_("Empty transport. ")); errCode = TError::Tr_ErrTransport; }
 		} catch(TError&) { val += TSYS::strMess(_("Error the transport. ")); errCode = TError::Tr_ErrTransport; }
 	    if(errCode == TError::Tr_Connect)	val += TSYS::strMess(_("Error the connection. "));
@@ -1564,11 +1565,11 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	modif();
     }
     else if(isLogic() && enableStat() && lCtx->func() && lCtx->cntrCmdProc(opt)) {
-	if(owner().period()) opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
+	if(owner().period() && a_path != "/prm/cfg/attr_only") opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
     }
     else {
 	TParamContr::cntrCmdProc(opt);
-	if(a_path.find("/val/") == 0 && owner().period())
+	if(a_path.starts_with("/val/") && owner().period())
 	    opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
     }
 }

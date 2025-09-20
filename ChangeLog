@@ -1,3 +1,24 @@
+2025-09-20 Roman (stable)
+- data/{oscada_plc.xml,oscada_server.xml}: Simplifying the station name for short remote identifiers.
+- FIX:SYS: TCntrNode: Treating the renamed IDs by TSYS::Code::oscdID before copying the Control Nodes.
+    FIX:TMess: Adding of processing prestored I18N messages in the long TMess::translGet() variant,
+	which is called from objFuncCall(), instead the translation loss here.
+    XMLNode: The warning messages "Unfinished attribute ..." appended by the attribute name.
+- DAQ: TPrmTempl::Impl: Storing the property "onlAttr" moved in generic to the controller object.
+    LogicLev,ModBus,OPC_UA,Siemens: The "updTm" attribute is set only for not "/prm/cfg/attr_only".
+    !!!!:FIX:Siemens: Moving the SELF_ISO_TCP mode to the generic outAt() function.
+	!!:FIX: Debugging the connection errors for the modes SELF_ISO_TCP and ISO_TCP
+	    on the actual S7-1500 connection.
+	FIX: Repeating ISO_TCP initialisation after errors of timeout reading.
+    ModBus: Finishing of switching to the generic outAt().
+- !!:FIX:Transports: The generic Control Interface requesting function cntrIfCmd() is prevented from
+    any local-direct-custom authentication at reforwarding to intermediate OpenSCADA nodes,
+    that is especially actual for remote connections of UI.Vision for different users.
+- UI.{QTCfg,WebCfgD}: Appended of the page updating at presence "updTm" also right now
+    when its value greater 2000.
+- FIX:UI.Vision: Preventing of the user changing for reforwarding connections.
+
+
 2025-09-10 Roman (stable)
 - !!!!:SYS,DAQ.Siemens: Generic adaption for building on Debian 13,
 	adaption for support PCRE2 since missing old PCRE libraries on Debian 13,

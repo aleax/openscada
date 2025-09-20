@@ -385,7 +385,7 @@ void TPrmTempl::cntrCmdProc( XMLNode *opt )
 		case 3:	io(row)->setFlg(io(row)->flg()^((io(row)->flg()^s2i(opt->text()))&(IO::Output|IO::Return)));		break;
 		case 4:	io(row)->setFlg(io(row)->flg()^((io(row)->flg()^s2i(opt->text()))&(TPrmTempl::AttrRead|TPrmTempl::AttrFull)));		break;
 		case 5:	io(row)->setFlg(io(row)->flg()^((io(row)->flg()^s2i(opt->text()))&(TPrmTempl::CfgConst|TPrmTempl::CfgLink)));	break;
-		case 6: io(row)->setDef(((io(row)->type()==IO::String && io(row)->flg()&IO::TransltText) ||
+		case 6:	io(row)->setDef(((io(row)->type()==IO::String && io(row)->flg()&IO::TransltText) ||
 					    io(row)->flg()&(TPrmTempl::CfgLink|IO::Selectable)) ? trDSet(io(row)->def(),sTrm(opt->text())) : opt->text());
 		    setStart(false);
 		    break;
@@ -725,7 +725,7 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 		// Check the selected param
 		bool is_lnk = func()->io(iIO)->flg()&TPrmTempl::CfgLink;
 		if(is_lnk && TSYS::strLine(func()->io(iIO)->def(),0).size() &&
-		    !s2i(TBDS::genPrmGet(obj->nodePath()+"onlAttr",DEF_onlAttr,opt->attr("user"))))
+		    !s2i(TBDS::genPrmGet(((TParamContr*)obj)->owner().nodePath()+"onlAttr",DEF_onlAttr,opt->attr("user"))))
 		{
 		    string nprm = TSYS::strLine(TSYS::strSepParse(TSYS::strLine(trD(func()->io(iIO)->def()),0),0,'|'), 0);
 
@@ -771,9 +771,9 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
     a_path = a_path.substr(pref.size());
     if(a_path == "/attr_only") {
 	if(obj->ctrChkNode2(opt,"get",SEC_RD))
-	    opt->setText(TBDS::genPrmGet(obj->nodePath()+"onlAttr",DEF_onlAttr,opt->attr("user")));
+	    opt->setText(TBDS::genPrmGet(((TParamContr*)obj)->owner().nodePath()+"onlAttr",DEF_onlAttr,opt->attr("user")));
 	if(obj->ctrChkNode2(opt,"set",SEC_WR))
-	    TBDS::genPrmSet(obj->nodePath()+"onlAttr",opt->text(),opt->attr("user"));
+	    TBDS::genPrmSet(((TParamContr*)obj)->owner().nodePath()+"onlAttr",opt->text(),opt->attr("user"));
     }
     else if(a_path.find("/prm/pr_") == 0) {
 	if(obj->ctrChkNode2(opt,"get",SEC_RD)) {
