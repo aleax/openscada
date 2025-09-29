@@ -768,8 +768,10 @@ function makeEl( pgBr, inclPg, full, FullTree )
 	}
 	//else elStyle += 'overflow: hidden; ';
 
-	geomW = realRound(geomX+geomW-xSc) - realRound(geomX) + 1;
-	geomH = realRound(geomY+geomH-ySc) - realRound(geomY) + 1;
+	//Compensation debries of the real numbers in position and size
+	//for true aligning the internal content of widgets with different size
+	geomW = realRound(geomX+geomW-xSc) - realRound(geomX) + Math.ceil(xSc);
+	geomH = realRound(geomY+geomH-ySc) - realRound(geomY) + Math.ceil(ySc);
 
 	geomW -= 2*(elMargin+elBorder);
 	geomH -= 2*(elMargin+elBorder);

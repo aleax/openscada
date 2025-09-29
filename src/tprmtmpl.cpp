@@ -702,6 +702,7 @@ void TPrmTempl::Impl::archAttrs( TValue *vl )
 bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 {
     XMLNode *selA = NULL;
+    TParamContr *pC = dynamic_cast<TParamContr*>(obj);
 
     MtxAlloc res(lnkRes, true);
     //Get page info
@@ -725,7 +726,7 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 		// Check the selected param
 		bool is_lnk = func()->io(iIO)->flg()&TPrmTempl::CfgLink;
 		if(is_lnk && TSYS::strLine(func()->io(iIO)->def(),0).size() &&
-		    !s2i(TBDS::genPrmGet(((TParamContr*)obj)->owner().nodePath()+"onlAttr",DEF_onlAttr,opt->attr("user"))))
+		    !s2i(TBDS::genPrmGet((pC?pC->owner().nodePath():obj->nodePath())+"onlAttr",DEF_onlAttr,opt->attr("user"))))
 		{
 		    string nprm = TSYS::strLine(TSYS::strSepParse(TSYS::strLine(trD(func()->io(iIO)->def()),0),0,'|'), 0);
 
@@ -771,9 +772,9 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
     a_path = a_path.substr(pref.size());
     if(a_path == "/attr_only") {
 	if(obj->ctrChkNode2(opt,"get",SEC_RD))
-	    opt->setText(TBDS::genPrmGet(((TParamContr*)obj)->owner().nodePath()+"onlAttr",DEF_onlAttr,opt->attr("user")));
+	    opt->setText(TBDS::genPrmGet((pC?pC->owner().nodePath():obj->nodePath())+"onlAttr",DEF_onlAttr,opt->attr("user")));
 	if(obj->ctrChkNode2(opt,"set",SEC_WR))
-	    TBDS::genPrmSet(((TParamContr*)obj)->owner().nodePath()+"onlAttr",opt->text(),opt->attr("user"));
+	    TBDS::genPrmSet((pC?pC->owner().nodePath():obj->nodePath())+"onlAttr",opt->text(),opt->attr("user"));
     }
     else if(a_path.find("/prm/pr_") == 0) {
 	if(obj->ctrChkNode2(opt,"get",SEC_RD)) {
@@ -786,7 +787,6 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 	    else opt->setText(lnk_val);
 	}
 	if(obj->ctrChkNode2(opt,"set",SEC_WR)) {
-	    TParamContr *pC = dynamic_cast<TParamContr*>(obj);
 	    string p_nm = TSYS::strSepParse(TSYS::strLine(func()->io(s2i(a_path.substr(8)))->def(),0),0,'|');
 	    string p_vl = TSYS::strParse(opt->text(), 0, " ");
 	    bool isPath = (p_vl.find("prm:") == 0);

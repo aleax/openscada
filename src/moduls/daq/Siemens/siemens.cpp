@@ -42,7 +42,7 @@
 #define MOD_NAME	trS("Siemens DAQ and Beckhoff")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"4.7.3"
+#define MOD_VER		"4.7.4"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides for support of data sources of Siemens PLCs by means of Hilscher CIF cards (using the MPI protocol)\
  and LibnoDave library (or the own implementation) for the rest. Also there is supported the data sources of the firm Beckhoff for the\
@@ -1697,34 +1697,34 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	start();
     }
     else if(a_path == "/cntr/cfg/trLst" && ctrChkNode3(opt,"get",R_R_R_,SEC_RD)) {
-        int cLv = 0;
-        string  cPath = "", cEl, pAddr = TSYS::strParse(addrTr(), 0, ":");
-        vector<string> list;
-        for(int cOff = 0; (cEl=TSYS::strParse(pAddr,0,".",&cOff)).size(); ++cLv) {
-            cPath += cLv ? "."+cEl : cEl;
-            opt->childAdd("el")->setText(cPath);
-        }
+	int cLv = 0;
+	string  cPath = "", cEl, pAddr = TSYS::strParse(addrTr(), 0, ":");
+	vector<string> list;
+	for(int cOff = 0; (cEl=TSYS::strParse(pAddr,0,".",&cOff)).size(); ++cLv) {
+	    cPath += cLv ? "."+cEl : cEl;
+	    opt->childAdd("el")->setText(cPath);
+	}
 
-        switch(cLv) {
-            case 0:
-                SYS->transport().at().modList(list);
-                for(unsigned iS = 0; iS < list.size(); iS++)
-                    opt->childAdd("el")->setText(list[iS]);
-                break;
-            case 1:
-                if(!SYS->transport().at().modPresent(cEl=TSYS::strParse(pAddr,0,"."))) break;
-                SYS->transport().at().at(cEl).at().outList(list);
-                for(unsigned iS = 0; iS < list.size(); iS++)
-                    opt->childAdd("el")->setText(cPath+"."+list[iS]);
-                SYS->transport().at().at(cEl).at().inList(list);
-                for(unsigned iS = 0; iS < list.size(); iS++)
-                    opt->childAdd("el")->setText(cPath+"."+STR_IN_PREF+list[iS]);
-                break;
-            case 2:
-                if(TSYS::strParse(pAddr,1,".").find(STR_IN_PREF) == 0)
-                    opt->childAdd("el")->setText(cPath+":RemConId");
-                //else ?!?!
-                break;
+	switch(cLv) {
+	    case 0:
+		SYS->transport().at().modList(list);
+		for(unsigned iS = 0; iS < list.size(); iS++)
+		    opt->childAdd("el")->setText(list[iS]);
+		break;
+	    case 1:
+		if(!SYS->transport().at().modPresent(cEl=TSYS::strParse(pAddr,0,"."))) break;
+		SYS->transport().at().at(cEl).at().outList(list);
+		for(unsigned iS = 0; iS < list.size(); iS++)
+		    opt->childAdd("el")->setText(cPath+"."+list[iS]);
+		SYS->transport().at().at(cEl).at().inList(list);
+		for(unsigned iS = 0; iS < list.size(); iS++)
+		    opt->childAdd("el")->setText(cPath+"."+STR_IN_PREF+list[iS]);
+		break;
+	    case 2:
+		if(TSYS::strParse(pAddr,1,".").find(STR_IN_PREF) == 0)
+		    opt->childAdd("el")->setText(cPath+":RemConId");
+		//else ?!?!
+		break;
         }
     }
     else TController::cntrCmdProc(opt);
@@ -2285,7 +2285,7 @@ bool TMdPrm::TLogCtx::lnkOutput( int num, const TVariant &vl )
 {
     MtxAlloc res(lnkRes, true);
     map<int,SLnk>::iterator it = lnks.find(num);
-    if(it == lnks.end()) return false;
+    if(it == lnks.end() || !(ioFlg(num)&(IO::Output|IO::Return))) return false;
     string addrSpec = it->second.addrSpec;
     res.unlock();
 

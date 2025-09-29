@@ -1145,8 +1145,10 @@ void WdgView::resizeF( const QSizeF &isz )
     mWSize.setWidth(vmax(mWSize.width(),3));
     mWSize.setHeight(vmax(mWSize.height(),3));
 
-    QSize toSz(rRnd(posF().x()+sizeF().width()-xScale(true))-rRnd(posF().x())+1,
-	rRnd(posF().y()+sizeF().height()-yScale(true))-rRnd(posF().y())+1);
+    //Compensation debries of the real numbers in position and size
+    //for true aligning the internal content of widgets with different size
+    QSize toSz(rRnd(posF().x()+sizeF().width() -xScale(true))-rRnd(posF().x())+ceil(xScale(true)),
+	       rRnd(posF().y()+sizeF().height()-yScale(true))-rRnd(posF().y())+ceil(yScale(true)));
 
     //Unlocking maximum values due to increasing the page
     if(toSz.width() > maximumSize().width() || toSz.height() > maximumSize().height())

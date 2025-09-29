@@ -1628,7 +1628,7 @@ bool TMdPrm::TLogCtx::lnkOutput( int num, const TVariant &vl )
 {
     MtxAlloc res(lnkRes, true);
     map<int,SLnk>::iterator it = lnks.find(num);
-    if(it == lnks.end()) return false;
+    if(it == lnks.end() || !(ioFlg(num)&(IO::Output|IO::Return))) return false;
     string addrSpec = it->second.addrSpec;
     res.unlock();
 

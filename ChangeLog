@@ -1,3 +1,25 @@
+2025-09-28 Roman (stable)
+- LibsDB.vcaBase:
+    !!:FIX:wlb_Main.{TextLab,ImgLab}: Expanding for processing conflict states "false && false"
+	    and "true && true" taking the parameters from item [2] and [3].
+	!!: Adding the alarms generation from the "Error (err)" attribute.
+	FIX: Renaming the states name "Enable" to "Enabled" and "Disable" to "Disabled".
+	FIX: Unifying the alarms blinking with just changing work color to alarm one
+	    in the second cycle.
+    FIX:wlb_Main.ImgLab: Taking the background color even empty from images list at its presence.
+	FIX: Setting width of the border to 2 when it is zero at the selection blinking,
+	    that is for active elements.
+- FIX:DAQ: TPrmTempl::Impl: Fixing of moving of storing the property "onlAttr" in generic
+	to the controller object, by checking its in dynamic_cast<>.
+    !!:FIX:{ModBus,OPC_UA,Siemens}.LogicLev: Preventing of wrong writing to PLC at RO links,
+	when the value changed in the procedure.
+    !:System: The DA "Process" appended by an attribute "Number of processes".
+- !!:FIX:UI.{Vision,WebVision}: Fixing of compensation debries of the real numbers in position and size
+    for true aligning the internal content of widgets with different size, when the scale greater of 1.
+- FIX:UI.Vision: Adding the Media primitive reloading in the Image view and under fitting at changing
+    the geometry and scale.
+
+
 2025-09-20 Roman (stable)
 - !!!:DAQ.System: Adding the data acquisition of the slow sources per some cycle
 	by the new configuration field "In cycle call for slow sources".

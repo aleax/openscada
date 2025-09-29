@@ -1750,7 +1750,11 @@ bool ShapeMedia::attrSet( WdgView *w, int uiPrmPos, const string &val, const str
 #endif
 
     switch(uiPrmPos) {
-	case A_COM_LOAD: reld_cfg = true;	break;
+	case A_COM_LOAD: reld_cfg = true; break;
+	case A_GEOM_H:
+	case A_GEOM_W:
+	    if(shD->mediaType == FM_IMG && shD->mediaFit) reld_cfg = true;
+	    break;
 	case A_EN:
 	    if(!qobject_cast<RunWdgView*>(w))	{ up = false; break; }
 	    shD->en = (bool)s2i(val);
@@ -1764,6 +1768,7 @@ bool ShapeMedia::attrSet( WdgView *w, int uiPrmPos, const string &val, const str
 	    w->setMouseTracking(shD->realActive);
 	    break;
 	case A_GEOM_MARGIN:
+	    if(shD->mediaType == FM_IMG && shD->mediaFit) reld_cfg = true;
 	    shD->geomMargin = s2i(val);
 	    w->layout()->setContentsMargins(shD->geomMargin, shD->geomMargin, shD->geomMargin, shD->geomMargin);
 	    break;
