@@ -1954,8 +1954,17 @@ void SessWdg::inheritAttr( const string &aid )
 
     if(enable() && !aid.empty() && ownerSess()->start() && attrPresent(aid)) {
 	AutoHD<Attr> attr = attrAt(aid);
-	if(!(attr.at().flgGlob()&Attr::IsUser) || attr.at().flgSelf()&Attr::VizerSpec)
-	    attr.at().setFlgSelf((Attr::SelfAttrFlgs)(attr.at().flgSelf()|Attr::SessAttrInh));
+
+	unsigned short flags = attr.at().flgSelf();
+
+	//Session inheritance
+	if(!(attr.at().flgGlob()&Attr::IsUser) || flags&Attr::VizerSpec) flags |= Attr::SessAttrInh;
+
+	//Restoring translation of the translatable attributes at inheritance changed one from the data model
+	flags &= ~Attr::NoTransl;
+
+	attr.at().setFlgSelf((Attr::SelfAttrFlgs)flags, true);
+	attr.at().setAModif();
     }
 }
 
@@ -2633,7 +2642,7 @@ bool SessWdg::cntrCmdServ( XMLNode *opt )
 	    attrList(als);
 	    for(unsigned iL = 0; iL < als.size(); iL++) {
 		attr = attrAt(als[iL]);
-		if(attr.at().isVisual() && ownerSess()->clkChkModif(tm, attr.at().aModif()))
+		if(attr.at().isVisual() && ownerSess()->clkChkModif(tm,attr.at().aModif()))
 		    opt->childAdd("el")->setAttr("id", als[iL].c_str())->
 				     setAttr("p", attr.at().fld().reserve())->
 				     setText(attr.at().isTransl()?trD(attr.at().getS()):attr.at().getS());

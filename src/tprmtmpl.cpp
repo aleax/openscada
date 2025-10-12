@@ -331,8 +331,10 @@ void TPrmTempl::cntrCmdProc( XMLNode *opt )
 		if(n_mode)	n_mode->childAdd("el")->setText(i2s(io(id)->flg()&(IO::Output|IO::Return)));
 		if(n_attr)	n_attr->childAdd("el")->setText(i2s(io(id)->flg()&(TPrmTempl::AttrRead|TPrmTempl::AttrFull)));
 		if(n_accs)	n_accs->childAdd("el")->setText(i2s(io(id)->flg()&(TPrmTempl::CfgConst|TPrmTempl::CfgLink)));
-		if(n_val)	n_val->childAdd("el")->setText(((io(id)->type()==IO::String && io(id)->flg()&IO::TransltText) ||
-								    io(id)->flg()&(TPrmTempl::CfgLink|IO::Selectable)) ? trD(io(id)->def()) : io(id)->def());
+		if(n_val)	n_val->childAdd("el")->setText(((io(id)->type()==IO::String && (io(id)->flg()&IO::TransltText)) ||
+								io(id)->flg()&(TPrmTempl::CfgLink|IO::Selectable))
+								    ? trD(io(id)->def())
+								    : io(id)->def());
 	    }
 	}
 	if(ctrChkNode3(opt,"add",RWRWR_,SEC_WR)) {
@@ -341,7 +343,7 @@ void TPrmTempl::cntrCmdProc( XMLNode *opt )
 		string ioID = TSYS::strLabEnum(ioPrev->id());
 		while(ioId(ioID) >= 0) ioID = TSYS::strLabEnum(ioID);
 		ioAdd(new IO(ioID.c_str(),TSYS::strLabEnum(trD(ioPrev->name())).c_str(),
-				ioPrev->type(),ioPrev->flg()&(~LockAttr),ioPrev->def().c_str()));
+				ioPrev->type(),ioPrev->flg()&(~LockAttr),trD(ioPrev->def()).c_str()));
 	    } else ioAdd(new IO("new",trDSet("",_("New IO")),IO::Real,IO::Default));
 	    modif();
 	}
@@ -352,7 +354,7 @@ void TPrmTempl::cntrCmdProc( XMLNode *opt )
 		string ioID = TSYS::strLabEnum(ioPrev->id());
 		while(ioId(ioID) >= 0) ioID = TSYS::strLabEnum(ioID);
 		ioIns(new IO(ioID.c_str(),TSYS::strLabEnum(trD(ioPrev->name())).c_str(),
-				ioPrev->type(),ioPrev->flg()&(~LockAttr),ioPrev->def().c_str()), row);
+				ioPrev->type(),ioPrev->flg()&(~LockAttr),trD(ioPrev->def()).c_str()), row);
 	    } else ioIns(new IO("new",trDSet("",_("New IO")),IO::Real,IO::Default), row);
 	    modif();
 	}
@@ -725,12 +727,12 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 		    continue;
 		// Check the selected param
 		bool is_lnk = func()->io(iIO)->flg()&TPrmTempl::CfgLink;
-		if(is_lnk && TSYS::strLine(func()->io(iIO)->def(),0).size() &&
+		if(is_lnk && TSYS::strLine(trD(func()->io(iIO)->def()),0).size() &&
 		    !s2i(TBDS::genPrmGet((pC?pC->owner().nodePath():obj->nodePath())+"onlAttr",DEF_onlAttr,opt->attr("user"))))
 		{
 		    string nprm = TSYS::strLine(TSYS::strSepParse(TSYS::strLine(trD(func()->io(iIO)->def()),0),0,'|'), 0);
 
-		    // Check already to present parameters
+		    // Checking for already present parameters
 		    bool f_ok = false;
 		    for(unsigned iL = 0; iL < list.size() && !f_ok; iL++)
 			if(list[iL] == nprm) f_ok = true;
@@ -787,7 +789,7 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 	    else opt->setText(lnk_val);
 	}
 	if(obj->ctrChkNode2(opt,"set",SEC_WR)) {
-	    string p_nm = TSYS::strSepParse(TSYS::strLine(func()->io(s2i(a_path.substr(8)))->def(),0),0,'|');
+	    string p_nm = TSYS::strSepParse(TSYS::strLine(trD(func()->io(s2i(a_path.substr(8)))->def()),0),0,'|');
 	    string p_vl = TSYS::strParse(opt->text(), 0, " ");
 	    bool isPath = (p_vl.find("prm:") == 0);
 	    if(pC && p_vl == (isPath?TSYS::path2sepstr(pC->DAQPath(),'.'):pC->DAQPath()))
@@ -795,9 +797,9 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 	    AutoHD<TValue> prm = SYS->daq().at().prmAt(isPath?p_vl.substr(4):p_vl, isPath?0:'.', true, obj);
 
 	    for(map<int,SLnk>::iterator iL = lnks.begin(); iL != lnks.end(); ++iL)
-		if(p_nm == TSYS::strSepParse(TSYS::strLine(func()->io(iL->first)->def(),0),0,'|')) {
+		if(p_nm == TSYS::strSepParse(TSYS::strLine(trD(func()->io(iL->first)->def()),0),0,'|')) {
 		    lnkAddrSet(iL->first, p_vl);
-		    string p_attr = TSYS::strSepParse(TSYS::strLine(func()->io(iL->first)->def(),0),1,'|');
+		    string p_attr = TSYS::strSepParse(TSYS::strLine(trD(func()->io(iL->first)->def()),0),1,'|');
 		    if(!prm.freeStat() && prm.at().vlPresent(p_attr))
 			lnkAddrSet(iL->first, p_vl+(isPath?"/":".")+p_attr);
 		}

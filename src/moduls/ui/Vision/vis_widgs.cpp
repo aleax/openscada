@@ -376,8 +376,8 @@ void UserStBar::setPass( const string &val )
 
 bool UserStBar::event( QEvent *event )
 {
-    //!!!!: Can change user only at local or direct connection
-    if(event->type() == QEvent::MouseButtonDblClick && VCAStation().find(".") == string::npos)
+    //!!!!: Can change user only at local or direct connection, at empty second part
+    if(event->type() == QEvent::MouseButtonDblClick && TSYS::strParse(VCAStation(),1,".").empty())
 	userSel();
     else if(event->type() == QEvent::PaletteChange)
 	setUser(user());

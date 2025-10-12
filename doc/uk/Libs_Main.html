@@ -159,6 +159,7 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <li> <i>f_frq</i> [IN] — частота обчислення, шаблонний ВВ;</li>
 <li> <i>this</i> [IN] — посилання на об'єкт параметру, що виконує шаблон;</li>
 <li> <i>ctx</i> [IN] — об'єкт користувацького контексту, що зберігається між циклами виклику;</li>
+<li> <i>args</i> [IN] — об'єкт аргументів процедури;</li>
 <li> <i>toSave</i> [OUT] — примусово зберігати об'єкт параметру при виході.</li></ul></dd></dl>
 <ul><li> Проста підстановка значення <b>subVar</b> за помилкою (недостовірністю) вхідної змінної (EVAL) у режимах: "немає", "останнє" та "підстановка".</li>
 <li> Опрацювання кінцевої змінної <b>var</b> на предмет порушення деяких границь та критеріїв, генеруючи аварії та відповідно встановлюючи атрибут <b>err</b>. Границі аварії можуть мати деякий гістерезис <b>HystBnd</b>, можуть бути затримані на час <b>alDelay</b> та можуть бути придушені встановленням <b>alSup</b>. Надаються наступні границі та критерії:</li></ul>
@@ -1212,7 +1213,8 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <li> <i>levErr</i>, <i>tErr</i> [IN|OUT] — рівень аварії [-79...0] та текст помилки (формат атрибуту "err");</li>
 <li> <i>f_frq</i> [IN] — частота обчислення, шаблонний ВВ;</li>
 <li> <i>this</i> [IN] — посилання на об'єкт параметру, що виконує шаблон;</li>
-<li> <i>ctx</i> [IN] — об'єкт користувацького контексту, що зберігається між циклами виклику.</li></ul></dd></dl>
+<li> <i>ctx</i> [IN] — об'єкт користувацького контексту, що зберігається між циклами виклику;</li>
+<li> <i>args</i> [IN] — об'єкт аргументів процедури.</li></ul></dd></dl>
 <ul><li> Опрацювання дискретного входу <b>in</b> на предмет формування порушення та відповідного встановлення атрибуту <b>err</b>, за умови "<b>{st}:{lev}:{mess}</b>", тобто генерація порушення з рівнем <i>lev</i> та текстом <i>mess</i> за стану входу <i>st</i> (0|1). Що може бути затримано на час <b>alDelay</b> та придушено встановленням <b>alSup</b>.</li>
 <li> Перевизначення специфічних параметрів у загальному атрибуті <b>DESCR</b>:</li></ul>
 <dl><dd><ul><li> <i>перший рядок</i> — як опис повідомлень порушень;</li>
@@ -1435,7 +1437,8 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <li> <i>levErr</i>, <i>tErr</i> [IN|OUT] — рівень аварії [-79...0] та текст помилки (формат атрибуту "err");</li>
 <li> <i>f_frq</i> [IN] — частота обчислення, шаблонний ВВ;</li>
 <li> <i>this</i> [IN] — посилання на об'єкт параметру, що виконує шаблон;</li>
-<li> <i>ctx</i> [IN] — об'єкт користувацького контексту, що зберігається між циклами виклику.</li></ul></dd></dl>
+<li> <i>ctx</i> [IN] — об'єкт користувацького контексту, що зберігається між циклами виклику;</li>
+<li> <i>args</i> [IN] — об'єкт аргументів процедури.</li></ul></dd></dl>
 <ul><li> Формування порушення та відповідне встановлення атрибуту <b>err</b>, за умови встановлення у процедурі обробки або відсутності зв'язку (<i>in</i> = EVAL). Що може бути затримано на час <b>alDelay</b> та придушено встановленням <b>alSup</b>.</li></ul>
 <p><b><u>ВВ шаблону</u></b><br />
 </p>
@@ -3835,5 +3838,5 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main/uk">Libs/Main/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">September 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3043</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main/uk">Libs/Main/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">October 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3047</td></tr></table></body>
 </html>

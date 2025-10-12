@@ -629,12 +629,12 @@ bool ShapeFormEl::attrSet( WdgView *w, int uiPrmPos, const string &val, const st
 				// Back color
 				if((tC && (wVl=tC->attr("color")).size()) || (wVl=hit->data(Qt::UserRole+2).toString().toStdString()).size() ||
 					(wVl=rClr).size())
-				    tit->setData(Qt::BackgroundRole, QColor(wVl.c_str()));
+				    tit->setData(Qt::BackgroundRole, getColor(wVl));
 				else tit->setData(Qt::BackgroundRole, QVariant());
 				// Text font and color
 				if((tC && (wVl=tC->attr("colorText")).size()) || (wVl=hit->data(Qt::UserRole+3).toString().toStdString()).size() ||
 					(wVl=rClrTxt).size())
-				    tit->setData(Qt::ForegroundRole, QColor(wVl.c_str()));
+				    tit->setData(Qt::ForegroundRole, getColor(wVl));
 				else tit->setData(Qt::ForegroundRole, QVariant());
 				if((tC && (wVl=tC->attr("font")).size()) || (wVl=hit->data(Qt::UserRole+4).toString().toStdString()).size() ||
 					(wVl=rFnt).size())

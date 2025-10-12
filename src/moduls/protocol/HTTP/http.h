@@ -170,7 +170,7 @@ class TProt: public TProtocol
 
 	//Attributes
 	MtxString	mDeny, mAllow, mTmpl, mTmplMainPage,
-			mAllowUsersAuth,	//????[v1.0] Remove, due to replacing by {User}.allowUsersAuth()
+			mAllowUsersAuth,
 			mAuthSessDB;
 	TElem		elAuth;		//Elements of the external authentication sessions
 	map<int, SAuth>	mAuth;

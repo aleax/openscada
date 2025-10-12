@@ -63,7 +63,7 @@ TFunction &TFunction::operator=( const TFunction &func )
 	int dst_io = ioId(func.io(iIO)->id());
 	if(dst_io < 0)
 	    dst_io = ioIns(new IO(func.io(iIO)->id().c_str(),func.io(iIO)->name(),func.io(iIO)->type(),func.io(iIO)->flg(),
-		func.io(iIO)->def().c_str(),func.io(iIO)->hide(),func.io(iIO)->rez().c_str()), iIO);
+		func.io(iIO)->def(),func.io(iIO)->hide(),func.io(iIO)->rez().c_str()), iIO);
 	else *io(dst_io) = *func.io(iIO);
 	if(dst_io != iIO && !use()) {
 	    if(iIO >= ioSize())
@@ -411,7 +411,7 @@ void TFunction::cntrCmdProc( XMLNode *opt )
 //*************************************************
 //* IO                                            *
 //*************************************************
-IO::IO( const char *iid, const string &iname, IO::Type itype,  unsigned iflgs, const char *idef, bool ihide, const char *irez ) :
+IO::IO( const char *iid, const string &iname, IO::Type itype,  unsigned iflgs, const string &idef, bool ihide, const char *irez ) :
     mId(iid), mName(iname), mType(itype), mFlg(iflgs), mDef(idef), mHide(ihide), mRez(irez), owner(NULL)
 {
 

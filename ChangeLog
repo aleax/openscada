@@ -1,3 +1,22 @@
+2025-10-12 Roman (stable)
+- LibsDB.OscadaLibs: tmplib_base.{digAlarm,anUnif,anUnifSt,codeState}: The input processing procedure
+    added by a parameter "args" as a link to arguments of the main procedure.
+- LibsDB.vcaBase: wlb_Main.ImgLab: Format of the attribute "Images (imgs)" moved to the help,
+    that is to the second line.
+- FIX:SYS,DAQ.{.,JavaLikeCalc}: TFunction::IO: Fixing-finishing of the default value translation
+    in the constructor and for the DAQ-Templates with its implementations.
+- DAQ.System: Appending RE of the SMART DA by symbols '-' in the THRESH field.
+- Protocol.HTTP: Returning back the configuration field "List of users allowed for auth..."
+    for flexibility.
+- FIX:UI.VCAEngine: Clearing the flag Attr::NoTransl in the sessions at the attribute inheritance,
+    also as setting its modification for updating on visualizers.
+- FIX:UI.Vision: Fixing of the user change for local stations (".").
+    Switching to use the unified function getColor() in cells of the view Table of the primitive FormEl.
+- FIX:UI.WebUser: Switching links in the index page of the nodes list to static.
+- UI.WebVision: Adaption the function getColor() of unified colors parsing to convertion colors
+    in HEX to RGBA() for transparency.
+
+
 2025-09-28 Roman (stable)
 - LibsDB.vcaBase:
     !!:FIX:wlb_Main.{TextLab,ImgLab}: Expanding for processing conflict states "false && false"

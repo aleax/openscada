@@ -35,7 +35,7 @@
 using namespace SystemCntr;
 
 const char *HddSmart::smartval_cmd = "smartctl -A %s 2> /dev/null",	// "smartctl -A -v N,raw48 %s 2> /dev/null";
-	*HddSmart::stdRE_str = "^\\s*(\\d+)\\s+([^\\s]+)\\s+0x[0-9a-fA-F]{4}\\s+\\d{3}\\s+\\d{3}\\s+\\d{3}\\s+[^\\s]+\\s+[^\\s]+\\s+[^\\s]+\\s+([^\\n]+)",
+	*HddSmart::stdRE_str = "^\\s*(\\d+)\\s+([^\\s]+)\\s+0x[0-9a-fA-F]{4}\\s+\\d{3}\\s+\\d{3}\\s+[0-9\\-]{3}\\s+[^\\s]+\\s+[^\\s]+\\s+[^\\s]+\\s+([^\\n]+)",
 	*HddSmart::logRE_str = "^(.+):\\s+([^\\n]+)";
 
 //*************************************************

@@ -342,9 +342,18 @@ function getFontCond( fStr, fSc, opt )
  ***************************************************/
 function getColor( cStr, getOpacity )
 {
-    var fPos = cStr.indexOf('-');
-    if(getOpacity) return (fPos >= 0) ? Math.max(0,Math.min(255,parseFloat(cStr.slice(fPos+1))/255)) : 1;
-    return (fPos >= 0) ? cStr.slice(0,fPos) : cStr;
+    var sPos = cStr.indexOf('-');
+    var sOp  = (sPos >= 0) ? Math.max(0,Math.min(255,parseFloat(cStr.slice(sPos+1))/255)) : 1;
+    var sClr = (sPos >= 0) ? cStr.slice(0,sPos) : cStr;
+
+    // Conversion to RGBA
+    if(sClr[0] == '#') {
+	var iClr = parseInt(sClr.slice(1), 16);
+	sClr = "rgba("+((iClr>>16)&0xFF)+","+((iClr>>8)&0xFF)+","+(iClr&0xFF)+","+sOp.toFixed(2)+")";
+	sOp = 1;	//For separate opacity requesting
+    }
+
+    return getOpacity ? sOp : sClr;
 }
 
 /*****************************************************

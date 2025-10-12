@@ -8894,14 +8894,15 @@ Functions:
   - levErr, tErr [IN|OUT] — alarm level [-7...0] and text of the error (the attribute "err" format);
   - f_frq [IN] — frequency of calculation, the template IO;
   - this [IN] — reference to the parameter object, what executing the template;
-  - ctx [IN] — object of the user context, what saved between the execution cycles.
+  - ctx [IN] — object of the user context, what saved between the execution cycles;
+  - args [IN] — object of arguments of the procedure.
 - Processing of the discrete input in for the purpose of creating a violation and correspondingly setting the attribute err, at the condition "{st}:{lev}:{mess}", that is generation violation of the level lev and the text mess for the input status st (0|1).
 - Specific parameters redefinition in the common attribute DESCR:
   - the first line — as description of the alarm messages;
   - the field "CustomFlds" — specifying of the custom fields of the alarm messages in the form "CustomFlds: {CustFld0} => {CustFld1} => ... => {CustFldN}".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.2.1
+Version: 1.2.2
 License: GPLv2','Загальний, представницький шаблон обробки окремого дискретного параметру (складного тегу) із формування сигналізації за визначеним критерієм. Шаблон формує структуру дискретного параметру (складного тегу) який може бути легко підключений до більшості віджетів та кадрів бібліотеки основних елементів інтерфейсу користувача просто вказавши об''єкт параметру.
 
 Шаблон надає окремі поля представницької структури дискретного параметру та додає поле помилки:
@@ -8918,14 +8919,15 @@ License: GPLv2','Загальний, представницький шаблон
   - levErr, tErr [IN|OUT] — рівень аварії [-7...0] та текст помилки (формат атрибуту "err");
   - f_frq [IN] — частота обчислення, шаблонний ВВ;
   - this [IN] — посилання на об''єкт параметру, що виконує шаблон;
-  - ctx [IN] — об''єкт користувацького контексту, що зберігається між циклами виклику.
+  - ctx [IN] — об''єкт користувацького контексту, що зберігається між циклами виклику;
+  - args [IN] — об''єкт аргументів процедури.
 - Опрацювання дискретного входу in на предмет формування порушення та відповідного встановлення атрибуту err, за умови "{st}:{lev}:{mess}", тобто генерація порушення з рівнем lev та текстом mess за стану входу st (0|1).
 - Перевизначення специфічних параметрів у загальному атрибуті DESCR:
   - перший рядок — як опис повідомлень порушень;
   - поле "CustomFlds" — визначення користувацьких полів повідомлень порушень у формі "CustomFlds: {CustFld0} => {CustFld1} => ... => {CustFldN}".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.2.1
+Версія: 1.2.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start) {
 	f_err = "0";
@@ -8937,6 +8939,7 @@ if(f_start) {
 	inPrcArgs = new Object();
 	inPrcArgs.this = this;
 	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
 	return;
 }
 if(f_stop) return;
@@ -9212,6 +9215,7 @@ Functions:
   - f_frq [IN] — frequency of calculation, the template IO;
   - this [IN] — reference to the parameter object, what executing the template;
   - ctx [IN] — object of the user context, what saved between the execution cycles;
+  - args [IN] — object of arguments of the procedure;
   - toSave [OUT] — to force save the parameter object at exit.
 - Simple substitution for the variable subVar at the error (not valid) input variable (EVAL) in the modes: "no", "last" and "substitute".
 - Processing the result variable var for violation some borders and criteria, generating the alarms and proper setting the attribute err. The alarm borders can have some hysteresis HystBnd, can be delayed for the time alDelay and can be worked in the modes alSup: "init NORM", "suppress", "save on change". Next borders and criteria are provided:
@@ -9228,7 +9232,7 @@ Functions:
   - the field "CustomAlarms" — redefinition of the standard alarm levels of the alarm messages in the form "CustomAlarms: {ConErr};{BrdAlarm};{BrdWarn}".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.4.1
+Version: 2.4.2
 License: GPLv2','Загальний, представницький та уніфікований шаблон обробки аналогових вхідних сигналів. Шаблон формує структуру складного аналогового параметру (тегу) який може бути легко підключений до більшості віджетів та кадрів бібліотеки основних елементів інтерфейсу користувача просто вказавши об''єкт параметру.
 
 Функції:
@@ -9251,6 +9255,7 @@ License: GPLv2','Загальний, представницький та уні�
   - f_frq [IN] — частота обчислення, шаблонний ВВ;
   - this [IN] — посилання на об''єкт параметру, що виконує шаблон;
   - ctx [IN] — об''єкт користувацького контексту, що зберігається між циклами виклику;
+  - args [IN] — об''єкт аргументів процедури;
   - toSave [OUT] — примусово зберігати об''єкт параметру при виході.
 levErr, tErr [IN|OUT] — рівень аварії [-7...0] та текст помилки (формат атрибуту "err").
 - Проста підстановка значення subVar за помилкою (недостовірністю) вхідної змінної (EVAL) у режимах: "немає", "останнє" та "підстановка".
@@ -9268,7 +9273,7 @@ levErr, tErr [IN|OUT] — рівень аварії [-7...0] та текст п�
   - поле "CustomAlarms" — перевизначення стандартних рівнів порушень для повідомлень порушень у формі "CustomAlarms: {ConErr};{BrdAlarm};{BrdWarn}".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.4.1
+Версія: 2.4.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 function custAlarm(lev) {
 	rez = 0;
@@ -9293,6 +9298,7 @@ if(f_start) {
 	inPrcArgs = new Object();
 	inPrcArgs.this = this;
 	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
 	inPrcArgs.toSave = false;
 	return;
 }
@@ -9535,7 +9541,7 @@ Functions:
 Mostly the same as the basic "Analog signal, unified" and the borderline signs are additionally provided: "H", "L", "HH", "LL", "EVAL".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.3.1
+Version: 1.3.2
 License: GPLv2','Загальний, представницький та уніфікований шаблон обробки аналогових вхідних сигналів, розширений бінарними станами індикації порушень. Шаблон засновано на базовому шаблоні "Аналоговий сигнал, уніфікований" з відповідною до нього представницькою структурою та деякими відмінностями, характерними до незалежного розвитку та розширення.
 
 Бінарні стани передбачалося для зручного використання у алгоритмах роботи за границями порушення об''єкту параметру, переважно у блокових схемах загальних алгоритмів керування.
@@ -9544,7 +9550,7 @@ License: GPLv2','Загальний, представницький та уні�
 Переважно відповідають базовому шаблону "Аналоговий сигнал, уніфікований" та додатково надаються ознаки порушень границь: "H", "L", "HH", "LL", "EVAL".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.3.1
+Версія: 1.3.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start) {
 	f_err = "0";
@@ -9557,6 +9563,7 @@ if(f_start) {
 	inPrcArgs = new Object();
 	inPrcArgs.this = this;
 	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
 	return;
 }
 if(f_stop) return;
@@ -9917,11 +9924,12 @@ Functions:
   - levErr, tErr [IN|OUT] — alarm level [-7...0] and text of the error (the attribute "err" format);
   - f_frq [IN] — frequency of the calculation, the template IO;
   - this [IN] — reference to the parameter object, what executing the template;
-  - ctx [IN] — object of the user context, what saved between the execution cycles.
+  - ctx [IN] — object of the user context, what saved between the execution cycles;
+  - args [IN] — object of arguments of the procedure.
 - Formation of the violation and the corresponding setting of the attribute err, provided at setting in the processing procedure or lack of the communication (in = EVAL). What can be delayed on the time alDelay and can be suppressed setting alSup.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.4.1
+Version: 1.4.2
 License: GPLv2','Варіант загального, представницького та уніфікованого шаблону блоку поєднання дискретних параметрів, розширений більш ніж двома станами та трьома командами які можна закодувати цілим значенням. Шаблон формує структуру параметру (складного тегу) стану за кодом який може бути легко підключений до більшості віджетів та кадрів бібліотеки основних елементів інтерфейсу користувача просто вказавши об''єкт параметру.
 
 Представницькою структурою параметру (складного тегу) стану за кодом є:
@@ -9944,11 +9952,12 @@ License: GPLv2','Варіант загального, представницьк
   - levErr, tErr [IN|OUT] — рівень аварії [-7...0] та текст помилки (формат атрибуту "err");
   - f_frq [IN] — частота обчислення, шаблонний ВВ;
   - this [IN] — посилання на об''єкт параметру, що виконує шаблон;
-  - ctx [IN] — об''єкт користувацького контексту, що зберігається між циклами виклику.
+  - ctx [IN] — об''єкт користувацького контексту, що зберігається між циклами виклику;
+  - args [IN] — об''єкт аргументів процедури.
 - Формування порушення та відповідне встановлення атрибуту err, за умови встановлення у процедурі обробки або відсутності зв''язку (in = EVAL). Що може бути затримано на час alDelay та придушено встановленням alSup.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.4.1
+Версія: 1.4.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start) {
 	f_err = "0";
@@ -9960,6 +9969,7 @@ if(f_start) {
 	inPrcArgs = new Object();
 	inPrcArgs.this = this;
 	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
 	return;
 }
 if(f_stop) return;
