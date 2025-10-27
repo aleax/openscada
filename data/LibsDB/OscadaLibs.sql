@@ -9085,7 +9085,7 @@ Functions:
 ￼ !!!! In the absence of the "Input/Output" connection, the writing is not performed and there is the stand-alone operation.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.2.3
+Version: 1.2.4
 License: GPLv2','Загальний, представницький та уніфікований шаблон ручного вводу та сигналу аналогового виходу. Шаблон формує структуру параметру (складного тегу) ручного вводу, який може бути легко підключений до більшості віджетів та кадрів бібліотеки основних елементів інтерфейсу користувача просто вказавши об''єкт параметру, контроль переважно можна здійснювати через панель контролю Елемент кадр.
 
 Представницькою структурою параметру (складного тегу) ручного вводу є:
@@ -9121,7 +9121,7 @@ License: GPLv2','Загальний, представницький та уні�
 ￼ !!!! За відсутності підключення "Входу/Виходу" запису не здійснюється та відбувається автономна робота.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.2.3
+Версія: 1.2.4
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start)	{ f_err = "0"; alDelay_ = 0; validInCnt = 0; }
 
@@ -9153,19 +9153,20 @@ else if(inout_ < (min(pMax,pMin)-plcExcess*abs(pMax-pMin)/100)) {
 	tErr = "2:"+tr("The signal exceed to bottom hardware border"); levErr = -5;
 	var = min - plcExcess*(max-min)/100;
 }
-if(!tErr) {
-	vCalibr = iMult*(inout_+iAdd);
-	if(passIn) { pMin = iMult*(pMin+iAdd); pMax = iMult*(pMax+iAdd); }
-	if(!passIn || scSqr) {
-		vCalibr = (vCalibr-min(pMax,pMin))/abs(pMax-pMin);
-		if(pMax < pMin) vCalibr = 1-vCalibr;
-		vCalibr = min + (max-min)*(scSqr?pow(vCalibr,0.5):vCalibr);
-	}
-	if(var.isEVal())	var = vCalibr;
-	varDt = vCalibr - var;
-	var += varDt/max(1,Tf*f_frq);
-	varIn = var;
 
+vCalibr = iMult*(inout_+iAdd);
+if(passIn) { pMin = iMult*(pMin+iAdd); pMax = iMult*(pMax+iAdd); }
+if(!passIn || scSqr) {
+	vCalibr = (vCalibr-min(pMax,pMin))/abs(pMax-pMin);
+	if(pMax < pMin) vCalibr = 1-vCalibr;
+	vCalibr = min + (max-min)*(scSqr?pow(vCalibr,0.5):vCalibr);
+}
+if(var.isEVal())	var = vCalibr;
+varDt = vCalibr - var;
+var += varDt/max(1,Tf*f_frq);
+varIn = var;
+
+if(!tErr) {
 	bndVarHyst = (max-min)*HystBnd/100;
 	if(aMax < max && aMax > aMin && (var >= aMax || (f_err.toInt() == 3 && var >= (aMax-bndVarHyst))))
 	{ tErr="3:"+tr("Upper alarm border error"); levErr = -4; }
@@ -10380,12 +10381,12 @@ INSERT INTO tmplib_base VALUES('UPS','Uninterruptible Power Supply','Джере�
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: DIYA LTD
-Version: 2.1.1
+Version: 2.1.2
 License: GPLv2','Об''єднання даних Джерела Безперебійного Живлення у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "ДБЖ" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями, сигналізацією за окремими границями та записом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано: ТОВ "ДІЯ"
-Версія: 2.1.1
+Версія: 2.1.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 //Source types:
 //null - Unknown/Disabled
@@ -10572,7 +10573,7 @@ else {
 			set("ups_load", io.read("uint16",1));
 			io.read("uint16", 1);	//Unknown zero
 			set("battery_voltage", io.read("uint16",1)/10);
-			set("battery_current", io.read("uint16",1)/10);
+			set("battery_current", io.read("int16",1)/10);
 			io.read("uint16", 1);	//Unknown zero
 			set("battery_charge", io.read("uint16",1));
 			set("ups_temperature", io.read("uint16",1));
@@ -10708,7 +10709,7 @@ else {
 	else	this.alarmSet(DESCR+": "+tr("NORM"), 1);
 	f_err = tErr;
 	alDelay_ = 0;
-}','','',1752433491);
+}','','',1760962537);
 INSERT INTO tmplib_base VALUES('initConAssociateTrs','Initiative connections processing for the associated output transports','Опрацювання ініціативних підключень щодо асоційованих вихідних транспортів','Обработка инициативных подключений на предмет ассоциированных выходных транспортов','
 The template of processing input initiative connections was created to provide the last link of implementation and support for conception of data acquisition in the passive mode and the initiative connection, that is — the control of associative connections, created by the input transport at each connection.
 
@@ -11009,9 +11010,21 @@ Version: 1.0.1
 License: GPLv2','Об''єднання даних дискового SMART у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "SMART Диску" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями і сигналізацією за загальних помилок. Деякі атрибути SMART можуть бути невідомими або помилковими для визначеного диску через їх відсутність у БД дисків, особливо для сучасних SSD, тож шаблоном надається властивість перевизначення назв атрибутів.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.0.1
+Версія: 1.1.1
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
-if(f_start)	{ srcPrm = false; items = new Object(); }
+if(f_start)	{
+	srcPrm = false; items = new Object();
+
+	//Prepare data for preprocessing
+	inPrcId = this.nodePath("_");
+	inPrcLng = "JavaLikeCalc.JavaScript";
+	inPrcLn = 0;
+	inPrcArgs = new Object();
+	inPrcArgs.this = this;
+	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
+	inPrcArgs.items = items;
+}
 
 alLev = 0;
 tErr = "";
@@ -11068,6 +11081,22 @@ else {
 		itW.val = tvl;
 	}
 
+	//Call specific preprocessing procedure
+	if(inProc.length) {
+		// Checking the builtin syntax highlight
+		if(inProc.length != inPrcLn) {
+			inPrcLn = inProc.length;
+			if(!inProc.match("<SnthHgl\\b.*>.*<\\/ *SnthHgl>","gm").length)
+				inProc = SYS.DAQ.funcSnthHgl(inPrcLng).replace(new RegExp("^","gm"),"//") + "\n\n" + inProc;
+		}
+
+		// Same calculation
+		inPrcArgs.f_frq = f_frq;
+		inPrcArgs.alLev = alLev; inPrcArgs.tErr = tErr;
+		SYS.DAQ.funcCall(inPrcLng, inPrcArgs, inProc, inPrcId);
+		alLev = inPrcArgs.alLev; tErr = inPrcArgs.tErr;
+	}
+
 	//Alarms process and mark
 	//SYS.messInfo("HDDSMART", "TEST 00");
 	/*varS = 5;	//Realocated sectors count
@@ -11120,7 +11149,7 @@ if(tErr.toInt() && tErr.toInt() != f_err.toInt())
 	this.cntr().alarmSet((NAME.length?NAME:SHIFR)+": "+DESCR+": "+tErr.parse(1,":"), -(2+alLev), SHIFR);
 else if(f_err.toInt() && !tErr.toInt())
 	this.cntr().alarmSet((NAME.length?NAME:SHIFR)+": "+DESCR+": "+tr("NORMA"), 1, SHIFR);
-f_err = tErr;','','',1714665209);
+f_err = tErr;','','',1760962471);
 INSERT INTO tmplib_base VALUES('initRemCntr','Control the remote initiative connections','Контроль віддалених ініціативних підключень','','The template of processing input initiative connections expands early one template initiative connections processing for the associated output transports by complete representing data of the remote OpenSCADA hosts on some aggregation server and with a possibility of control the remote hosts through the server, that is finishing the conception of data acquisition in the passive mode and the initiative connection.
 
 The template does in whole:
@@ -17046,12 +17075,42 @@ INSERT INTO tmplib_base_io VALUES('weather','schedFC','Scheduling at CRON of for
 INSERT INTO tmplib_base_io VALUES('weather','current','Current',4,16,'',3,'Поточне','','Текущее','','');
 INSERT INTO tmplib_base_io VALUES('weather','forecast','Forecast',4,16,'',4,'Прогноз','','','','');
 INSERT INTO tmplib_base_io VALUES('DiskSMART','srcAddr','Source object''s address',0,64,'',0,'Адреса вихідного об''єкту','','Адрес исходного объекта','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','items','All items',4,33,'',1,'Всі елементи','','Все элементы','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','defs','Item definitions',0,36,'',2,'Визначення елементів','','','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','this','The object',4,0,'',3,'Об''єкт','','Объект','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','SHIFR','Code',0,0,'',4,'Шифр','','Шифр','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','NAME','Name',0,0,'',5,'Назва','','Имя','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','DESCR','Description',0,0,'',6,'Опис','','Описание','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','items','All items',4,33,'',2,'Всі елементи','','Все элементы','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','defs','Item definitions',0,36,'160:Uncorrectable sectors count when read/write (160)
+161:Number of Valid Spare Blocks (161)
+163:Number of Initial Invalid Blocks (163)
+164:Total Erase Count (164)
+165:Block Erase Count (165)
+166:Minimum PE Cycles TLC (166)
+167:Max Bad Blocks per Die (167)
+168:Maximum PE Cycles TLC (168)
+168:Max Erase Count of Spec (168)
+168:SATA PHY error count (168)
+169:Total Bad Blocks (169)
+169:Remain Life (169)
+170:Grown Bad Blocks (170)
+170:Bad Block Count (170)
+171:Program Fail Count (171)
+172:Erase Fail Count (172)
+173:Average PE Cycles TLC (173)
+173:Max Erase Count (173)
+174:Unexpected Power Loss (174)
+184:End-to-End Error (184)
+187:Reported Uncorrect (187)
+188:Command Timeout (188)
+218:CRC Error Count (218)
+230:Media Wearout Indicator (230)
+231:SSD Life Left (231)
+233:NAND GB Written TLC (233)
+234:NAND GB Written SLC (234)
+241:Host Writes GB (241)
+242:Host Reads GiB (242)
+244:Temp Throttle Status (244)
+245:Flash Write Sector Count (245)',3,'Визначення елементів','','','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','this','The object',4,0,'',4,'Об''єкт','','Объект','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','SHIFR','Code',0,0,'',5,'Шифр','','Шифр','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','NAME','Name',0,0,'',6,'Назва','','Имя','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','DESCR','Description',0,0,'',7,'Опис','','Описание','','');
 INSERT INTO tmplib_base_io VALUES('fileServerHTTP','tr','Transport',4,1,'',8,'Транспорт','','Транспорт','','');
 INSERT INTO tmplib_base_io VALUES('fileServerHTTP','prt','Protocol',4,1,'',9,'Протокол','','','','');
 INSERT INTO tmplib_base_io VALUES('fileServerHTTP','sender','Sender',0,0,'',3,'Відправник','','Отправитель','','');
@@ -17072,6 +17131,7 @@ INSERT INTO tmplib_base_io VALUES('initRemCntr','this','Object',4,0,'0',7,'Об'
 INSERT INTO tmplib_base_io VALUES('UPS','defs','Elements definition
 In form of lines - "{id}:{toAttr}:{descr}"',0,37,'',4,'Визначення елементів
 У формі рядків - "{id}:{toAttr}:{descr}"','','','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','inProc','Input processing procedure',0,68,'',1,'Вхідна процедура обробки','','Входная процедура обработки','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_DevLib_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"FLAGS" INTEGER DEFAULT '' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_DevLib_io VALUES('SCU750','transport','Transport',0,64,'SCU750',0,'Транспорт','','Транспорт','','');
 INSERT INTO tmplib_DevLib_io VALUES('SCU750','addr','Device address (-1...255)',1,64,'1',1,'Адрес устройства (-1...255)','','Адреса пристрою (-1...255)','','');

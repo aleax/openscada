@@ -2804,7 +2804,7 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <tr>
 <td> <span id="DiskSMART" title="#DiskSMART"><h3><span class="mw-headline" id=".D0.94.D0.B8.D1.81.D0.BA.D0.BE.D0.B2.D0.B8.D0.B9_SMART_.28DiskSMART.29"><span class="mw-headline-number">2.3</span> Дисковий SMART (<a href="Libs_Main.html#DiskSMART" title="Special:MyLanguage/Libs/Main">DiskSMART</a>)</span></h3></span>
 </td>
-<td> 1.0 </td>
+<td> 1.1 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk 
@@ -2813,7 +2813,15 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 </td></tr></table>
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainDiskSMARTOp_uk.png" title="Результат та оперативні налаштування."><img alt="Результат та оперативні налаштування." height="547" src="files/LibsMainDiskSMARTOp_uk.png" width="382" /></a></div>
 <p>Об'єднання даних дискового SMART у комплексному об'єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">Система</a>" у частині "SMART Диску" та представлення цих даних <a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">кадром "Властивості об'єкту"</a> як комплексний об'єкт із властивостями і сигналізацією за загальних помилок. Деякі атрибути SMART можуть бути невідомими або помилковими для визначеного диску через їх відсутність у БД дисків, особливо для сучасних SSD, тож шаблоном надається властивість перевизначення назв атрибутів.
-</p><p><b><u>ВВ шаблону</u></b><br />
+</p>
+<ul><li> Складна передобробка і повна генерація-імітація полів SMART із окремими атрибутами на внутрішній мові програмування OpenSCADA у конфігураційному ВВ <b>inProc</b> (із доповненням вбудованими правилами підсвітлення синтаксису), де ви можете оперувати наступними сервісними параметрами:</li></ul>
+<dl><dd><ul><li> <i>alLev</i>, <i>tErr</i> [IN|OUT] — рівень аварії [-79...0] та текст помилки (формат атрибуту "err");</li>
+<li> <i>f_frq</i> [IN] — частота обчислення, шаблонний ВВ;</li>
+<li> <i>this</i> [IN] — посилання на об'єкт параметру, що виконує шаблон;</li>
+<li> <i>ctx</i> [IN] — об'єкт користувацького контексту, що зберігається між циклами виклику;</li>
+<li> <i>args</i> [IN] — об'єкт аргументів процедури;</li>
+<li> <i>items</i> [IN|OUT] — об'єкт елементів SMART.</li></ul></dd></dl>
+<p><b><u>ВВ шаблону</u></b><br />
 </p>
 <table class="wikitable">
 
@@ -2836,6 +2844,15 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <td>
 </td></tr>
 <tr>
+<td> inProc </td>
+<td> Вхідна процедура обробки </td>
+<td> Текст </td>
+<td> Вхід </td>
+<td> Не атрибут </td>
+<td> Константа </td>
+<td>
+</td></tr>
+<tr>
 <td> items </td>
 <td> Всі елементи </td>
 <td> Об'єкт </td>
@@ -2852,6 +2869,37 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <td> Повний доступ </td>
 <td> Змінна </td>
 <td>
+<pre>160:Uncorrectable sectors count when read/write (160)
+161:Number of Valid Spare Blocks (161)
+163:Number of Initial Invalid Blocks (163)
+164:Total Erase Count (164)
+165:Block Erase Count (165)
+166:Minimum PE Cycles TLC (166)
+167:Max Bad Blocks per Die (167)
+168:Maximum PE Cycles TLC (168)
+168:Max Erase Count of Spec (168)
+168:SATA PHY error count (168)
+169:Total Bad Blocks (169)
+169:Remain Life (169)
+170:Grown Bad Blocks (170)
+170:Bad Block Count (170)
+171:Program Fail Count (171)
+172:Erase Fail Count (172)
+173:Average PE Cycles TLC (173)
+173:Max Erase Count (173)
+174:Unexpected Power Loss (174)
+184:End-to-End Error (184)
+187:Reported Uncorrect (187)
+188:Command Timeout (188)
+218:CRC Error Count (218)
+230:Media Wearout Indicator (230)
+231:SSD Life Left (231)
+233:NAND GB Written TLC (233)
+234:NAND GB Written SLC (234)
+241:Host Writes GB (241)
+242:Host Reads GiB (242)
+244:Temp Throttle Status (244)
+245:Flash Write Sector Count (245)</pre>
 </td></tr>
 <tr>
 <td> this </td>
@@ -2925,14 +2973,15 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <td> Змінна </td>
 <td> 1000
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainDiskSMARTCfg_uk.png" title="Конфігурація."><img alt="Конфігурація." height="187" src="files/LibsMainDiskSMARTCfg_uk.png" width="383" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainDiskSMARTCfg_uk.png" title="Конфігурація."><img alt="Конфігурація." height="503" src="files/LibsMainDiskSMARTCfg_uk.png" width="388" /></a></div>
 <p><b><u>Конфігурація та використання</u></b><br />
 </p>
 <dl><dd>1. Створити об'єкт контролеру джерела у модулі "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">Система</a>" та встановити його Ідентифікатор на кшталт "SYSData", встановити властивість "Авт. створювати активні джерела даних" у "Всі джерела" і запустити встановленням "Виконується".</dd>
 <dd>2. Створити та запустити <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">об'єкт логічного контролеру</a> або використати будь який наявний з потрібними властивостями планування.</dd>
 <dd>3. Створити <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">об'єкт логічного параметру</a> та обрати цей шаблон для нього. Ввімкнути параметр.</dd>
 <dd>4. У вкладці "Конфігурація шаблону" об'єкту логічного параметру ви маєте встановити:
-<ul><li> <i>Адреса вихідного об'єкту</i> — у адресу об'єкту вихідного параметру диску SMART на кшталт "System.SYSData.DiskSMARTsda".</li></ul></dd>
+<ul><li> <i>Адреса вихідного об'єкту</i> — у адресу об'єкту вихідного параметру диску SMART на кшталт "System.SYSData.DiskSMARTsda".</li>
+<li> <i>Вхідна процедура обробки</i> — сформувати для складної передобробки і повної генерації-імітації SMART полів із окремими атрибутами на внутрішній мові програмування OpenSCADA.</li></ul></dd>
 <dd>5. РЕЗУЛЬТАТ: Запустивши об'єкт контролеру (де створено цей параметр) та якщо він не був запущений, маємо отримати у атрибуті параметру <i>items</i> цей об'єкт з усіма атрибутами та їх властивостями. У випадку деяких порушень отримаємо відповідну інформацію у атрибуті параметру <i>err</i>.</dd>
 <dd>6. У візуальному інтерфейсі розробки модуля <a href="Modules/Vision.html" title="Special:MyLanguage/Modules/Vision">Vision</a> розташуйте кадр "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Властивості об'єкту</a>" до будь якої сторінки та зв'яжіть його із об'єктом цього параметру, створеного на кроці 3.</dd>
 <dd>7. РЕЗУЛЬТАТ: При виконанні сторінки ви отримаєте таблицю з даними об'єкту, повідомленням про порушення у заголовку та об'єкті сигналізації і можливістю перевизначити назви атрибутів SMART.</dd></dl>

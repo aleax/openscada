@@ -1,3 +1,19 @@
+2025-10-27 Roman (stable)
+- !!:FIX:LibsDB.OscadaLibs.tmplib_base: DiskSMART: Adding the input processing procedure for processing
+	    specific fields and adding new derivative fields.
+	The "Item definitions" field added a default list of specific interpretation the SMART fields.
+    !:FIX:manInUnif: Finishing of preventing of setting stored value to PLC at start,
+	also at the signal out the scale.
+    FIX:UPS: Switching the battery current field to the signed type.
+- FIX:UI.{Vision,WebVision}: Finishing of fixing of compensation debries of the real numbers in position and size
+	for true aligning the internal content of widgets with different size, by replacing ceil() to floor().
+    FIX: Preventing of crashing in the VCADiagram::TrendObj::loadTrendsData() function at zero in <wantPer>.
+- UI.WebVision: Adaptation the function getColor() also for transparency named colors by using
+	the color-mix() rule.
+- FIX:UI.Vision: Preventing of crashing in the ShapeFormEl event handler at not finished initialisation,
+    that is the <addrWdg> variable is missing.
+
+
 2025-10-12 Roman (stable)
 - LibsDB.OscadaLibs: tmplib_base.{digAlarm,anUnif,anUnifSt,codeState}: The input processing procedure
     added by a parameter "args" as a link to arguments of the main procedure.

@@ -2804,7 +2804,7 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <tr>
 <td> <span id="DiskSMART" title="#DiskSMART"><h3><span class="mw-headline" id="Disk_SMART_.28DiskSMART.29"><span class="mw-headline-number">2.3</span> Disk SMART (<a href="Libs_Main.html#DiskSMART" title="Special:MyLanguage/Libs/Main">DiskSMART</a>)</span></h3></span>
 </td>
-<td> 1.0 </td>
+<td> 1.1 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk 
@@ -2813,7 +2813,15 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 </td></tr></table>
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainDiskSMARTOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="546" src="files/LibsMainDiskSMARTOp.png" width="367" /></a></div>
 <p>Data combination of the disk SMART in a complex object of the attribute "All items". The template designed to use together with the DAQ-module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" in the part "Disk SMART" and to represent this data by the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" as a complex object with properties and signalling at common errors. Some SMART attributes can be unknown or wrong for specified disk due to their missing in the disks DB, especially for modern SSD, so the template provides a feature to redefine names the attributes.
-</p><p><b><u>Template IOs</u></b><br />
+</p><p>Complex preprocessing and complete generation-imitation of the SMART fields with separate attributes on the internal programming language of OpenSCADA into the configuration IO <b>inProc</b> (with appending the builtin syntax highlight rules), where you can operate next service parameters:
+</p>
+<dl><dd><ul><li> <i>alLev</i>, <i>tErr</i> [IN|OUT] — alarm level [-79...0] and text of the error (the attribute "err" format);</li>
+<li> <i>f_frq</i> [IN] — frequency of calculation, the template IO;</li>
+<li> <i>this</i> [IN] — reference to the parameter object, what executing the template;</li>
+<li> <i>ctx</i> [IN] — object of the user context, what saved between the execution cycles;</li>
+<li> <i>args</i> [IN] — object of arguments of the procedure;</li>
+<li> <i>items</i> [IN|OUT] — object of items of the SMART.</li></ul></dd></dl>
+<p><b><u>Template IOs</u></b><br />
 </p>
 <table class="wikitable">
 
@@ -2836,6 +2844,15 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td>
 </td></tr>
 <tr>
+<td> inProc </td>
+<td> Input processing procedure </td>
+<td> Text </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Constant </td>
+<td>
+</td></tr>
+<tr>
 <td> items </td>
 <td> All items </td>
 <td> Object </td>
@@ -2852,6 +2869,37 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> Full access </td>
 <td> Variable </td>
 <td>
+<pre>160:Uncorrectable sectors count when read/write (160)
+161:Number of Valid Spare Blocks (161)
+163:Number of Initial Invalid Blocks (163)
+164:Total Erase Count (164)
+165:Block Erase Count (165)
+166:Minimum PE Cycles TLC (166)
+167:Max Bad Blocks per Die (167)
+168:Maximum PE Cycles TLC (168)
+168:Max Erase Count of Spec (168)
+168:SATA PHY error count (168)
+169:Total Bad Blocks (169)
+169:Remain Life (169)
+170:Grown Bad Blocks (170)
+170:Bad Block Count (170)
+171:Program Fail Count (171)
+172:Erase Fail Count (172)
+173:Average PE Cycles TLC (173)
+173:Max Erase Count (173)
+174:Unexpected Power Loss (174)
+184:End-to-End Error (184)
+187:Reported Uncorrect (187)
+188:Command Timeout (188)
+218:CRC Error Count (218)
+230:Media Wearout Indicator (230)
+231:SSD Life Left (231)
+233:NAND GB Written TLC (233)
+234:NAND GB Written SLC (234)
+241:Host Writes GB (241)
+242:Host Reads GiB (242)
+244:Temp Throttle Status (244)
+245:Flash Write Sector Count (245)</pre>
 </td></tr>
 <tr>
 <td> this </td>
@@ -2925,14 +2973,15 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> Variable </td>
 <td> 1000
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainDiskSMARTCfg.png" title="Configuration."><img alt="Configuration." height="180" src="files/LibsMainDiskSMARTCfg.png" width="365" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainDiskSMARTCfg.png" title="Configuration."><img alt="Configuration." height="499" src="files/LibsMainDiskSMARTCfg.png" width="388" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
 <dl><dd>1. Create a source controller object in the module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" and set its identifier like to "SYSData", set the property "Auto create active data sources" to "All sources" and start by setting "Running".</dd>
 <dd>2. Create and start a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">logical controller object</a> or use any presented one with the need scheduling properties.</dd>
 <dd>3. Create a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">logical parameter object</a> and select the template for it. Enable the parameter.</dd>
 <dd>4. In the tab "Template configuration" of the logical parameter object you need to set:
-<ul><li> <i>Source object's address</i> — to address of the source disk SMART parameter object like to "System.SYSData.DiskSMARTsda".</li></ul></dd>
+<ul><li> <i>Source object's address</i> — to address of the source disk SMART parameter object like to "System.SYSData.DiskSMARTsda".</li>
+<li> <i>Input processing procedure</i> — form for the complex preprocessing and complete generation of the SMART fields with separate attributes on the internal programming language of OpenSCADA.</li></ul></dd>
 <dd>5. RESULT: When running the controller object (where this parameter was created) and if it was not started, we must obtain in the parameter attribute <i>items</i> this object with all the attributes and their properties. In case of some violations, we will get the corresponding information in the attribute of the parameter <i>err</i>.</dd>
 <dd>6. In the visual interfaces developing of the module <a href="Modules/Vision.html" title="Special:MyLanguage/Modules/Vision">Vision</a> place the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" to any page and link it to the parameter object, created in step 3.</dd>
 <dd>7. RESULT: In runtime of the page you get a table with data of the object, notifications about violations in the header and the possibility to redefine names of the SMART attributes.</dd></dl>

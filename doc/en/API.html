@@ -2103,7 +2103,7 @@ Parameter's type (enum — IO::Type):
 <li> <i>IO::TransltText</i> (0x1000) — being translated string, <a href="#TPrmTempl">TPrmTempl</a> reserves the flags range [0x10...0x0800].</li></ul>
 <p><b>Public methods:</b>
 </p>
-<ul><li> <i>IO( const char *id, const char *name, IO::Type type, unsigned flgs, const char *def = "", bool hide = false, const char *rez = "" );</i> — Initializing constructor.</li>
+<ul><li> <i>IO( const char *id, const string &amp;name, IO::Type type, unsigned flgs, const string &amp;def = "", bool hide = false, const char *rez = "" );</i> — Initializing constructor.</li>
 <li> <i>IO( const IO &amp;src );</i> — Copying constructor.</li>
 <li> <i>IO &amp;operator=( const IO &amp;iio );</i> — Copying of the function parameters.</li>
 <li> <i>const string &amp;id( ) const;</i> — ID of the function's parameter.</li>

@@ -1066,7 +1066,7 @@ void ShapeFormEl::tableFit( WdgView *w )
 
 bool ShapeFormEl::event( WdgView *w, QEvent *event )
 {
-    if(qobject_cast<RunWdgView*>(w))
+    if(qobject_cast<RunWdgView*>(w) && w->shpData && ((ShpDt*)w->shpData)->addrWdg)
 	switch(event->type()) {
 	    case QEvent::Hide: {
 		ShpDt *shD = (ShpDt*)w->shpData;
@@ -4120,11 +4120,11 @@ void ShapeDiagram::TrendObj::loadTrendsData( bool full )
     XMLNode req("get");
 
     //Clear trend for empty address and for full reload data
-    if(full || addr().empty()) {
+    if(full || addr().empty() || wantPer == 0) {
 	arh_per = arh_beg = arh_end = 0;
 	val_tp = TFld::Boolean;
 	vals.clear();
-	if(addr().empty()) return;
+	if(addr().empty() || wantPer == 0) return;
     }
 
     bool isDataDir = (addr().compare(0,5,"data:") == 0 || addr().compare(0,5,"line:") == 0);
