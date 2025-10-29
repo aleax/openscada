@@ -56,7 +56,7 @@
 #define MOD_NAME	trS("SSL")
 #define MOD_TYPE	STR_ID
 #define VER_TYPE	STR_VER
-#define MOD_VER		"5.2.1"
+#define MOD_VER		"5.2.2"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides transport based on the secure sockets' layer.\
  OpenSSL is used and supported SSL-TLS depending on the library version.")
@@ -648,6 +648,7 @@ void TSocketIn::start( )
 
 		if(!cfile.empty() && certKeyFile().empty()) remove(cfile.c_str());
 		aErr = err.mess;
+		stErrMD5 = "";
 		continue;	//Try next
 	    }
 	    break;	//OK

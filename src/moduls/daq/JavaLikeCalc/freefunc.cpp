@@ -2998,7 +2998,7 @@ void Func::cntrCmdProc( XMLNode *opt )
 		if(nType) nType->childAdd("el")->setText(i2s(io(id)->type()|((io(id)->flg()&(IO::FullText|IO::TransltText))<<8)));
 		if(nMode) nMode->childAdd("el")->setText(i2s(io(id)->flg()&(IO::Output|IO::Return)));
 		if(nHide) nHide->childAdd("el")->setText(io(id)->hide()?"1":"0");
-		if(nDef)  nDef->childAdd("el")->setText(io(id)->def());
+		if(nDef)  nDef->childAdd("el")->setText(trD(io(id)->def()));
 	    }
 	}
 	if(ctrChkNode2(opt,"add",SEC_WR)) {
@@ -3034,7 +3034,7 @@ void Func::cntrCmdProc( XMLNode *opt )
 		    break;
 		case 3:	io(row)->setFlg(io(row)->flg()^((io(row)->flg()^s2i(opt->text()))&(IO::Output|IO::Return)));	break;
 		case 4:	io(row)->setHide(s2i(opt->text()));	break;
-		case 5:	io(row)->setDef(opt->text());	break;
+		case 5:	io(row)->setDef(trDSet(io(row)->def(),opt->text()));	break;
 	    }
 	    if(!owner().DB().empty()) modif();
 	}

@@ -342,9 +342,20 @@ function getFontCond( fStr, fSc, opt )
  ***************************************************/
 function getColor( cStr, getOpacity )
 {
-    var fPos = cStr.indexOf('-');
-    if(getOpacity) return (fPos >= 0) ? Math.max(0,Math.min(255,parseFloat(cStr.slice(fPos+1))/255)) : 1;
-    return (fPos >= 0) ? cStr.slice(0,fPos) : cStr;
+    var sPos = cStr.indexOf('-');
+    var sOp  = (sPos >= 0) ? Math.max(0,Math.min(255,parseFloat(cStr.slice(sPos+1))/255)) : 1;
+    var sClr = (sPos >= 0) ? cStr.slice(0,sPos) : cStr;
+
+    //Only for transparency
+    if(sOp < 1) {
+	if(sClr[0] == '#') {	// Conversion to RGBA
+	    var iClr = parseInt(sClr.slice(1), 16);
+	    sClr = "rgba("+((iClr>>16)&0xFF)+","+((iClr>>8)&0xFF)+","+(iClr&0xFF)+","+sOp.toFixed(2)+")";
+	} else sClr = "color-mix(in srgb, "+sClr+", transparent "+Math.floor((1-sOp)*100)+"%)";
+	sOp = 1;	//For separate opacity requesting
+    }
+
+    return getOpacity ? sOp : sClr;
 }
 
 /*****************************************************
@@ -768,8 +779,10 @@ function makeEl( pgBr, inclPg, full, FullTree )
 	}
 	//else elStyle += 'overflow: hidden; ';
 
-	geomW = realRound(geomX+geomW-xSc) - realRound(geomX) + 1;
-	geomH = realRound(geomY+geomH-ySc) - realRound(geomY) + 1;
+	//Compensation debries of the real numbers in position and size
+	//for true aligning the internal content of widgets with different size
+	geomW = realRound(geomX+geomW-xSc) - realRound(geomX) + Math.floor(xSc);
+	geomH = realRound(geomY+geomH-ySc) - realRound(geomY) + Math.floor(ySc);
 
 	geomW -= 2*(elMargin+elBorder);
 	geomH -= 2*(elMargin+elBorder);
@@ -1622,8 +1635,10 @@ function makeEl( pgBr, inclPg, full, FullTree )
 			}
 
 			//!!!! Some workaround in preventing of loss the keyboard events during network activity.
-			if(mainTmId) clearTimeout(mainTmId);
-			mainTmId = setTimeout(makeUI, 1000);
+			if(isNN) {
+			    if(mainTmId) clearTimeout(mainTmId);
+			    mainTmId = setTimeout(makeUI, 5000);
+			}
 
 			return true;
 		    };

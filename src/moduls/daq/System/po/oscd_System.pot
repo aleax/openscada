@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-28 21:13+0300\n"
+"POT-Creation-Date: 2025-09-28 16:53+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -277,6 +277,9 @@ msgid "Size of hugetlb memory portions (KiB)"
 msgstr ""
 
 msgid "Number of threads in process"
+msgstr ""
+
+msgid "Number of processes"
 msgstr ""
 
 msgid "State"

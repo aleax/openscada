@@ -11842,6 +11842,7 @@ function setActMess(mess) {
 if(f_start) {
 	isErr = false, alBlnk = false, cnt = 0, fixText = (text != "---");
 	toFastCalc = toFastCalc_ = false;
+	err_ = "";
 }
 if(f_stop && !fixText)	{ text = "---"; return; }
 
@@ -11876,16 +11877,28 @@ if(!st_text.isEVal() && st_text.length) {
 	else	backColor = backClr;
 }
 //Display typical for st_open
+else if(st_open == false && st_close == false) {
+	backColor = (stVal=digStts.parse(2,";").parse(1,"-")).length ? stVal : "gray";
+	if(!fixText)
+		text = (!digStts.isEVal() && (stVal=digStts.parse(2,";").parse(0,"-")).length) ? stVal : tr("Unknown");
+	stCur = 2;
+}
+else if(st_open == true && st_close == true) {
+	backColor = (stVal=digStts.parse(3,";").parse(1,"-")).length ? stVal : "gray";
+	if(!fixText)
+		text = (!digStts.isEVal() && (stVal=digStts.parse(3,";").parse(0,"-")).length) ? stVal : tr("Unknown");
+	stCur = 2;
+}
 else if(st_open == true || st_close == false) {
 	backColor = (stVal=digStts.parse(0,";").parse(1,"-")).length ? stVal : "green";
 	if(!fixText)
-		text = (!digStts.isEVal() && (stVal=digStts.parse(0,";").parse(0,"-")).length) ? stVal : tr("Enable");
+		text = (!digStts.isEVal() && (stVal=digStts.parse(0,";").parse(0,"-")).length) ? stVal : tr("Enabled");
 	stCur = 1;
 }
 else if(st_open == false || st_close == true) {
 	backColor = (stVal=digStts.parse(1,";").parse(1,"-")).length ? stVal : "blue";
 	if(!fixText)
-		text = (!digStts.isEVal() && (stVal=digStts.parse(1,";").parse(0,"-")).length) ? stVal : tr("Disable");
+		text = (!digStts.isEVal() && (stVal=digStts.parse(1,";").parse(0,"-")).length) ? stVal : tr("Disabled");
 	stCur = 0;
 }
 else {
@@ -11893,6 +11906,14 @@ else {
 	if(!fixText) text = "---";
 	return;
 }
+//Alarm from "Error(err)"
+if(err != null && (err_=SYS.nodeAt(err).get()).parse(0,":").toInt()) {
+	//Setting only not empty values
+	if((stVal=digStts.parse(4,";").parse(1,"-")).length)	backColor = stVal;
+	if(!fixText && (stVal=digStts.parse(4,";").parse(0,"-")).length)	text = stVal;
+	stCur = 3;
+}
+
 if(!backColor.length)	backColor = "black-1";	//For the activity cursor
 
 //Blink linked with ElCadr
@@ -11907,13 +11928,16 @@ else if(bordWidth) { bordWidth = 1; bordColor = "black"; }
 
 //Notification create
 if(ntf.length && (ntf.toInt() == stCur) != isErr) {
-	if((isErr=(ntf.toInt()==stCur)))	alarm = "50|"+NAME+"|"+ntf.parse(2,":")+".|"+ntf.parse(1,":");
-	else if(alarmSt&0x100)	alarm = "1|"+NAME+"||1";
+	if((isErr=(ntf.toInt()==stCur))) {
+		alarm = (stCur == 3) ? ((100*min(6,err_.parse(0,":").toInt()))/6).toString()+"|"+NAME+"|"+err_.parse(1,":")+".|"+ntf.parse(1,":")
+									 : "50|"+NAME+"|"+ntf.parse(2,":")+".|"+ntf.parse(1,":");
+	} else if(alarmSt&0x100)	alarm = "1|"+NAME+"||1";
 }
 if(!isErr && alarmSt&0x100 && !(alarmSt&0x10000)) alarm = "";
 if(alarmSt&0x100) {
-	if(!(alarmSt&0x10000) || alBlnk)	backColor = isErr ? "red" : backColor;
-	else backColor = (backColor=="gray")?"#383838":"gray", toFastCalc = true;
+	if((alarmSt&0x10000) && alBlnk)
+		backColor = isErr ? ((backColor=="red")?"gray":"red") : ((backColor=="green")?"gray":"green");
+	toFastCalc = true;
 	alBlnk = !alBlnk;
 }
 
@@ -11945,7 +11969,7 @@ for(ev_rez = "", off = 0; (sval=event.parse(0,"\n",off)).length; ) {
 }
 event = ev_rez;
 
-if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'name;dscr;active;geomW;geomH;contextMenu;evProc;backColor;bordWidth;bordColor;font;alignment;text;',1678183635);
+if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'name;dscr;active;geomW;geomH;contextMenu;evProc;backColor;bordWidth;bordColor;font;alignment;text;',1758726772);
 INSERT INTO wlb_Main VALUES('cntrPaspExt','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAA3NCSVQICAjb4U/gAAAACXBIWXMA
 AA7EAAAOxAGVKw4bAAADaUlEQVRoge2aTW8bRRjH/zM7u469u15vHLu1U1cRThB9FQUkyq2ocOon
 QHwALnwCznDiwKkfoRI3LnAAKioqWqlBFEqFTGQRShJHpI7j+CXZ2Ls7D4dNE0tIrVMjppHmd9rZ
@@ -12529,6 +12553,7 @@ for(off = 0; (sval=event.parse(0,"\n",off)).length; ) {
 	else if(sval == "ws_TableChangeSel") {
 		iM = curAlMess[value];
 		NAME = iM.mess.parse(0, messItSep);
+		if((srcO=iM.categ.match("al.+:(.+)$")).length > 1) NAME = srcO[1];	//!!!! Since new human names isn''t suitable for categories
 		DESCR = iM.mess.parse(1, messItSep) + " -> " + iM.mess.parse(2, messItSep);
 		st_open = iM.mess.parse(3, messItSep).length;
 		if(value.length) event += "usr_goquiet\n";
@@ -12555,8 +12580,10 @@ for(off = 0; (sval=event.parse(0,"\n",off)).length; ) {
 		for(i = 0; i < curAlMess.length; i++) {
 			iM = curAlMess[i];
 			if(!iM.mess.parse(3,messItSep).length) {
-				SYS.messNote("OP:"+this.ownerSess().user()+":"+iM.mess.parse(0,messItSep),
-						"''"+iM.mess.parse(0,messItSep)+"''. "+tr("Command")+" : "+iM.mess.parse(1, messItSep) + " -> " + iM.mess.parse(2, messItSep)+" : : "+digComs.parse(0,";").parse(0,"-"));
+				tNAME = iM.mess.parse(0,messItSep);
+				if((srcO=iM.categ.match("al.+:(.+)$")).length > 1) tNAME = srcO[1];	//!!!! Since new human names isn''t suitable for categories
+				SYS.messNote("OP:"+this.ownerSess().user()+":"+tNAME,
+						"''"+iM.mess.parse(0,messItSep)+"''. "+tr("Command")+" : "+iM.mess.parse(1,messItSep) + " -> " + iM.mess.parse(2,messItSep)+" : : "+digComs.parse(0,";").parse(0,"-"));
 				tMess = iM.mess.parse(0,messItSep)+messItSep+iM.mess.parse(1,messItSep)+messItSep+iM.mess.parse(2,messItSep)+messItSep+
 						SYS.strftime(SYS.time(tmU),formDtTm.replace("%MS",(tmU/1000).toString(10,3)).replace("%US",tmU.toString(10,6)));
 				if((tVl1=iM.mess.parse(4,messItSep)).length || (tVl2=iM.mess.parse(5,messItSep)).length) {
@@ -12573,7 +12600,7 @@ for(off = 0; (sval=event.parse(0,"\n",off)).length; ) {
 		SYS.Archive.messPut(iM.tm, iM.utm, iM.categ, iM.level, iM.mess.parse(0,messItSep)+messItSep+iM.mess.parse(1,messItSep)+messItSep+iM.mess.parse(2,messItSep)+messItSep+
 										iM.mess.parse(3,messItSep)+messItSep+iM.mess.parse(4,messItSep)+messItSep+set);
 	}
-}','','',-1,'owner;name;dscr;active;geomY;geomW;geomH;contextMenu;evProc;elType;value;items;set;',1662915469);
+}','','',-1,'owner;name;dscr;active;geomY;geomW;geomH;contextMenu;evProc;elType;value;items;set;',1757094469);
 INSERT INTO wlb_Main VALUES('alarmsSt','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAnCAIAAAAw+tlrAAAAA3NCSVQICAjb4U/gAAAACXBIWXMA
 AA7EAAAOxAGVKw4bAAAE60lEQVRYhe2YTW8kRwGGn/qumpn2jJ1db+z1JpsEwgJCCkJw4PeQPwEX
 Llw5w50rd05RDhyQkDgmkdkQstpo7bXX3vXMdFd31wcHx4CEcjASGSLNc6y3q/p9qrtVUov33/9Z
@@ -12895,8 +12922,10 @@ if((((cnt++)%(f_frq*1) == 0 && !wTm) || f_start || toUpdate) && !f_stop) {
 				alarms_items += aRow + "</r>\n";
 				if(makeReport) rep += repRow + "</tr>\n";
 				if(toMassQuitt && !iM.mess.parse(3,messItSep).length) {
-					SYS.messNote("OP:"+this.ownerSess().user()+":"+iM.mess.parse(0,messItSep),
-						"''"+iM.mess.parse(0,messItSep)+"''. "+tr("Command")+" : "+iM.mess.parse(1, messItSep) + " -> " + iM.mess.parse(2, messItSep)+" : : "+alarms_digComs.parse(0,";").parse(0,"-"));
+					tNAME = iM.mess.parse(0,messItSep);
+					if((srcO=iM.categ.match("al.+:(.+)$")).length > 1) tNAME = srcO[1];	//!!!! Since new human names isn''t suitable for categories
+					SYS.messNote("OP:"+this.ownerSess().user()+":"+tNAME,
+						"''"+iM.mess.parse(0,messItSep)+"''. "+tr("Command")+" : "+iM.mess.parse(1,messItSep) + " -> " + iM.mess.parse(2,messItSep)+" : : "+alarms_digComs.parse(0,";").parse(0,"-"));
 					tmU = 0;
 					tMess = iM.mess.parse(0,messItSep)+messItSep+iM.mess.parse(1,messItSep)+messItSep+iM.mess.parse(2,messItSep)+messItSep+
 						SYS.strftime(SYS.time(tmU),formDtTm.replace("%MS",(tmU/1000).toString(10,3)).replace("%US",tmU.toString(10,6)));
@@ -12966,6 +12995,7 @@ for(off = 0; (sval=event.parse(0,"\n",off)).length; ) {
 	else if(sval == "ws_TableChangeSel:/alarms") {
 		iM = als[alarms_value];
 		alarms_NAME = iM.mess.parse(0, messItSep);
+		if((srcO=iM.categ.match("al.+:(.+)$")).length > 1) alarms_NAME = srcO[1];	//!!!! Since new human names isn''t suitable for categories
 		alarms_DESCR = iM.mess.parse(1, messItSep) + " -> " + iM.mess.parse(2, messItSep);
 		alarms_st_open = iM.mess.parse(3, messItSep).length;
 		if(alarms_value.length) event += "usr_goquiet:/alarms\n";
@@ -13025,7 +13055,7 @@ for(off = 0; (sval=event.parse(0,"\n",off)).length; ) {
 }
 
 time_value = wTm ? wTm : SYS.time();
-//go_cur_active = wTm;','','',-1,'owner;name;dscr;geomX;geomY;geomW;geomH;geomZ;evProc;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1662915478);
+//go_cur_active = wTm;','','',-1,'owner;name;dscr;geomX;geomY;geomW;geomH;geomZ;evProc;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1757094809);
 INSERT INTO wlb_Main VALUES('ImgLab','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAN
 EklEQVR4nOWb6W5dyXWFv7XPcCfegRRHiZJIiZRavE31QLtjuQ1ET+GH8O88gB8gT2IgzxD/cAAD
 toLYgdyA3XHakhrd7pZkURTHe0+t/LiUqO5I1MBBRrKAQxI8VXVWrbNr195VdQSY/8fI93//M/Dr
@@ -13095,6 +13125,7 @@ function setActMess(mess) {
 if(f_start) {
 	isErr = false, alBlnk = false, cnt = 0;
 	toFastCalc = toFastCalc_ = false;
+	err_ = "";
 }
 
 toFastCalc = false;
@@ -13102,6 +13133,7 @@ toFastCalc = false;
 //Prepare/update the context menu
 if(f_start || ((cnt++)%max(1,f_frq*10)) == 0) {
 	EVALclr = imgs.parse(2,":").parse(1,"-");
+	if(!EVALclr.length)	EVALclr = "black-1";
 	contextMenu = "";
 	if(!digComs.isEVal() && digComs.length) {
 		if(!com_text.isEVal())
@@ -13129,13 +13161,23 @@ if(!st_img.isEVal() && st_img.length) {
 	else	backColor = backClr;
 }
 //Display typical for st_open
+else if(st_open == false && st_close == false) {
+	backColor = (stVal=imgs.parse(2,":")).length ? stVal.parse(1,"-") : digStts.parse(2,";").parse(1,"-");
+	src = imgs.parse(2,":").parse(0,"-");
+	stCur = 2;
+}
+else if(st_open == true && st_close == true) {
+	backColor = (stVal=imgs.parse(3,":")).length ? stVal.parse(1,"-") : digStts.parse(3,";").parse(1,"-");
+	src = imgs.parse(3,":").parse(0,"-");
+	stCur = 2;
+}
 else if(st_open == true || st_close == false) {
-	backColor = (stVal=imgs.parse(0,":").parse(1,"-")).length ? stVal : digStts.parse(0,";").parse(1,"-");
+	backColor = (stVal=imgs.parse(0,":")).length ? stVal.parse(1,"-") : digStts.parse(0,";").parse(1,"-");
 	src = imgs.parse(0,":").parse(0,"-");
 	stCur = 1;
 }
 else if(st_open == false || st_close == true) {
-	backColor = (stVal=imgs.parse(1,":").parse(1,"-")).length ? stVal : digStts.parse(1,";").parse(1,"-");
+	backColor = (stVal=imgs.parse(1,":")).length ? stVal.parse(1,"-") : digStts.parse(1,";").parse(1,"-");
 	src = imgs.parse(1,":").parse(0,"-");
 	stCur = 0;
 }
@@ -13144,27 +13186,38 @@ else {
 	backColor = EVALclr;
 	return;
 }
-if(!backColor.length)	backColor = "black-1";	//For the activity cursor
+//Alarm from "Error(err)"
+if(err != null && (err_=SYS.nodeAt(err).get()).parse(0,":").toInt()) {
+	//Setting only not empty values
+	if((stVal=imgs.parse(4,":").parse(1,"-")).length || (stVal=digStts.parse(4,";").parse(1,"-")).length)	backColor = stVal;
+	if((stVal=imgs.parse(4,":").parse(0,"-")).length)	src = stVal;
+	stCur = 3;
+}
+
+if(!backColor.length)	backColor = EVALclr;	//For the activity cursor
 
 //Blink linked with ElCadr
 if(this.attr("focus") ||
 	(!NAME.isEVal() && this.wdgAt("/s/pg_control/pg_ElCadr",true).attr("pgOpen") && this.wdgAt("/s/pg_control/pg_ElCadr",true).attr("prmShifr") == NAME))
 {
 	bordColor = (bordColor != "white") ? "white" : "black";
-	if(bordWidth) bordWidth = 2;
+	if(!bordWidth && active) bordWidth = 2;
 	toFastCalc = true;
 }
-else { if(bordWidth) bordWidth = 1; bordColor = "black"; }
+else { if(bordWidth == 2) bordWidth = 0; bordColor = "black"; }
 
 //Notification create
 if(ntf.length && (ntf.toInt() == stCur) != isErr) {
-	if((isErr=(ntf.toInt()==stCur)))	alarm = "50|"+NAME+"|"+ntf.parse(2,":")+".|"+ntf.parse(1,":");
-	else if(alarmSt&0x100)	alarm = "1|"+NAME+"||1";
+	if((isErr=(ntf.toInt()==stCur))) {
+		alarm = (stCur == 3) ? ((100*min(6,err_.parse(0,":").toInt()))/6).toString()+"|"+NAME+"|"+err_.parse(1,":")+".|"+ntf.parse(1,":")
+									 :	"50|"+NAME+"|"+ntf.parse(2,":")+".|"+ntf.parse(1,":");
+	} else if(alarmSt&0x100)	alarm = "1|"+NAME+"||1";
 }
 if(!isErr && alarmSt&0x100 && !(alarmSt&0x10000)) alarm = "";
 if(alarmSt&0x100) {
-	if(!(alarmSt&0x10000) || alBlnk)	backColor = isErr ? "red" : backColor;
-	else backColor = (backColor==EVALclr) ? "#383838" : EVALclr, toFastCalc = true;
+	if((alarmSt&0x10000) && alBlnk)	
+		backColor = isErr ? ((backColor=="red")?"gray":"red") : ((backColor=="green")?"gray":"green");
+	toFastCalc = true;
 	alBlnk = !alBlnk;
 }
 
@@ -13196,7 +13249,7 @@ for(ev_rez = "", off = 0; (sval=event.parse(0,"\n",off)).length; ) {
 }
 event = ev_rez;
 
-if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'owner;name;dscr;active;geomW;geomH;contextMenu;evProc;backColor;bordWidth;bordColor;src;fit;',1749105766);
+if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'owner;name;dscr;active;geomW;geomH;contextMenu;evProc;backColor;bordWidth;bordColor;src;fit;',1758729234);
 INSERT INTO wlb_Main VALUES('userManager','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAnCAIAAAAw+tlrAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC
 /klEQVRYhe2Zy07bQBiFx+OxnYydC04h0K5ggRJub8ArAEuegrdgy2OwZcGGHS/AgghEKhEJobYh
 JUIE4kkm8Xj+LqwiBC5N0z9EkfhWo7kczxlf5tg2dnZ2UqkUQaLb7abTaSy1vyKlZKlUinOOpXh9
@@ -13809,8 +13862,7 @@ if(f_start || toUpdate) {
 				fColLs += "\n"+clsLsO[tVl].name+" ("+((tVl[0]=="*")?tVl.slice(1):"SP_"+tVl)+")";
 			}
 
-		//Updation the main table
-		// Where prepairing for the filter
+		// WHERE prepairing for the filter
 		noFilter = true;
 		for(wherePart = "", iF = 0; iF < fMax; iF++) {
 			this["fltrCol"+iF].attrSet("items", fColLs);
@@ -13826,8 +13878,44 @@ if(f_start || toUpdate) {
 
 		// Same requesting
 		dataTbl = SYS.BD.nodeAt(db,".").SQLReq("SELECT `ID`,"+clsLsReq+" FROM `sh_"+class+"` "+(wherePart.length?"WHERE"+wherePart:"")+"ORDER BY ''ID'';", false);
-		dataTbl_items = "<tbl sel=''row'' sortEn=''"+(btEdit_value?0:1)+"'' colsWdthFit=''0'' hHdrVis=''1'' vHdrVis=''1''>\n";
 		colTps = new Object();
+
+		// Updating the data
+		stPrcTime = SYS.mtime();
+		for(iR = 0; iR < dataTbl.length; iR++) {
+			//   ... the header
+			if(iR == 0)
+				for(iC = 0; iC < dataTbl[iR].length; iC++) {
+					itVl = dataTbl[iR][iC];
+					if((itVl.indexOf("SP_") == 0 && !(tVl=clsLsO[itVl.slice(3)]).isEVal()) || ((itVl == "ID" || itVl == "NAME" || itVl == "DSCR") && !(tVl=clsLsO["*"+itVl]).isEVal()))
+					{
+						if((tVl.fltr == "index" || tVl.fltr.indexOf("list") == 0) && colVars[itVl] == null) {
+							colVars[itVl] = new Object();
+							colVars[itVl].ls = new Object();
+							colVars[itVl].fltr = tVl.fltr;
+						}
+						if(tVl.tp.search("bool","i") >= 0)			colTps[iC] = "b";
+						else if(tVl.tp.search("int","i") >= 0)	colTps[iC] = "i";
+						else if(tVl.tp.search("(float|double)","i") >= 0) colTps[iC] = "r";
+						else if(tVl.tp.search("text","i") >= 0 || tVl.tp.parse(0,":") == "file")
+																				colTps[iC] = "t";
+					}
+				}
+			//  ... the data
+			else {
+				//  ... prepairing the logical cells
+				if(hasProc && (SYS.mtime()-stPrcTime) < 2000) updProc(iR, dataTbl, clsLsO);
+				//  ... getting whole lists without filters
+				for(iC = 0; noFilter && iC < dataTbl[iR].length; iC++) {
+					itVlCol = dataTbl[0][iC];
+					colLists[itVlCol] = colVars[itVlCol].ls;
+				}
+			}
+		}
+		if((SYS.mtime()-stPrcTime) > 2000)	toCalcCycles = 0.2;	//Retry unfinished calculation after 0.2 seconds
+
+		// Updation the main table
+		dataTbl_items = "<tbl sel=''row'' sortEn=''"+(btEdit_value?0:1)+"'' colsWdthFit=''0'' hHdrVis=''1'' vHdrVis=''1''>\n";
 		if(toReport)	tRep = "<body>\n"
 								"<h1>"+classNm_text+"</h1>\n"
 								"<table class=''data'' width=''100%'' export=''1''>\n";
@@ -13843,18 +13931,8 @@ if(f_start || toUpdate) {
 					if(itVl == "ID" && clsLsO["*"+itVl] == null)	opt += " width=''0px''";
 					else if((itVl.indexOf("SP_") == 0 && !(tVl=clsLsO[itVl.slice(3)]).isEVal()) || ((itVl == "ID" || itVl == "NAME" || itVl == "DSCR") && !(tVl=clsLsO["*"+itVl]).isEVal()))
 					{
-						if((tVl.fltr == "index" || tVl.fltr.indexOf("list") == 0) && colVars[itVl] == null) {
-							colVars[itVl] = new Object();
-							colVars[itVl].ls = new Object();
-							colVars[itVl].fltr = tVl.fltr;
-						}
 						opt += (btEdit_value && !tVl.prc.length && itVl != "ID" && tVl.tp.parse(0,":") != "file") ? " edit=''1''" : "";
 						itVl = tVl.name;
-						if(tVl.tp.search("bool","i") >= 0)			colTps[iC] = "b";
-						else if(tVl.tp.search("int","i") >= 0)	colTps[iC] = "i";
-						else if(tVl.tp.search("(float|double)","i") >= 0) colTps[iC] = "r";
-						else if(tVl.tp.search("text","i") >= 0 || tVl.tp.parse(0,":") == "file")
-																				colTps[iC] = "t";
 						if((tVl2=tVl.tbl.parse(0,":")).length)	opt += " align=''"+tVl2+"''";
 						if((tVl2=tVl.tbl.parse(1,":")).length)	opt += " width=''"+tVl2+"''";
 						//this.messInfo("iC="+iC+"; tp="+tVl.tp+" = "+colTps[iC]+"; tVl.fltr="+tVl.fltr);
@@ -13864,9 +13942,6 @@ if(f_start || toUpdate) {
 				}
 			//  ... the data
 			else {
-				//  ... prepairing the logical cells
-				if(hasProc) updProc(iR, dataTbl, clsLsO);
-
 				//  ... representing
 				for(iC = 0; iC < dataTbl[iR].length; iC++) {
 					itVlCol = dataTbl[0][iC];
@@ -13882,7 +13957,6 @@ if(f_start || toUpdate) {
 						tVl = ((tVl=tVl1.parse(2,":")).length?" color=''"+tVl+"''":"") + ((tVl=tVl1.parse(3,":")).length?" font=''"+tVl+"''":"");
 						if(tVl1.parse(1,":")[0] == "1") optR += tVl; else opt += tVl;
 					}
-					if(noFilter)	colLists[itVlCol] = colVars[itVlCol].ls;
 					if(dataTbl_value.length && itVlCol == "ID" && itVl == dataTbl_value)	noDataTbl_value = false;
 				
 					if(!colTps[iC].isEVal())	cntR += "<"+colTps[iC]+opt+">"+SYS.strEncode(itVl,"HTML")+"</"+colTps[iC]+">";
@@ -14393,7 +14467,7 @@ if(toCalcCycles > 0.1) {
 	if(toCalcCycles <= 10)	toCalcCycles = SYS.time()+toCalcCycles;	//Conversion the relative time in seconds to absolute
 	else if(SYS.time() > toCalcCycles)	toCalcCycles = 0, toUpdate = true;
 	//if(!(toCalcCycles=max(0,toCalcCycles-1)))	toUpdate = true;
-}','','',-1,'owner;name;dscr;geomX;geomY;geomW;geomH;geomZ;evProc;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1753539095);
+}','','',-1,'owner;name;dscr;geomX;geomY;geomW;geomH;geomZ;evProc;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1756914629);
 INSERT INTO wlb_Main VALUES('weather','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAxCAIAAADldTjtAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAO
 KUlEQVRogdVa228bV3o/Z87cyRnebyJF8SJLsmRZchy7cSUncQyjDjbbNhssdrsLNFsUaNEWfSgK
 9F/xS9CgD3loUewiKFqk62w2XslO1rZs2bEki5JMihJ1o3jRkJwZzu30YWxqRMluI2eb7PdEHn7n
@@ -17902,6 +17976,7 @@ INSERT INTO Trs VALUES('Warning border','Попередж. границя','Пр
 INSERT INTO Trs VALUES('Description','Опис','Описание','Опис');
 INSERT INTO Trs VALUES('Enable','Вкл.','Вкл.','');
 INSERT INTO Trs VALUES('Disable','Викл.','Выкл.','Искључ.');
+INSERT INTO Trs VALUES('Enabled','Увімкн.','Включено','');
 INSERT INTO Trs VALUES('Disabled','Вимкнено','Выключено','');
 INSERT INTO Trs VALUES('ENABLE','ВКЛ','ВКЛ','');
 INSERT INTO Trs VALUES('DISABLE','ВИКЛ','ВЫКЛ','ИСКЉУЧ');
@@ -23503,7 +23578,7 @@ INSERT INTO wlb_Main_io VALUES('ImgLab','name','Image label',32,'','','','Міт
 INSERT INTO wlb_Main_io VALUES('ImgLab','geomW','50',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ImgLab','geomH','50',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ImgLab','contextMenu','',40,'','','','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('ImgLab','active','0',32,'','','','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('ImgLab','active','0',40,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ImgLab','evProc','ws_FocusIn::open:/pg_control/pg_ElCadr
 key_mouseDblClick::open:/pg_control/pg_cntrPasp',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('ImgLab','backColor','',40,'','','','','','','','','','');
@@ -23853,7 +23928,7 @@ As you can see from the list of possible table fields, this item supports confir
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Ustijancev Michael
-Version: 1.4.2
+Version: 1.4.3
 License: GPLv2',32,'','','','Елемент на рисунку 1.5 слугує для динамічного відображення активних порушень у табличному вигляді та із виділенням їх за кольором та текстом. Порушення отримуються із буферу поточних-активних порушень OpenSCADA. Фактично елемент реалізує функції примітиву "Протокол" для порушень та із розширенням можливостей.
 
 Для детального вивчення актуальних порушень елементом передбачено функцію збільшення висоти угору або униз за отриманням фокусу.
@@ -23879,7 +23954,7 @@ License: GPLv2',32,'','','','Елемент на рисунку 1.5 слугує
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Устьянцев Михайло
-Версія: 1.4.2
+Версія: 1.4.3
 Ліцензія: GPLv2','','Элемент на рисунке 1.5 служит для динамического отображения активных нарушений в табличном виде и с выделением их цветом и текстом. Нарушения получаются из буфера текущих-активных нарушений OpenSCADA. Фактически элемент реализует функции примитива "Протокол" для нарушений и с расширением возможностей.
 
 Для детального изучения актуальных нарушений элементом предусмотрено функцию увеличения высоты вверх или вниз при получении фокуса.
@@ -23905,7 +23980,7 @@ License: GPLv2',32,'','','','Елемент на рисунку 1.5 слугує
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Устьянцев Михаил
-Версия: 1.4.2
+Версия: 1.4.3
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('alarmsSt','dscr','The element-frame serves to display the violations history and to update their dynamically for the current time in a full-format tabular form, to highlight them in color and text and the possibility of multilevel filtering. The violations are obtained from the buffer of current-active violations of OpenSCADA and archive(s), specified in the configuration field <alArch>. In fact, the element implements the primitive "Protocol" functions for violations and extension opportunities.
 
@@ -23945,7 +24020,7 @@ As you can see from the list of possible table fields, this item supports confir
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Ustijancev Michael
-Version: 1.5.3
+Version: 1.5.4
 License: GPLv2',32,'','','','Елемент-кадр слугує для відображення історії порушень та динамічного їх оновлення на поточний час у повноформатному табличному вигляді, із виділенням їх за кольором та текстом та можливістю багаторівневого фільтрування. Порушення отримуються із буферу поточних-активних порушень OpenSCADA та архіву(ів), визначеного конфігураційним полем <alArch>. Фактично елемент реалізує функції примітиву "Протокол" для порушень та із розширенням можливостей.
 
 Загалом кадр містить елементи:
@@ -23984,7 +24059,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для від�
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Устьянцев Михайло
-Версія: 1.5.3
+Версія: 1.5.4
 Ліцензія: GPLv2','','Элемент-кадр служит для отображения истории нарушений и динамического их обновление для текущего времени в полноформатном табличном виде, с выделением их цветом и текстом и возможностью многоуровневого фильтрования. Нарушения получаются из буфера текущих-активных сообщений OpenSCADA и архива(ов), определённого конфигурационным полем <alArch>. Фактически элемент реализует функции примитива "Протокол" для нарушений и с расширением возможностей.
 
 В целом кадр содержит элементы:
@@ -24023,7 +24098,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для від�
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Устьянцев Михаил
-Версия: 1.5.3
+Версия: 1.5.4
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('userManager','view','7',32,'','','pass','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('grpGraph','backColor','black',96,'backColorVal','','trnd1','','','','','','','');
@@ -24390,33 +24465,33 @@ INSERT INTO wlb_Main_io VALUES('TextLab','dscr','The element is used to display 
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Vassily Grigoriev, the Laboratory of Vacuum Technologies
-Version: 1.2.1
+Version: 1.3.2
 License: GPLv2',32,'','','','Елемент слугує для відображення динамічних текстових міток, що формується на основі дискретних сигналів. Також цей елемент генерує повідомлення про порушення за локально визначеною умовою, атрибут ntf. Елемент загалом використовує та представляє представницьку структуру DAQ-шаблонів дискретного блоку та стану за кодом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Василь Григор''єв, Лабораторія Вакуумних Технологій
-Версія: 1.2.1
+Версія: 1.3.2
 Ліцензія: GPLv2','','Элемент служит для отображения динамических текстовых меток, которые формируется на основе дискретных сигналов. Также этот элемент генерирует уведомление про нарушения по локально определённому условию, атрибут ntf. Элемент в целом использует и представляет представительскую структуру DAQ-шаблонов дискретного блока и состояния по коду.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Василий Григорьев, Лаборатория Вакуумных Технологий
-Версия: 1.2.1
+Версия: 1.3.2
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('ImgLab','dscr','The element is used to display the dynamic image labels, which form on basis of the discrete signals. Also this element generates notifications of violations on the locally defined condition, the attribute ntf. The element commonly uses and represents the representative structure of DAQ-templates of the discrete block and the code state.
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Vinnica Poultry Farm
-Version: 1.2.3
+Version: 1.3.4
 License: GPLv2',32,'','','','Елемент слугує для відображення динамічних міток зображень, що формується на основі дискретних сигналів. Також цей елемент генерує повідомлення про порушення за локально визначеною умовою, атрибут ntf. Елемент загалом використовує та представляє представницьку структуру DAQ-шаблонів дискретного блоку та стану за кодом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Вінницька Птахофабрика
-Версія: 1.2.3
+Версія: 1.3.4
 Ліцензія: GPLv2','','Элемент служит для отображения динамических меток изображений, которые формируются на основе дискретных сигналов. Также этот элемент генерирует уведомления про нарушения по локально определённому условию, атрибут ntf. Элемент в целом использует и представляет представительскую структуру DAQ-шаблонов дискретного блока и состояния по коду.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Винницкая Птицефабрика
-Версия: 1.2.3
+Версия: 1.3.4
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('accept','dscr','The element implements a simple operations'' acception dialog. The dialog contains a message with a question and two buttons "Apply" and "Cancel". The dialogue, for example, is used in the frame Users manager to accept the deleting operation.
 
@@ -24565,7 +24640,7 @@ The frame provides currently and in future for next features:
   - fast control and accessing data of the complex fields through the dynamic Control Panel based on the Terminator frame.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.3.4
+Version: 2.3.5
 License: GPLv2',32,'','','','Елемент-кадр слугує для контролю складу зі зберігання-керування речами різних класів-категорій. Початково його розроблено та перевірено на класі "Бібліотека". Кадр передбачає прямий доступ до БД за SQL та наразі підтримує лише MySQL/MariaDB.
 
 Кадр надає наразі, та надасть у майбутньому, наступні властивості:
@@ -24580,7 +24655,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для кон�
   - швидкий контроль і доступ до даних складних полів через динамічну Панель Керування, засновану на Термінальному кадрі.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.3.4
+Версія: 2.3.5
 Лицензия: GPLv2','','','','','','');
 INSERT INTO wlb_Main_io VALUES('storeHouse','geomX','6',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('storeHouse','geomY','62',32,'','','','','','','','','','');
@@ -29149,7 +29224,10 @@ INSERT INTO wlb_Main_uio VALUES('TextLab','NAME','Parameter: name',131333,'',10,
 INSERT INTO wlb_Main_uio VALUES('TextLab','close','Parameter: close',131072,'0',14,'Parameter|close','','','Параметр: закрити','','','Параметр: закрыть','','','','','Параметар: затвори','');
 INSERT INTO wlb_Main_uio VALUES('TextLab','com','Parameter: command',131072,'0',14,'Parameter|com','','','Параметр: команда','','','Параметр: команда','','','','','Параметар: наредба','');
 INSERT INTO wlb_Main_uio VALUES('TextLab','digComs','Parameter: commands',131333,'',10,'Parameter|digComs','','','Параметр: команди','','','Параметр: команды','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('TextLab','digStts','Parameter: statuses',131333,'',10,'Parameter|digStts','','','Параметр: статуси','','','Параметр: статусы','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('TextLab','digStts','Parameter: statuses
+In the form "{openedLabel}-{color};{closedLabel}-{color};{noOpenedClosedLabel}-{color};{OpenedClosedLabel}-{color};{errLabel}-{color}"',131333,'',10,'Parameter|digStts','','','Параметр: статуси
+У форматі "{openedLabel}-{color};{closedLabel}-{color};{noOpenedClosedLabel}-{color};{OpenedClosedLabel}-{color};{errLabel}-{color}"','','','Параметр: статусы
+В формате "{openedLabel}-{color};{closedLabel}-{color};{noOpenedClosedLabel}-{color};{OpenedClosedLabel}-{color};{errLabel}-{color}"','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('TextLab','st_close','Parameter: status-close',131072,'0',10,'Parameter|st_close','','','Параметр: статус-закрито','','','Параметр: статус-закрыт','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('TextLab','st_open','Parameter: status-open',131072,'0',10,'Parameter|st_open','','','Параметр: статус-відкрито','','','Параметр: статус-открыто','','','','','Параметар: статус-опен','');
 INSERT INTO wlb_Main_uio VALUES('TextLab','st_text','Parameter: status (text)',131333,'',10,'Parameter|st_text','','','Параметр: статус (текст)','','','Параметр: статус (текст)','','','','','Параметар: статус (текст)','');
@@ -29168,7 +29246,9 @@ INSERT INTO wlb_Main_uio VALUES('objProps','objItems','Object: items',131078,'<T
 INSERT INTO wlb_Main_uio VALUES('objProps','objName','Object: name',131077,'',10,'Object|NAME','','','Об''єкт: ім''я','','','Объект: имя','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('cntrPaspExt','prevTab','Previous tab',131077,'view',8,'','','','Попередня вкладинка','','','Предыдущая вкладка','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('grpGraph10','allowSelLst','Select: allowed for select parameters',131205,'',8,'','','','Вибір: параметри дозволені для обрання','','','Выбор: параметры разрешённые для выбора','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('TextLab','ntf','Notification "{st}:{modes}:{Speech text}"',131333,'',9,'','','','Повідомлення "{st}:{modes}:{Текст мови}"','','','Уведомление "{st}:{modes}:{Текст речи}"','','','','','Порука "{статус}:{начина}:{Текст језика}"','');
+INSERT INTO wlb_Main_uio VALUES('TextLab','ntf','Notification "{st}:{modes}:{Speech text}"
+Configuration of the notification forming at the status (st) [0|1|2(both)|3(err)].',131333,'',9,'','','','Повідомлення "{st}:{modes}:{Текст мови}"
+Конфігурація сповіщення формується за статусом (st) [0|1|2(обидва)|3(err)].','','','Уведомление "{st}:{modes}:{Текст речи}"','','','','','Порука "{статус}:{начина}:{Текст језика}"','');
 INSERT INTO wlb_Main_uio VALUES('ElViewGraph','log','Logarithmic scale',131072,'0',10,'Parameter|log','','','Логарифмічна шкала','','','Логарифмическая шкала','','','','','Логаритамска скала','');
 INSERT INTO wlb_Main_uio VALUES('grph_panel','sclHor','Horizontal scale',131076,'0|',14,'<page>|sclHorScl','','','Горизонтальна шкала','','','Горизонтальная шкала','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('grph_panel','sclHorOff','Horizontal scale offset',131076,'0|',14,'<page>|sclHorSclOff','','','Зсув горизонтальної шкали','','','Смещение горизонтальной шкалы','','','','','','');
@@ -29323,12 +29403,20 @@ INSERT INTO wlb_Main_uio VALUES('ImgLab','close','Parameter: close',131072,'0',1
 INSERT INTO wlb_Main_uio VALUES('ImgLab','com','Parameter: command',131072,'0',14,'Parameter|com','','','Параметр: команда','','','Параметр: команда','','','','','Параметар: наредба','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','com_text','Parameter: command text (from digComs)',131077,'',14,'Parameter|com_text','','','Параметр: текст команди (з digComs)','','','Параметр: текст команды (из digComs)','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','digComs','Parameter: commands',131333,'',10,'Parameter|digComs','','','Параметр: команди','','','Параметр: команды','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('ImgLab','digStts','Parameter: statuses',131333,'',10,'Parameter|digStts','','','Параметр: статуси','','','Параметр: статусы','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('ImgLab','ntf','Notification "{st}:{modes}:{Speech text}"',131333,'',9,'','','','Повідомлення "{st}:{modes}:{Текст мови}"','','','Уведомление "{st}:{modes}:{Текст речи}"','','','','','Порука "{статус}:{начина}:{Текст језика}"','');
+INSERT INTO wlb_Main_uio VALUES('ImgLab','digStts','Parameter: statuses
+In the form "{notUsed}-{openedColor};{notUsed}-{closedColor};{notUsed}-{noOpenedClosedColor};{notUsed}-{OpenedClosedColor};{notUsed}-{errColor}"',131333,'',10,'Parameter|digStts','','','Параметр: статуси
+У форматі "{notUsed}-{openedColor};{notUsed}-{closedColor};{notUsed}-{noOpenedClosedColor};{notUsed}-{OpenedClosedColor};{notUsed}-{errColor}"','','','Параметр: статусы
+В формате "{notUsed}-{openedColor};{notUsed}-{closedColor};{notUsed}-{noOpenedClosedColor};{notUsed}-{OpenedClosedColor};{notUsed}-{errColor}"','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('ImgLab','ntf','Notification "{st}:{modes}:{Speech text}"
+Configuration of the notification forming at the status (st) [0|1|2(both)|3(err)].',131333,'',9,'','','','Повідомлення "{st}:{modes}:{Текст мови}"
+Конфігурація сповіщення формується за статусом (st) [0|1|2(обидва)|3(err)].','','','Уведомление "{st}:{modes}:{Текст речи}"','','','','','Порука "{статус}:{начина}:{Текст језика}"','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','st_close','Parameter: status-close',131072,'0',10,'Parameter|st_close','','','Параметр: статус-закрито','','','Параметр: статус-закрыт','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','st_open','Parameter: status-open',131072,'0',10,'Parameter|st_open','','','Параметр: статус-відкрито','','','Параметр: статус-открыто','','','','','Параметар: статус-опен','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','stop','Parameter: stop',131072,'0',14,'Parameter|stop','','','Параметр: зупинка','','','Параметр: останов','','','','','Параметар: стоп','');
-INSERT INTO wlb_Main_uio VALUES('ImgLab','imgs','Images, for "{openedImage}-{bCol}:{closedImage}-{bCol}:{EVAL}-{bCol}"',131077,'',9,'','','','Зображення, для "{openedImage}-{bCol}:{closedImage}-{bCol}:{EVAL}-{bCol}"','','','Изображение, для "{openedImage}-{bCol}:{closedImage}-{bCol}:{EVAL}-{bCol}"','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('ImgLab','imgs','Images
+For "{openedImage}-{bCol}:{closedImage}-{bCol}:{noOpenedClosedImage}-{bCol}:{OpenedClosedImage}-{bCol}:{errImage}-{bCol}"',131077,'',9,'','','','Зображення
+Для "{openedImage}-{bCol}:{closedImage}-{bCol}:{noOpenedClosedImage}-{bCol}:{OpenedClosedImage}-{bCol}:{errImage}-{bCol}"','','','Изображение
+Для "{openedImage}-{bCol}:{closedImage}-{bCol}:{noOpenedClosedImage}-{bCol}:{OpenedClosedImage}-{bCol}:{errImage}-{bCol}"','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ImgLab','st_img','Parameter: status "{img}:{bCol}:{blink}"',131077,'',10,'Parameter|st_text','','','Параметр: статус "{img}:{bCol}:{blink}"','','','Параметр: статус "{img}:{bCol}:{blink}"','','','','','Параметар: статус "{img}:{bCol}:{blink}"','');
 INSERT INTO wlb_Main_uio VALUES('userManager','denyGroups','Deny to control: groups, separated by '';''',131077,'root;users;Archive;BD;DAQ;ModSched;Protocol;Security;Special;Transport;UI;',9,'','','','Заборонене до контролю: групи, поділені '';''','','','Запрещённые для редактирования: группы, разделённые '';''','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('userManager','denyUsers','Deny to control: users, separated by '';''',131077,'root;',9,'','','','Заборонене до контролю: користувачі, поділені '';''','','','Запрещённые для редактирования: пользователи, разделённые '';''','','','','','','');

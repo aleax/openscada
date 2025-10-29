@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tdaqs.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -478,7 +478,7 @@ AutoHD<TCntrNode> TDAQS::daqAt( const string &path, char sep, bool noex, bool wa
 	    else tNd = DAQnd;
 	}
 	else if(cEl == "..") {
-	    if(ndBase && cLv == 0 && path.find("..") == 0) DAQnd = ndBase;
+	    if(ndBase && cLv == 0 && path.starts_with("..")) DAQnd = ndBase;
 	    if(&DAQnd.at() != this) tNd = DAQnd.at().nodePrev();
 	    else tNd = DAQnd;
 	}

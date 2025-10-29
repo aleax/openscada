@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_widgs.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -376,8 +376,11 @@ void UserStBar::setPass( const string &val )
 
 bool UserStBar::event( QEvent *event )
 {
-    if(event->type() == QEvent::MouseButtonDblClick)	userSel();
-    else if(event->type() == QEvent::PaletteChange) setUser(user());
+    //!!!!: Can change user only at local or direct connection, at empty second part
+    if(event->type() == QEvent::MouseButtonDblClick && TSYS::strParse(VCAStation(),1,".").empty())
+	userSel();
+    else if(event->type() == QEvent::PaletteChange)
+	setUser(user());
 
     return QLabel::event(event);
 }
@@ -1142,8 +1145,10 @@ void WdgView::resizeF( const QSizeF &isz )
     mWSize.setWidth(vmax(mWSize.width(),3));
     mWSize.setHeight(vmax(mWSize.height(),3));
 
-    QSize toSz(rRnd(posF().x()+sizeF().width()-xScale(true))-rRnd(posF().x())+1,
-	rRnd(posF().y()+sizeF().height()-yScale(true))-rRnd(posF().y())+1);
+    //Compensation debries of the real numbers in position and size
+    //for true aligning the internal content of widgets with different size
+    QSize toSz(rRnd(posF().x()+sizeF().width() -xScale(true))-rRnd(posF().x())+floor(xScale(true)),
+	       rRnd(posF().y()+sizeF().height()-yScale(true))-rRnd(posF().y())+floor(yScale(true)));
 
     //Unlocking maximum values due to increasing the page
     if(toSz.width() > maximumSize().width() || toSz.height() > maximumSize().height())

@@ -1,3 +1,78 @@
+2025-10-29 Roman 0.9.8.3
+- !!:FIX:LibsDB.OscadaLibs:
+    tmplib_base:
+	digAlarm,anUnif,anUnifSt,codeState: The input processing procedure added by a parameter "args"
+	    as a link to arguments of the main procedure.
+	!!:FIX:manInUnif: Preventing of setting stored value to PLC at start and at the signal
+	    out the scale, so overwriting actual one.
+	!!:DiskSMART: Adding the input processing procedure for processing specific fields
+		and adding new derivative fields.
+	    The "Item definitions" field added a default list of specific interpretation the SMART fields.
+    tmplib_DevLib.{mbBase,ergomera625}: Improving the syntax highlight rules for types like to "u4".
+- LibsDB.vcaBase.wlb_Main:
+    !!:FIX:TextLab,ImgLab: Expanding for processing conflict states "false && false"
+	    and "true && true" taking the parameters from item [2] and [3].
+	!!: Adding the alarms generation from the "Error (err)" attribute.
+	FIX: Renaming the states name "Enable" to "Enabled" and "Disable" to "Disabled".
+	FIX: Unifying the alarms blinking with just changing work color to alarm one in the second cycle.
+    alarmsAct,alarmsSt: Adaptation to human-readable names in messages.
+    !!:FIX:storeHouse: Separating data preparing part from formation the visual data
+	for early preparing the lists and with limiting time of processed items.
+    FIX:ImgLab: Taking the background color even empty from images list at its presence.
+	FIX: Setting width of the border to 2 when it is zero at the selection blinking,
+	    that is for active elements.
+	Format of the attribute "Images (imgs)" moved to the help, that is to the second line.
+- data/{oscada_plc.xml,oscada_server.xml}: Simplifying the station name for short remote identifiers.
+- FIX:SYS,DAQ.{.,JavaLikeCalc}: TFunction::IO: Fixing-finishing of the default value translation
+    in the constructor and for the DAQ-Templates with its implementations.
+- FIX:SYS: TCntrNode: Treating the renamed IDs by TSYS::Code::oscdID before copying the Control Nodes.
+    FIX:TMess: Adding of processing prestored I18N messages in the long TMess::translGet() variant,
+	which is called from objFuncCall(), instead the translation loss here.
+    XMLNode: The warning messages "Unfinished attribute ..." appended by the attribute name.
+- DAQ:
+    FIX: Preventing of freezing no connection to relative attribute links like "../test" with presence
+	this one as "test" parameter also.
+    TPrmTempl::Impl: Storing the property "onlAttr" moved in generic to the controller object.
+    !!:FIX:{ModBus,OPC_UA,Siemens}.LogicLev: Preventing of wrong writing to PLC at RO links,
+	when the value changed in the procedure.
+    LogicLev,ModBus,OPC_UA,Siemens: The "updTm" attribute is set only for not "/prm/cfg/attr_only".
+    !!!!:FIX:Siemens: Moving the SELF_ISO_TCP mode to the generic outAt() function.
+	!!:FIX: Debugging the connection errors for the modes SELF_ISO_TCP and ISO_TCP
+	    on the actual S7-1500 connection.
+	FIX: Repeating ISO_TCP initialisation after errors of timeout reading.
+    !!!:System: Adding the data acquisition of the slow sources per some cycle
+	    by the new configuration field "In cycle call for slow sources".
+	Allowing of changing the scheduling configuration field in running.
+	!!!:DA_SMART: Adding for support reading the NVMe Log with moving on parsing by RE
+		and reading string fields, like to temperature.
+	    Unification of devices detection with support by SMART.
+	!:DA_PROC: Appended by an attribute "Number of processes".
+	DA_UPS: Clearing the modification state of the transports, created by the UPS DA.
+    ModBus: Finishing of switching to the generic outAt().
+- !!:FIX:Transports: The generic Control Interface requesting function cntrIfCmd() is prevented from
+	any local-direct-custom authentication at reforwarding to intermediate OpenSCADA nodes,
+	that is especially actual for remote connections of UI.Vision for different users.
+    FIX:SSL.Input: Preventing of appearing hash code of the certificate file in the status at error connections.
+- UI:
+    !!:FIX:Vision,WebVision: Fixing of compensation debries of the real numbers in position and size
+	    for true aligning the internal content of widgets with different size, when the scale greater of 1.
+	FIX: Preventing of crashing in the VCADiagram::TrendObj::loadTrendsData() function at zero in <wantPer>.
+    QTCfg,WebCfgD: Appended of the page updating at presence "updTm" also right now when its value greater 2000.
+    FIX:Vision: Preventing of crashing in the ShapeFormEl event handler at not finished initialisation,
+	    that is the <addrWdg> variable is missing.
+	FIX: Preventing of the user changing for reforwarding connections.
+	FIX: Adding the Media primitive reloading in the Image view and under fitting at changing
+	    the geometry and scale.
+	Switching to use the unified function getColor() in cells of the view Table of the primitive FormEl.
+    FIX:VCAEngine: Clearing the flag Attr::NoTransl in the sessions at the attribute inheritance,
+	also as setting its modification for updating on visualizers.
+    FIX:WebUser: Switching links in the index page of the nodes list to static.
+    WebVision: Adaption the function getColor() of unified colors parsing to convertion colors in HEX to RGBA()
+	    for transparency, also as named colors by using the color-mix() rule.
+	The workaround in preventing of loss the keyboard events during network activity is set only for FireFox
+	    and the delay time increased up to 5 seconds.
+
+
 2025-08-27 Roman 0.9.8.2
 - !!:FIX:LibsDB.OscadaLibs: tmplib_DevLib.mbBase: Expanding in support by the types "Int8 (i8)" and "Double (d)",
 	    also as by recreation attributes with changed type and removing attributes are missing in the items list.

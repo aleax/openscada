@@ -55,6 +55,7 @@ Proc::Proc( )
     fldAdd(new TFld("VmSwap",trS("Swapped-out virtual memory size by anonymous private pages (KiB)"),TFld::Integer,TFld::NoWrite));
     fldAdd(new TFld("HugetlbPages",trS("Size of hugetlb memory portions (KiB)"),TFld::Integer,TFld::NoWrite));
     fldAdd(new TFld("Threads",trS("Number of threads in process"),TFld::Integer,TFld::NoWrite));
+    fldAdd(new TFld("Processes",trS("Number of processes"),TFld::Integer,TFld::NoWrite));
 }
 
 void Proc::init( TMdPrm *prm, bool update )
@@ -121,9 +122,10 @@ void Proc::getVal( TMdPrm *prm )
     }
 
     //Processing the PIDs list
-    for(vector<int>::iterator iPid = tv->prcCache.begin(); iPid != tv->prcCache.end(); ++iPid) {
-	rdVls.clear();
-	if((f=fopen(("/proc/"+i2s(*iPid)+"/status").c_str(),"r"))) {
+    rdSum["Processes"] = tv->prcCache.size();
+    for(unsigned iPid = 0; iPid < tv->prcCache.size(); ++iPid) {
+	//Reading /proc/{PID}/status mostly for memory data
+	if((f=fopen(("/proc/"+i2s(tv->prcCache[iPid])+"/status").c_str(),"r"))) {
 	    while(fgets(buf,sizeof(buf),f) != NULL)
 		for(int iFld = 0; iFld < (int)fldSize(); ++iFld)
 		    if(rdVls.find((pNm=fldAt(iFld).name())) == rdVls.end() && sscanf(buf,TSYS::strMess("%s: %%ld",pNm.c_str()).c_str(),&tVl))

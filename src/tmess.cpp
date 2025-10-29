@@ -297,6 +297,7 @@ void TMess::setTranslEnMan( bool vl, bool passive )
 string TMess::translGet( const string &ibase )
 {
     string base = ibase, tVl;
+
     //True checking for "{base}\000{cat}" of the system prestored messages
     if((tVl=TSYS::strParse(base,0,string(1,0))) != base && (tVl+string(1,0)+TSYS::strParse(base,1,string(1,0))) == base)
 	base = Mess->I18N(base);
@@ -310,9 +311,14 @@ string TMess::translGet( const string &ibase )
 
 string TMess::translGet( const string &ibase, const string &lang, const string &src )
 {
-    string base = TSYS::strParse(ibase, 0, string(1,0)), tVl;
+    string base = ibase, tVl;
+
+    //True checking for "{base}\000{cat}" of the system prestored messages
+    if((tVl=TSYS::strParse(base,0,string(1,0))) != base && (tVl+string(1,0)+TSYS::strParse(base,1,string(1,0))) == base)
+	return Mess->I18N(base);
 
     //Implementing the combained storing in "{base}\000{lang}\000{mess}"
+    base = TSYS::strParse(base, 0, string(1,0));
     if(translDyn() && (tVl=TSYS::strParse(ibase,1,string(1,0))).size() &&
 	    (lang.find(tVl) == 0 || (lang.empty() && tVl == langCode())))
 	return TSYS::strParse(ibase,2,string(1,0));
@@ -418,7 +424,7 @@ string TMess::translGet( const string &ibase, const string &lang, const string &
 
 string TMess::translGetU( const string &base, const string &user, const string &src )
 {
-    if(!translDyn() && src.empty()) return base.c_str();	//!!!! Only base without service space symbols
+    //if(!translDyn() && src.empty()) return base.c_str();	//!!!! Only base without service space symbols
 
     return translGet(base, langCode(user), src);
 }

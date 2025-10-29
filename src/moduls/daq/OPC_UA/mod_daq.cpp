@@ -1423,11 +1423,11 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	modif();
     }
     else if(isLogic() && enableStat() && lCtx->func() && lCtx->cntrCmdProc(opt)) {
-	if(owner().period()) opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
+	if(owner().period() && a_path != "/prm/cfg/attr_only") opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
     }
     else {
 	TParamContr::cntrCmdProc(opt);
-	if(a_path.find("/val/") == 0 && owner().period())
+	if(a_path.starts_with("/val/") && owner().period())
 	    opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
     }
 }
@@ -1490,7 +1490,7 @@ bool TMdPrm::TLogCtx::lnkOutput( int num, const TVariant &vl )
 {
     MtxAlloc res(lnkRes, true);
     map<int,SLnk>::iterator it = lnks.find(num);
-    if(it == lnks.end()) return false;
+    if(it == lnks.end() || !(ioFlg(num)&(IO::Output|IO::Return))) return false;
     string addrSpec = it->second.addrSpec;
     res.unlock();
 

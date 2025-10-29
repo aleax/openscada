@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.DAQ.System 3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-28 21:13+0300\n"
+"POT-Creation-Date: 2025-09-28 16:53+0300\n"
 "PO-Revision-Date: 2007-10-29 11:52+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: LANGUAGE <uk@li.org>\n"
@@ -295,6 +295,9 @@ msgstr "Розмір порцій пам'яті hugetlb (КіБ)"
 
 msgid "Number of threads in process"
 msgstr "Кількість потоків у процесі"
+
+msgid "Number of processes"
+msgstr "Кількість процесів"
 
 msgid "State"
 msgstr "Стан"

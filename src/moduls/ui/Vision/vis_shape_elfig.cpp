@@ -4062,7 +4062,7 @@ QPointF ShapeElFigure::unScaleRotate( const QPointF &point, WdgView *w, int8_t t
 
 /******************************************************************************
 * paintImage() - Paint the result shape image for follow paint to display     *
-* ?!?! Needed for the next observing about the flaws between inundations,     *
+* ?!?! Need for the next observing about the flaws between inundations,       *
 *      mostly for the widget "Rounded rectangle(valuable)" rotation 45 deg    *
 *      and scaling 1.1                                                        *
 *******************************************************************************/

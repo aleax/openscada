@@ -4782,7 +4782,7 @@ INSERT INTO tmplib_DevLib VALUES('mbBase','ModBus base','','','ModBus base templ
 Author: Roman Savochenko <roman@oscada.org>
 Total complexity: 0.5 HD
 Sponsored by, for whole complexity: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 1.4.0
+Version: 1.4.1
 License: GPLv2','','',30,0,'JavaLikeCalc.JavaScript
 //Same request to the device
 function req(PDU) {
@@ -5458,7 +5458,7 @@ INSERT INTO tmplib_DevLib VALUES('ergomera625','Ergomera 625','','','The templat
 Author: Roman Savochenko <roman@oscada.org>
 Total complexity: 0.3 HD
 Sponsored by: Vinnica Poultry Farm
-Version: 0.1.0
+Version: 0.1.1
 License: GPLv2','','',30,0,'JavaLikeCalc.JavaScript
 //Same request to the device
 function req(PDU) {
@@ -8895,14 +8895,15 @@ Functions:
   - levErr, tErr [IN|OUT] — alarm level [-7...0] and text of the error (the attribute "err" format);
   - f_frq [IN] — frequency of calculation, the template IO;
   - this [IN] — reference to the parameter object, what executing the template;
-  - ctx [IN] — object of the user context, what saved between the execution cycles.
+  - ctx [IN] — object of the user context, what saved between the execution cycles;
+  - args [IN] — object of arguments of the procedure.
 - Processing of the discrete input in for the purpose of creating a violation and correspondingly setting the attribute err, at the condition "{st}:{lev}:{mess}", that is generation violation of the level lev and the text mess for the input status st (0|1).
 - Specific parameters redefinition in the common attribute DESCR:
   - the first line — as description of the alarm messages;
   - the field "CustomFlds" — specifying of the custom fields of the alarm messages in the form "CustomFlds: {CustFld0} => {CustFld1} => ... => {CustFldN}".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.2.1
+Version: 1.2.2
 License: GPLv2','Загальний, представницький шаблон обробки окремого дискретного параметру (складного тегу) із формування сигналізації за визначеним критерієм. Шаблон формує структуру дискретного параметру (складного тегу) який може бути легко підключений до більшості віджетів та кадрів бібліотеки основних елементів інтерфейсу користувача просто вказавши об''єкт параметру.
 
 Шаблон надає окремі поля представницької структури дискретного параметру та додає поле помилки:
@@ -8919,14 +8920,15 @@ License: GPLv2','Загальний, представницький шаблон
   - levErr, tErr [IN|OUT] — рівень аварії [-7...0] та текст помилки (формат атрибуту "err");
   - f_frq [IN] — частота обчислення, шаблонний ВВ;
   - this [IN] — посилання на об''єкт параметру, що виконує шаблон;
-  - ctx [IN] — об''єкт користувацького контексту, що зберігається між циклами виклику.
+  - ctx [IN] — об''єкт користувацького контексту, що зберігається між циклами виклику;
+  - args [IN] — об''єкт аргументів процедури.
 - Опрацювання дискретного входу in на предмет формування порушення та відповідного встановлення атрибуту err, за умови "{st}:{lev}:{mess}", тобто генерація порушення з рівнем lev та текстом mess за стану входу st (0|1).
 - Перевизначення специфічних параметрів у загальному атрибуті DESCR:
   - перший рядок — як опис повідомлень порушень;
   - поле "CustomFlds" — визначення користувацьких полів повідомлень порушень у формі "CustomFlds: {CustFld0} => {CustFld1} => ... => {CustFldN}".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.2.1
+Версія: 1.2.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start) {
 	f_err = "0";
@@ -8938,6 +8940,7 @@ if(f_start) {
 	inPrcArgs = new Object();
 	inPrcArgs.this = this;
 	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
 	return;
 }
 if(f_stop) return;
@@ -9083,7 +9086,7 @@ Functions:
 ￼ !!!! In the absence of the "Input/Output" connection, the writing is not performed and there is the stand-alone operation.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.2.2
+Version: 1.2.4
 License: GPLv2','Загальний, представницький та уніфікований шаблон ручного вводу та сигналу аналогового виходу. Шаблон формує структуру параметру (складного тегу) ручного вводу, який може бути легко підключений до більшості віджетів та кадрів бібліотеки основних елементів інтерфейсу користувача просто вказавши об''єкт параметру, контроль переважно можна здійснювати через панель контролю Елемент кадр.
 
 Представницькою структурою параметру (складного тегу) ручного вводу є:
@@ -9119,47 +9122,52 @@ License: GPLv2','Загальний, представницький та уні�
 ￼ !!!! За відсутності підключення "Входу/Виходу" запису не здійснюється та відбувається автономна робота.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.2.2
+Версія: 1.2.4
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
-if(f_start)	{ f_err = "0"; alDelay_ = 0; }
+if(f_start)	{ f_err = "0"; alDelay_ = 0; validInCnt = 0; }
+
+if(inout.isEVal()) validInCnt = 0; else validInCnt++;
 
 pMax = plcMax; pMin = plcMin;	//Copy for local modifies using
 if(passIn=(pMax==pMin)) { pMax = max/iMult - iAdd; pMin = min/iMult - iAdd; }
 
 //Manual input set process
+inout_ = inout;
 if(!varIn.isEVal() && (varIn != var || inout.isEVal())) {
 	if(passIn) { pMin = iMult*(pMin+iAdd); pMax = iMult*(pMax+iAdd); }
 	vCalibr = (varIn-min)/(max-min);
 	if(scSqr)	vCalibr = pow(vCalibr,2);
 	if(pMax < pMin) vCalibr = 1-vCalibr;
 	vCalibr = min(pMax,pMin)+vCalibr*abs(pMax-pMin);
-	inout = vCalibr/iMult - iAdd;
+	inout_ = vCalibr/iMult - iAdd;
+	if(validInCnt > 3)	inout = inout_;
 }
 
 levErr = 0;
 tErr = "0";
 //Input data check and postprocess
-if(inout > (max(pMax,pMin)+plcExcess*abs(pMax-pMin)/100)) {
+if(inout_ > (max(pMax,pMin)+plcExcess*abs(pMax-pMin)/100)) {
 	tErr = "1:"+tr("The signal exceed to upper hardware border"); levErr = -5;
 	var = max + plcExcess*(max-min)/100;
 }
-else if(inout < (min(pMax,pMin)-plcExcess*abs(pMax-pMin)/100)) {
+else if(inout_ < (min(pMax,pMin)-plcExcess*abs(pMax-pMin)/100)) {
 	tErr = "2:"+tr("The signal exceed to bottom hardware border"); levErr = -5;
 	var = min - plcExcess*(max-min)/100;
 }
-if(!tErr) {
-	vCalibr = iMult*(inout+iAdd);
-	if(passIn) { pMin = iMult*(pMin+iAdd); pMax = iMult*(pMax+iAdd); }
-	if(!passIn || scSqr) {
-		vCalibr = (vCalibr-min(pMax,pMin))/abs(pMax-pMin);
-		if(pMax < pMin) vCalibr = 1-vCalibr;
-		vCalibr = min + (max-min)*(scSqr?pow(vCalibr,0.5):vCalibr);
-	}
-	if(var.isEVal())	var = vCalibr;
-	varDt = vCalibr - var;
-	var += varDt/max(1,Tf*f_frq);
-	varIn = var;
 
+vCalibr = iMult*(inout_+iAdd);
+if(passIn) { pMin = iMult*(pMin+iAdd); pMax = iMult*(pMax+iAdd); }
+if(!passIn || scSqr) {
+	vCalibr = (vCalibr-min(pMax,pMin))/abs(pMax-pMin);
+	if(pMax < pMin) vCalibr = 1-vCalibr;
+	vCalibr = min + (max-min)*(scSqr?pow(vCalibr,0.5):vCalibr);
+}
+if(var.isEVal())	var = vCalibr;
+varDt = vCalibr - var;
+var += varDt/max(1,Tf*f_frq);
+varIn = var;
+
+if(!tErr) {
 	bndVarHyst = (max-min)*HystBnd/100;
 	if(aMax < max && aMax > aMin && (var >= aMax || (f_err.toInt() == 3 && var >= (aMax-bndVarHyst))))
 	{ tErr="3:"+tr("Upper alarm border error"); levErr = -4; }
@@ -9186,7 +9194,7 @@ else {
 	else	this.alarmSet(DESCR+": "+tr("NORM"), 1);
 	f_err = tErr;
 	alDelay_ = 0;
-}','','',1686917547);
+}','','',1757077780);
 INSERT INTO tmplib_base VALUES('anUnif','Analog signal, unified','Аналоговий сигнал, уніфікований','Аналоговый сигнал, унифицированный','Common, representative and unified template of analog input signals processing. The template forms a structure of complex analog parameter (tag) which can be easily connected to most widgets and cadres of the main elements library of the user interface just pointing the parameter object.
 
 Functions:
@@ -9209,6 +9217,7 @@ Functions:
   - f_frq [IN] — frequency of calculation, the template IO;
   - this [IN] — reference to the parameter object, what executing the template;
   - ctx [IN] — object of the user context, what saved between the execution cycles;
+  - args [IN] — object of arguments of the procedure;
   - toSave [OUT] — to force save the parameter object at exit.
 - Simple substitution for the variable subVar at the error (not valid) input variable (EVAL) in the modes: "no", "last" and "substitute".
 - Processing the result variable var for violation some borders and criteria, generating the alarms and proper setting the attribute err. The alarm borders can have some hysteresis HystBnd, can be delayed for the time alDelay and can be worked in the modes alSup: "init NORM", "suppress", "save on change". Next borders and criteria are provided:
@@ -9225,7 +9234,7 @@ Functions:
   - the field "CustomAlarms" — redefinition of the standard alarm levels of the alarm messages in the form "CustomAlarms: {ConErr};{BrdAlarm};{BrdWarn}".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.4.1
+Version: 2.4.2
 License: GPLv2','Загальний, представницький та уніфікований шаблон обробки аналогових вхідних сигналів. Шаблон формує структуру складного аналогового параметру (тегу) який може бути легко підключений до більшості віджетів та кадрів бібліотеки основних елементів інтерфейсу користувача просто вказавши об''єкт параметру.
 
 Функції:
@@ -9248,6 +9257,7 @@ License: GPLv2','Загальний, представницький та уні�
   - f_frq [IN] — частота обчислення, шаблонний ВВ;
   - this [IN] — посилання на об''єкт параметру, що виконує шаблон;
   - ctx [IN] — об''єкт користувацького контексту, що зберігається між циклами виклику;
+  - args [IN] — об''єкт аргументів процедури;
   - toSave [OUT] — примусово зберігати об''єкт параметру при виході.
 levErr, tErr [IN|OUT] — рівень аварії [-7...0] та текст помилки (формат атрибуту "err").
 - Проста підстановка значення subVar за помилкою (недостовірністю) вхідної змінної (EVAL) у режимах: "немає", "останнє" та "підстановка".
@@ -9265,7 +9275,7 @@ levErr, tErr [IN|OUT] — рівень аварії [-7...0] та текст п�
   - поле "CustomAlarms" — перевизначення стандартних рівнів порушень для повідомлень порушень у формі "CustomAlarms: {ConErr};{BrdAlarm};{BrdWarn}".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.4.1
+Версія: 2.4.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 function custAlarm(lev) {
 	rez = 0;
@@ -9290,6 +9300,7 @@ if(f_start) {
 	inPrcArgs = new Object();
 	inPrcArgs.this = this;
 	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
 	inPrcArgs.toSave = false;
 	return;
 }
@@ -9532,7 +9543,7 @@ Functions:
 Mostly the same as the basic "Analog signal, unified" and the borderline signs are additionally provided: "H", "L", "HH", "LL", "EVAL".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.3.1
+Version: 1.3.2
 License: GPLv2','Загальний, представницький та уніфікований шаблон обробки аналогових вхідних сигналів, розширений бінарними станами індикації порушень. Шаблон засновано на базовому шаблоні "Аналоговий сигнал, уніфікований" з відповідною до нього представницькою структурою та деякими відмінностями, характерними до незалежного розвитку та розширення.
 
 Бінарні стани передбачалося для зручного використання у алгоритмах роботи за границями порушення об''єкту параметру, переважно у блокових схемах загальних алгоритмів керування.
@@ -9541,7 +9552,7 @@ License: GPLv2','Загальний, представницький та уні�
 Переважно відповідають базовому шаблону "Аналоговий сигнал, уніфікований" та додатково надаються ознаки порушень границь: "H", "L", "HH", "LL", "EVAL".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.3.1
+Версія: 1.3.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start) {
 	f_err = "0";
@@ -9554,6 +9565,7 @@ if(f_start) {
 	inPrcArgs = new Object();
 	inPrcArgs.this = this;
 	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
 	return;
 }
 if(f_stop) return;
@@ -9914,11 +9926,12 @@ Functions:
   - levErr, tErr [IN|OUT] — alarm level [-7...0] and text of the error (the attribute "err" format);
   - f_frq [IN] — frequency of the calculation, the template IO;
   - this [IN] — reference to the parameter object, what executing the template;
-  - ctx [IN] — object of the user context, what saved between the execution cycles.
+  - ctx [IN] — object of the user context, what saved between the execution cycles;
+  - args [IN] — object of arguments of the procedure.
 - Formation of the violation and the corresponding setting of the attribute err, provided at setting in the processing procedure or lack of the communication (in = EVAL). What can be delayed on the time alDelay and can be suppressed setting alSup.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.4.1
+Version: 1.4.2
 License: GPLv2','Варіант загального, представницького та уніфікованого шаблону блоку поєднання дискретних параметрів, розширений більш ніж двома станами та трьома командами які можна закодувати цілим значенням. Шаблон формує структуру параметру (складного тегу) стану за кодом який може бути легко підключений до більшості віджетів та кадрів бібліотеки основних елементів інтерфейсу користувача просто вказавши об''єкт параметру.
 
 Представницькою структурою параметру (складного тегу) стану за кодом є:
@@ -9941,11 +9954,12 @@ License: GPLv2','Варіант загального, представницьк
   - levErr, tErr [IN|OUT] — рівень аварії [-7...0] та текст помилки (формат атрибуту "err");
   - f_frq [IN] — частота обчислення, шаблонний ВВ;
   - this [IN] — посилання на об''єкт параметру, що виконує шаблон;
-  - ctx [IN] — об''єкт користувацького контексту, що зберігається між циклами виклику.
+  - ctx [IN] — об''єкт користувацького контексту, що зберігається між циклами виклику;
+  - args [IN] — об''єкт аргументів процедури.
 - Формування порушення та відповідне встановлення атрибуту err, за умови встановлення у процедурі обробки або відсутності зв''язку (in = EVAL). Що може бути затримано на час alDelay та придушено встановленням alSup.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.4.1
+Версія: 1.4.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start) {
 	f_err = "0";
@@ -9957,6 +9971,7 @@ if(f_start) {
 	inPrcArgs = new Object();
 	inPrcArgs.this = this;
 	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
 	return;
 }
 if(f_stop) return;
@@ -10367,12 +10382,12 @@ INSERT INTO tmplib_base VALUES('UPS','Uninterruptible Power Supply','Джере�
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: DIYA LTD
-Version: 1.3.3
+Version: 1.3.4
 License: GPLv2','Об''єднання даних Джерела Безперебійного Живлення у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "ДБЖ" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями, сигналізацією за окремими границями та записом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано: ТОВ "ДІЯ"
-Версія: 1.3.3
+Версія: 1.3.4
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start)	{ srcPrm = false; items = new Object(); alDelay_ = 0; }
 
@@ -10392,7 +10407,6 @@ else {
 		if(items[aId].isEVal()) {
 			items[aId] = itW = new Object();
 			itW.descr = aNd.descr();
-
 			// Writeable check
 			//SYS.messInfo("UPS test", aId+": aNd.flg()="+aNd.flg());
 			if((itW.wr=!(aNd.flg()&0x04)) && aNd.flg()&0x01) {
@@ -10793,9 +10807,21 @@ Version: 1.0.1
 License: GPLv2','Об''єднання даних дискового SMART у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "SMART Диску" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями і сигналізацією за загальних помилок. Деякі атрибути SMART можуть бути невідомими або помилковими для визначеного диску через їх відсутність у БД дисків, особливо для сучасних SSD, тож шаблоном надається властивість перевизначення назв атрибутів.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.0.1
+Версія: 1.1.1
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
-if(f_start)	{ srcPrm = false; items = new Object(); }
+if(f_start)	{
+	srcPrm = false; items = new Object();
+
+	//Prepare data for preprocessing
+	inPrcId = this.nodePath("_");
+	inPrcLng = "JavaLikeCalc.JavaScript";
+	inPrcLn = 0;
+	inPrcArgs = new Object();
+	inPrcArgs.this = this;
+	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
+	inPrcArgs.items = items;
+}
 
 alLev = 0;
 tErr = "";
@@ -10852,6 +10878,22 @@ else {
 		itW.val = tvl;
 	}
 
+	//Call specific preprocessing procedure
+	if(inProc.length) {
+		// Checking the builtin syntax highlight
+		if(inProc.length != inPrcLn) {
+			inPrcLn = inProc.length;
+			if(!inProc.match("<SnthHgl\\b.*>.*<\\/ *SnthHgl>","gm").length)
+				inProc = SYS.DAQ.funcSnthHgl(inPrcLng).replace(new RegExp("^","gm"),"//") + "\n\n" + inProc;
+		}
+
+		// Same calculation
+		inPrcArgs.f_frq = f_frq;
+		inPrcArgs.alLev = alLev; inPrcArgs.tErr = tErr;
+		SYS.DAQ.funcCall(inPrcLng, inPrcArgs, inProc, inPrcId);
+		alLev = inPrcArgs.alLev; tErr = inPrcArgs.tErr;
+	}
+
 	//Alarms process and mark
 	//SYS.messInfo("HDDSMART", "TEST 00");
 	/*varS = 5;	//Realocated sectors count
@@ -10904,7 +10946,7 @@ if(tErr.toInt() && tErr.toInt() != f_err.toInt())
 	this.cntr().alarmSet((NAME.length?NAME:SHIFR)+": "+DESCR+": "+tErr.parse(1,":"), -(2+alLev), SHIFR);
 else if(f_err.toInt() && !tErr.toInt())
 	this.cntr().alarmSet((NAME.length?NAME:SHIFR)+": "+DESCR+": "+tr("NORMA"), 1, SHIFR);
-f_err = tErr;','','',1714665209);
+f_err = tErr;','','',1760962471);
 INSERT INTO tmplib_base VALUES('initRemCntr','Control the remote initiative connections','Контроль віддалених ініціативних підключень','','The template of processing input initiative connections expands early one template initiative connections processing for the associated output transports by complete representing data of the remote OpenSCADA hosts on some aggregation server and with a possibility of control the remote hosts through the server, that is finishing the conception of data acquisition in the passive mode and the initiative connection.
 
 The template does in whole:
@@ -16826,12 +16868,42 @@ INSERT INTO tmplib_base_io VALUES('weather','schedFC','Scheduling at CRON of for
 INSERT INTO tmplib_base_io VALUES('weather','current','Current',4,16,'',3,'Поточне','','Текущее','','');
 INSERT INTO tmplib_base_io VALUES('weather','forecast','Forecast',4,16,'',4,'Прогноз','','','','');
 INSERT INTO tmplib_base_io VALUES('DiskSMART','srcAddr','Source object''s address',0,64,'',0,'Адреса вихідного об''єкту','','Адрес исходного объекта','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','items','All items',4,33,'',1,'Всі елементи','','Все элементы','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','defs','Item definitions',0,36,'',2,'Визначення елементів','','','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','this','The object',4,0,'',3,'Об''єкт','','Объект','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','SHIFR','Code',0,0,'',4,'Шифр','','Шифр','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','NAME','Name',0,0,'',5,'Назва','','Имя','','');
-INSERT INTO tmplib_base_io VALUES('DiskSMART','DESCR','Description',0,0,'',6,'Опис','','Описание','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','items','All items',4,33,'',2,'Всі елементи','','Все элементы','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','defs','Item definitions',0,36,'160:Uncorrectable sectors count when read/write (160)
+161:Number of Valid Spare Blocks (161)
+163:Number of Initial Invalid Blocks (163)
+164:Total Erase Count (164)
+165:Block Erase Count (165)
+166:Minimum PE Cycles TLC (166)
+167:Max Bad Blocks per Die (167)
+168:Maximum PE Cycles TLC (168)
+168:Max Erase Count of Spec (168)
+168:SATA PHY error count (168)
+169:Total Bad Blocks (169)
+169:Remain Life (169)
+170:Grown Bad Blocks (170)
+170:Bad Block Count (170)
+171:Program Fail Count (171)
+172:Erase Fail Count (172)
+173:Average PE Cycles TLC (173)
+173:Max Erase Count (173)
+174:Unexpected Power Loss (174)
+184:End-to-End Error (184)
+187:Reported Uncorrect (187)
+188:Command Timeout (188)
+218:CRC Error Count (218)
+230:Media Wearout Indicator (230)
+231:SSD Life Left (231)
+233:NAND GB Written TLC (233)
+234:NAND GB Written SLC (234)
+241:Host Writes GB (241)
+242:Host Reads GiB (242)
+244:Temp Throttle Status (244)
+245:Flash Write Sector Count (245)',3,'Визначення елементів','','','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','this','The object',4,0,'',4,'Об''єкт','','Объект','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','SHIFR','Code',0,0,'',5,'Шифр','','Шифр','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','NAME','Name',0,0,'',6,'Назва','','Имя','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','DESCR','Description',0,0,'',7,'Опис','','Описание','','');
 INSERT INTO tmplib_base_io VALUES('fileServerHTTP','tr','Transport',4,1,'',8,'Транспорт','','Транспорт','','');
 INSERT INTO tmplib_base_io VALUES('fileServerHTTP','prt','Protocol',4,1,'',9,'Протокол','','','','');
 INSERT INTO tmplib_base_io VALUES('fileServerHTTP','sender','Sender',0,0,'',3,'Відправник','','Отправитель','','');
@@ -16849,6 +16921,7 @@ Zero or negative value for disabling the control!',1,64,'24',2,'Час дост�
 і для видалення старих підключень.
 Нуль або негативне для вимкнення контролю!','','','','');
 INSERT INTO tmplib_base_io VALUES('initRemCntr','this','Object',4,0,'0',7,'Об''єкт','','','','');
+INSERT INTO tmplib_base_io VALUES('DiskSMART','inProc','Input processing procedure',0,68,'',1,'Вхідна процедура обробки','','Входная процедура обработки','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_DevLib_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"FLAGS" INTEGER DEFAULT '' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_DevLib_io VALUES('SCU750','transport','Transport',0,64,'SCU750',0,'Транспорт','','Транспорт','','');
 INSERT INTO tmplib_DevLib_io VALUES('SCU750','addr','Device address (-1...255)',1,64,'1',1,'Адрес устройства (-1...255)','','Адреса пристрою (-1...255)','','');
@@ -17394,7 +17467,7 @@ INSERT INTO tmplib_DevLib_io VALUES('mbBase','mbType','ModBus type [RTU|ASCII|TC
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','maxBlkSz','ModBus maximum block size [10...200]',1,64,'200',3,'Максимальный размер блока ModBus [10...200]','','Максимальний розмір блоку ModBus [10...200]','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','fragMerge','ModBus blocks merging',3,64,'1',4,'Объединение блоков ModBus','','Поєднання блоків ModBus','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','items','Items set
-Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u|i|u2|i2|u4|i4|i8|r|d|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>',5,'Набор элементов
+Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u2|i2|u4|i4|i8|u|i|r|d|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>',5,'Набор элементов
 Строки в формате "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','Набір елементів
 Рядки у форматі "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','tr','Output transport',4,0,'',6,'Выходной транспорт','','Вихідний транспорт','','');
@@ -17503,7 +17576,7 @@ INSERT INTO tmplib_DevLib_io VALUES('ergomera625','mbType','ModBus type [RTU|ASC
 INSERT INTO tmplib_DevLib_io VALUES('ergomera625','maxBlkSz','ModBus maximum block size [10...200]',1,64,'200',3,'Максимальный размер блока ModBus [10...200]','','Максимальний розмір блоку ModBus [10...200]','','');
 INSERT INTO tmplib_DevLib_io VALUES('ergomera625','fragMerge','ModBus blocks merging',3,64,'1',4,'Объединение блоков ModBus','','Поєднання блоків ModBus','','');
 INSERT INTO tmplib_DevLib_io VALUES('ergomera625','items','Items set
-Rows in the form "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u|i|u2|i2|u4|i4|r|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>
+Rows in the form "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u2|i2|u4|i4|u|i|r|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>
 
 ',5,'Набор элементов
 Строки в формате "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~}:{id}[:{nm}]".','','Набір елементів

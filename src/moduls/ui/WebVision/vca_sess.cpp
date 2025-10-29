@@ -6676,11 +6676,11 @@ void VCADiagram::TrendObj::loadTrendsData( const string &user, bool full )
     XMLNode req("get");
 
     //Clear trend for empty address and the full reload data
-    if(full || addr().empty()) {
+    if(full || addr().empty() || wantPer == 0) {
 	arh_per = arh_beg = arh_end = 0;
 	val_tp = TFld::Boolean;
 	vals.clear();
-	if(addr().empty()) return;
+	if(addr().empty() || wantPer == 0) return;
     }
 
     bool isDataDir = (addr().compare(0,5,"data:") == 0 || addr().compare(0,5,"line:") == 0);

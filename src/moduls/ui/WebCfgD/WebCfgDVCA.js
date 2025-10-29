@@ -2028,13 +2028,14 @@ function pageRefresh( toTm )
 	pageDisplay(selPath);
 	pgRefrTmID = setTimeout('pageRefresh();', pgRefrTmPer);
     }
-    else if(toTm == null) {
-	pageDisplay(selPath);
-	if(pgRefrTmID) { clearTimeout(pgRefrTmID); pgRefrTmID = null; }
-    }
     else {
 	if(pgRefrTmID) { clearTimeout(pgRefrTmID); pgRefrTmID = null; }
-	pgRefrTmID = setTimeout('pageRefresh();', toTm);
+	if(toTm != null) {
+	    pgRefrTmID = setTimeout('pageRefresh();', toTm);
+	    if(toTm < 2000) return;	//!!!! Updating right now only for times greater 2000 ms
+	}
+
+	pageDisplay(selPath);
     }
 }
 /********************************************************
