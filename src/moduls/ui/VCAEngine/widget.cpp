@@ -450,9 +450,10 @@ void Widget::inheritAttr( const string &iattr )
 	}
 
 	//All configuration before, to prepare
-	attr.at().setFlgSelf((Attr::SelfAttrFlgs)pattr.at().flgSelf());
-	if(isLink() && !parent().at().isLink())	// No inherit calc flag for links
-	    attr.at().setFlgSelf((Attr::SelfAttrFlgs)(attr.at().flgSelf()&(~Attr::ProcAttr)));
+	unsigned short flags = pattr.at().flgSelf();
+	if(ls[iL].starts_with("vs_") && dynamic_cast<SessWdg*>(this)) flags |= Attr::VizerSpec;
+	if(isLink() && !parent().at().isLink())	flags &= ~Attr::ProcAttr;	// No inherit calc flag for links
+	attr.at().setFlgSelf((Attr::SelfAttrFlgs)flags);
 	attr.at().setCfgTempl(pattr.at().cfgTempl());
 	//if(pattr.at().cfgVal().size())	//!!!! Rewrite only by not empty
 	attr.at().setCfgVal(pattr.at().cfgVal());
@@ -641,9 +642,6 @@ void Widget::attrAdd( TFld *attr, int pos, bool inher, bool forceMdf, bool allIn
 	for(p = mAttrs.begin(); p != mAttrs.end(); p++)
 	    if(p->second->mOi >= pos) p->second->mOi++;
 	mAttrs.insert(std::pair<string,Attr*>(a->id(),a));
-
-	if(a->id().starts_with("vs_"))
-	    a->setFlgSelf((Attr::SelfAttrFlgs)(a->flgSelf()|Attr::VizerSpec), true);
 
 	//Set modif for new attribute reload allow
 	if(forceMdf) a->setAModif(true);

@@ -1,3 +1,9 @@
+2025-11-09 Roman (stable)
+- FIX:DAQ.{LogicLev,ModBus,OPC_UA,Siemens}: Fixing the path "/prm/cfg/attr_only" to "/cfg/attr_only".
+- !!:FIX:UI.VCAEngine: Moving setting the flag Attr::VizerSpec for attributes with the prefix "vs_"
+    to the attributes inheritance and only for session widgets.
+
+
 2025-10-27 Roman (stable)
 - !!:FIX:LibsDB.OscadaLibs.tmplib_base: DiskSMART: Adding the input processing procedure for processing
 	    specific fields and adding new derivative fields.
