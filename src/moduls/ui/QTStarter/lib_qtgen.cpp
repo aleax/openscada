@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.QTStarter file: lib_qtgen.cpp
 /***************************************************************************
- *   Copyright (C) 2021-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2021-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -67,7 +67,7 @@ QFont OSCADA_QT::getFont( const string &val, float fsc, bool pixSize, const QFon
     char family[101]; family[0] = 0; //strcpy(family,"Arial");
     int size = -1, bold = -1, italic = -1, underline = -1, strike = -1;
     sscanf(val.c_str(), "%100s %d %d %d %d %d", family, &size, &bold, &italic, &underline, &strike);
-    if(strlen(family)) rez.setFamily(TRegExp(" ").replace(family,"_").c_str());
+    if(strlen(family)) rez.setFamily(TRegExp(" ","g").replace(family,"_").c_str());
     if(size >= 0) {
 	if(pixSize) rez.setPixelSize((int)(fsc*(float)size));
 	else rez.setPointSize((int)(fsc*(float)size));

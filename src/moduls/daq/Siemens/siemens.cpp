@@ -42,7 +42,7 @@
 #define MOD_NAME	trS("Siemens DAQ and Beckhoff")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"4.7.5"
+#define MOD_VER		"4.7.6"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides for support of data sources of Siemens PLCs by means of Hilscher CIF cards (using the MPI protocol)\
  and LibnoDave library (or the own implementation) for the rest. Also there is supported the data sources of the firm Beckhoff for the\
@@ -1359,7 +1359,10 @@ TVariant TMdContr::getVal( const string &iaddr, MtxString &err )
 
     int db = -1, off = -1;
     char tp[11];
-    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) != 3 || db == -1 || off < 0)	return EVAL_REAL;
+    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) == 3) ;
+    else if(sscanf(iaddr.c_str(),"F.%i.%10s",&off,tp) == 2) db = -daveFlags;
+    else return EVAL_REAL;
+    if(off < 0) return EVAL_REAL;
 
     int ivSz = valSize(tp);	//Get real value's size
 
@@ -1418,7 +1421,10 @@ bool TMdContr::setVal( const TVariant &ivl, const string &iaddr, MtxString &err 
 
     int db = -1, off = -1;
     char tp[11];
-    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) != 3 || db == -1 || off < 0)	return true;
+    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) == 3) ;
+    else if(sscanf(iaddr.c_str(),"F.%i.%10s",&off,tp) == 2) db = -daveFlags;
+    else return EVAL_REAL;
+    if(off < 0) return EVAL_REAL;
 
     int ivSz = valSize(tp);	//Get real value's size
 

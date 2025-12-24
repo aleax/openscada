@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-10 20:49+0300\n"
+"POT-Creation-Date: 2025-12-05 13:51+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1289,10 +1289,10 @@ msgstr ""
 msgid "Press to enter the widget editing."
 msgstr ""
 
-msgid "Create icon from the widget"
+msgid "Create pictogram from the widget"
 msgstr ""
 
-msgid "Press for creation icon from the widget."
+msgid "Press for creation pictogram from the widget."
 msgstr ""
 
 msgid "Create image from the widget"
@@ -1497,7 +1497,6 @@ msgstr ""
 msgid "Saving a document"
 msgstr ""
 
-#, c-format
 msgid "Document %1.html"
 msgstr ""
 

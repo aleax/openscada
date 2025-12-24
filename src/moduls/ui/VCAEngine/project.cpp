@@ -1248,7 +1248,7 @@ void Page::load_( TConfig *icfg )
     setStlLock(false);
 }
 
-void Page::loadIO( )
+void Page::loadIO( bool onlyIO )
 {
     if(!enable()) return;
 
@@ -1289,7 +1289,8 @@ void Page::loadIO( )
 	    try { wdgAdd(sid, "", ""); }
 	    catch(TError &err){ mess_err(err.cat.c_str(),err.mess.c_str()); }
 
-	wdgAt(sid).at().load(&cEl);
+	if(onlyIO) wdgAt(sid).at().loadIO(true);
+	else wdgAt(sid).at().load(&cEl);
 	if(isNew && enable()) wdgAt(sid).at().setEnable(true);
 	itReg[sid] = true;
     }
@@ -1653,7 +1654,7 @@ bool Page::cntrCmdGeneric( XMLNode *opt )
     else if(a_path == "/wdg/st/en" && ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR) && s2i(opt->text())) {
 	setEnable(s2i(opt->text()));
 
-	loadIO();	//Reloading the IOs only
+	loadIO(true);	//Reloading the IOs only
 	vector<string> lst;
 	pageList(lst);
 	for(unsigned iF = 0; iF < lst.size(); iF++)
@@ -1972,7 +1973,7 @@ void PageWdg::load_( TConfig *icfg )
     setStlLock(false);
 }
 
-void PageWdg::loadIO( )
+void PageWdg::loadIO( bool onlyIO )
 {
     if(!enable()) return;
 
@@ -2071,7 +2072,7 @@ void PageWdg::cntrCmdProc( XMLNode *opt )
     string a_path = opt->attr("path");
     if(a_path == "/wdg/st/en" && ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR) && s2i(opt->text())) {
 	setEnable(s2i(opt->text()));
-	loadIO();	//Reloading the widget IOs only
+	loadIO(true);	//Reloading the widget IOs only
     }
     else if(!(cntrCmdGeneric(opt) || cntrCmdAttributes(opt))) TCntrNode::cntrCmdProc(opt);
 }

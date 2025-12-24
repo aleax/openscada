@@ -1013,7 +1013,7 @@ void TCntrNode::save( unsigned lev, string *errs, int *errL )
 {
     MtxAlloc res(SYS->cfgLoadSaveM(), true);
 
-    bool isError = false;
+    bool isWError = false;
     int mdfFlg = isModify(All);
 
     //Self save
@@ -1034,7 +1034,7 @@ void TCntrNode::save( unsigned lev, string *errs, int *errL )
 	}
 	/*mess_err(err.cat.c_str(), "%s", err.mess.c_str());
 	mess_sys(TMess::Error, _("Error node saving: %s"), err.mess.c_str());*/
-	isError = (err.cod != TError::Core_CntrWarning);
+	isWError = true; // (err.cod != TError::Core_CntrWarning);
     }
 
     //Childs save process
@@ -1054,7 +1054,7 @@ void TCntrNode::save( unsigned lev, string *errs, int *errL )
 	    }
 	}
     }
-    if(!isError && !SYS->cfgCtx()) modifClr();
+    if(!isWError && !SYS->cfgCtx()) modifClr();
 }
 
 void TCntrNode::AHDConnect( )

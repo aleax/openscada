@@ -767,10 +767,12 @@ void ConfApp::itDBLoad( )
 
 void ConfApp::itDBSave( )
 {
+    int rez;
     XMLNode req("save");
     req.setAttr("path",selPath+"/%2fobj")->setAttr("primaryCmd", "1")->setAttr("force", (sender()==actDBSaveF)?"1":"");
-    if(cntrIfCmd(req)) mod->postMessCntr(req, this);
-    else pageRefresh();
+    if((rez=cntrIfCmd(req)) == TError::NoError || rez == TError::Core_CntrWarning)
+	pageRefresh();
+    if(rez > TError::NoError) mod->postMessCntr(req, this);
 }
 
 void ConfApp::itAdd( )

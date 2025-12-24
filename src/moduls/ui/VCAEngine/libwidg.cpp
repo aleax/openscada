@@ -714,7 +714,7 @@ void LWidget::load_( TConfig *icfg )
     loadIO();
 }
 
-void LWidget::loadIO( )
+void LWidget::loadIO( bool onlyIO )
 {
     if(!enable()) return;
 
@@ -755,7 +755,8 @@ void LWidget::loadIO( )
 	    try { wdgAdd(sid, "", ""); }
 	    catch(TError &err) { mess_err(err.cat.c_str(),err.mess.c_str()); }
 
-	wdgAt(sid).at().load(&cEl);
+	if(onlyIO) wdgAt(sid).at().loadIO(true);
+	else wdgAt(sid).at().load(&cEl);
 	if(isNew && enable()) wdgAt(sid).at().setEnable(true);
 	itReg[sid] = true;
     }
@@ -944,7 +945,7 @@ void LWidget::cntrCmdProc( XMLNode *opt )
     string a_path = opt->attr("path");
     if(a_path == "/wdg/st/en" && ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR) && s2i(opt->text())) {
 	setEnable(s2i(opt->text()));
-	loadIO();	//Reloading the widget IOs only
+	loadIO(true);	//Reloading the widget IOs only
     }
     else if(cntrCmdGeneric(opt) || cntrCmdAttributes(opt) || cntrCmdLinks(opt) || cntrCmdProcess(opt)) ;
     else if(a_path == "/wdg/st/timestamp" && ctrChkNode(opt)) opt->setText(i2s(timeStamp()));
@@ -1113,7 +1114,7 @@ void CWidget::load_( TConfig *icfg )
     loadIO();
 }
 
-void CWidget::loadIO( )
+void CWidget::loadIO( bool onlyIO )
 {
     if(!enable()) return;
 
@@ -1218,7 +1219,7 @@ void CWidget::cntrCmdProc( XMLNode *opt )
     string a_path = opt->attr("path");
     if(a_path == "/wdg/st/en" && ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR) && s2i(opt->text())) {
 	setEnable(s2i(opt->text()));
-	loadIO();	//Reloading the widget IOs only
+	loadIO(true);	//Reloading the widget IOs only
     }
     else if(!(cntrCmdGeneric(opt) || cntrCmdAttributes(opt))) TCntrNode::cntrCmdProc(opt);
 }

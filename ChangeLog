@@ -1,3 +1,41 @@
+2025-12-23 Roman (stable)
+- !!:LibsDB.OscadaLibs.tmplib_DevLib: mbBase: Expanded by an input procedure on JavaLikeCalc for
+	customizing without changing the template.
+    initRemCntr: The key changed to force two symbols in HEX.
+	Allowed of updating the remote logical source objects for new sources.
+	The protection time of the execution increased to 60 seconds.
+- LibsDB.vcaBase.wlb_Main.TextLab: Adapted to use the default background at its missing in "st_text".
+- FIX:SYS: XMLNodeObj: The User API function load() switched to store result XML-tree after parsing errors.
+    The global function save() prevented in cleaning the node's modification state at warnings
+	- for the possibility to repeat the saving on complex nodes.
+- FIX:DB: Preventing the warnings "Some messages completely cleaned for the base ..." for items with
+    no translation fields.
+- DAQ:
+    The function attrAdd() added in specifying strings just with "str" and objects with "obj" also.
+    !!:FIX:DAQGate: Fixing messSet() by taking parameter whole ID from the first line
+	    of the argument "prm" and with its normalisation by the prefix "prm_" removing.
+	FIX: Fixing in syncing for equal name nodes from different sources.
+	FIX: Set for writing to remote stations without checking the value at equality,
+	    due to the previous value can be not actual at situative reading.
+    FIX:Siemens: Appending of the flags "F" parsing also in getVal() and setVal() for its accessing
+	in the value direct reading/writing.
+    FIX:System: The DA "Process (proc)" fixed in applying RE on content of the "cmdline" file,
+	which is zero terminated.
+- Protocol.HTTP: The User API output requests appended by an argument "HostHdr" for only placing
+    a different host to the HTTP-header and without changing the transport address.
+- UI:
+    QTCfg,WebCfgD: Allowing page refresh at warnings.
+    FIX:QTStarter: Fixed for the font name whole encoding in spaces for the QtGen library code.
+    FIX:Vision: The Font Dialogue is preventing from placing spare options also as fixed
+	    for the font name whole decoding to spaces.
+	The Color Dialogue is preventing from placing Alpha at its value 255.
+	The "icon" in messages renamed to "pictogram".
+    FIX:WebVision: The Text view of the primitive FormEl prevented from reseting the context during edition
+	and updating in the VCAEngine.
+    FIX:VCAEngine: Expanding the loadIO() function by an argument of loading only IO,
+	that is to allow of parent changing of included widgets.
+
+
 2025-11-09 Roman (stable)
 - FIX:DAQ.{LogicLev,ModBus,OPC_UA,Siemens}: Fixing the path "/prm/cfg/attr_only" to "/cfg/attr_only".
 - !!:FIX:UI.VCAEngine: Moving setting the flag Attr::VizerSpec for attributes with the prefix "vs_"

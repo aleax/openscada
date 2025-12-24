@@ -116,7 +116,7 @@ void Proc::getVal( TMdPrm *prm )
 	for(dirent *sRez = NULL; readdir_r(IdDir,scan_dirent,&sRez) == 0 && sRez; )
 	    if(isdigit(sRez->d_name[0]) && (comm=devRead(string(sRez->d_name)+"/comm")) != EVAL_STR &&
 		    ((!(isRE=(prcTmpl[0] == '/' && prcTmpl[prcTmpl.size()-1] == '/')) && comm == prcTmpl) ||
-			(isRE && TRegExp(prcTmpl.substr(1,prcTmpl.size()-2)).test(((commL=devRead(string(sRez->d_name)+"/cmdline")).size()?commL:comm)))))
+			(isRE && TRegExp(prcTmpl.substr(1,prcTmpl.size()-2)).test(((commL=devRead(string(sRez->d_name)+"/cmdline",true)).size()?commL:comm)))))
 		tv->prcCache.push_back(s2i(sRez->d_name));
 	free(scan_dirent);
 
@@ -197,17 +197,27 @@ void Proc::dList( vector<string> &list, TMdPrm *prm )
     }
 }
 
-string Proc::devRead( const string &file )
+string Proc::devRead( const string &file, bool withZero )
 {
-    char buf[256];
-
     string rez = EVAL_STR;
-    FILE *f = fopen(TSYS::strMess("/proc/%s",file.c_str()).c_str(), "r");
-    if(f) {
-	rez = "";
-	while(fgets(buf,sizeof(buf),f) != NULL) rez.append(buf);
-	if(rez.size() && rez[rez.size()-1] == '\n') rez.erase(rez.size()-1, 1);
-	if(fclose(f) != 0) mess_warning(mod->nodePath().c_str(), _("Closing the file %p error '%s (%d)'!"), f, strerror(errno), errno);
+
+    if(withZero) {
+	vector<TVariant> prms;
+	prms.push_back(TSYS::strMess("/proc/%s",file.c_str()));
+	rez = SYS->objFuncCall("fileRead", prms, "root").getS();
+	for(unsigned iCh = 0; iCh < rez.size(); ++iCh)
+	    if(rez[iCh] == 0) rez[iCh] = ' ';
+    }
+    else {
+	FILE *f = fopen(TSYS::strMess("/proc/%s",file.c_str()).c_str(), "r");
+	if(f) {
+	    rez = "";
+	    char buf[256];
+	    while(fgets(buf,sizeof(buf),f) != NULL) rez.append(buf);
+	    if(rez.size() && rez[rez.size()-1] == '\n') rez.erase(rez.size()-1, 1);
+	    if(fclose(f) != 0)
+		mess_warning(mod->nodePath().c_str(), _("Closing the file %p error '%s (%d)'!"), f, strerror(errno), errno);
+	}
     }
 
     return rez;

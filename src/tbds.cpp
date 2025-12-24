@@ -1742,7 +1742,7 @@ void TTable::fieldSQLSet( TConfig &cfg )
 
 		    sid = (isTransl?(toLang+"#"):"") + cf_el[iEl];
 		    //  Checking whether the field changed
-		    bool isChanged = false, isPresent = false, isEmpty = false, isTrAsBase = false;
+		    bool isChanged = false, isPresent = false, isEmpty = true, isTrAsBase = false;
 		    int fPos = -1;
 		    for(unsigned iFld = 0; iFld < tbl[0].size() && !isPresent; iFld++)
 			if(tbl[0][iFld] == sid) {

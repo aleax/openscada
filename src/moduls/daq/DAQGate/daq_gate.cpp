@@ -31,7 +31,7 @@
 #define MOD_NAME	trS("Data sources gate")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.15.0"
+#define MOD_VER		"2.15.3"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows to locate data sources of the remote OpenSCADA stations to local ones.")
 #define LICENSE		"GPL2"
@@ -296,7 +296,7 @@ void TMdContr::sync( bool onlyPrmLs )
 			    curP = curP.at().at(prmId);
 			    curP.at().setName(req.childGet(1)->text());
 			    curP.at().setPrmAddr(prmLs[iP]);
-			} else curP = curP.at().at(prmId);
+			} else curP = curP.at().at(prmLs1[iP1]);
 		    }
 		    //  Finding up for the parameter directly
 		    else {
@@ -309,7 +309,7 @@ void TMdContr::sync( bool onlyPrmLs )
 			    curP = at(prmId);
 			    curP.at().setName(req.childGet(1)->text());
 			    curP.at().setPrmAddr(prmLs[iP]);
-			} else curP = at(prmId);
+			} else curP = at(prmLs1[iP1]);
 		    }
 
 		    curP.at().setStat(st->first);
@@ -349,7 +349,7 @@ void TMdContr::sync( bool onlyPrmLs )
 			    curW = curP.at().at(prmId);
 			    curW.at().setName(prmW->text());
 			    curW.at().setPrmAddr(prmPathW_);
-			} else curW = curP.at().at(prmId);
+			} else curW = curP.at().at(prmLs1[iP1]);
 
 			curW.at().setStat(st->first);
 			gPrmLs[st->first].push_back(curW.at().ownerPath(true));
@@ -921,9 +921,11 @@ void *TMdContr::Task( void *icntr )
 
 string TMdContr::catsPat( ) { return /*TController::catsPat() + "|" +*/curPat.getVal(); }
 
-void TMdContr::messSet( const string &mess, int lev, const string &type2Code, const string &prm, const string &cat )
+void TMdContr::messSet( const string &mess, int lev, const string &type2Code, const string &iprm, const string &cat )
 {
-    TController::messSet(mess, lev, type2Code, prm, cat);
+    TController::messSet(mess, lev, type2Code, iprm, cat);
+
+    string prm = TSYS::strLine(iprm, 0);
 
     if(mMessLev.getI() < 0 || prm.empty() || type2Code.size() < 2) return;
 
@@ -943,15 +945,16 @@ void TMdContr::messSet( const string &mess, int lev, const string &type2Code, co
     if(sprm.freeStat())	return;
 
     //Sending the message to the remote stations
-    string scntr;
+    string  scntr,
+	    sprmAddr = TRegExp("/prm_","g").replace(sprm.at().prmAddr(), "/");
     for(int cOff = 0; (scntr=TSYS::strParse(sprm.at().stats(),0,";",&cOff)).size(); )
 	try {
 	    map<string,TMdContr::StHd>::iterator st = mStatWork.find(scntr);
 	    if(st == mStatWork.end())	continue;
 
-	    int tOff = 0; TSYS::pathLev(sprm.at().prmAddr(), 1, true, NULL, &tOff);
-	    string  dModCntr = sprm.at().prmAddr().substr(0, tOff),
-		    dPrm = sprm.at().prmAddr().substr(tOff) + ((aOff>0)?"/"+prm.substr(aOff+2):"");
+	    int tOff = 0; TSYS::pathLev(sprmAddr, 1, true, NULL, &tOff);
+	    string  dModCntr = sprmAddr.substr(0, tOff),
+		    dPrm = sprmAddr.substr(tOff) + ((aOff>0)?"/"+prm.substr(aOff+2):"");
 	    XMLNode req("set");
 	    req.setAttr("path", "/"+scntr+"/DAQ/"+dModCntr+"%2fserv%2fmess")->
 		setAttr("type2Code", type2Code.substr(0,type2Code.size()-2)+(SYS->prjNm().size()?SYS->prjNm():SYS->id())+"("+id()+"):"+type2Code.substr(type2Code.size()-2))->
@@ -1293,7 +1296,8 @@ void TMdPrm::vlGet( TVal &vl )
 void TMdPrm::vlSet( TVal &vo, const TVariant &vl, const TVariant &pvl )
 {
     if(!enableStat() || !owner().startStat())	{ vo.setI(EVAL_INT, 0, true); return; }
-    if(vl.isEVal() || vl == pvl) return;
+    if(vl.isEVal() /*|| vl == pvl*/) return;	//!!!! Don't compare here due to the previous value can be not actual
+						//     on the remote station at situative reading
 
     //Send to active reserve station
     if(vlSetRednt(vo,vl,pvl))	return;

@@ -215,7 +215,7 @@ class Page : public Widget, public TConfig
 	void setPrjFlags( int val );
 
 	// Storing
-	void loadIO( );
+	void loadIO( bool onlyIO = false );
 
 	void setEnable( bool val, bool force = false );
 
@@ -305,7 +305,7 @@ class PageWdg : public Widget, public TConfig
 	void setParentAddr( const string &isw );
 
 	// Storing
-	void loadIO( );
+	void loadIO( bool onlyIO = false );
 
 	// Data access
 	void resourceList( vector<string> &ls );

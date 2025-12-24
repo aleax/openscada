@@ -11868,7 +11868,7 @@ stCur = -1;
 if(!st_text.isEVal() && st_text.length) {
 	if(!fixText)	text = transTr ? tr(st_text.parse(0,":")) : st_text.parse(0,":");
 	blink = st_text.parse(2,":").toInt();
-	backClr = st_text.parse(1,":").parse(0,"-");
+	backClr = (tVl=st_text.parse(1,":").parse(0,"-")).length ? tVl : backColor;
 	if(blink) {
 		backClrBl = st_text.parse(1,":").parse(1,"-");
 		if(!backClrBl.length)	backClrBl = "gray";
@@ -24690,17 +24690,17 @@ INSERT INTO wlb_Main_io VALUES('TextLab','dscr','The element is used to display 
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Vassily Grigoriev, the Laboratory of Vacuum Technologies
-Version: 1.3.2
+Version: 1.3.3
 License: GPLv2',32,'','','','Елемент слугує для відображення динамічних текстових міток, що формується на основі дискретних сигналів. Також цей елемент генерує повідомлення про порушення за локально визначеною умовою, атрибут ntf. Елемент загалом використовує та представляє представницьку структуру DAQ-шаблонів дискретного блоку та стану за кодом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Василь Григор''єв, Лабораторія Вакуумних Технологій
-Версія: 1.3.2
+Версія: 1.3.3
 Ліцензія: GPLv2','','Элемент служит для отображения динамических текстовых меток, которые формируется на основе дискретных сигналов. Также этот элемент генерирует уведомление про нарушения по локально определённому условию, атрибут ntf. Элемент в целом использует и представляет представительскую структуру DAQ-шаблонов дискретного блока и состояния по коду.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Василий Григорьев, Лаборатория Вакуумных Технологий
-Версия: 1.3.2
+Версия: 1.3.3
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('ImgLab','dscr','The element is used to display the dynamic image labels, which form on basis of the discrete signals. Also this element generates notifications of violations on the locally defined condition, the attribute ntf. The element commonly uses and represents the representative structure of DAQ-templates of the discrete block and the code state.
 

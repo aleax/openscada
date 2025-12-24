@@ -151,7 +151,7 @@ class LWidget : public Widget, public TConfig
 	AutoHD<CWidget> wdgAt( const string &wdg ) const;
 
 	// Storing
-	void loadIO( );
+	void loadIO( bool onlyIO = false );
 
 	// Data access
 	void resourceList( vector<string> &ls );
@@ -219,7 +219,7 @@ class CWidget : public Widget, public TConfig
 	void setParentAddr( const string &isw );
 
 	// Storing
-	void loadIO( );
+	void loadIO( bool onlyIO = false );
 
 	// Data access
 	void resourceList( vector<string> &ls );

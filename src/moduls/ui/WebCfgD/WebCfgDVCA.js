@@ -2069,8 +2069,10 @@ function itDBLoad( force )
 function itDBSave( force )
 {
     var rez = servSet(selPath+'/%2fobj', 'com=com', '<save force="'+((force==true)?'1':'')+'" />', true);
+    if(!rez || parseInt(rez.getAttribute('rez')) == Er_NoError ||
+	       parseInt(rez.getAttribute('rez')) == Er_Core_CntrWarning)
+	pageRefresh(pgRefrTmDef);
     if(rez && parseInt(rez.getAttribute('rez')) != Er_NoError) alertCntr(rez);
-    else pageRefresh(pgRefrTmDef);
 }
 /**************************************************
  * pageUp - Select up page.                       *

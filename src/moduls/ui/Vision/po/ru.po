@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.Vision 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-10 12:27+0300\n"
+"POT-Creation-Date: 2025-12-05 13:51+0200\n"
 "PO-Revision-Date: 2007-11-06 20:42+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -1444,10 +1444,12 @@ msgstr "Вход в редактирование виджета"
 msgid "Press to enter the widget editing."
 msgstr "Нажать для входа в редактирование виджета."
 
-msgid "Create icon from the widget"
+#, fuzzy
+msgid "Create pictogram from the widget"
 msgstr "Создать иконку из виджета"
 
-msgid "Press for creation icon from the widget."
+#, fuzzy
+msgid "Press for creation pictogram from the widget."
 msgstr "Нажать для создания иконки из виджета."
 
 msgid "Create image from the widget"
@@ -1660,7 +1662,6 @@ msgstr "Выберите документа для экспорта."
 msgid "Saving a document"
 msgstr "Сохранение документа"
 
-#, c-format
 msgid "Document %1.html"
 msgstr "Документ %1.html"
 

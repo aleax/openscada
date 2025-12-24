@@ -500,7 +500,7 @@ TVariant TParamContr::objFuncCall( const string &iid, vector<TVariant> &prms, co
     }
     //bool attrAdd( string id, string name, string tp = "real", string selValsNms = "" ) - attribute <id> and <name> for type <tp> add.
     //  id, name - new attribute id and name;
-    //  tp - attribute type [bool[ean] | int[eger] | real | string | text | object] + selection mode [sel | seled] + read only [ro];
+    //  tp - attribute type [bool[ean] | int[eger] | real | str[ing] | text | obj[ect] ] + selection mode [sel | seled] + read only [ro];
     //  selValsNms - two lines with values in first and it's names in first (separated by ";").
     if(iid == "attrAdd" && prms.size() >= 1 && dynElCntr()) {
 	if(!enableStat()) return false;
@@ -511,9 +511,9 @@ TVariant TParamContr::objFuncCall( const string &iid, vector<TVariant> &prms, co
 	if(stp.find("bool") != string::npos)		tp = TFld::Boolean;
 	else if(stp.find("int") != string::npos)	tp = TFld::Integer;
 	else if(stp.find("real") != string::npos)	tp = TFld::Real;
-	else if(stp.find("string") != string::npos ||
+	else if(stp.find("str") != string::npos ||
 		stp.find("text") != string::npos)	tp = TFld::String;
-	else if(stp.find("object") != string::npos)	tp = TFld::Object;
+	else if(stp.find("obj") != string::npos)	tp = TFld::Object;
 
 	unsigned flg = TVal::Dynamic;
 	if(stp.find("sel") != string::npos)	flg |= TFld::Selectable;
@@ -536,6 +536,7 @@ TVariant TParamContr::objFuncCall( const string &iid, vector<TVariant> &prms, co
 	}
 	else if(!vlPresent(prms[0].getS()))
 	    dynElCntr()->fldAdd(new TFld(prms[0].getS().c_str(),prms[(prms.size()>=2)?1:0].getS(),tp,flg,i2s(SYS->sysTm()).c_str(),"",sVals,sNms));
+
 	return true;
     }
     //bool attrDel( string id ) - attribute <id> remove.

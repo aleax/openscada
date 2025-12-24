@@ -705,7 +705,7 @@ void TVal::setS( const string &value, int64_t tm, bool sys )
 	    break;
 	case TFld::String: {
 	    //Set value to config
-	    if(mCfg)	{ src.cfg->setS( value ); return; }
+	    if(mCfg)	{ src.cfg->setS(value); return; }
 	    //Check to write
 	    if(!sys && fld().flg()&TFld::NoWrite) return;
 	    //Set current value and time
