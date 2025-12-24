@@ -906,6 +906,8 @@ TTransportIn::TTransportIn( const string &iid, const string &idb, TElem *el ) :
 
 TTransportIn::~TTransportIn( )	{ }
 
+string TTransportIn::objName( )	{ return TCntrNode::objName() + ":TTransportIn"; }
+
 void TTransportIn::preEnable( int flag )
 {
     cfg("MODULE").setS(owner().modId());
@@ -1411,6 +1413,8 @@ TTransportOut::TTransportOut( const string &iid, const string &idb, TElem *el ) 
 }
 
 TTransportOut::~TTransportOut( )	{ }
+
+string TTransportOut::objName( )	{ return TCntrNode::objName() + ":TTransportOut"; }
 
 bool TTransportOut::isNetwork( )	{ return owner().isNetwork(); }
 

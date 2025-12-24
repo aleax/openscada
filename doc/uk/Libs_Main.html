@@ -2814,7 +2814,7 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainDiskSMARTOp_uk.png" title="Результат та оперативні налаштування."><img alt="Результат та оперативні налаштування." height="547" src="files/LibsMainDiskSMARTOp_uk.png" width="382" /></a></div>
 <p>Об'єднання даних дискового SMART у комплексному об'єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">Система</a>" у частині "SMART Диску" та представлення цих даних <a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">кадром "Властивості об'єкту"</a> як комплексний об'єкт із властивостями і сигналізацією за загальних помилок. Деякі атрибути SMART можуть бути невідомими або помилковими для визначеного диску через їх відсутність у БД дисків, особливо для сучасних SSD, тож шаблоном надається властивість перевизначення назв атрибутів.
 </p>
-<ul><li> Складна передобробка і повна генерація-імітація полів SMART із окремими атрибутами на внутрішній мові програмування OpenSCADA у конфігураційному ВВ <b>inProc</b> (із доповненням вбудованими правилами підсвітлення синтаксису), де ви можете оперувати наступними сервісними параметрами:</li></ul>
+<ul><li> Складна післяобробка і повна генерація-імітація полів SMART із окремими атрибутами на внутрішній мові програмування OpenSCADA у конфігураційному ВВ <b>inProc</b> (із доповненням вбудованими правилами підсвітлення синтаксису), де ви можете оперувати наступними сервісними параметрами:</li></ul>
 <dl><dd><ul><li> <i>alLev</i>, <i>tErr</i> [IN|OUT] — рівень аварії [-79...0] та текст помилки (формат атрибуту "err");</li>
 <li> <i>f_frq</i> [IN] — частота обчислення, шаблонний ВВ;</li>
 <li> <i>this</i> [IN] — посилання на об'єкт параметру, що виконує шаблон;</li>
@@ -3306,14 +3306,14 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <li> створення запису у <a href="Program_manual.html#Transports" title="Special:MyLanguage/Documents/Program manual">таблиці хостів OpenSCADA</a> для підключення і надсилання подальших запитів вже через хост;</li>
 <li> створення на віддаленому хості представницького <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">Логічного Контролеру</a>;</li>
 <li> створення на віддаленому хості представницького <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">Об'єкту Контролеру DAQ.System</a> у автоматичному режимі, за відсутності інших там;</li>
-<li> опрацювання наявних Об'єктів Контролеру DAQ.System щодо посилань параметрів Логічного Рівня на них і створення деяких логічних параметрів обробки;</li>
+<li> опрацювання наявних Об'єктів Контролеру DAQ.System щодо посилань параметрів Логічного Рівня на них і створення деяких логічних параметрів обробки, із оновленням усіх джерел за кожного перепідключення;</li>
 <li> запис згенерованого ключа рядком "<b>SrcKey: {ID}</b>" до опису Логічного Контролеру у якості ознаки завершення ініціалізації;</li>
 <li> створення Об'єкту Контролеру у <a href="Modules/DAQGate.html" title="Special:MyLanguage/Modules/DAQGate">DAQ.DAQGate</a> із підключенням до віддаленого Логічного Контролеру.</li></ul>
-<p>ІД віддаленого хосту формується у вигляді "<b>{HostDomain}{StatName}{RandKey}</b>" і з обмеженням у 20ть символів, де:
+<p>ІД віддаленого хосту формується у вигляді "<b>{HostDomain}{StatName}{RandKey}</b>" із обмеженням у 20ть символів, де:
 </p>
 <ul><li> <i>HostDomain</i> — мережеве ім'я-домен хосту;</li>
 <li> <i>StatName</i> — ім'я станції проєкту OpenSCADA;</li>
-<li> <i>RandKey</i> — випадковий ключ у шість цифр.</li></ul>
+<li> <i>RandKey</i> — випадковий ключ у дві шістнадцяткові цифри.</li></ul>
 <p>Модель даних представницького Логічного Контролеру може містити як згенеровані посилання із параметрами обробки, так і користувацькі параметри, якщо користувач вирішить опублікцівати додаткові дані. Згенеровані із DAQ.System елементи наразі представляють джерела:
 </p>
 <ul><li> "CPU", "MEM", "sensors", "Power", "uptime" =&gt; посилання у контейнері параметрів "Система (SYS)";</li>
@@ -3887,5 +3887,5 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main/uk">Libs/Main/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">October 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3047</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main/uk">Libs/Main/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">December 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3053</td></tr></table></body>
 </html>

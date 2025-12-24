@@ -1035,7 +1035,8 @@ Flags of the enabling/disabling modes of the node (enum TParamContr::EnDisFlag):
 <li> <i>TController &amp;owner( ) const;</i> — Controller – the parameter's owner.</li></ul>
 <p><b>Protected methods:</b>
 </p>
-<ul><li> <i>virtual void setType( const string &amp;tpId );</i> — called to change the parameter type to <i>tpId</i> and can be processed in the module object to change own data.</li></ul>
+<ul><li> <i>virtual void loadVal( const string &amp;attr = "" );</i> — Reloading all or one stored values, with using in the function <i>attrAdd()</i> of the User API for loading stored values.</li>
+<li> <i>virtual void setType( const string &amp;tpId );</i> — Called to change the parameter type to <i>tpId</i> and can be processed in the module object to change own data.</li></ul>
 <h3><span class="mw-headline" id="Object_of_the_value_.28TValue.29"><span class="mw-headline-number">4.6</span> <span id="TValue" title="#TValue">Object of the value (TValue)</span></span></h3>
 <table class="wikitable">
 
@@ -1211,7 +1212,7 @@ Structure of template links (class — TPrmTempl::Impl::SLnk):
 <li> <i>virtual void cleanLnks( bool andFunc = false );</i> — Cleans all the links and the function, for <i>andFunc</i>.</li>
 <li> <i>void inputLinks( );</i> — Gets for values of all the links.</li>
 <li> <i>void outputLinks( );</i> — Sets for values of all the links.</li>
-<li> <i>void archAttrs( TValue *vl );</i> — Updating the attribute values in <i>vl</i> from the Logical Level context and with writing them to the archive for the archivating attributes.</li>
+<li> <i>void archAttrs( TValue *vl, int64_t tm = 0 );</i> — Updating the attribute values in <i>vl</i> from the Logical Level context and with writing them to the archive for the archivation attributes for timestamp <i>tm</i>.</li>
 <li> <i>virtual bool cntrCmdProc( XMLNode *opt, const string &amp;pref = "/cfg" );</i> — Calls for control interface of the links with the prefix "pref".</li></ul>
 <p><b>Protected attributes:</b><br />
 </p>
@@ -4233,21 +4234,23 @@ Options for XML-file loading (enum — XMLNode::LoadFlgs):
 </p>
 <ul><li> <i>XMLNode::LD_NO</i> (0x00) — no the loading flag;</li>
 <li> <i>XMLNode::LD_Full</i> (0x01) — load XML full;</li>
-<li> <i>XMLNode::LD_NoTxtSpcRemEnBeg</i> (0x02) — no remove spaces for begin and end tag's text, for not full mode.</li></ul>
+<li> <i>XMLNode::LD_NoTxtSpcRemEnBeg</i> (0x02) — don't remove spaces for begin and end tag's text, for not full mode;</li>
+<li> <i>XMLNode::LD_HTML</i> (0x04) — process for specific the pure HTML like to: tags without closing, attributes without a value, attribute values without quoting, closing tags switching; sets already from the DOCTYPE HTML header.</li></ul>
 <p>Options of the function of XML-file generation (enum - XMLNode::SaveView):
 </p>
-<ul><li> <i>XMLNode::BrOpenPrev</i> (0x01) — insert the end of the line before the opening tag;</li>
-<li> <i>XMLNode::BrOpenPast</i> (0x02) — insert the end of the line after the opening tag;</li>
-<li> <i>XMLNode::BrClosePast</i> (0x04) — insert the end of the line after the closing tag;</li>
-<li> <i>XMLNode::BrTextPast</i> (0x08) — insert the end of the line after the tag text;</li>
-<li> <i>XMLNode::BrSpecBlkPast</i> (0x10) — insert the end of the line after the computed instruction;</li>
-<li> <i>XMLNode::BrAllPast</i> (0x1E) — insert the end of the line after the all elements;</li>
-<li> <i>XMLNode::XMLHeader</i> (0x20) — insert the standard xml-header;</li>
-<li> <i>XMLNode::XHTMLHeader</i> (0x40) — insert the standard XHTML-header;</li>
-<li> <i>XMLNode::Clean</i> (0x80) — result clean from comments and procedure insertions;</li>
-<li> <i>XMLNode::MissTagEnc</i> (0x100) — to miss for tags name encoding;</li>
-<li> <i>XMLNode::MissAttrEnc</i> (0x200) — to miss for attributes name encoding;</li>
-<li> <i>XMLNode::BinShield</i> (0x400) — shield the binary symbols [\x0-\x8\xB-\xC\x0E-\x1F] and wrong UTF-8.</li></ul>
+<ul><li> <i>XMLNode::BrOpenPrev</i> (0x01) — break before the open tag;</li>
+<li> <i>XMLNode::BrOpenPast</i> (0x02) — break after the open tag;</li>
+<li> <i>XMLNode::BrClosePast</i> (0x04) — break after the close tag;</li>
+<li> <i>XMLNode::BrTextPast</i> (0x08) — break after the text;</li>
+<li> <i>XMLNode::BrSpecBlkPast</i> (0x10) — break after the special block;</li>
+<li> <i>XMLNode::BrAllPast</i> (0x1E) — break after all;</li>
+<li> <i>XMLNode::XMLHeader</i> (0x20) — include standard XML header;</li>
+<li> <i>XMLNode::XHTMLHeader</i> (0x40) — include standard XHTML header;</li>
+<li> <i>XMLNode::Clean</i> (0x80) — clean the service tags: &lt;??&gt;, &lt;!-- --&gt;;</li>
+<li> <i>XMLNode::MissTagEnc</i> (0x100) — omit for tag's name encoding;</li>
+<li> <i>XMLNode::MissAttrEnc</i> (0x200) — omit for attribute's name encoding;</li>
+<li> <i>XMLNode::BinShield</i> (0x400) — shield the binary symbols [\x0-\x8\xB-\xC\x0E-\x1F] and wrong UTF-8;</li>
+<li> <i>XMLNode::HoldEmptyAttr</i> (0x800) — hold empty attributes, mostly as the sign in the pure HTML.</li></ul>
 <p><b>Public methods:</b>
 </p>
 <ul><li> <i>XMLNode( const string &amp;name = "" );</i> — Initialization of the tag with the <i>name</i>.</li>
@@ -5045,5 +5048,5 @@ Error codes (enum — TError::Codes):
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/en">Documents/API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">October 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3047</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/en">Documents/API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">December 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3053</td></tr></table></body>
 </html>

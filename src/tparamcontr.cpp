@@ -537,6 +537,8 @@ TVariant TParamContr::objFuncCall( const string &iid, vector<TVariant> &prms, co
 	else if(!vlPresent(prms[0].getS()))
 	    dynElCntr()->fldAdd(new TFld(prms[0].getS().c_str(),prms[(prms.size()>=2)?1:0].getS(),tp,flg,i2s(SYS->sysTm()).c_str(),"",sVals,sNms));
 
+	loadVal(prms[0].getS());
+
 	return true;
     }
     //bool attrDel( string id ) - attribute <id> remove.

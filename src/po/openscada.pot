@@ -8,13 +8,13 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-10 12:02+0300\n"
+"POT-Creation-Date: 2025-12-23 19:27+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "Error opening the semaphore!"
@@ -254,9 +254,6 @@ msgid "Period of the data receiving, milliseconds"
 msgstr ""
 
 msgid "Level of priority of the data receiving task"
-msgstr ""
-
-msgid "Forced to set timestampes in the current time"
 msgstr ""
 
 msgid "Mode of forming ID of the automatic created archives"
@@ -2114,6 +2111,9 @@ msgstr ""
 msgid "Counters"
 msgstr ""
 
+msgid "Reset"
+msgstr ""
+
 msgid "Debug categories"
 msgstr ""
 
@@ -2377,9 +2377,6 @@ msgstr ""
 msgid "Additional"
 msgstr ""
 
-msgid "Reset"
-msgstr ""
-
 msgid "IO log"
 msgstr ""
 
@@ -2596,7 +2593,7 @@ msgid "Unfinished '!DOCTYPE [ ]' container. Pos: %d"
 msgstr ""
 
 #, c-format
-msgid "Unexpected or error end tag. Pos: %d"
+msgid "Unexpected or error end tag '%s'. Pos: %d"
 msgstr ""
 
 #, c-format
@@ -2604,11 +2601,15 @@ msgid "Unfinished start of comment or unknown block. Pos: %d"
 msgstr ""
 
 #, c-format
+msgid "Unexpected or error end tag '%s' in not closed '%s'. Pos: %d"
+msgstr ""
+
+#, c-format
 msgid "Start tag error. Pos: %d"
 msgstr ""
 
 #, c-format
-msgid "Unfinished attribute. Pos: %d"
+msgid "Unfinished attribute '%s'. Pos: %d"
 msgstr ""
 
 #, c-format

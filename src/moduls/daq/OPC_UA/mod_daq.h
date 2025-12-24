@@ -46,7 +46,7 @@ using namespace OPC;
 #define DAQ_NAME	trS("Client OPC-UA")
 #define DAQ_TYPE	SDAQ_ID
 #define DAQ_SUBVER	SDAQ_VER
-#define DAQ_MVER	"2.9.4"
+#define DAQ_MVER	"2.10.2"
 #define DAQ_AUTOR	trS("Roman Savochenko")
 #define DAQ_DESCR	trS("Provides OPC-UA client service implementation.")
 #define DAQ_LICENSE	"GPL2"
@@ -75,8 +75,8 @@ class TMdPrm : public TParamContr
 	void enable( );
 	void disable( );
 
-	void upValStd( );
-	void upValLog( bool first, bool last, double frq );
+	void upValStd( int64_t tm = 0 );
+	void upValLog( bool first, bool last, double frq, int64_t tm = 0 );
 
 	string ndList( )			{ return cfg("ND_LS").getS(); }
 	void setNdList( const string &vl )	{ cfg("ND_LS").setS(vl); }
@@ -107,8 +107,8 @@ class TMdPrm : public TParamContr
 	void vlSet( TVal &vo, const TVariant &vl, const TVariant &pvl );
 	void vlArchMake( TVal &vo );
 
-	void loadIO( );
-	void saveIO( );
+	void loadVal( const string &attr = "" );
+	void saveVal( );
 
 	//Attributes
 	TElem	pEl;			//Work atribute elements
@@ -134,7 +134,7 @@ class TMdPrm : public TParamContr
 
 	    //Attributes
 	    bool chkLnkNeed;	// Check lnks need flag
-	    int	idFreq, idStart, idStop, idErr, idSh, idNm, idDscr;	//Fixed system attributes identifiers
+	    int	idFreq, idStart, idStop, idErr, idSh, idNm, idDscr, idThis;	//Fixed system attributes identifiers
 
 	    protected:
 	    //Methods

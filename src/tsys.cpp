@@ -3487,7 +3487,8 @@ void TSYS::cntrCmdProc( XMLNode *opt )
 		    "help",_("To set up the task invoking phase."));
 	    }
 	if((mess_lev() == TMess::Debug || !cntrEmpty()) && ctrMkNode("area",opt,-1,"/debug",_("Debug"))) {
-	    if(!cntrEmpty() && ctrMkNode("table",opt,-1,"/debug/cntr",_("Counters"),R_R_R_,"root","root")) {
+	    if(!cntrEmpty() && ctrMkNode("table",opt,-1,"/debug/cntr",_("Counters"),RWRW__,"root","root",1,
+		    "s_com",(string("reset:")+_("Reset")).c_str())) {
 		ctrMkNode("list",opt,-1,"/debug/cntr/id","ID",R_R_R_,"root","root",1,"tp","str");
 		ctrMkNode("list",opt,-1,"/debug/cntr/vl",_("Value"),R_R_R_,"root","root",1,"tp","real");
 	    }
@@ -4009,14 +4010,20 @@ void TSYS::cntrCmdProc( XMLNode *opt )
 	    opt->setAttr("noReload", "1");
     }
 #endif
-    else if(!cntrEmpty() && a_path == "/debug/cntr" && ctrChkNode(opt,"get",R_R_R_,"root","root")) {
-	XMLNode *n_id	= ctrMkNode("list",opt,-1,"/debug/cntr/id","",R_R_R_,"root","root");
-	XMLNode *n_vl	= ctrMkNode("list",opt,-1,"/debug/cntr/vl","",R_R_R_,"root","root");
+    else if(!cntrEmpty() && a_path == "/debug/cntr") {
+	if(ctrChkNode(opt,"get",R_R_R_,"root","root")) {
+	    XMLNode *n_id = ctrMkNode("list",opt,-1,"/debug/cntr/id","",R_R_R_,"root","root");
+	    XMLNode *n_vl = ctrMkNode("list",opt,-1,"/debug/cntr/vl","",R_R_R_,"root","root");
 
-	MtxAlloc res(dataRes(), true);
-	for(map<string,double>::iterator icnt = mCntrs.begin(); icnt != mCntrs.end(); icnt++) {
-	    if(n_id)	n_id->childAdd("el")->setText(icnt->first);
-	    if(n_vl)	n_vl->childAdd("el")->setText(r2s(icnt->second));
+	    MtxAlloc res(dataRes(), true);
+	    for(map<string,double>::iterator icnt = mCntrs.begin(); icnt != mCntrs.end(); icnt++) {
+		if(n_id) n_id->childAdd("el")->setText(icnt->first);
+		if(n_vl) n_vl->childAdd("el")->setText(r2s(icnt->second));
+	    }
+	}
+	if(ctrChkNode(opt,"reset",RWRW__,"root","root",SEC_WR)) {
+	    MtxAlloc res(dataRes(), true);
+	    mCntrs.clear();
 	}
     }
     else if(a_path == "/debug/dbgCats") {

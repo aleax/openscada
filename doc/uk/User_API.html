@@ -388,20 +388,22 @@
 <li> <i>XMLNodeObj parent()</i> — отримує батьківський вузол. Повертає <b>false</b> за відсутності.</li>
 <li> <i>string load( string str, bool file = false, int flg = 0, string cp = "UTF-8" )</i> — завантажує XML з рядка <i>str</i> або з файлу з шляхом у <i>str</i> якщо <i>file</i> дорівнює "true", з кодуванням <i>cp</i>. Повертає рядок із помилкою у форматі "<b>{errCod}:{errText}</b>", який "0" для успішного завантаження. Де <i>flg</i> — прапорці завантаження:</li></ul>
 <dl><dd><dl><dd>0x01 — повне завантаження, з блоками тексту та коментарями у спеціальних вузлах;</dd>
-<dd>0x02 — не видаляти пробіли на початку та кінці тексту тегу.</dd></dl></dd></dl>
+<dd>0x02 — не видаляти пробіли на початку та кінці тексту тегу;</dd>
+<dd>0x04 — опрацювання щодо специфіки чистого HTML на кшталт: теги без закриття, атрибути без значення, значення атрибутів без лапок, переставлення тегів закриття; встановлюється також із DOCTYPE HTML заголовку.</dd></dl></dd></dl>
 <ul><li> <i>string save( int flg = 0, string path = "", string cp = "UTF-8" )</i> — зберігає дерево XML у рядок або у файлі <i>path</i>, з параметрами форматування <i>flg</i> та кодуванням <i>cp</i>. Повертає текст XML або код помилки. Передбачено наступні прапорці форматування <i>flg</i>:</li></ul>
-<dl><dd><dl><dd>0x01 — переривати рядок перед відкривальним тегом;</dd>
-<dd>0x02 — переривати рядок після відкривального тегу;</dd>
-<dd>0x04 — переривати рядок після закривального тегу;</dd>
-<dd>0x08 — переривати рядок після тексту;</dd>
-<dd>0x10 — переривати рядок після інструкції;</dd>
-<dd>0x1E — переривати рядок після всіх;</dd>
-<dd>0x20 — вставляти стандартний XML-заголовок;</dd>
-<dd>0x40 — вставляти стандартний XHTML-заголовок;</dd>
+<dl><dd><dl><dd>0x01 — переривати перед тегом відкриття;</dd>
+<dd>0x02 — переривати після тегу відкриття;</dd>
+<dd>0x04 — переривати після тегу закриття;</dd>
+<dd>0x08 — переривати після тексту;</dd>
+<dd>0x10 — переривати після спеціального блоку;</dd>
+<dd>0x1E — переривати після всіх;</dd>
+<dd>0x20 — включати стандартний XML-заголовок;</dd>
+<dd>0x40 — включати стандартний XHTML-заголовок;</dd>
 <dd>0x80 — очищати сервісні теги: &lt;??&gt;, &lt;!-- --&gt;;</dd>
-<dd>0x100 — не кодувати назви тегів;</dd>
-<dd>0x200 — не кодувати назви атрибутів;</dd>
-<dd>0x400 — захист бінарних символів [\x0-\x8\xB-\xC\x0E-\x1F] та помилкових UTF-8.</dd></dl></dd></dl>
+<dd>0x100 — пропускати кодування назви тегів;</dd>
+<dd>0x200 — пропускати кодування назви атрибутів;</dd>
+<dd>0x400 — захищати бінарні символи [\x0-\x8\xB-\xC\x0E-\x1F] і помилкові UTF-8;</dd>
+<dd>0x800 — утримувати порожні атрибути, переважно як ознака у чистому HTML.</dd></dl></dd></dl>
 <ul><li> <i>XMLNodeObj getElementBy( string val, string attr = "id" )</i> — отримує елемент з дерева за атрибутом <i>attr</i> зі значенням <i>val</i>, повертає <b>null-EVAL</b> за відсутності запитуваного елементу.</li>
 <li> <i>TArrayObj&lt;XMLNodeObj&gt; getElementsBy( string tag, string attrVal = "", string attr = "id", int limit = 0, int from = 0 )</i> — отримує масив елементів з дерева за тегом <i>tag</i> (порожній для всіх) та атрибутом <i>attr</i> зі значенням <i>attrVal</i> (порожній для пропуску), також починаючи із тегу з номером <i>from</i> і обмежуючи їх кількість у <i>limit</i> (нуль без обмеження).</li></ul>
 <h2><span class="mw-headline" id=".D0.9F.D1.80.D0.BE.D0.B3.D1.80.D0.B0.D0.BC.D0.B0-.D1.81.D0.B8.D1.81.D1.82.D0.B5.D0.BC.D0.B0_.28SYS.29"><span class="mw-headline-number">3</span> <span id="SYS" title="#SYS">Програма-система (SYS)</span></span></h2>
@@ -618,9 +620,9 @@
 <li> <i>TCntrNodeObj cntr( )</i> — повертає об'єкт контролеру цього параметру, незалежно від вкладеності.</li>
 <li> <i>bool messSet( string mess, int lev, string type2Code = "OP", string cat = "")</i> — встановлює повідомлення джерела даних <i>mess</i> із рівнем <i>lev</i>, для параметру, чия назва вставляється до тексту ієрархічно або із поля опису "<b>MessName: {Name}</b>" (навіть порожнє для приховування) або із непорожньої назви.</li>
 <li> <i>bool alarmSet( string mess, int lev = -5, bool force = false )</i> — встановлює/знімає порушення <i>mess</i> з рівнем <i>lev</i> (негативне для встановлення інакше зняття) для цього параметру, чия назва вставляється до тексту ієрархічно або із поля опису "<b>MessName: {Name}</b>" (навіть порожнє для приховування) або із непорожньої назви. Очищення порушень, так як і встановлення, працює у режимі перемикача, що передбачає пропуск повідомлень очищення до буферу повідомлень, та саме очищення, лише за наявності відповідного порушення, що може бути вимкнено встановленням <i>force</i>.</li>
-<li> <i>bool attrAdd( string id, string name, string tp = "real", string selValsNms = "" )</i> [<span style="color: red">для включеного динамічно-контрольованого параметру</span>] — додання атрибуту <i>id</i> з ім'ям <i>name</i> та типом <i>tp</i>. Якщо атрибут вже присутній то будуть застосовані властивості, які можливо змінити "на ходу": ім'я, режим вибору та параметри вибору.
+<li> <i>bool attrAdd( string id, string name, string tp = "real", string selValsNms = "" )</i> [<span style="color: red">для включеного динамічно-контрольованого параметру</span>] — додання атрибуту <i>id</i> з ім'ям <i>name</i> і типом <i>tp</i>. Якщо атрибут вже присутній, то буде застосовано властивості, які можливо змінити "на ходу": ім'я, режим вибору і параметри вибору. Значення динамічно доданих атрибутів можуть бути збережені і завантажені як то ВВ DAQ-Шаблонів джерел Логічного Рівня.
 <ul><li> <i>id, name</i> — ідентифікатор та ім'я нового атрибуту;</li>
-<li> <i>tp</i> — тип атрибута [bool[ean] | int[eger] | real | string | text | object] + режим вибору [sel | seled] + тільки для читання [ro];</li>
+<li> <i>tp</i> — тип атрибута [bool[ean] | int[eger] | real | str[ing] | text | obj[ect] ] + режим вибору [sel | seled] + тільки для читання [ro];</li>
 <li> <i>selValsNms</i> — два рядки зі значеннями у першому та їх іменами у другому, поділені ";".</li></ul></li>
 <li> <i>bool attrDel( string id )</i> [<span style="color: red">для включеного динамічно-контрольованого параметру</span>] — видалення атрибуту <i>id</i>.</li></ul>
 <p>Функції об'єкту атрибута параметра контролера (SYS.DAQ["Modul"]["Controller"]["Parameter"]["Attribute"]):
@@ -1011,5 +1013,5 @@ vcaBase.db (<a class="external text" href="http://oscada.org/svn/trunk/OpenSCADA
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/User_API/uk">Documents/User_API/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">October 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3047</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/User_API/uk">Documents/User_API/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">December 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3053</td></tr></table></body>
 </html>

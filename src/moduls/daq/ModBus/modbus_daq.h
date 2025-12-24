@@ -45,7 +45,7 @@ using namespace OSCADA;
 #define DAQ_NAME	trS("Client ModBus")
 #define DAQ_TYPE	SDAQ_ID
 #define DAQ_SUBVER	SDAQ_VER
-#define DAQ_MVER	"3.10.5"
+#define DAQ_MVER	"3.11.3"
 #define DAQ_AUTHORS	trS("Roman Savochenko")
 #define DAQ_DESCR	trS("Provides implementation of the client ModBus service. ModBus/TCP, ModBus/RTU and ModBus/ASCII protocols are supported.")
 #define DAQ_LICENSE	"GPL2"
@@ -75,8 +75,8 @@ class TMdPrm: public TParamContr
 	void enable( );
 	void disable( );
 
-	void upValStd( );
-	void upValLog( bool first, bool last, double frq );
+	void upValStd( int64_t tm = 0 );
+	void upValLog( bool first, bool last, double frq, int64_t tm = 0 );
 
 	TElem *dynElCntr( )	{ return &pEl; }
 	TElem &elem( )		{ return pEl; }
@@ -126,7 +126,7 @@ class TMdPrm: public TParamContr
 
 	    //Attributes
 	    bool chkLnkNeed;	// Check lnks need flag
-	    int	idFreq, idStart, idStop, idErr, idSh, idNm, idDscr;	//Fixed system attributes identifiers
+	    int	idFreq, idStart, idStop, idErr, idSh, idNm, idDscr, idThis;	//Fixed system attributes identifiers
 
 	    protected:
 	    //Methods
@@ -134,8 +134,8 @@ class TMdPrm: public TParamContr
 	};
 
 	//Methods
-	void loadIO( );
-	void saveIO( );
+	void loadVal( const string &attr = "" );
+	void saveVal( );
 
 	//Attributes
 	TLogCtx	*lCtx;

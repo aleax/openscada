@@ -388,20 +388,22 @@ Where:
 <li> <i>XMLNodeObj parent( )</i> — gets the parent node. Returns <b>false</b> at missing one.</li>
 <li> <i>string load( string str, bool file = false, int flg = 0, string cp = "UTF-8" )</i> — loads the XML from the string <i>str</i> or from the file with the path in <i>str</i> if the <i>file</i> equal "true", with the source encoding <i>cp</i>. Returns a string with error in the format "<b>{errCod}:{errText}</b>", which is "0" for successful loading. Where <i>flg</i> — loading flags:</li></ul>
 <dl><dd><dl><dd>0x01 — full loading, with texts and comments blocks into special nodes;</dd>
-<dd>0x02 — does not remove spaces from the begin and end of the tag text.</dd></dl></dd></dl>
+<dd>0x02 — don't remove spaces from the begin and end of the tag text;</dd>
+<dd>0x04 — process for specific the pure HTML like to: tags without closing, attributes without a value, attribute values without quoting, closing tags switching; sets already from the DOCTYPE HTML header.</dd></dl></dd></dl>
 <ul><li> <i>string save( int flg = 0, string path = "", string cp = "UTF-8" )</i> — saves the XML tree to the string or to the file <i>path</i> with the formatting flags <i>flg</i> and target encoding <i>cp</i>. Returns the XML text or the error code. The following formatting options <i>flg</i> are provided:</li></ul>
-<dl><dd><dl><dd>0x01 — end line before the opening tag;</dd>
-<dd>0x02 — end line after the opening tag;</dd>
-<dd>0x04 — end line after the closing tag;</dd>
-<dd>0x08 — end line after the text;</dd>
-<dd>0x10 — end line after the instruction;</dd>
-<dd>0x1E — end line after all ones;</dd>
-<dd>0x20 — inserts the standard XML-header;</dd>
-<dd>0x40 — inserts the standard XHTML-header;</dd>
-<dd>0x80 — cleans the service tags: &lt;??&gt;, &lt;!-- --&gt;;</dd>
-<dd>0x100 — does not encode the tag name;</dd>
-<dd>0x200 — does not encode the attribute;</dd>
-<dd>0x400 — shield the binary symbols [\x0-\x8\xB-\xC\x0E-\x1F] and wrong UTF-8.</dd></dl></dd></dl>
+<dl><dd><dl><dd>0x01 — break before the open tag;</dd>
+<dd>0x02 — break after the open tag;</dd>
+<dd>0x04 — break after the close tag;</dd>
+<dd>0x08 — break after the text;</dd>
+<dd>0x10 — break after the special block;</dd>
+<dd>0x1E — break after all;</dd>
+<dd>0x20 — include standard XML header;</dd>
+<dd>0x40 — include standard XHTML header;</dd>
+<dd>0x80 — clean the service tags: &lt;??&gt;, &lt;!-- --&gt;;</dd>
+<dd>0x100 — omit for tag's name encoding;</dd>
+<dd>0x200 — omit for attribute's name encoding;</dd>
+<dd>0x400 — shield the binary symbols [\x0-\x8\xB-\xC\x0E-\x1F] and wrong UTF-8;</dd>
+<dd>0x800 — hold empty attributes, mostly as the sign in the pure HTML.</dd></dl></dd></dl>
 <ul><li> <i>XMLNodeObj getElementBy( string val, string attr = "id" )</i> — gets an element from the tree by the attribute <i>attr</i> in value <i>val</i>, returns <b>null-EVAL</b> at missing requesting element.</li>
 <li> <i>TArrayObj&lt;XMLNodeObj&gt; getElementsBy( string tag, string attrVal = "", string attr = "id", int limit = 0, int from = 0 )</i> — gets an elements array from the tree by the <i>tag</i> (empty for all) and attribute <i>attr</i> in value <i>attrVal</i> (empty for pass), also starting the tag number <i>from</i> and limiting them number in <i>limit</i> (zero for no limit).</li></ul>
 <h2><span class="mw-headline" id="Program-system_.28SYS.29"><span class="mw-headline-number">3</span> <span id="SYS" title="#SYS">Program-system (SYS)</span></span></h2>
@@ -619,9 +621,9 @@ Where:
 <li> <i>TCntrNodeObj cntr( )</i> — returns the controller object regardless of the nesting parameters.</li>
 <li> <i>bool messSet( string mess, int lev, string type2Code = "OP", string cat = "")</i> — sets of the DAQ-sourced message <i>mess</i> with the level <i>lev</i>, for the parameter, whose name inserted hierarchically to the text whether from the description field "<b>MessName: {Name}</b>" (even empty for hide) or from not empty name;</li>
 <li> <i>bool alarmSet( string mess, int lev = -5, bool force = false )</i> — sets/removes of the violation <i>mess</i> with the level <i>lev</i> (negative to set otherwise to remove) for the parameter, whose name inserted hierarchically to the text whether from the description field "<b>MessName: {Name}</b>" (even empty for hide) or from not empty name. The alarms clearance, as the setting also, works in the toggling mode, so means of passing the clearance messages to the message buffer, and the same clearance, only at the according violations presence, what may be disabled setting <i>force</i>.</li>
-<li> <i>bool attrAdd( string id, string name, string tp = "real", string selValsNms = "" )</i> [<span style="color: red">for enabled dynamically controlled parameter</span>] — adds the attribute <i>id</i> with the name <i>name</i> and the type <i>tp</i>. If the attribute is already present, the properties will be applied that can be changed on the go: name, selection mode and selection options.
+<li> <i>bool attrAdd( string id, string name, string tp = "real", string selValsNms = "" )</i> [<span style="color: red">for enabled dynamically controlled parameter</span>] — adds the attribute <i>id</i> with the name <i>name</i> and the type <i>tp</i>. If the attribute is already present, the properties will be applied that can be changed on the go: name, selection mode and selection options. Values of the  dynamically added attributes can be saved and loaded like to IOs of the DAQ-Templates of the Logical Leveled sources.
 <ul><li> <i>id, name</i> — identifier and name of the new attribute;</li>
-<li> <i>tp</i> — attribute type [bool[ean] | int[eger] | real | string | text | object] + selection mode [sel | seled] + read-only [ro];</li>
+<li> <i>tp</i> — attribute type [bool[ean] | int[eger] | real | str[ing] | text | obj[ect] ] + selection mode [sel | seled] + read-only [ro];</li>
 <li> <i>selValsNms</i> — two lines with values in first and their names in second, separated by ";".</li></ul></li>
 <li> <i>bool attrDel( string id )</i> [<span style="color: red">for enabled dynamically controlled parameter</span>] — removes the attribute <i>id</i>.</li></ul>
 <p>Functions of the attribute object of the parameter of the controller (SYS.DAQ["Modul"]["Controller"]["Parameter"]["Attribute"]):
@@ -1014,5 +1016,5 @@ vcaBase.db (<a class="external text" href="http://oscada.org/svn/trunk/OpenSCADA
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/User_API/en">Documents/User_API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">October 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3047</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/User_API/en">Documents/User_API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">December 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3053</td></tr></table></body>
 </html>

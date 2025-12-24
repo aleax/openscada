@@ -776,6 +776,8 @@ void *TMdContr::Task( void *icntr )
     bool isStop  = false;
 
     while(true) {
+	int64_t tm = TSYS::curTime();
+
 	try {
 	    if(!cntr.redntUse()) {
 	    if(cntr.tmDelay > 0) {
@@ -783,10 +785,10 @@ void *TMdContr::Task( void *icntr )
 		//Get data from blocks to parameters or calc for logical type parameters
 		MtxAlloc prmRes(cntr.enRes, true);
 		for(unsigned iP = 0; iP < cntr.pHd.size(); iP++)
-		    cntr.pHd[iP].at().upValStd();
+		    cntr.pHd[iP].at().upValStd(tm);
 		for(unsigned iP = 0; iP < cntr.pHd.size(); iP++)
 		    cntr.pHd[iP].at().upValLog(isStart, isStop,
-			(isStart||isStop) ? DAQ_APER_FRQ : (tsk.period()?(1/tsk.period()):1e9/vmax(1e9/DAQ_APER_FRQ,cntr.period())));
+			(isStart||isStop) ? DAQ_APER_FRQ : (tsk.period()?(1/tsk.period()):1e9/vmax(1e9/DAQ_APER_FRQ,cntr.period())), tm);
 		prmRes.unlock();
 
 		cntr.tmDelay = vmax(0, cntr.tmDelay-(cntr.period()?(1e-9*(float)cntr.period()):1));
@@ -931,10 +933,10 @@ void *TMdContr::Task( void *icntr )
 	    //Get data from blocks to parameters or calc for logical type parameters
 	    MtxAlloc prmRes(cntr.enRes, true);
 	    for(unsigned iP = 0; iP < cntr.pHd.size(); iP++)
-		cntr.pHd[iP].at().upValStd();
+		cntr.pHd[iP].at().upValStd(tm);
 	    for(unsigned iP = 0; iP < cntr.pHd.size(); iP++)
 		cntr.pHd[iP].at().upValLog(isStart, isStop,
-		    (isStart||isStop) ? DAQ_APER_FRQ : (tsk.period()?(1/tsk.period()):1e9/vmax(1e9/DAQ_APER_FRQ,cntr.period())));
+		    (isStart||isStop) ? DAQ_APER_FRQ : (tsk.period()?(1/tsk.period()):1e9/vmax(1e9/DAQ_APER_FRQ,cntr.period())), tm);
 	    isStart = false;
 	    prmRes.unlock();
 
@@ -1055,7 +1057,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,SEC_RD|SEC_WR,
 	    "tp","str", "dest","sel_ed", "select","/cntr/cfg/trLst",
 	    "help",(TMess::labStdOutTrs()+(outHelp.size()?"\n\n"+outHelp+"\n\n"+_("Default port of the ModuBus/TCP is 502!")+"\n":"")).c_str());
-	ctrMkNode3("fld",opt,-1,"/cntr/cfg/NODE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/NODE",EVAL_STR,SEC_RD|SEC_WR);
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/MAX_BLKSZ",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|SEC_WR,
 	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
@@ -1277,10 +1279,10 @@ void TMdPrm::loadDATA( bool incl )
 		lCtx->addLinksAttrs(&pEl);
 
 		// Load IO at enabling
-		loadIO();
+		loadVal();
 
 		// Init links
-		lCtx->chkLnkNeed = lCtx->initLnks(/*true*/);	//!!!! Do not reconnect but that can be done in loadIO() early
+		lCtx->chkLnkNeed = lCtx->initLnks(/*true*/);	//!!!! Do not reconnect but that can be done in loadVal() early
 
 		// Init system attributes identifiers
 		lCtx->idFreq  = lCtx->ioId("f_frq");
@@ -1290,8 +1292,8 @@ void TMdPrm::loadDATA( bool incl )
 		lCtx->idSh    = lCtx->ioId("SHIFR");
 		lCtx->idNm    = lCtx->ioId("NAME");
 		lCtx->idDscr  = lCtx->ioId("DESCR");
-		int id_this    = lCtx->ioId("this");
-		if(id_this >= 0) lCtx->setO(id_this, new TCntrNodeObj(AutoHD<TCntrNode>(this),"root"));
+		lCtx->idThis  = lCtx->ioId("this");
+		if(lCtx->idThis >= 0) lCtx->setO(lCtx->idThis, new TCntrNodeObj(AutoHD<TCntrNode>(this),"root"));
 
 		// First call
 		if(owner().startStat() && !owner().redntUse()) upValLog(true, false, DAQ_APER_FRQ);
@@ -1342,10 +1344,10 @@ void TMdPrm::disable( )
 void TMdPrm::load_( )
 {
     if(SYS->cfgCtx() && toEnable() && !enableStat())	enable();
-    loadIO();
+    loadVal();
 }
 
-void TMdPrm::loadIO( )
+void TMdPrm::loadVal( const string &attr )
 {
     if(!enableStat() || !isLogic() || !lCtx || !lCtx->func()) return;
 
@@ -1355,45 +1357,74 @@ void TMdPrm::loadIO( )
     cfg.cfg("VALUE").setExtVal(true);
     string io_bd = owner().DB()+"."+owner().tbl(type())+"_io";
 
-    //IO values loading and links set, by seek
-    for(int iIO = 0; iIO < lCtx->ioSize(); iIO++) {
-	cfg.cfg("ID").setS(lCtx->func()->io(iIO)->id());
+    //IO values loading and links set
+    for(int iIO = 0; attr.empty() && iIO < lCtx->ioSize(); iIO++) {
+	IO *oIO = lCtx->func()->io(iIO);
+	cfg.cfg("ID").setS(oIO->id());
 	if(!TBDS::dataGet(io_bd,owner().owner().nodePath()+owner().tbl(type())+"_io",cfg,TBDS::NoException)) continue;
-	if(lCtx->func()->io(iIO)->flg()&TPrmTempl::CfgLink)
+	if(oIO->flg()&TPrmTempl::CfgLink)
 	    lCtx->lnkAddrSet(iIO, cfg.cfg("VALUE").getS(TCfg::ExtValOne));	//Force to no translation
-	else if(lCtx->func()->io(iIO)->type() != IO::String || !(lCtx->func()->io(iIO)->flg()&IO::TransltText))
+	else if(oIO->type() != IO::String || !(oIO->flg()&IO::TransltText))
 	    lCtx->setS(iIO, cfg.cfg("VALUE").getS(TCfg::ExtValOne));		//Force to no translation
 	else lCtx->setS(iIO, cfg.cfg("VALUE").getS());
     }
     lCtx->chkLnkNeed = lCtx->initLnks();
+
+    //Load the dynamic parameters
+    vector<string> list;
+    vlList(list);
+    for(unsigned iL = 0; iL < list.size(); iL++) {
+	if((attr.size() && list[iL] != attr) || !(vlAt(list[iL]).at().fld().flg()&TVal::Dynamic)) continue;
+	cfg.cfg("ID").setS(list[iL]);
+	if(!TBDS::dataGet(io_bd,owner().owner().nodePath()+owner().tbl(type())+"_io",cfg,TBDS::NoException)) continue;
+	vlAt(list[iL]).at().setS(cfg.cfg("VALUE").getS(TCfg::ExtValOne), 0, true);
+    }
 }
 
 void TMdPrm::save_( )
 {
     TParamContr::save_();
-    saveIO();
+    saveVal();
 }
 
-void TMdPrm::saveIO( )
+void TMdPrm::saveVal( )
 {
     if(!enableStat() || !isLogic() || !lCtx || !lCtx->func()) return;
 
-    //Save IO and init links
     TConfig cfg(&mod->prmIOE());
     cfg.cfg("PRM_ID").setS(ownerPath(true));
     string io_bd = owner().DB()+"."+owner().tbl(type())+"_io";
+
+    //Save IOs and links from the template
     for(int iIO = 0; iIO < lCtx->func()->ioSize(); iIO++) {
-	cfg.cfg("ID").setS(lCtx->func()->io(iIO)->id());
-	cfg.cfg("VALUE").setNoTransl(!(lCtx->func()->io(iIO)->type() == IO::String &&
-		(lCtx->func()->io(iIO)->flg()&IO::TransltText) && !(lCtx->func()->io(iIO)->flg()&TPrmTempl::CfgLink)));
-	if(lCtx->func()->io(iIO)->flg()&TPrmTempl::CfgLink)
+	// Do not save dynamically updated and fixed ones
+	if(iIO == lCtx->idFreq || iIO == lCtx->idStart || iIO == lCtx->idStop || iIO == lCtx->idErr ||
+		iIO == lCtx->idSh || iIO == lCtx->idNm || iIO == lCtx->idDscr || iIO == lCtx->idThis)
+	    continue;
+
+	IO *oIO = lCtx->func()->io(iIO);
+	cfg.cfg("ID").setS(oIO->id());
+	cfg.cfg("VALUE").setNoTransl(!(oIO->type() == IO::String &&
+		(oIO->flg()&IO::TransltText) && !(oIO->flg()&TPrmTempl::CfgLink)));
+	if(oIO->flg()&TPrmTempl::CfgLink)
 	    cfg.cfg("VALUE").setS(lCtx->lnkAddr(iIO));
 	else cfg.cfg("VALUE").setS(lCtx->getS(iIO));
 	TBDS::dataSet(io_bd, owner().owner().nodePath()+owner().tbl(type())+"_io", cfg);
     }
+
+    //Save the dynamic parameters
+    vector<string> list;
+    vlList(list);
+    cfg.cfg("VALUE").setNoTransl(true);
+    for(unsigned iL = 0; iL < list.size(); iL++) {
+	if(!(vlAt(list[iL]).at().fld().flg()&TVal::Dynamic)) continue;
+	cfg.cfg("ID").setS(list[iL]);
+	cfg.cfg("VALUE").setS(vlAt(list[iL]).at().getS());
+	TBDS::dataSet(io_bd, owner().owner().nodePath()+owner().tbl(type())+"_io", cfg);
+    }
 }
 
-void TMdPrm::upValStd( )
+void TMdPrm::upValStd( int64_t tm )
 {
     if(!isStd()) return;
 
@@ -1406,14 +1437,14 @@ void TMdPrm::upValStd( )
 	pVal = vlAt(ls[iEl]);
 	if(!(pVal.at().fld().flg()&TVal::DirRead) || (pVal.at().fld().flg()&TVal::Dynamic) || owner().inWr(pVal.at().fld().reserve()))
 	    continue;
-	pVal.at().set(owner().getVal(pVal.at().fld().reserve(),w_err), 0, true);
+	pVal.at().set(owner().getVal(pVal.at().fld().reserve(),w_err), tm, true);
     }
 
     //Alarm set
     acqErr.setVal(w_err.getVal());
 }
 
-void TMdPrm::upValLog( bool first, bool last, double frq )
+void TMdPrm::upValLog( bool first, bool last, double frq, int64_t tm )
 {
     if(!isLogic() || !lCtx->func())	return;
 
@@ -1444,7 +1475,7 @@ void TMdPrm::upValLog( bool first, bool last, double frq )
 	if(lCtx->idDscr >= 0 && lCtx->ioMdf(lCtx->idDscr)) setDescr(lCtx->getS(lCtx->idDscr));
 
 	//Put values to the attributes and archives in the passive archiving mode
-	lCtx->archAttrs(this);
+	lCtx->archAttrs(this, tm);
     } catch(TError &err) {
 	mess_warning(err.cat.c_str(),"%s",err.mess.c_str());
 	mess_warning(nodePath().c_str(),_("Error of the calculation template."));
@@ -1577,7 +1608,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 //***************************************************
 //* Logical type parameter's context                *
 TMdPrm::TLogCtx::TLogCtx( TCntrNode *iobj, const string &name ) : TPrmTempl::Impl(iobj, name.c_str()),
-    chkLnkNeed(false), idFreq(-1), idStart(-1), idStop(-1), idErr(-1), idSh(-1), idNm(-1), idDscr(-1)
+    chkLnkNeed(false), idFreq(-1), idStart(-1), idStop(-1), idErr(-1), idSh(-1), idNm(-1), idDscr(-1), idThis(-1)
 {
 
 }
@@ -1642,7 +1673,7 @@ bool TMdPrm::TLogCtx::lnkOutput( int num, const TVariant &vl )
 void TMdPrm::TLogCtx::cleanLnks( bool andFunc )
 {
     TPrmTempl::Impl::cleanLnks(andFunc);
-    idFreq = idStart = idStop = idErr = idSh = idNm = idDscr = -1;
+    idFreq = idStart = idStop = idErr = idSh = idNm = idDscr = idThis = -1;
 }
 
 string TMdPrm::TLogCtx::lnkHelp( )

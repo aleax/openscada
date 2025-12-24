@@ -1,7 +1,7 @@
 
 //OpenSCADA file: xml.h
 /***************************************************************************
- *   Copyright (C) 2003-2022 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -45,26 +45,28 @@ class XMLNode
 	    LD_NO		= 0x00,		//No flag
 	    LD_Full		= 0x01,		//Load XML full
 	    LD_NoTxtSpcRemEnBeg	= 0x02,		//Do not remove spaces from begin and end tag's text, for not full mode
+	    LD_HTML		= 0x04		//Process for the HTML specific
 	};
 	enum SaveView {
-	    BrOpenPrev		= 0x01,		//Break before open tag
-	    BrOpenPast		= 0x02,		//Break after open tag
-	    BrClosePast		= 0x04,		//Break after close tag
-	    BrTextPast		= 0x08,		//Break after text
-	    BrSpecBlkPast	= 0x10,		//Break after special block
+	    BrOpenPrev		= 0x01,		//Break before the open tag
+	    BrOpenPast		= 0x02,		//Break after the open tag
+	    BrClosePast		= 0x04,		//Break after the close tag
+	    BrTextPast		= 0x08,		//Break after the text
+	    BrSpecBlkPast	= 0x10,		//Break after the special block
 	    BrAllPast		= 0x1E,		//Break after all
 	    XMLHeader		= 0x20,		//Include standard XML header
 	    XHTMLHeader		= 0x40,		//Include standard XHTML header
 	    Clean		= 0x80,		//Clean service tags: <??>, <!-- -->
 	    MissTagEnc		= 0x100,	//Omit for tag's name encoding
 	    MissAttrEnc		= 0x200,	//Omit for attribute's name encoding
-	    BinShield		= 0x400		//Shield the binary symbols [\x0-\x8\xB-\xC\x0E-\x1F] and wrong UTF-8
+	    BinShield		= 0x400,	//Shield the binary symbols [\x0-\x8\xB-\xC\x0E-\x1F] and wrong UTF-8
+	    HoldEmptyAttr	= 0x800		//Hold empty attributes, mostly as the sign in the pure HTML
 	};
 
 	//Methods
-	XMLNode( const string &name = "" ) : mName(name), mText(""), mParent(NULL)	{  }
+	XMLNode( const string &name = "" );
 	XMLNode( const XMLNode &nd );
-	~XMLNode( )				{ clear(); }
+	~XMLNode( );
 
 	XMLNode &operator=( const XMLNode &prm );
 

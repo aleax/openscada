@@ -30,7 +30,7 @@
 <td> <a href="../Modules/Siemens.html" title="Special:MyLanguage/Modules/Siemens">Siemens</a> </td>
 <td> Збір даних Siemens та Beckhoff
 </td>
-<td> 4.7 </td>
+<td> 4.8 </td>
 <td> GPL2 </td>
 <td> daq_Siemens.so </td>
 <td> en,uk,ru,de </td>
@@ -70,7 +70,7 @@
 </li>
 <li class="toclevel-1 tocsection-6"><a href="#.D0.90.D1.81.D0.B8.D0.BD.D1.85.D1.80.D0.BE.D0.BD.D0.BD.D0.B8.D0.B9_.D1.80.D0.B5.D0.B6.D0.B8.D0.BC_.D0.B7.D0.B0.D0.BF.D0.B8.D1.81.D1.83"><span class="tocnumber">4</span> <span class="toctext">Асинхронний режим запису</span></a></li>
 <li class="toclevel-1 tocsection-7"><a href="#API_.D0.BA.D0.BE.D1.80.D0.B8.D1.81.D1.82.D1.83.D0.B2.D0.B0.D1.86.D1.8C.D0.BA.D0.BE.D0.B3.D0.BE_.D0.BF.D1.80.D0.BE.D0.B3.D1.80.D0.B0.D0.BC.D1.83.D0.B2.D0.B0.D0.BD.D0.BD.D1.8F"><span class="tocnumber">5</span> <span class="toctext"><span>API користувацького програмування</span></span></a></li>
-<li class="toclevel-1 tocsection-8"><a href="#.D0.94.D0.BE.D0.B4.D0.B0.D1.82.D0.BE.D0.BA_A._.D0.9E.D0.B1.D0.BB.D0.B0.D1.81.D1.82.D1.96_.D0.94.D0.B0.D0.BD.D0.B8.D1.85_.D0.BF.D1.96.D0.B4.D0.BA.D0.BB.D1.8E.D1.87.D0.B5.D0.BD.D1.8C_ISO_TCP_.28.D0.B2.D0.B8.D1.85.D1.96.D0.B4.D0.BD.D0.B0_.D1.82.D0.B0.D0.B1.D0.BB.D0.B8.D1.86.D1.8F_LibnoDave.29"><span class="tocnumber">6</span> <span class="toctext"><span>Додаток A. Області Даних підключень ISO_TCP</span> (вихідна таблиця LibnoDave)</span></a></li>
+<li class="toclevel-1 tocsection-8"><a href="#.D0.94.D0.BE.D0.B4.D0.B0.D1.82.D0.BE.D0.BA_A._.D0.9E.D0.B1.D0.BB.D0.B0.D1.81.D1.82.D1.96_.D0.94.D0.B0.D0.BD.D0.B8.D1.85_.D0.BF.D1.96.D0.B4.D0.BA.D0.BB.D1.8E.D1.87.D0.B5.D0.BD.D1.8C_ISO_TCP"><span class="tocnumber">6</span> <span class="toctext"><span>Додаток A. Області Даних підключень ISO_TCP</span></span></a></li>
 <li class="toclevel-1 tocsection-9"><a href="#.D0.97.D0.B0.D1.83.D0.B2.D0.B0.D0.B6.D0.B5.D0.BD.D0.BD.D1.8F"><span class="tocnumber">7</span> <span class="toctext"><span>Зауваження</span></span></a></li>
 <li class="toclevel-1 tocsection-10"><a href="#.D0.9F.D0.BE.D1.81.D0.B8.D0.BB.D0.B0.D0.BD.D0.BD.D1.8F"><span class="tocnumber">8</span> <span class="toctext">Посилання</span></a></li>
 </ul>
@@ -188,7 +188,7 @@
 <ul><li> "DB1.12.b2:r:var:Variable" — Логічний у БД 1, зсув 12 та біт 2;</li>
 <li> "DB2.24.u:rw:var:Variable", "DB2.0x18.r8:w:var" — Ціле або Реальне у БД 2, зсув 24, розмір типовий та 8;</li>
 <li> "DB4.0x30.s20:r:var:Variable" — Рядок у БД 4, зсув 48 та розмір 20;</li>
-<li> "F12.b5:r:var:Variable" — Логічне у області даних Прапорці/Маркери, зміщення 12 та біт 5.</li></ul>
+<li> "F.12.b5:r:var:Variable" — Логічне у області даних Прапорці/Маркери, зміщення 12 та біт 5.</li></ul>
 <p>Лінія, що починається з символу '#', вважається коментарем та не обробляється.
 </p><p>Відповідно до визначеного переліку атрибутів здійснюється опитування та створення атрибутів параметру (рис.10).
 </p>
@@ -205,7 +205,7 @@
 <li> <i>setVl</i> — встановлюване значення, NULL (не визначено) лише для отримання.</li></ul></li></ul>
 <p><br />
 </p>
-<h2><span class="mw-headline" id=".D0.94.D0.BE.D0.B4.D0.B0.D1.82.D0.BE.D0.BA_A._.D0.9E.D0.B1.D0.BB.D0.B0.D1.81.D1.82.D1.96_.D0.94.D0.B0.D0.BD.D0.B8.D1.85_.D0.BF.D1.96.D0.B4.D0.BA.D0.BB.D1.8E.D1.87.D0.B5.D0.BD.D1.8C_ISO_TCP_.28.D0.B2.D0.B8.D1.85.D1.96.D0.B4.D0.BD.D0.B0_.D1.82.D0.B0.D0.B1.D0.BB.D0.B8.D1.86.D1.8F_LibnoDave.29"><span class="mw-headline-number">6</span> <span id="DataAreas" title="#DataAreas">Додаток A. Області Даних підключень ISO_TCP</span> (<a class="external text" href="http://www.proview.se/misc/libnodave/area.html" rel="nofollow noreferrer noopener" target="_blank">вихідна таблиця LibnoDave</a>)</span></h2>
+<h2><span class="mw-headline" id=".D0.94.D0.BE.D0.B4.D0.B0.D1.82.D0.BE.D0.BA_A._.D0.9E.D0.B1.D0.BB.D0.B0.D1.81.D1.82.D1.96_.D0.94.D0.B0.D0.BD.D0.B8.D1.85_.D0.BF.D1.96.D0.B4.D0.BA.D0.BB.D1.8E.D1.87.D0.B5.D0.BD.D1.8C_ISO_TCP"><span class="mw-headline-number">6</span> <span id="DataAreas" title="#DataAreas">Додаток A. Області Даних підключень ISO_TCP</span></span></h2>
 <table class="wikitable">
 
 <tr>
@@ -333,5 +333,5 @@
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/Siemens/uk">Modules/Siemens/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">October 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3047</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/Siemens/uk">Modules/Siemens/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">December 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3053</td></tr></table></body>
 </html>

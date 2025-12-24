@@ -94,8 +94,8 @@ class TMdPrm: public TParamContr
 	void enable( );
 	void disable( );
 
-	void upValSmpl( );
-	void upValLog( bool first, bool last, double frq );
+	void upValSmpl( int64_t tm = 0 );
+	void upValLog( bool first, bool last, double frq, int64_t tm = 0 );
 
 	TElem *dynElCntr( )	{ return &pEl; }
 	TElem &elem( )		{ return pEl; }
@@ -123,8 +123,8 @@ class TMdPrm: public TParamContr
 	void vlSet( TVal &vo, const TVariant &vl, const TVariant &pvl );
 	void vlArchMake( TVal &val );
 
-	void loadIO( );
-	void saveIO( );
+	void loadVal( const string &attr = "" );
+	void saveVal( );
 
 	//Attributes
 	TElem	pEl;				//Work atribute elements
@@ -150,7 +150,7 @@ class TMdPrm: public TParamContr
 
 	    //Attributes
 	    bool chkLnkNeed;	// Check lnks need flag
-	    int	idFreq, idStart, idStop, idErr, idSh, idNm, idDscr;	//Fixed system attributes identifiers
+	    int	idFreq, idStart, idStop, idErr, idSh, idNm, idDscr, idThis;	//Fixed system attributes identifiers
 
 	    protected:
 	    //Methods

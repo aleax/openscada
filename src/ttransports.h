@@ -54,6 +54,8 @@ class TTransportIn : public TCntrNode, public TConfig
 	TTransportIn( const string &id, const string &db, TElem *el );
 	virtual ~TTransportIn( );
 
+	string objName( );
+
 	TCntrNode &operator=( const TCntrNode &node );
 
 	string	id( )		{ return mId; }
@@ -160,6 +162,8 @@ class TTransportOut : public TCntrNode, public TConfig
 	//Methods
 	TTransportOut( const string &id, const string &db, TElem *el );
 	virtual ~TTransportOut( );
+
+	string objName( );
 
 	bool isNetwork( );
 	bool isFromInput( )		{ return !mAssociateSrcO.freeStat(); }

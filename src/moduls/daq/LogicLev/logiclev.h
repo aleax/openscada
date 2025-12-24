@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.LogicLev file: logiclev.h
 /***************************************************************************
- *   Copyright (C) 2006-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -63,7 +63,7 @@ class TMdPrm : public TParamContr
 	void enable( );
 	void disable( );
 
-	void calc( bool first, bool last, double frq );	//Calc template's algoritmes
+	void calc( bool first, bool last, double frq, int64_t tm = 0 );	//Calc template's algoritmes
 
 	//Attributes
 	float tmCalc, tmCalcMax;
@@ -91,15 +91,15 @@ class TMdPrm : public TParamContr
 	};
 
 	//Methods
-	void loadIO( );
-	void saveIO( );
+	void loadVal( const string &attr = "" );
+	void saveVal( );
 
 	//Attributes
 	TElem	pEl;				//Work atribute elements
 
 	bool	chkLnkNeed;			//Check lnk need flag
-	int	idFreq, idStart, idStop,
-		idErr, idSh, idNm, idDscr;	//Fixed system attributes identifiers
+	int	idFreq, idStart, idStop, idErr,
+		idSh, idNm, idDscr, idThis;	//Fixed system attributes identifiers
 	time_t	lastCheckUpd;
 };
 
