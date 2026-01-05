@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-26 23:23+0300\n"
+"POT-Creation-Date: 2026-01-05 14:19+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -86,8 +86,10 @@ msgstr ""
 msgid "The source is empty."
 msgstr ""
 
-#, c-format
-msgid "Spent time %s[%s]"
+msgid "Spent time on the branch "
+msgstr ""
+
+msgid "the item "
 msgstr ""
 
 msgid "Error calculating template."

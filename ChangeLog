@@ -1,3 +1,18 @@
+2026-01-05 Roman (stable)
+- LibsDB.vcaBase: The library wlb_Main appended by an extra icon 'weath13n' for
+	the widget "Weather (weather)".
+    wlb_Main: ElCadr: Adding the attribute "Parameter: Force disable PID (prmNotPID)" for disabling
+		PID show at presence SP.
+	    Hide attributes in EVAL.
+	cntrPaspExt: Generating for user action messages at changing the editable properties.
+    FIX:wlb_doc.docRepYear: Fixing of processing the last value in year for data from archives.
+- DAQ.{LogicLev,ModBus,Siemens,OPC_UA}: Stopping the controller object also with finishing the task,
+    for finishing the stopping of long tasks.
+- DAQ.LogicLev: Adding the parameter's calculation time by time of its branch at debugging.
+- FIX:UI.Vision: Commented the showEvent() function in dialogues to prevent bad window adjusting on Qt6,
+    with tracking where its still actual.
+
+
 2025-12-23 Roman (stable)
 - !!:SYS: XMLNode: The function load() appended of parsing pure HTML with: tags without closing,
 	    attributes without a value, attribute values without quoting, closing tags switching.

@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_devel_dlgs.h
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -64,7 +64,7 @@ class LibProjProp: public QDialog
 	//Protected methods
 	void keyPressEvent( QKeyEvent* e );
 	void closeEvent( QCloseEvent* );
-	void showEvent( QShowEvent* event );
+	//void showEvent( QShowEvent* event );	//?!?! Uncomment after detect where this code is needed still, due to it has problems on Qt6
 
     signals:
 	void apply(const string &);
@@ -152,7 +152,7 @@ class VisItProp : public QDialog
 	//Protected methods
 	void keyPressEvent(QKeyEvent *e);
 	void closeEvent( QCloseEvent* );
-	void showEvent( QShowEvent * event );
+	//void showEvent( QShowEvent * event );	//?!?! Uncomment after detect where this code is needed still, due to it has problems on Qt6
 
     private slots:
 	//Private slots

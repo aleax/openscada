@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.LogicLev file: logiclev.cpp
 /***************************************************************************
- *   Copyright (C) 2006-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -39,7 +39,7 @@
 #define MOD_NAME	trS("Logical level")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.11.2"
+#define MOD_VER		"2.11.4"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides the pure logical level of the DAQ parameters.")
 #define LICENSE		"GPL2"
@@ -243,7 +243,7 @@ void *TMdContr::Task( void *icntr )
 	if(cntr.endrunReq)	isStop = true;
     }
 
-    cntr.prcSt = false;
+    cntr.prcSt = cntr.runSt = false;
 
     return NULL;
 }
@@ -576,7 +576,8 @@ void TMdPrm::vlGet( TVal &val )
 	    if(tmpl->getS(idErr) != EVAL_STR) val.setS(tmpl->getS(idErr), 0, true);
 	} else val.setS("0", 0, true);
 	if(owner().messLev() == TMess::Debug && (idErr < 0 || tmpl->getS(idErr) != EVAL_STR))
-	    val.setS(val.getS(NULL,true)+": "+TSYS::strMess(_("Spent time %s[%s]"),tm2s(tmCalc).c_str(),tm2s(tmCalcMax).c_str()), 0, true);
+	    val.setS(val.getS(NULL,true)+": "+_("Spent time on the branch ")+tm2s(tmCalcAll())+"["+tm2s(tmCalcMaxAll())+"], "+
+					      _("the item ")+tm2s(tmCalc)+"["+tm2s(tmCalcMax)+"]. ", 0, true);
     }
 }
 
@@ -696,6 +697,29 @@ void TMdPrm::calc( bool first, bool last, double frq, int64_t tm )
 	mess_warning(err.cat.c_str(), "%s", err.mess.c_str());
 	mess_warning(nodePath().c_str(), _("Error calculating template."));
     }
+}
+
+float TMdPrm::tmCalcAll( )
+{
+    float vl = tmCalc;
+    vector<string> lst;
+    list(lst);
+    for(unsigned iW = 0; iW < lst.size(); ++iW)
+	if(at(lst[iW]).at().enableStat())
+	    vl += at(lst[iW]).at().tmCalcAll();
+
+    return vl;
+}
+
+float TMdPrm::tmCalcMaxAll( )
+{
+    vector<string> lst;
+    list(lst);
+    float vl = tmCalcMax;
+    for(unsigned iW = 0; iW < lst.size(); ++iW)
+	vl += at(lst[iW]).at().tmCalcMaxAll();
+
+    return vl;
 }
 
 void TMdPrm::cntrCmdProc( XMLNode *opt )

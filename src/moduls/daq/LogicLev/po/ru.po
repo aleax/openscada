@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.DAQ.LogicLev 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-26 23:23+0300\n"
+"POT-Creation-Date: 2026-01-05 14:19+0200\n"
 "PO-Revision-Date: 2007-10-29 09:45+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -84,9 +84,11 @@ msgstr ""
 msgid "The source is empty."
 msgstr ""
 
-#, c-format
-msgid "Spent time %s[%s]"
-msgstr "Затрачено времени: %s[%s]. "
+msgid "Spent time on the branch "
+msgstr "Затрачено времени на ветвь "
+
+msgid "the item "
+msgstr "элемент "
 
 msgid "Error calculating template."
 msgstr "Ошибка вычисления шаблона."
