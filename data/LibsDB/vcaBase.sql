@@ -4229,6 +4229,40 @@ IDAgMS4zODItLjI2NyAyLjY5OC0uNzMxIDMuOTE4YTEzLjAwNyAxMy4wMDcgMCAwMTIuNTYxLS4y
 NTZjNy4wODEgMCAxMi44MiA1LjczNyAxMi44MiAxMi44MTUgMCA3LjA4My01LjczOSAxMi44Mi0x
 Mi44MiAxMi44Mkg0Mi44MmMtOS4xMDMgMC0xNi40OC03LjM4LTE2LjQ4LTE2LjQ3OCAwLTkuMTA0
 IDcuMzc3LTE2LjQ4MiAxNi40OC0xNi40ODIiIGZpbGw9IiNlZmVmZWQiPjwvcGF0aD48L3N2Zz4=');
+INSERT INTO wlb_Main_mime VALUES('weath13n','image/svg+xml;2.50098','PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEi
+IHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93
+d3cudzMub3JnLzE5OTkveGxpbmsiIGRhdGEtdi01ZWQzMTcxZT0iIiB3aWR0aD0iNTBweCIgaGVp
+Z2h0PSI1MHB4IiB2aWV3Qm94PSIwIDAgMTQ4IDE0OCIgY2xhc3M9Im93bS13ZWF0aGVyLWljb24i
+PjxnIGZpbGw9IiMzYjNjNDAiPjxwYXRoIGQ9Ik03OC4wMDkgNzYuMjg2bC00LjAxIDIuMzE1LTQu
+MDA3LTIuMzE1LS4wMDQtNC42MzMgNC4wMS0yLjMxNSA0LjAxIDIuMzE4em0yMC41NC0uNTA0bC0x
+MS4wODQgMi45Ny00LjI3My0yLjQ2NnYtNC42MjVsNC4yMjEtMi40MjYgMTEuMTM2IDIuOTgzYTIu
+NTkgMi41OSAwIDEwMS4zMzctNS4wMDVsLTYuMS0xLjYzNiA1LjYyMy0zLjIzYTIuNTg3IDIuNTg3
+IDAgMDAuOTU4LTMuNTM1IDIuNTg3IDIuNTg3IDAgMDAtMy41MzUtLjk1OGwtNS42MzggMy4yMzgg
+MS42MzQtNi4xMDVhMi41OTIgMi41OTIgMCAwMC0xLjgzLTMuMTc0Yy0xLjM3Ny0uMzYtMi44MDQu
+NDUxLTMuMTcxIDEuODMxTDg0Ljg1NiA2NC43M2wtNC4yNTIgMi40NDItNC4wMy0yLjMzMXYtNC44
+ODhsOC4xNDctOC4xNDdhMi41ODcgMi41ODcgMCAwMDAtMy42NjMgMi41ODUgMi41ODUgMCAwMC0z
+LjY2MSAwbC00LjQ4NSA0LjQ4NHYtNi41MWEyLjU5IDIuNTkgMCAwMC0yLjU5LTIuNTkgMi41OSAy
+LjU5IDAgMDAtMi41OTMgMi41OXY2LjQ3OGwtNC40NS00LjQ1MmEyLjU4NyAyLjU4NyAwIDAwLTMu
+NjYzIDAgMi41ODcgMi41ODcgMCAwMDAgMy42NjNsOC4xMTMgOC4xMTV2NC45NDFsLTMuOTk3IDIu
+MzA2LTQuMjUzLTIuNDM4LTIuOTY3LTExLjA4NmEyLjU5NiAyLjU5NiAwIDAwLTMuMTctMS44MzEg
+Mi41OTIgMi41OTIgMCAwMC0xLjgzMyAzLjE3NGwxLjYzNiA2LjEwMy01LjY0LTMuMjM2YTIuNTg3
+IDIuNTg3IDAgMDAtMy41MzUuOTU4IDIuNTg3IDIuNTg3IDAgMDAuOTU4IDMuNTM0bDUuNjI1IDMu
+MjMtNi4xMDYgMS42MzdhMi41OTEgMi41OTEgMCAwMDEuMzQzIDUuMDA1bDExLjEzNi0yLjk4NSA0
+LjIyIDIuNDIzLjAwMiA0LjYzLTQuMjc0IDIuNDctMTEuMDg0LTIuOTc0YTIuNjA1IDIuNjA1IDAg
+MDAtMy4xNzMgMS44MzMgMi41ODYgMi41ODYgMCAwMDEuODMgMy4xN2w2LjA4NSAxLjYzMi01LjYx
+IDMuMjM5YTIuNTg4IDIuNTg4IDAgMDAxLjI5NCA0LjgzMWMuNDQyIDAgLjg4NS0uMTA4IDEuMjk2
+LS4zNDdsNS42MzgtMy4yNTQtMS42NDEgNi4xMjdhMi41OTIgMi41OTIgMCAwMDIuNTA1IDMuMjY0
+IDIuNTkgMi41OSAwIDAwMi40OTgtMS45MjRsMi45ODMtMTEuMTMyIDQuMjQ1LTIuNDQ3IDMuOTg5
+IDIuMzAydjUuMDAzbC04LjExMyA4LjExN2EyLjU4OCAyLjU4OCAwIDAwMS44MyA0LjQyYy42NjIg
+MCAxLjMyNS0uMjUxIDEuODMzLS43NTdsNC40NS00LjQ1MnY2LjQ3NmEyLjU5IDIuNTkgMCAwMDIu
+NTkyIDIuNTkgMi41OSAyLjU5IDAgMDAyLjU5LTIuNTl2LTYuNTFsNC40ODYgNC40ODZjLjUwNi41
+MDYgMS4xNy43NTggMS44My43NTguNjY2IDAgMS4zMjgtLjI1MiAxLjgzMS0uNzU4YTIuNTg4IDIu
+NTg4IDAgMDAwLTMuNjYzbC04LjE0Ni04LjE1di00Ljk1bDQuMDI3LTIuMzIyIDQuMjQgMi40NDcg
+Mi45ODUgMTEuMTMyYTIuNTg2IDIuNTg2IDAgMDAzLjE3IDEuODM0IDIuNTkgMi41OSAwIDAwMS44
+MzEtMy4xNzRsLTEuNjQzLTYuMTI3IDUuNjQgMy4yNTRjLjQxMS4yNC44NTYuMzQ3IDEuMjk2LjM0
+N2EyLjU4OSAyLjU4OSAwIDAwMS4yOTQtNC44MzJsLTUuNjEtMy4yMzggNi4wODEtMS42MzJhMi41
+ODYgMi41ODYgMCAwMDEuODM0LTMuMTcgMi41OTcgMi41OTcgMCAwMC0zLjE3LTEuODMzIj48L3Bh
+dGg+PC9nPjwvc3ZnPg==');
 CREATE TABLE IF NOT EXISTS 'wlb_mnEls_incl' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"PARENT" TEXT DEFAULT '' ,"ATTRS" TEXT DEFAULT '' ,"DBV" INTEGER DEFAULT '' , PRIMARY KEY ("IDW","ID"));
 INSERT INTO wlb_mnEls_incl VALUES('El_box_Alarm','El_text_alarm','/wlb_originals/wdg_Text','name;geomX;geomY;geomW;geomH;alignment;text;',2);
 INSERT INTO wlb_mnEls_incl VALUES('El_box_Alarm','box_alarm','/wlb_mnEls/wdg_El_Alarm','name;geomX;geomY;geomW;geomH;geomXsc;geomYsc;geomZ;fillColor;elLst;',2);
@@ -9420,8 +9454,8 @@ if(!prmVar.isEVal() || !prmVarIn.isEVal()) {
 	//EVAL
 	if(pVar > max || pVar < min) info_var_color = lev_var_c3 = "lightgray";
 
-	// Check an process PID regulator
-	if(!prmVar.isEVal() && !prmSp.isEVal()) {
+	// Check the PID regulator
+	if(!prmVar.isEVal() && !prmSp.isEVal() && prmNotPID != true) {
 		lev_out_en = info_out_en = !prmOut.isEVal() && (prmAnalog.isEVal() || prmAnalog == true);
 		info_sp_en = lev_sp_en = mode_en = modMan_en = modAuto_en = pnl_pid_en = true;
 
@@ -9670,7 +9704,7 @@ if(toCalcCycles > 0.1) {
 	this.attrSet("event", this.attr("event")+"usr_calc\n");	//!!!! Just to calc in the next session cycle for update
 	toCalcCycles = max(0, toCalcCycles-1);
 }
-if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'path;name;dscr;active;geomW;geomH;evProc;backColor;bordWidth;bordColor;',1748537488);
+if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',-1,'path;name;dscr;active;geomW;geomH;evProc;backColor;bordWidth;bordColor;',1766823891);
 INSERT INTO wlb_Main VALUES('grpGraph','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAqCAIAAACMZMq1AAAACXBIWXMAAAx1AAAMdQEteJR1AAAE
 xklEQVRYhdVYTW/bRhCd2S8uRVESJbOCZCSAgThBTknR3Jrmnj+R/5Kf2EvgwEacOkod24q+SIHk
 krvbA22akW0ILQSknNO+p/cWXM2sZih8//69ylSSJo7jGGPiOG6327ooALHlulEcE0IAQCmVJAn8
@@ -11868,7 +11902,7 @@ stCur = -1;
 if(!st_text.isEVal() && st_text.length) {
 	if(!fixText)	text = transTr ? tr(st_text.parse(0,":")) : st_text.parse(0,":");
 	blink = st_text.parse(2,":").toInt();
-	backClr = st_text.parse(1,":").parse(0,"-");
+	backClr = (tVl=st_text.parse(1,":").parse(0,"-")).length ? tVl : backColor;
 	if(blink) {
 		backClrBl = st_text.parse(1,":").parse(1,"-");
 		if(!backClrBl.length)	backClrBl = "gray";
@@ -12083,9 +12117,10 @@ if(pObj && view_en) {
 	for(iA = 0; iA < aLst.length; iA++) {
 		if(!hideAttrs.isEVal() && hideAttrs.match("(;|^)"+aLst[iA].slice(2)+"(;|$)").length)	continue;
 		aObj = pObj.nodeAt(aLst[iA]);
+		if((tVl=aObj.get()) == EVAL)	continue;
 		view_items += "<r><s>"+aLst[iA]+"</s>"
 									"<s>"+strEnc2HTML(aObj.descr())+"</s>"
-									"<s>"+strEnc2HTML(aObj.get())+"</s></r>";
+									"<s>"+strEnc2HTML(tVl)+"</s></r>";
 	}
 	view_items += "</tbl>";
 }
@@ -12138,7 +12173,10 @@ for(off = 0; true; ) {
 		}
 		else view_geomH = geomH-view_geomY-1;
 	}
-	else if((sval == "ws_LnAccept:/viewSet" || sval == "ws_TxtAccept:/viewSet") && (aObj=pObj.nodeAt(view_value))) aObj.set(this.viewSet.attr("value"));
+	else if((sval == "ws_LnAccept:/viewSet" || sval == "ws_TxtAccept:/viewSet") && (aObj=pObj.nodeAt(view_value))) {
+		aObj.nodePrev().messSet(view_value.slice(2)+" : "+aObj.descr()+" : "+(tVl=this.viewSet.attr("value"))+" : "+aObj.get(), 2, "OP", this.ownerSess().user());
+		aObj.set(tVl);
+	}
 	else if(sval == "ws_TableChangeSel:/trendsList")
 		for(i_tr = 0; i_tr < trN; i_tr++)
 			trObj.attrSet("prm"+i_tr+"width", ((i_tr==trendsList_value)?3:2));
@@ -12159,7 +12197,9 @@ if(f_start || selTab != prevTab) {
 		else if(wId.indexOf(prevTab) != -1) wObj.attrSet("en",false);
 	}
 	prevTab = selTab;
-}','','',-1,'name;dscr;geomW;geomH;pgGrp;backColor;bordWidth;bordColor;bordStyle;',1664089765);
+}
+
+','','',-1,'name;dscr;geomW;geomH;pgGrp;backColor;bordWidth;bordColor;bordStyle;',1766780469);
 INSERT INTO wlb_Main VALUES('objProps','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAxCAIAAADldTjtAAAAA3NCSVQICAjb4U/gAAAACXBIWXMA
 AA7EAAAOxAGVKw4bAAABvUlEQVRoge3av0rDUBTH8V9ubpNqrVrS+BcKWtFFpYidXBycHbvqSwhd
 fAHHvoEv4CIOLnHQRQcFETpYEPG/VVNtaaw1iUNRHDrJ1YNwPtMlwzn3O2S72tLy0tnoGdR6AQ4B
@@ -16695,13 +16735,16 @@ if(toBuild) {
 			bTime = SYS.timegm(0, 0, 0, 1, 0, year_value.toInt());
 			tTime = tTimeLast = SYS.timegm(0, 0, 0, 1, (pO.isCntr?-1:0), year_value.toInt());
 			eTime = SYS.timegm(0, 0, 0, 1, 0, year_value.toInt()+1)-1;
-			for(iMonth = (pO.isCntr?-1:0); !(tTime >= eTime || tTime >= SYS.time() || iMonth > 12); ) {
+			for(iMonth = (pO.isCntr?-1:0); !(tTime >= SYS.time() || iMonth > 12); ) {
 				pO.manData[tTime] = finVl = vVl = aO.getVal(1e6*tTime, false, this.doc.attr("arch").parse(0,";"));
 				if(pO.isCntr) { if(lastV != EVAL)	pO.cntrData[tTime] = finVl = vVl - lastV; else finVl = EVAL; }
 				if(firstV == EVAL)	firstV = vVl;
 				if(tTime < eTime && vVl != EVAL)	lastV = vVl;
 				if(finVl != EVAL && (curPos=floor((tTime-bTime)/86400)) >= 0)
 					pO.trData += (pO.trData.length?",":"") + (pO.isCntr?tTimeLast:tTime).toString() + "=" + finVl;
+
+				if(tTime >= eTime)	break;
+
 				tTimeLast = tTime;
 				iMonth++; tTime = SYS.timegm(0, 0, 0, 1, iMonth, year_value.toInt());
 			}
@@ -21652,7 +21695,7 @@ In the primary function of the pannel — advanced and common control, this item
 If this element using as a control panel is not required, it is firstly in the primary data representing widgets and by their specializing in particular types of data to what a separate panel can be created. Therefore, due to its high universality, due to the support of all known representative structures of DAQ-templates, it is obligatory to use in main frames, as is done in the frame "Contours group".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.4.2
+Version: 1.4.3
 License: GPLv2',32,'','','','Елемент фактично є універсальною панеллю управління та розширеного контролю різними пристроями за усіма відомими та визначеними представницькими структурами базових даних систем управління за DAQ-шаблонами:
 - аналогові: аналоговий сигнал, ручний ввід аналогового сигналу, ПІД-регулятор (аналоговий та імпульсний);
 - дискретні збірки: клапани, відсікачі, засувки, двигуни, вентилятори та різноманітні перемикачі;
@@ -21665,7 +21708,7 @@ License: GPLv2',32,'','','','Елемент фактично є універса
 Якщо використання цього елементу у якості панелі керування не є обов''язковим, у першу чергу у віджетах первинного представлення та через їх спеціалізацію на окремих типах даних, щодо яких можна створити окрему панель. То завдяки високій універсальності, через підтримку всіх відомих репрезентативних структур DAQ-шаблонів, її обов''язково використовувати у основних кадрах, як це зроблено у кадрі "Група контурів".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.4.2
+Версія: 1.4.3
 Ліцензія: GPLv2','','Элемент фактически является универсальной панелью управления и расширенного контроля различными устройствами по всем известным и определённым представительским структурам базовых данных систем управления по DAQ-шаблонам:
 - аналоговые: аналоговый сигнал, ручной ввод аналогового сигнала, ПИД-регулятор (аналоговый и импульсный);
 - дискретные сборки: клапаны, отсекатели, задвижки, двигатели, вентиляторы и различные переключатели;
@@ -21678,7 +21721,7 @@ License: GPLv2',32,'','','','Елемент фактично є універса
 Если использование этого элемента в качестве панели управления не является обязательным, в первую очередь в виджетах первичного представления и через их специализацию на отдельных типах данных, для которых можно создать отдельную панель. То благодаря высокой универсальности, через поддержку всех известных репрезентативных структур DAQ-шаблонов, её обязательно использовать в основных кадрах, как это сделано в кадре "Группа контуров".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 1.4.2
+Версия: 1.4.3
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('prescrRunSimple','geomZ','5',32,'','','lib','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('prescrEdit','numbArg','1',32,'','','labProg','','','','','','','');
@@ -23083,7 +23126,7 @@ This dialogue is currently the main one and has replaced the simple passport dia
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: PAC HARTRON
-Version: 1.2.1
+Version: 1.3.1
 License: GPLv2',32,'','','','Елемент є інформаційно-контрольним діалогом довкола параметру джерела даних — розширений паспорт параметру. На відміну від простого паспорту, розширений, окрім інформації, надає можливість контролю за атрибутами параметру та відображення історії стандартних атрибутів як у вигляді тренду, так і таблиці даних.
 
 Інформація та контроль за атрибутами параметру залишається основною функцію, яка надається у вкладці "Огляд", де формується таблиця атрибутів як вони є, із стовпчиками "Ім''я" та "Значення". Таблиця активна та за обрання доступних до запису атрибутів, та відповідних прав (root:op), знизу надається поле введення нових значень.
@@ -23108,7 +23151,7 @@ License: GPLv2',32,'','','','Елемент є інформаційно-конт
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано: ПАТ ХАРТРОН
-Версія: 1.2.1
+Версія: 1.3.1
 Ліцензія: GPLv2','','Элемент является информационно-контрольным диалогом около параметра источника данных — расширенный паспорт параметра. В отличии от простого паспорта, расширенный, кроме информации, предоставляет возможность контроля атрибутов параметра и отображения истории стандартных атрибутов как в виде тренда, так и таблицы данных.
 
 Информация и контроль атрибутов параметра остаётся основной функцией, которая предоставляется во вкладке "Обзор", где формируется таблица атрибутов как они есть, со столбцами "Имя" и "Значение". Таблица активная и при выборе доступных для записи атрибутов, и соответствующих прав (root:op), внизу предоставляется поле ввода новых значений.
@@ -23133,7 +23176,7 @@ License: GPLv2',32,'','','','Елемент є інформаційно-конт
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсировано: ПАТ ХАРТРОН
-Версия: 1.2.1
+Версия: 1.3.1
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('alarmsAct','owner','root:UI',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('alarmsAct','name','Alarms — active',32,'','','','Порушення — активні','','Нарушения — активные','','','','');
@@ -24465,17 +24508,17 @@ INSERT INTO wlb_Main_io VALUES('TextLab','dscr','The element is used to display 
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Vassily Grigoriev, the Laboratory of Vacuum Technologies
-Version: 1.3.2
+Version: 1.3.3
 License: GPLv2',32,'','','','Елемент слугує для відображення динамічних текстових міток, що формується на основі дискретних сигналів. Також цей елемент генерує повідомлення про порушення за локально визначеною умовою, атрибут ntf. Елемент загалом використовує та представляє представницьку структуру DAQ-шаблонів дискретного блоку та стану за кодом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Василь Григор''єв, Лабораторія Вакуумних Технологій
-Версія: 1.3.2
+Версія: 1.3.3
 Ліцензія: GPLv2','','Элемент служит для отображения динамических текстовых меток, которые формируется на основе дискретных сигналов. Также этот элемент генерирует уведомление про нарушения по локально определённому условию, атрибут ntf. Элемент в целом использует и представляет представительскую структуру DAQ-шаблонов дискретного блока и состояния по коду.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Василий Григорьев, Лаборатория Вакуумных Технологий
-Версия: 1.3.2
+Версия: 1.3.3
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('ImgLab','dscr','The element is used to display the dynamic image labels, which form on basis of the discrete signals. Also this element generates notifications of violations on the locally defined condition, the attribute ntf. The element commonly uses and represents the representative structure of DAQ-templates of the discrete block and the code state.
 
@@ -29512,6 +29555,9 @@ INSERT INTO wlb_Main_uio VALUES('weather','current','Weather: Current',131078,'<
 INSERT INTO wlb_Main_uio VALUES('weather','forecast','Weather: Forecast',131078,'<TVarObj>
 </TVarObj>
 ',10,'Parameter|forecast','','','Погода: прогноз','','','','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('ElCadr','prmNotPID','Parameter: Force disable PID
+Use when you want to disable PID representing for parameters with SP.',131072,'0',10,'<page>|notPID','','','Параметр: Примусово вимкнути ПІД
+Використати за бажання вимкнути представлення ПІД для параметрів із завданням.','','','','','','','','','');
 CREATE TABLE IF NOT EXISTS 'wlb_doc_io' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"IO_VAL" TEXT DEFAULT '' ,"SELF_FLG" INTEGER DEFAULT '' ,"CFG_TMPL" TEXT DEFAULT '' ,"CFG_VAL" TEXT DEFAULT '' ,"IDC" TEXT DEFAULT '' ,"uk#IO_VAL" TEXT DEFAULT '' ,"uk#CFG_TMPL" TEXT DEFAULT '' ,"ru#IO_VAL" TEXT DEFAULT '' ,"ru#CFG_TMPL" TEXT DEFAULT '' ,"ru#CFG_VAL" TEXT DEFAULT '' ,"uk#CFG_VAL" TEXT DEFAULT '' ,"sr#IO_VAL" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID","IDC"));
 INSERT INTO wlb_doc_io VALUES('docRepDay','name','Day report of the hour-averaged values',32,'','','','Добовий звіт середніх за годину значень','','Суточный отчёт среднечасовых значений','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepDay','geomZ','1',32,'','','doc','','','','','','','');
@@ -30226,7 +30272,7 @@ Manually entered data is stored or traditionally in an archive of values, with o
 The message archiver of the module FSArch must be set for the next attributes to correct work perform together this document: set "Prevent duplicates", "Consider duplicates and prevent, for equal time, category, level" and set "Time size of the archive files" to 3660 days. The module DBArch must work without such kind specific.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.3.5
+Version: 1.3.6
 License: GPLv2',32,'','','','Документ слугує для генерації добового звіту місячних значень у вигляді діаграми трендів та таблиці даних. Документ динамічного типу. Документ загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал". У якості джерела даних документу виступають переважно архіви значень DAQ-параметрів.
 
 Документом вперше запроваджено ручне введення архівних значень великого інтервалу часу вимірювання, яким у цьому випадку є місяць, як недетермінований інтервал. Найбільшу актуальність ця функція становить для лічильників, які з тієї або іншої причини неможливо підключити до системи прямо, із безперервним вимірюванням або періодичним вивантаженням ділянок архіву. Визначення параметру до ручного вводу здійснюється встановленням постійної isMan відповідного параметру, що вмикає елементи форми нагорі документу, за відповідних прав ("root" або у групі "ITW"), та доступ до даних для таблиці та тренду суворо за інтервалом документу — місяць, як і їх введення.
@@ -30240,7 +30286,7 @@ License: GPLv2',32,'','','','Документ слугує для генерац
 Архіватор повідомлень модуля FSArch має бути встановлено у наступних атрибутах для здійснення коректної роботи разом із цим документом: встановити "Запобігати дублікатам", "Вважати дублікатами та запобігати, для рівного часу, категорії, рівня" та встановити "Розмір файлів за часом" у 3660 діб. Модуль DBArch має працювати без такого роду специфіки.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.3.5
+Версія: 1.3.6
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepYear','evProc','',32,'','','','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepYear','owner','root:ITW',32,'','','lab_set','','','','','','','');

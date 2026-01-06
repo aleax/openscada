@@ -4685,7 +4685,7 @@ void ShapeProtocol::loadData( WdgView *w, bool full )
 	// Check the properties
 	for(int iIt = 0, lst_lev = -1; iIt < (int)shD->itProps.size(); iIt++)
 	    if(shD->messList[sortIts[iM].second].level >= shD->itProps[iIt].lev && shD->itProps[iIt].lev > lst_lev &&
-		TRegExp(shD->itProps[iIt].tmpl, "p").test(shD->messList[sortIts[iM].second].categ))
+		TRegExp(shD->itProps[iIt].tmpl,"p").test(shD->messList[sortIts[iM].second].categ))
 	    {
 		fnt = shD->itProps[iIt].font;
 		clr = shD->itProps[iIt].clr;

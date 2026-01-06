@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.OPC_UA file: mod_daq.cpp
 /***************************************************************************
- *   Copyright (C) 2009-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2009-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -573,7 +573,7 @@ void *TMdContr::Task( void *icntr )
 	    cntr.reqService(req);
 	} catch(TError &err){ mess_err(err.cat.c_str(), err.mess.c_str()); }
 
-    cntr.prcSt = false;
+    cntr.prcSt = cntr.runSt = false;
 
     return NULL;
 }
@@ -1423,7 +1423,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	modif();
     }
     else if(isLogic() && enableStat() && lCtx->func() && lCtx->cntrCmdProc(opt)) {
-	if(owner().period() && a_path != "/prm/cfg/attr_only") opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
+	if(owner().period() && a_path != "/cfg/attr_only") opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
     }
     else {
 	TParamContr::cntrCmdProc(opt);

@@ -1614,7 +1614,10 @@ function makeEl( pgBr, inclPg, full, FullTree )
 			formObj.style.cssText += "border: "+(bordStyle?bordStyle:"1px solid gray")+"; ";
 			formObj.style.cssText += (backStyle == null) ? 'background-color: white; ' : (backStyle.length?backStyle:'');
 		    }
-		    if(this.attrsMdf['value']) formObj.saveVal = formObj.value = this.attrs['value'];
+		    if(this.attrsMdf['value']) {
+			formObj.saveVal = this.attrs['value'];
+			if(toInit || !formObj.modify()) formObj.value = formObj.saveVal;
+		    }
 		    if(!toInit) break;
 		    formObj.disabled = !elWr;
 		    formObj.wdgLnk = this;

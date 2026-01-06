@@ -2075,9 +2075,10 @@ void LineEditProp::callDlg( )
 	QColorDialog clr_dlg(clr, this);
 	clr_dlg.setOption(QColorDialog::ShowAlphaChannel);
 	if(clr_dlg.exec() && clr_dlg.selectedColor().isValid())
-	    setValue(clr_dlg.selectedColor().name() + "-" + QString::number(clr_dlg.selectedColor().alpha()));
+	    setValue(clr_dlg.selectedColor().name() +
+		((clr_dlg.selectedColor().alpha() != 255)?"-"+QString::number(clr_dlg.selectedColor().alpha()):""));
 #else
-	clr = QColorDialog::getColor(clr,this);
+	clr = QColorDialog::getColor(clr, this);
 	if(clr.isValid()) setValue(clr.name());
 #endif
 	setFocus();
@@ -2535,8 +2536,8 @@ void DevelWdgView::wdgPopup( )
 	}
 
 	// Make widget icon
-	QAction *actMakeIco = new QAction(parentWidget()->windowIcon(),_("Create icon from the widget"),this);
-	actMakeIco->setStatusTip(_("Press for creation icon from the widget."));
+	QAction *actMakeIco = new QAction(parentWidget()->windowIcon(),_("Create pictogram from the widget"),this);
+	actMakeIco->setStatusTip(_("Press for creation pictogram from the widget."));
 	connect(actMakeIco, SIGNAL(triggered()), this, SLOT(makeIcon()));
 	popup.addAction(actMakeIco);
 

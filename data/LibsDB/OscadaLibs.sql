@@ -4782,7 +4782,7 @@ INSERT INTO tmplib_DevLib VALUES('mbBase','ModBus base','','','ModBus base templ
 Author: Roman Savochenko <roman@oscada.org>
 Total complexity: 0.5 HD
 Sponsored by, for whole complexity: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 1.4.1
+Version: 1.5.0
 License: GPLv2','','',30,0,'JavaLikeCalc.JavaScript
 //Same request to the device
 function req(PDU) {
@@ -4803,6 +4803,15 @@ if(f_start) {
 	dt = new Object(); dtI = new Object();
 	items_ = "";
 	itemsO = new Object();
+
+	//Prepare data for preprocessing
+	inPrcId = this.nodePath("_");
+	inPrcLng = "JavaLikeCalc.JavaScript";
+	inPrcLn = 0;
+	inPrcArgs = new Object();
+	inPrcArgs.this = this;
+	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
 }
 
 //Parse the items set and create user attributes
@@ -4981,6 +4990,22 @@ else {
 			}
 		}
 	}
+
+	//Call specific preprocessing procedure
+	if(inProc.length) {
+		// Checking the builtin syntax highlight
+		if(inProc.length != inPrcLn) {
+			inPrcLn = inProc.length;
+			if(!inProc.match("<SnthHgl\\b.*>.*<\\/ *SnthHgl>","gm").length)
+				inProc = SYS.DAQ.funcSnthHgl(inPrcLng).replace(new RegExp("^","gm"),"//") + "\n\n" + inProc;
+		}
+
+		// Same calculation
+		inPrcArgs.f_frq = f_frq;
+		inPrcArgs.tErr = tErr;
+		SYS.DAQ.funcCall(inPrcLng, inPrcArgs, inProc, inPrcId);
+		tErr = inPrcArgs.tErr;
+	}
 }
 
 if(!tErr.length)	tErr = "0";
@@ -4996,7 +5021,7 @@ if(tErr.toInt()) {
 			}
 		}
 }
-f_err = tErr;','','',1753792471);
+f_err = tErr;','','',1765701929);
 INSERT INTO tmplib_DevLib VALUES('SLOT','Slot LTD devices','','','The template implements support for counters and correctors of the "SLOT" LTD production. The devices protocol is flexible and uniform for implementation of reading all available archives also as setting the configuration fields, but currently there was need only for reading the hourly archives, so the template reads the daily and hourly archives and some set of the instantaneous parameters.
 
 The template includes also code for connect the counters through modems using the AT-commands.
@@ -10974,7 +10999,7 @@ Data model of the representative Logical Controller can contain both the generat
 The aggregated data in DAQ.GAQGate can be lifted to up, or used in derivative DAQ objects, or whether directly on custom frames, or in future on a Dynamic Frame, which scheduled to implement; and without any additional action you will get notification about violations on the hosts.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.1.3
+Version: 1.1.5
 License: GPLv2','Шаблон опрацювання вхідних ініціативних підключень розширює попередній шаблон опрацювання ініціативних підключень щодо асоційованих вихідних транспортів повним представлення даних віддалених хостів OpenSCADA на деякому агрегувальному сервері, чим завершуючи концепцію збору даних у пасивному режимі та ініціативного підключення.
 
 Шаблон загалом здійснює:
@@ -11002,8 +11027,8 @@ License: GPLv2','Шаблон опрацювання вхідних ініціа
 Агреговані дані у DAQ.GAQGate можуть бути підняті на гору, або використані у похідних DAQ об''єктах, або прямо на користувацьких кадрах, або у майбутньому на Динамічному Кадрі, який заплановано до реалізації; та без жодних додаткових дій ви отримаєте сповіщення про порушення на хостах.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.1.3
-Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
+Версія: 1.1.5
+Ліцензія: GPLv2','',60,0,'JavaLikeCalc.JavaScript
 function prmAdd(req, path, pId, pNm, pTp, pSrc, pLogLnk) {
 	req.childAdd("add").setAttr("path",path+"/%2fbr%2fprm_").setAttr("id",pId).setText(pNm);
 	req.childAdd("set").setAttr("path",path+"/prm_"+pId+"/%2fprm%2fst%2ftype").setText(pTp);
@@ -11064,7 +11089,7 @@ else {
 		}
 		if(rez.toInt() || !req.childGet(0).text().length || noAccess[stNm] != null) { oTrO.start(false); continue; }
 
-		stSrcKey = rand(999).toString();
+		stSrcKey = rand(255).toString(16, 2);
 		isSrcInited = isHostReqPresent = false;
 		if(!req.childGet(1).attr("rez").toInt() && (tVl=req.childGet(1).text().match("^SrcKey: *([^\\n]+)$","m")).length)
 			isSrcInited = true, stSrcKey = tVl[1];
@@ -11100,8 +11125,8 @@ else {
 			SYS.cntrReq(req);
 		}
 
-		//Initialisation
-		if(!rez.toInt() && !isSrcInited) {
+		//Initialisation and updating
+		if(!rez.toInt() /*&& !isSrcInited*/) {
 			// Creating the main control object of the Data Sources
 			req = SYS.XMLNode("CntrReqs").setAttr("path","/DAQ/LogicLev");
 			req.childAdd("add").setAttr("path","/%2fbr%2fcntr_").setAttr("id",cntrObj).setText("To Remote");
@@ -17461,17 +17486,19 @@ INSERT INTO tmplib_DevLib_io VALUES('MTP4D','type','Device type',0,16,'',2,'Ти
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','P','Pressure',2,16,'',3,'Давление','','Тиск','','');
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','tr','Output transport',4,0,'',6,'Выходной транспорт','','Вихідний транспорт','','');
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','this','Object',4,0,'',7,'Объект','','Об''єкт','','');
-INSERT INTO tmplib_DevLib_io VALUES('mbBase','transport','Transport',0,64,'Sockets.mbbase',0,'Транспорт','','Транспорт','','');
+INSERT INTO tmplib_DevLib_io VALUES('mbBase','transport','Transport
+Leave empty at including to a ModBus controller',0,64,'Sockets.mbbase',0,'','','Транспорт
+Залишити порожнім за включення до ModBus контролеру','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','addr','Device address [0...247]',1,64,'1',1,'Адрес устройства [0...247]','','Адреса пристрою [0...247]','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','mbType','ModBus type [RTU|ASCII|TCP]',0,64,'RTU',2,'Тип ModBus [RTU|ASCII|TCP]','','Тип ModBus [RTU|ASCII|TCP]','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','maxBlkSz','ModBus maximum block size [10...200]',1,64,'200',3,'Максимальный размер блока ModBus [10...200]','','Максимальний розмір блоку ModBus [10...200]','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','fragMerge','ModBus blocks merging',3,64,'1',4,'Объединение блоков ModBus','','Поєднання блоків ModBus','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','items','Items set
-Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u2|i2|u4|i4|i8|u|i|r|d|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>',5,'Набор элементов
+Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u2|i2|u4|i4|i8|u|i|r|d|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>',6,'Набор элементов
 Строки в формате "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','Набір елементів
 Рядки у форматі "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','');
-INSERT INTO tmplib_DevLib_io VALUES('mbBase','tr','Output transport',4,0,'',6,'Выходной транспорт','','Вихідний транспорт','','');
-INSERT INTO tmplib_DevLib_io VALUES('mbBase','this','Object',4,0,'',7,'Объект','','Об''єкт','','');
+INSERT INTO tmplib_DevLib_io VALUES('mbBase','tr','Output transport',4,0,'',7,'Выходной транспорт','','Вихідний транспорт','','');
+INSERT INTO tmplib_DevLib_io VALUES('mbBase','this','Object',4,0,'',8,'Объект','','Об''єкт','','');
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','zeroP','Set zero',3,32,'',4,'Установить ноль','','Встановити нуль','','');
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','zeroAP','Set atmosphere',3,32,'',5,'Установить атмосферу','','Встановити атмосферу','','');
 INSERT INTO tmplib_DevLib_io VALUES('SLOT','transport','Transport',0,64,'Sockets.SLOT:10.39.77.10:4001',0,'Транспорт','','Транспорт','','');
@@ -17868,6 +17895,7 @@ INSERT INTO tmplib_DevLib_io VALUES('ergomera125','dP3','Pressure difference 3, 
 INSERT INTO tmplib_DevLib_io VALUES('ergomera125','arhLastD','Daily archive last item',1,0,'0',66,'','','','','');
 INSERT INTO tmplib_DevLib_io VALUES('ergomera125','arhLastH','Hourly archive last item',1,0,'0',67,'','','','','');
 INSERT INTO tmplib_DevLib_io VALUES('ergomera125','this','The object',4,0,'',68,'Объект','','Об''єкт','','');
+INSERT INTO tmplib_DevLib_io VALUES('mbBase','inProc','Input processing procedure',0,68,'',5,'Входная процедура обработки','','Вхідна процедура обробки','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_LowDevLib_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '0' ,"FLAGS" INTEGER DEFAULT '0' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '0' ,"uk#NAME" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_LowDevLib_io VALUES('1602A','transport','Transport of the I2C, Serial (i2c) or
 GPIO address with function put(), mostly it''s BCM2835 (DAQ.BCM2835.pi.pi)',0,64,'i2c',0,'','','','','');

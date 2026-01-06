@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.Siemens file: siemens.cpp
 /***************************************************************************
- *   Copyright (C) 2006-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -43,7 +43,7 @@
 #define MOD_NAME	trS("Siemens DAQ and Beckhoff")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"4.6.1"
+#define MOD_VER		"4.6.4"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides for support of data sources of Siemens PLCs by means of Hilscher CIF cards (using the MPI protocol)\
  and LibnoDave library (or the own implementation) for the rest. Also there is supported the data sources of the firm Beckhoff for the\
@@ -1340,7 +1340,10 @@ TVariant TMdContr::getVal( const string &iaddr, MtxString &err )
 
     int db = -1, off = -1;
     char tp[11];
-    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) != 3 || db == -1 || off < 0)	return EVAL_REAL;
+    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) == 3) ;
+    else if(sscanf(iaddr.c_str(),"F.%i.%10s",&off,tp) == 2) db = -daveFlags;
+    else return EVAL_REAL;
+    if(off < 0) return EVAL_REAL;
 
     int ivSz = valSize(tp);	//Get real value's size
 
@@ -1399,7 +1402,10 @@ bool TMdContr::setVal( const TVariant &ivl, const string &iaddr, MtxString &err 
 
     int db = -1, off = -1;
     char tp[11];
-    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) != 3 || db == -1 || off < 0)	return true;
+    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) == 3) ;
+    else if(sscanf(iaddr.c_str(),"F.%i.%10s",&off,tp) == 2) db = -daveFlags;
+    else return EVAL_REAL;
+    if(off < 0) return EVAL_REAL;
 
     int ivSz = valSize(tp);	//Get real value's size
 
@@ -1580,7 +1586,7 @@ void *TMdContr::Task( void *icntr )
 	if(cntr.endrunReq) isStop = true;
     }
 
-    cntr.prcSt = false;
+    cntr.prcSt = cntr.runSt = false;
 
     return NULL;
 }
@@ -2238,7 +2244,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 	modif();
     }
     else if(isLogic() && enableStat() && lCtx->cntrCmdProc(opt)) {
-	if(owner().period() && a_path != "/prm/cfg/attr_only") opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
+	if(owner().period() && a_path != "/cfg/attr_only") opt->setAttr("updTm", r2s(1.5e-9*owner().period()));
     }
     else {
 	TParamContr::cntrCmdProc(opt);

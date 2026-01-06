@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.LogicLev file: logiclev.h
 /***************************************************************************
- *   Copyright (C) 2006-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -57,13 +57,18 @@ class TMdPrm : public TParamContr
 
 	TCntrNode &operator=( const TCntrNode &node );
 
-	bool isStd( ) const;
-        bool isPRefl( ) const;
+	AutoHD<TMdPrm> at( const string &nm )	{ return TParamContr::at(nm); }
 
 	void enable( );
 	void disable( );
 
+	bool isStd( ) const;
+	bool isPRefl( ) const;
+
 	void calc( bool first, bool last, double frq );	//Calc template's algoritmes
+
+	float tmCalcAll( );
+	float tmCalcMaxAll( );
 
 	//Attributes
 	float tmCalc, tmCalcMax;

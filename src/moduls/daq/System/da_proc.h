@@ -64,7 +64,7 @@ class Proc: public DA
 
     private:
 	//Methods
-	string devRead( const string &file );
+	string devRead( const string &file, bool withZero = false );
 };
 
 } //End namespace

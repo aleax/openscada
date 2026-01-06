@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_devel_dlgs.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -919,14 +919,14 @@ void LibProjProp::closeEvent( QCloseEvent *ce )
     ce->accept();
 }
 
-void LibProjProp::showEvent( QShowEvent * event )
+/*void LibProjProp::showEvent( QShowEvent * event )
 {
     QSize src = size();
     adjustSize();
     resize(size().expandedTo(src));
 
     winFit(*this);
-}
+}*/
 
 void LibProjProp::addMimeData( )
 {
@@ -1861,14 +1861,15 @@ void VisItProp::keyPressEvent( QKeyEvent *ce )
     else QDialog::keyPressEvent(ce);
 }
 
-void VisItProp::showEvent( QShowEvent * event )
+/*void VisItProp::showEvent( QShowEvent * event )
 {
     QSize src = size();
+
     adjustSize();
     resize(size().expandedTo(src));
 
     winFit(*this);
-}
+}*/
 
 void VisItProp::addAttr( )
 {

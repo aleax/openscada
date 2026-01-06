@@ -226,7 +226,7 @@ class Widget : public TCntrNode
 	void setStlLock( bool vl )	{ mStlLock = vl; }
 
 	// Storing
-	virtual void loadIO( )		{ }			//Load widget's IO
+	virtual void loadIO( bool onlyIO = false ) { }		//Load widget's IO
 	virtual void wClear( );					//Widget's changes clear
 	virtual string wChDown( const string &ia = "" );	//Widget's changes put down
 

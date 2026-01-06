@@ -36,7 +36,7 @@
 #define MOD_NAME	trS("HTTP-realization")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"3.9.4"
+#define MOD_VER		"3.9.5"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides support for the HTTP protocol for WWW-based user interfaces.")
 #define LICENSE		"GPL2"
@@ -425,7 +425,7 @@ string TProt::autoLogGet( const string &sender )
     MtxAlloc res(authM, true);
     for(unsigned iA = 0; sender.size() && iA < mALog.size(); iA++)
 	for(int aoff = 0; (addr=TSYS::strParse(mALog[iA].addrs,0,";",&aoff)).size(); )
-	    if(TRegExp(addr, "p").test(sender)) return mALog[iA].user;
+	    if(TRegExp(addr,"p").test(sender)) return mALog[iA].user;
 
     return "";
 }
@@ -457,8 +457,8 @@ void TProt::outMess( XMLNode &io, TTransportOut &tro )
 	hostTr = tro.addr();
 
 	//Setting for new address
-	if(!host.empty() && host != hostTr) { tro.stop(); tro.setAddr(host); hostTr = host; }
-	host = hostTr;
+	if(host.size() && host != hostTr) tro.setAddr(host);
+	if(host.empty() && (host=io.attr("HostHdr")).empty()) host = hostTr;
 
 	//Prepare request
 	if(io.name() == "GET") ;

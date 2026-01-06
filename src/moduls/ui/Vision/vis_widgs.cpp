@@ -491,12 +491,19 @@ FontDlg::FontDlg( QWidget *parent, const QString &ifnt )
 
 QString FontDlg::font( )
 {
-    return QString("%1 %2 %3 %4 %5 %6").arg(TRegExp(" ").replace(fntSel->currentFont().family().toStdString(),"_").c_str()).
-					arg(spBox->value()).
-					arg(chBold->checkState()?"1":"0").
-					arg(chItalic->checkState()?"1":"0").
-					arg(chUnder->checkState()?"1":"0").
-					arg(chStrike->checkState()?"1":"0");
+    string vl = TRegExp(" ","g").replace(fntSel->currentFont().family().toStdString(),"_") + " " + i2s(spBox->value());
+    if(chBold->checkState() || chItalic->checkState() || chUnder->checkState() || chStrike->checkState()) {
+	vl += (chBold->checkState()?" 1":" 0");
+	if(chItalic->checkState() || chUnder->checkState() || chStrike->checkState()) {
+	    vl += (chItalic->checkState()?" 1":" 0");
+	    if(chUnder->checkState() || chStrike->checkState()) {
+		vl += (chUnder->checkState()?" 1":" 0");
+		if(chStrike->checkState()) vl += " 1";
+	    }
+	}
+    }
+
+    return vl.c_str();
 }
 
 void FontDlg::setFont( const QString &fnt )
@@ -504,7 +511,7 @@ void FontDlg::setFont( const QString &fnt )
     char family[101]; strcpy(family,"Arial");
     int size = 10, bold = 0, italic = 0, underline = 0, strike = 0;
     sscanf(fnt.toStdString().c_str(),"%100s %d %d %d %d %d",family,&size,&bold,&italic,&underline,&strike);
-    fntSel->setCurrentFont(QFont(TRegExp("_").replace(family," ").c_str()));
+    fntSel->setCurrentFont(QFont(TRegExp("_","g").replace(family," ").c_str()));
     spBox->setValue(size);
     chBold->setCheckState(bold?Qt::Checked:Qt::Unchecked);
     chItalic->setCheckState(italic?Qt::Checked:Qt::Unchecked);

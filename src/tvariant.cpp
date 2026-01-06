@@ -27,7 +27,7 @@
 #include <algorithm>
 #include <pcre.h>
 
-#include <tsys.h>
+#include "tsys.h"
 #include "tvariant.h"
 
 using namespace OSCADA;
@@ -1255,6 +1255,7 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
     //  cp - source codepage.
     if(id == "load" && prms.size()) {
 	XMLNode nd;
+	string rez = "0";
 	//  Load from file
 	if(prms.size() >= 2 && prms[1].getB()) {
 	    string s_buf;
@@ -1272,15 +1273,17 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
 		mess_warning("XMLNodeObj", _("Closing the file %d error '%s (%d)'!"), hd, strerror(errno), errno);
 	    if(!fOK) return TSYS::strMess(_("3:Error loading the file '%s'."), prms[0].getS().c_str());
 
-	    try{ nd.load(s_buf, ((prms.size()>=3)?prms[2].getI():0), ((prms.size()>=4)?prms[3].getS():Mess->charset())); }
-	    catch(TError &err) { return "1:"+err.mess; }
+	    try { nd.load(s_buf, ((prms.size()>=3)?prms[2].getI():0), ((prms.size()>=4)?prms[3].getS():Mess->charset())); }
+	    catch(TError &err) { rez = "1:"+err.mess; }
 	}
 	//  Load from string
 	else
-	    try{ nd.load(prms[0].getS(), ((prms.size()>=3)?prms[2].getI():0), Mess->charset()); }
-	    catch(TError &err) { return "1:"+err.mess; }
+	    try { nd.load(prms[0].getS(), ((prms.size()>=3)?prms[2].getI():0), Mess->charset()); }
+	    catch(TError &err) { rez = "1:"+err.mess; }
+
 	fromXMLNode(nd);
-	return string("0");
+
+	return rez;
     }
     // string save(int flg = 0, string path = "", string cp = "UTF-8") - save XML-tree to string or file stream
     //  flg - save options:
@@ -1351,8 +1354,8 @@ void XMLNodeObj::fromXMLNode( XMLNode &nd )
 
     vector<string> alst;
     nd.attrList(alst);
-    for(unsigned i_a = 0; i_a < alst.size(); i_a++)
-	propSet(alst[i_a], nd.attr(alst[i_a]));
+    for(unsigned iA = 0; iA < alst.size(); iA++)
+	propSet(alst[iA], nd.attr(alst[iA]));
 
     for(unsigned iCh = 0; iCh < nd.childSize(); iCh++) {
 	XMLNodeObj *xn = new XMLNodeObj();
