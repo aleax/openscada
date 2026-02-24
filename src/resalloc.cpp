@@ -1,7 +1,7 @@
 
 //OpenSCADA file: resalloc.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -173,11 +173,11 @@ void ResString::setVal( const string &vl )
     mRes.unlock();
 }
 
-string ResString::getVal( )
+string ResString::getVal( ) const
 {
-    mRes.lock();
+    const_cast<ResString*>(this)->mRes.lock();
     string rez(str.data(), str.size());	//Bypass for COW algorithm prevent
-    mRes.unlock();
+    const_cast<ResString*>(this)->mRes.unlock();
     return rez;
 }
 

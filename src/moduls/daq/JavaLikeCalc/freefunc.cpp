@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.JavaLikeCalc file: freefunc.cpp
 /***************************************************************************
- *   Copyright (C) 2005-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -1634,7 +1634,11 @@ TVariant Func::oFuncCall( TVariant &vl, const string &prop, vector<TVariant> &pr
 		// string path2sep( string sep = "." ) - convert path in this string to separated by <sep> string.
 		//  sep - item separator
 		if(prop == "path2sep")
-		    return TSYS::path2sepstr(vl.getS(), (prms.size() && prms[0].getS().size()) ? prms[0].getS()[0] : '.');
+		    return TSYS::path2sepstr(vl.getS(), (prms.size() && prms[0].getS().size())?prms[0].getS()[0]:'.');
+		// string sep2path( string sep = "." ) - convert eparated by <sep> string to path.
+		//  sep - item separator
+		if(prop == "sep2path")
+		    return TSYS::sepstr2path(vl.getS(), (prms.size() && prms[0].getS().size())?prms[0].getS()[0]:'.');
 		// string trim( string cfg = " \n\t\r" ) - string trimming at begin and end for symbols <cfg>.
 		//  cfg - trimming symbols
 		if(prop == "trim") return sTrm(vl.getS(), prms.size() ? prms[0].getS() : " \n\t\r");

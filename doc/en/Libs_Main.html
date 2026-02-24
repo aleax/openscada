@@ -2366,14 +2366,14 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <tr>
 <td> <span id="UPS" title="#UPS"><h3><span class="mw-headline" id="Uninterruptible_Power_Supply_.28UPS.29"><span class="mw-headline-number">2.1</span> Uninterruptible Power Supply (<a href="Libs_Main.html#UPS" title="Special:MyLanguage/Libs/Main">UPS</a>)</span></h3></span>
 </td>
-<td> 2.1 </td>
+<td> 2.2 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk, ru 
 </td>
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a>
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="850" src="files/LibsMainUPSOp.png" width="385" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="895" src="files/LibsMainUPSOp.png" width="378" /></a></div>
 <p>Data combination of the Uninterruptible Power Supply in a complex object of the attribute "All items". The template initially designed to use together with the DAQ-module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" in the part "UPS" and to represent this data by the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" as a complex object with properties, signalling at single borders and writing.
 </p><p>Next the template was expanded by direct implementing UPS or Power Inverters which support is missing in <a class="external text" href="https://networkupstools.org/" rel="nofollow noreferrer noopener" target="_blank">NUT</a> (in ground of the part "UPS"), and such the first device became <a class="external text" href="https://www.mustpower.com/product/ep2100-pro-series-dc12v-300-1000w/" rel="nofollow noreferrer noopener" target="_blank">Must EP2100 PRO</a>. And for that there also was appended of custom definition the device's properties to place as DAQ-Attributes with the possibility of the description redefinition.
 </p>
@@ -2549,6 +2549,15 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> Full access </td>
 <td> Variable </td>
 <td> 70
+</td></tr>
+<tr>
+<td> hyst </td>
+<td> Hysteresis of borders,&nbsp;% </td>
+<td> Real </td>
+<td> Input </td>
+<td> Full access </td>
+<td> Variable </td>
+<td> 5
 </td></tr>
 <tr>
 <td> this </td>
@@ -2869,8 +2878,8 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> Full access </td>
 <td> Variable </td>
 <td>
-<pre>160:Uncorrectable sectors count when read/write (160)
-161:Number of Valid Spare Blocks (161)
+<pre>161:Number of Valid Spare Blocks (161)
+162:Uncorrectable Sector Count (162)
 163:Number of Initial Invalid Blocks (163)
 164:Total Erase Count (164)
 165:Block Erase Count (165)
@@ -3886,5 +3895,5 @@ Zero or negative value for disabling the control!
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main/en">Libs/Main/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">December 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3053</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main/en">Libs/Main/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">February 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3055</td></tr></table></body>
 </html>

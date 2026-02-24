@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tarchval.cpp
 /***************************************************************************
- *   Copyright (C) 2006-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -2638,11 +2638,11 @@ void TVArchEl::getVals( TValBuf &buf, int64_t ibeg, int64_t iend, bool onlyLocal
 
 		    lstStat = SYS->daq().at().rdStRequest(sPrm.at().owner().workId(), req, lstStat, false);
 		    bool evalOk = false, noEvalOk = false;
-		    if(!lstStat.empty() && !s2i(req.attr("rez")) && s2ll(req.attr("tm_grnd")) && s2ll(req.attr("tm"))) {
+		    int64_t bbeg, bend, bper;
+		    if(!lstStat.empty() && !s2i(req.attr("rez")) &&
+			    (bbeg=s2ll(req.attr("tm_grnd"))) && (bend=s2ll(req.attr("tm"))) && (bper=s2ll(req.attr("per"))))
+		    {
 			// Get values and put to buffer
-			int64_t bbeg = s2ll(req.attr("tm_grnd"));
-			int64_t bend = s2ll(req.attr("tm"));
-			int64_t bper = s2ll(req.attr("per"));
 			int val_tp = s2i(req.attr("vtp"));
 			int prevPos = 0, curPos;
 			string prevVal = EVAL_STR, curVal;

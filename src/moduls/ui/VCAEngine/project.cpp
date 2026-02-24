@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VCAEngine file: project.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -37,7 +37,7 @@ using namespace VCA;
 Project::Project( const string &id, const string &name, const string &lib_db ) :
     TConfig(&mod->elProject()), enableByNeed(false), mId(cfg("ID")), mDB(lib_db), mPermit(cfg("PERMIT").getId()),
     mPer(cfg("PER").getId())/*, mFlgs(cfg("FLGS").getId())*/, mStyleIdW(cfg("STYLE").getId()), mWrToStl(cfg("WR_TO_STYLE").getBd()),
-    mEnable(false), mFuncM(true)
+    mEnable(false), mFuncM(true), mJustCreated(true)
 {
     mId = id;
     cfg("NAME").setS(name);
@@ -231,6 +231,8 @@ void Project::load_( TConfig *icfg )
 	    mStProp[cStl.cfg("ID").getS()] = vlst;
 	}
     }
+
+    mJustCreated = false;
 }
 
 void Project::save_( )
@@ -238,6 +240,8 @@ void Project::save_( )
     if(enableByNeed)	return;
 
     TBDS::dataSet(DB()+"."+mod->prjTable(), mod->nodePath()+"PRJ", *this);
+
+    mJustCreated = false;
 
     //Resources copy
     if(mDB_MimeSrc.size() || DB(true).size()) {
@@ -936,7 +940,8 @@ void Project::cntrCmdProc( XMLNode *opt )
 //* Page: Project's page                         *
 //************************************************
 Page::Page( const string &iid, const string &isrcwdg ) : Widget(iid), TConfig(&mod->elPage()), manCrt(false),
-    mFlgs(cfg("FLGS").getId()), mProcPer(cfg("PROC_PER").getId()), mTimeStamp(cfg("TIMESTAMP").getId())
+    mFlgs(cfg("FLGS").getId()), mProcPer(cfg("PROC_PER").getId()), mTimeStamp(cfg("TIMESTAMP").getId()),
+    mJustCreated(true)
 {
     cfg("ID").setS(id());
 
@@ -1246,6 +1251,8 @@ void Page::load_( TConfig *icfg )
     loadIO();
 
     setStlLock(false);
+
+    mJustCreated = false;
 }
 
 void Page::loadIO( bool onlyIO )
@@ -1320,6 +1327,8 @@ void Page::save_( )
     //Save widget's attributes
     if(enable()) mod->attrsSave(*this, ownerProj()->DB()+"."+ownerProj()->tbl(), addr(), "", false, &errors, &warnings);
 
+    mJustCreated = false;
+
     //Updation/saving here the removing mark "<deleted>" of the included widgets since the storage can be changed
     if(!parent().freeStat()) {
 	TConfig cEl(&mod->elInclWdg());
@@ -1339,6 +1348,10 @@ void Page::save_( )
 
     if(errors.size())		throw TError(TError::Core_CntrError, nodePath(), errors);
     else if(warnings.size())	throw TError(TError::Core_CntrWarning, nodePath(), warnings);
+
+    //Control of saving-storing the containers
+    if(ownerPage() && ownerPage()->justCreated()) ownerPage()->save();
+    else if(!ownerPage() && ownerProj()->justCreated()) ownerProj()->save();
 }
 
 void Page::wClear( )

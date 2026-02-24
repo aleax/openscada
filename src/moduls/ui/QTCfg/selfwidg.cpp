@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.QTCfg file: selfwidg.cpp
 /***************************************************************************
- *   Copyright (C) 2004-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2004-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -368,11 +368,6 @@ TextEdit::TextEdit( QWidget *parent, const char *name, bool prev_dis ) :
     edFld->setStyle(new QCommonStyle());	//Force style set for resize allow everywhere
 #endif*/
     edFld->setContextMenuPolicy(Qt::CustomContextMenu);
-#if QT_VERSION >= 0x050A00
-    edFld->setTabStopDistance(20);
-#else
-    edFld->setTabStopWidth(20);
-#endif
     edFld->setAcceptRichText(false);
     connect(edFld, SIGNAL(textChanged()), this, SLOT(changed()));
     connect(edFld, SIGNAL(cursorPositionChanged()), this, SLOT(curPosChange()));
@@ -439,6 +434,13 @@ void TextEdit::setText( const QString &text )
     edFld->document()->setModified(false);
     isInit = false;
     changed();
+
+    int tabW = QFontMetrics(edFld->document()->defaultFont()).size(Qt::TextSingleLine,"00000000").width();
+#if QT_VERSION >= 0x050A00
+    edFld->setTabStopDistance(tabW);
+#else
+    edFld->setTabStopWidth(tabW);
+#endif
 }
 
 void TextEdit::setSnthHgl( XMLNode nd )

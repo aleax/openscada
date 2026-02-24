@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tfunction.h
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -109,7 +109,7 @@ class TFunction : public TCntrNode
 	virtual	string name( )		{ return ""; }
 	virtual	string descr( )		{ return ""; }
 	virtual	string prog( )		{ return ""; }
-	virtual	string stor( ) const	{ return mStor; }
+	virtual	string stor( ) const	{ return mStor.getVal(); }
 	bool	startStat( ) const	{ return runSt; }
 	int	use( )			{ return used.size(); }
 	ResRW	&fRes( )		{ return mFRes; }
@@ -147,8 +147,8 @@ class TFunction : public TCntrNode
 	void preDisable( int flag );
 
 	//Attributes
-	string		mId,
-			mStor;			//Link to storage
+	string		mId;
+	ResString	mStor;			//Link to storage
 	bool		runSt, beStart;
 	TValFunc	*mTVal;
 	vector<TValFunc*> used;

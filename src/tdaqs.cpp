@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tdaqs.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -715,7 +715,7 @@ void TDAQS::cntrCmdProc( XMLNode *opt )
 		for(unsigned iC = 0; iC < cls.size(); iC++) {
 		    cntr = at(mls[iM]).at().at(cls[iC]);
 		    if(nId)		nId->childAdd("el")->setText(mls[iM]+"."+cls[iC]);
-		    if(nNm)		nNm->childAdd("el")->setText(cntr.at().name());
+		    if(nNm)		nNm->childAdd("el")->setText(trD(cntr.at().name()));
 		    if(nStart)		nStart->childAdd("el")->setText(cntr.at().startStat()?"1":"0");
 		    if(nRdndt)		nRdndt->childAdd("el")->setText(i2s(cntr.at().redntMode()));
 		    if(nPrefRun)	nPrefRun->childAdd("el")->setText(cntr.at().redntRun());

@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tvariant.h
 /***************************************************************************
- *   Copyright (C) 2010-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2010-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -311,6 +311,7 @@ class XMLNodeObj : public TVarObj
 	void childAdd( AutoHD<XMLNodeObj> nd );
 	void childIns( unsigned id, AutoHD<XMLNodeObj> nd );
 	void childDel( unsigned id );
+	void childDel( AutoHD<XMLNodeObj> nd );
 
 	string getStrXML( const string &oid = "" );
 	static AutoHD<TVarObj> parseStrXML( XMLNode *nd = NULL );

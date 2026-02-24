@@ -1,7 +1,7 @@
 
 //OpenSCADA module Protocol.ModBus file: modbus_prt.h
 /***************************************************************************
- *   Copyright (C) 2008-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2008-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -43,7 +43,7 @@ using namespace OSCADA;
 #define PRT_NAME	trS("Server ModBus")
 #define PRT_TYPE	SPRT_ID
 #define PRT_SUBVER	SPRT_VER
-#define PRT_MVER	"2.11.0"
+#define PRT_MVER	"2.11.1"
 #define PRT_AUTHORS	trS("Roman Savochenko")
 #define PRT_DESCR	trS("Provides implementation of ModBus protocols. ModBus/TCP, ModBus/RTU and ModBus/ASCII protocols are supported.")
 #define PRT_LICENSE	"GPL2"
@@ -154,8 +154,13 @@ class Node : public TFunction, public TConfig
 	};
 	class SData : public TPrmTempl::Impl {
 	    public:
-		SData( TCntrNode *iobj, string name_c ) : TPrmTempl::Impl(iobj, name_c.c_str()),
+		SData( Node *iobj, string name_c ) : TPrmTempl::Impl(iobj, name_c.c_str()),
 		    rReg(0), wReg(0), rCoil(0), wCoil(0), rCoilI(0), rRegI(0), chkLnkNeed(false) { }
+
+		bool lnkInit( int num, bool toRecnt = false ) {
+		    ((Node*)obj)->io(num)->setRez(lnkAddr(num));	//Due to the links are loaded from here at enabling
+		    return TPrmTempl::Impl::lnkInit(num, toRecnt);
+		}
 
 		map<int,SIO> regR, regW, coilR, coilW, coilI, regI;
 		float	rReg, wReg, rCoil, wCoil, rCoilI, rRegI;

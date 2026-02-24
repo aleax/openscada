@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tparamcontr.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -32,7 +32,8 @@ using namespace OSCADA;
 //*************************************************
 //* TParamContr                                   *
 //*************************************************
-TParamContr::TParamContr( const string &name, TTypeParam *tpprm ) : TConfig(tpprm), mRdPrcTm(0), mPrm(-1), mEn(false), tpParm(tpprm)
+TParamContr::TParamContr( const string &name, TTypeParam *tpprm ) :
+    TConfig(tpprm), mRdPrcTm(0), mPrm(-1), mEn(false), tpParm(tpprm), mJustCreated(true)
 {
     cfg("SHIFR") = mId = name;	//!! To prevent the ID location changing on the parameter type change
 
@@ -297,6 +298,8 @@ void TParamContr::load_( TConfig *icfg )
     }
 
     LoadParmCfg();
+
+    mJustCreated = false;
 }
 
 void TParamContr::save_( )
@@ -306,12 +309,19 @@ void TParamContr::save_( )
     TBDS::dataSet(owner().DB()+"."+owner().tbl(type()), owner().owner().nodePath()+owner().tbl(type()), *this);
     if(SYS->cfgCtx(true)) SYS->cfgCtx(true)->setAttr("prmTp", type().name);
 
+    mJustCreated = false;
+
     //Save archives
     vector<string> aLs;
     vlList(aLs);
     for(unsigned iA = 0; iA < aLs.size(); iA++)
 	if(!vlAt(aLs[iA]).at().arch().freeStat())
 	    vlAt(aLs[iA]).at().arch().at().save();
+
+    //Control of saving-storing the containers
+    TParamContr *ownPrm = dynamic_cast<TParamContr*>(nodePrev());
+    if(ownPrm && ownPrm->justCreated())	ownPrm->save();
+    else if(!ownPrm && owner().justCreated())	owner().save();
 }
 
 bool TParamContr::cfgChange( TCfg &co, const TVariant &pc )

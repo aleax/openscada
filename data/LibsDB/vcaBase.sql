@@ -14635,8 +14635,164 @@ hEDETWYCQPPx3jXHq1fzHL6txU3WAIDWWmu91bQL11rX2r9uT87JzVfeGAdQ4wBqHECNA6hxADUO
 oMYB1DiAGgdQ4wBqHECNA6hxADUOoMYB1DiAGlZVVZYl9TOWOvZTmt+dzxFiZy2maZplGe2zlhNj
 iCo5n2MMpxA3+0d2G59vr97Pl0/n3D8LqJ5efnonpUi1mb1PkgSHYei6jvphSzVTP0WYvQcQMQRE
 /AXQVVbxbbsSbAAAAABJRU5ErkJggg==','/wlb_originals/wdg_Box',0,'JavaLikeCalc.JavaScript
-var termPanel;				//Terminator panel, used to control complex fields
+/*TODO:
+  - Constants setting into free generic and additional links
+	?> What a sense of separation links
+  - Automatic layouting:
+    - create profiles of source types through extending rules (empty vId) of visual items
+    - trace the sources and fill from top-left to bottom by columns
+*/
+
+var termPanel;		//Terminator panel, used to control complex fields
+var visualElsO;		//Object of the visual elements
 var showAttrsOfPrms;	//The status of showing attributes for parameters
+var isModified;		//Modification mark for saving into the session
+
+//Applying to the source <isrc> for the visual element <ivEl>
+//---------------------------------------------------------
+function fItApply(ivEl, isrc, iprms)
+{
+	//Parsing the source address
+	src = isrc, src_attr = "";
+	off = src.length;
+	isPrm = ((tVl=src.parseEnd(0,".",off)).indexOf("prm_") == 0);
+	if(!isPrm) src_attr = tVl, src = src.slice(0, off+1);
+
+	//Detecting the visual element
+	vEl = ivEl;
+
+	//Placing new visual item
+	if((visualElO=visualElsO.getElementBy(vEl.parse(0)+"."+vEl.parse(1))) != null && visualElO.name() == "el") {
+		if(visualElO.getElementBy(src) != null)	return;	//The source was connected already
+
+		vEl_attr = vEl.parse(2);
+		if(vEl_attr.length) vEl = vEl.parse(0)+"."+vEl.parse(1);
+
+		vIt = visualElO.attr("wId");
+		for(iIt = 1; visualElO.getElementBy(vIt+"_"+iIt,"id") != null; iIt++) ;
+		vIt += "_"+iIt;
+
+		itO = visualElO.childAdd("it");
+		itO.setAttr("id", vIt);
+	}
+	else if((visualElO=visualElsO.getElementBy(vEl.parse(0))) != null && visualElO.name() == "it") {
+		vEl_attr = vEl.parse(1), vEl = vEl.parse(0);
+		itO = visualElO, visualElO = itO.parent();
+		vIt = itO.attr("id");
+	}
+	else return;
+
+	if(!(nwlO=this.wdgAt(vIt))) {
+		nwlO = this.wdgAdd(vIt, "", "/wlb_"+visualElO.attr("id").replace(".","/wdg_"));
+		if((tVl=itO.attr("pos")).length)
+			nwlO.attrSet("geomX",tVl.parse(0,":")).attrSet("geomY",tVl.parse(1,":"));
+		if((tVl=itO.attr("geom")).length)
+			nwlO.attrSet("geomXsc", tVl.parse(0,":").toReal()/visualElO.attr("geom").parse(0,":").parse(0,"-").toReal())
+			    .attrSet("geomYsc", tVl.parse(1,":").toReal()/visualElO.attr("geom").parse(1,":").parse(0,"-").toReal());
+	}
+	//Default settings
+	if(!itO.attr("pos").length) itO.attrSet("pos", "0:0");	//???? Implement with layouting
+	if(!itO.attr("geom").length) {
+		if(!(tVl=visualElO.attr("geom")).length)
+			visualElO.attrSet("geom", (tVl=""+nwlO.attr("geomW")+"-"+nwlO.attr("geomXsc")+":"+nwlO.attr("geomH")+"-"+nwlO.attr("geomYsc")));
+		itO.attrSet("geom", ""+(tVl.parse(0,":").parse(0,"-").toReal()*tVl.parse(0,":").parse(1,"-").toReal())+":"+
+					(tVl.parse(1,":").parse(0,"-").toReal()*tVl.parse(1,":").parse(1,"-").toReal()) );
+	}
+	//Applying user settings
+	if(iprms.length) {
+		if((tVl=iprms.parse(0,":")).length) {
+			itO.attrSet("pos", tVl+":"+itO.attr("pos").parse(1,":"));
+			nwlO.attrSet("geomX", tVl);
+		}
+		if((tVl=iprms.parse(1,":")).length) {
+			itO.attrSet("pos", itO.attr("pos").parse(0,":")+":"+tVl);
+			nwlO.attrSet("geomY", tVl);
+		}
+		if((tVl=iprms.parse(2,":")).length) {
+			itO.attrSet("geom", tVl+":"+itO.attr("geom").parse(1,":"));
+			nwlO.attrSet("geomXsc", tVl.toReal()/visualElO.attr("geom").parse(0,":").parse(0,"-").toReal());
+		}
+		if((tVl=iprms.parse(3,":")).length) {
+			itO.attrSet("geom", itO.attr("geom").parse(0,":")+":"+tVl);
+			nwlO.attrSet("geomYsc", tVl.toReal()/visualElO.attr("geom").parse(1,":").parse(0,"-").toReal());
+		}
+		isModified = true;
+	}
+	delete nwlO;
+
+	//this.messInfo("TEST 00: "+src+" < "+vEl+": vEl_attr="+vEl_attr+", src_attr="+src_attr+", isPrm="+isPrm);
+	//this.messInfo("TEST 00a: "+visualElO.save());
+
+	//Connecting the source
+	if(src.length) {
+		// Checking the presence
+		srcs = itO.getElementsBy("src", src);
+		for(srcO = null, iSrc = 0; srcO == null && iSrc < srcs.length; iSrc++)
+			if(srcs[iSrc].attr("vAttr") == vEl_attr && srcs[iSrc].attr("sAttr") == src_attr)
+				srcO = srcs[iSrc];
+		delete srcs;
+
+		// Adding a new record
+		if(srcO == null) {
+			srcO = itO.childAdd("src");
+			srcO.setAttr("id", src).setAttr("sAttr",src_attr).setAttr("vAttr",vEl_attr);
+		}
+
+		//Search associated attributes at missing
+		if(!isPrm && !vEl_attr.length) vEl_attr = visualElO.attr("lnkAttrs").parse(0,";").parse(0,"-");
+		//Searching the first linking attribute of the parameter
+		else if(isPrm) {
+			CntrCurO = SYS.DAQ.nodeAt(src,".");
+			availAttrs = CntrCurO.nodeList("a_");
+
+			for(lnAOff = 0; !src_attr.length && (lnkAttr=visualElO.attr("lnkAttrs").parse(0,";",lnAOff)).length; )
+				for(iEl = 0; !src_attr.length && iEl < availAttrs.length; iEl++)
+					if(availAttrs[iEl].slice(2) == ((tVl=lnkAttr.parse(1,"-")).length?tVl:lnkAttr.parse(0,"-")))
+						src_attr = availAttrs[iEl], vEl_attr = lnkAttr.parse(0,"-");
+		}
+
+		//Linking single attribute
+		//this.messInfo("TEST 01: ''"+itO.attr("id")+"."+vEl_attr+"'' > prm:"+src.sep2path().replace("/prm_","/")+"/"+src_attr.slice(2));
+
+		if(isPrm) this.linkSet(itO.attr("id")+"."+vEl_attr, "prm:"+src.sep2path().replace("/prm_","/"), true);
+		else this.linkSet(itO.attr("id")+"."+vEl_attr, "prm:"+src.sep2path().replace("/prm_","/")+"/"+src_attr.slice(2), false);
+
+		isModified = true;
+	}
+}
+
+//Removing the source <isrc> from the visual element <ivEl> and itself from the page at no item
+//---------------------------------------------------------------------------------------------
+function fItRemove(isrc, ivEl)
+{
+	//Parsing the source address
+	src = isrc, src_attr = "";
+	off = src.length;
+	isPrm = ((tVl=src.parseEnd(0,".",off)).indexOf("prm_") == 0);
+	if(!isPrm) src_attr = tVl, src = src.slice(0, off+1);
+
+	//Parsing the visual element ID
+	vEl = ivEl.parse(0), vEl_attr = ivEl.parse(1);
+
+	//Getting the visual item
+	if((visualElO=visualElsO.getElementBy(vEl)) == null) return;
+	for(iSrc = 0; iSrc < visualElO.childSize(); iSrc++)
+		if(visualElO.childGet(iSrc).attr("id") == src &&
+			visualElO.childGet(iSrc).attr("sAttr") == src_attr &&
+			visualElO.childGet(iSrc).attr("vAttr") == vEl_attr)
+		{
+			visualElO.childDel(iSrc);
+			if(visualElO.childSize())
+				this.linkSet(ivEl, "", false);
+			else {
+				this.wdgDel(vEl);
+				visualElO.parent().childDel(visualElO);
+				delete visualElO;
+			}
+			isModified = true;
+			break;
+		}
+}
 
 if(f_start) {
 	//List of the visualisation elements, with actual ones on the screen as the subtags
@@ -14645,17 +14801,15 @@ if(f_start) {
 	//    src - ID of the source attribute, it is the same as visual one at missing
 	//  lnkAttrsAdd - list of the additional attributes (through '';'') for specifying manually in the form "{vis}[-[{src}]]"
 	//    src - ID of the source attribute, it is the same as visual one at missing and that is a constant at missing even the symbol ''-''
-	visualEls = "<vEls>"
-		"<el id=''Main.anShow'' geom=''100-40'' scale=''1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pName-NAME;pPrec-prec;pErr-err;pDscr-DESCR;pModeA-auto;pModeC-casc;spName;redEVAL''/>"
-		"<el id=''Main.anShow1'' geom=''100-23'' scale=''1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />"
-		"<el id=''Main.anShow1s'' geom=''65-23'' scale=''1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />"
-		"<el id=''Main.TextLab'' geom=''60-22'' scale=''1'' lnkAttrs=''st_open;st_close;st_text;com;close;com_text'' lnkAttrs=''digStts-;digComs-;NAME-;err-;DESCR-'' />"
-		"</vEls>";
-	visualElsO = SYS.XMLNode(); visualElsO.load(visualEls);
-
-	//Storing parameters at the source identifier, without container, and with properties
-	//  showIn - array of the visualisations in the form "{vId}.{aId}:{x}-{y}:{w}-{h}[:{addAttr1}[:{addAttr2}[:{addAttrN}]]]"
-	signalPrmsO = this.attr("signalPrmsO", true);	//Loading from the session context
+	/*visualEls = "<vEls>"
+		"<el id=''Main.anShow'' geom=''100-1:40-1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pName-NAME;pPrec-prec;pErr-err;pDscr-DESCR;pModeA-auto;pModeC-casc;spName;redEVAL''/>"
+		"<el id=''Main.anShow1'' geom=''100-1:23-1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />"
+		"<el id=''Main.anShow1s'' geom=''65-1:23-1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />"
+		"<el id=''Main.TextLab'' geom=''60-1:22-1'' lnkAttrs=''st_open;st_close;st_text;com;close;com_text'' lnkAttrsAdd=''digStts-;digComs-;NAME-;err-;DESCR-'' />"
+		"</vEls>";*/
+	visualElsO = SYS.XMLNode();
+	visualElsO.load(this.attr("visualEls",true));
+	if(!visualElsO.childSize()) visualElsO.load(visualEls);
 
 	//Loading the source(s) from srcDAQ with support RE in controllers, and to selCntr_items
 	//1 — list for select
@@ -14678,22 +14832,38 @@ if(f_start) {
 	selCntr_en = !srcFIX && (prcCntrs.length > 1);
 	if(selCntr_en)	prcCntrs = prcCntrs.splice(0, 1), selCntr_value = prcCntrs[0];
 
-	if(titleFIX.length)	srcTitle_text = titleFIX;
+	if(titleFIX.length) srcTitle_text = titleFIX;
+
+	//Loading the visual items
+	srcs = visualElsO.getElementsBy("src");
+	for(iSrc = 0; iSrc < srcs.length; iSrc++)
+		fItApply(srcs[iSrc].parent().attr("id")+((tVl=srcs[iSrc].attr("vAttr")).length?"."+tVl:""),
+			 srcs[iSrc].attr("id")+((tVl=srcs[iSrc].attr("sAttr")).length?"."+tVl:""));
 
 	btEdit_value = false;
 
 	toUpdate = true;
+
+	isModified = false;
 }
 
 if(f_stop) {
-	this.attrSet("signalPrmsO", signalPrmsO, true);	//Saving to the session context
+	if(isModified)	this.attrSet("visualEls", visualElsO.save(), true);
 
 	if(termPanel != null) {
 		termPanel.wdg_Text1.attrSet("en", 1);
 
 		termPanel.wdgDel("fItAdd");
-		termPanel.wdgDel("fItDel");
 		termPanel.wdgDel("fItShowAttr");
+
+		termPanel.wdgDel("fItSel");
+		termPanel.wdgDel("fItDel");
+		termPanel.wdgDel("fItLabPos");
+		termPanel.wdgDel("fItPosX");
+		termPanel.wdgDel("fItPosY");
+		termPanel.wdgDel("fItLabGeom");
+		termPanel.wdgDel("fItGeomW");
+		termPanel.wdgDel("fItGeomH");
 
 		delete termPanel; termPanel = null;
 	}
@@ -14706,9 +14876,9 @@ items_geomY = geomH - items_geomH;
 
 for(offEv = 0; (evCur=event.parse(0,"\n",offEv)).length; )
 	if(evCur == "ws_CombChange:/selCntr")	prcCntrs[0] = selCntr_value, showAttrsOfPrms = new Object(), toUpdate = true;
-	else if(evCur == "ws_BtToggleChange:/btEdit")	toUpdate = true;
+	else if(evCur == "ws_BtToggleChange:/btEdit") toUpdate = true;
 	else if(evCur == "ws_TableChangeSel:/items") {
-		if(termPanel == null) {
+		if(termPanel == null || !termPanel.attr("pgOpen")) {
 			this.ownerSess().uiCmd("open", "/pg_control/pg_terminator", this.attr("path"));	//With the page address for receiving events from the panel
 			termPanel = this.ownerSess().pg_control.pg_terminator;
 		}
@@ -14718,71 +14888,86 @@ for(offEv = 0; (evCur=event.parse(0,"\n",offEv)).length; )
 			itEdPanelOff = 0;
 			itEdPanelH = 20;
 			itEdPanelW = termPanel.attr("geomW");
+
+			// Generic
 			nwlO = termPanel.wdgAdd("fItAdd", "", "/wlb_originals/wdg_FormEl");
 			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
-				 .attrSet("active",1).attrSet("perm",0666).attrSet("elType",4).attrSet("value",tr("<Add>"));
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("elType",4).attrSet("value",tr("<Add>"));
 			itEdPanelOff += itEdPanelH;
-			nwlO = termPanel.wdgAdd("fItDel", "", "/wlb_originals/wdg_FormEl");
+			/*nwlO = termPanel.wdgAdd("fItDel", "", "/wlb_originals/wdg_FormEl");
 			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
-				 .attrSet("active",1).attrSet("perm",0666).attrSet("elType",4).attrSet("value",tr("<Remove>"));
-			itEdPanelOff += itEdPanelH;
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("elType",4).attrSet("value",tr("<Remove>"));
+			itEdPanelOff += itEdPanelH;*/
 			nwlO = termPanel.wdgAdd("fItShowAttr", "", "/wlb_originals/wdg_FormEl");
 			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
-				 .attrSet("active",1).attrSet("perm",0666).attrSet("elType",2).attrSet("name","Show attributes");
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("elType",2).attrSet("name","Show attributes");
+			itEdPanelOff += 2*itEdPanelH;
+
+			// Item specific
+			//  Visual item selection
+			nwlO = termPanel.wdgAdd("fItSel", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW-itEdPanelH).attrSet("geomH",itEdPanelH)
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("elType",4);
+			nwlO = termPanel.wdgAdd("fItDel", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomX",itEdPanelW-itEdPanelH).attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelH).attrSet("geomH",itEdPanelH)
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("elType",3).attrSet("img","cancel");
+			itEdPanelOff += itEdPanelH;
+
+			//  Position and Geometry
+			nwlO = termPanel.wdgAdd("fItLabPos", "", "/wlb_originals/wdg_Text");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomH",itEdPanelH).attrSet("geomW",itEdPanelW)
+			    .attrSet("text", tr("Position")).attrSet("alignment", 8);
+			itEdPanelOff += itEdPanelH;
+			nwlO = termPanel.wdgAdd("fItPosX", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW/2).attrSet("geomH",itEdPanelH)
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("view",2).attrSet("cfg","0:"+geomW+":1").attrSet("confirm",false);
+			nwlO = termPanel.wdgAdd("fItPosY", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomX",itEdPanelW/2).attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW/2).attrSet("geomH",itEdPanelH)
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("view",2).attrSet("cfg","0:"+geomH+":1").attrSet("confirm",false);
+			itEdPanelOff += itEdPanelH;
+			nwlO = termPanel.wdgAdd("fItLabGeom", "", "/wlb_originals/wdg_Text");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomH",itEdPanelH).attrSet("geomW",itEdPanelW)
+			    .attrSet("text", tr("Geometry")).attrSet("alignment", 8);
+			itEdPanelOff += itEdPanelH;
+			nwlO = termPanel.wdgAdd("fItGeomW", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW/2).attrSet("geomH",itEdPanelH)
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("view",2).attrSet("cfg","0:"+geomW+":1").attrSet("confirm",false);
+			nwlO = termPanel.wdgAdd("fItGeomH", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomX",itEdPanelW/2).attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW/2).attrSet("geomH",itEdPanelH)
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("view",2).attrSet("cfg","0:"+geomH+":1").attrSet("confirm",false);
+
+			//????  Additional links
 
 			delete nwlO;
 		}
-
-		//????
-		isPrm = (items_value.parseEnd(0).indexOf("prm_") == 0);
-		// Dynamic of adding selected item to the visualisation
-		for(toAddPrms = "", iV = 0; iV < visualElsO.childSize(); iV++) {
-			visualEl = visualElsO.childGet(iV);
-			if(!isPrm)	toAddPrms += (toAddPrms.length?"\n":"") + visualEl.attr("id");
-			else {
-				CntrCurO = SYS.DAQ.nodeAt(items_value,".");
-				availAttrs = CntrCurO.nodeList("a_");
-
-				for(iEl = 0, lnAOffPresent = false; !lnAOffPresent && iEl < availAttrs.length; iEl++)
-					for(lnAOff = 0; !lnAOffPresent && (lnkAttr=visualEl.attr("lnkAttrs").parse(0,";",lnAOff)).length; )
-						lnAOffPresent = availAttrs[iEl].slice(2) == ((tVl=lnkAttr.parse(1,"-")).length?tVl:lnkAttr.parse(0,"-"));
-				if(lnAOffPresent)	toAddPrms += (toAddPrms.length?"\n":"") + visualEl.attr("id");
-			}
-		}
-		termPanel.fItAdd.attrSet("value",tr("<Add>"));
-		if(toAddPrms.length) termPanel.fItAdd.attrSet("active", 1).attrSet("items",toAddPrms);
-		else termPanel.fItAdd.attrSet("active", 0);
-
-		// Dynamic of the attributes show
-		termPanel.fItShowAttr.attrSet("en", isPrm);
+		toUpdate = true;
 	}
 	else if(evCur.match("ws_ChkChange:/.+/pg_control/pg_terminator/fItShowAttr").length) {
 		showAttrsOfPrms[items_value] = termPanel.fItShowAttr.attr("value");
 		toUpdate = true;
 	}
-	else if(evCur.match("ws_CombChange:/.+/pg_control/pg_terminator/fItAdd").length &&
-		(visualElO=visualElsO.getElementBy(termPanel.fItAdd.attr("value"))) != null)
-	{
-		visualElId = SYS.strEncode(termPanel.fItAdd.attr("value"),"OscdID");
-		for(iEl = 1; this["wdg_"+visualElId+iEl] != null; iEl++) ;
-		visualElId += iEl;
-
-		/*off = 0; items_value.parse(1,off); srcId = items_value.slice(off);
-		signalPrmsO[srcId] = tVl = new Object();
-		tVl.showIn = new Array();
-		//.{aId}:{x}-{y}:{w}-{h}[:{addAttr1}[:{addAttr2}[:{addAttrN}]]]"
-		tVl.showIn.push(termPanel.fItAdd.attr("value")+"."+iEl+"."+);
-		//tVl.type = visualElO.attr("id");
-
-
-		visualElId = SYS.strEncode(visualElId,"OscdID");
-		for(iEl = 1; this["wdg_"+visualElId+iEl.toString()] != null; iEl++) ;
-		visualElId += iEl.toString();*/
-
-		//????
-		//this.messInfo("TEST 00: "+visualElO);
+	else if(evCur.match("ws_CombChange:/.+/pg_control/pg_terminator/fItAdd").length) {
+		fItApply(termPanel.fItAdd.attr("value"), items_value);
+		termPanel.fItAdd.attrSet("value",tr("<Add>"));
+		toUpdate = true;
 	}
-	else this.messInfo("Event: "+evCur);
+	else if(evCur.match("ws_CombChange:/.+/pg_control/pg_terminator/fItSel").length)
+		toUpdate = true;
+	else if(evCur.match("ws_BtPress:/.+/pg_control/pg_terminator/fItDel").length && (tVl=termPanel.fItSel.attr("value")).length) {
+		fItRemove(items_value, tVl);
+		toUpdate = true;
+	}
+	else if(evCur.match("ws_LnAccept:/.+/pg_control/pg_terminator/fIt(Pos(X|Y)|Geom(W|H))").length &&
+		(visualElO=visualElsO.getElementBy(termPanel.fItSel.attr("value").parse(0))) != null)
+	{
+		tVl = "";
+		if(evCur.indexOf("fItPosX") >= 0)	tVl = ""+termPanel.fItPosX.attr("value");
+		else if(evCur.indexOf("fItPosY") >= 0)	tVl = ":"+termPanel.fItPosY.attr("value");
+		else if(evCur.indexOf("fItGeomW") >= 0)	tVl = "::"+termPanel.fItGeomW.attr("value");
+		else if(evCur.indexOf("fItGeomH") >= 0)	tVl = ":::"+termPanel.fItGeomH.attr("value");
+		fItApply(visualElO.attr("id"), "", tVl);
+	}
+	//else this.messInfo("Event: "+evCur);
 
 if(toUpdate) {
 	toUpdate = false;
@@ -14791,14 +14976,14 @@ if(toUpdate) {
 
 	if(!titleFIX.length && srcTitle_en) srcTitle_text = "";
 
-	if(items_en)
-		items_items = "<tbl sel=''row'' colsWdthFit=''1'' hHdrVis=''1'' vHdrVis=''1''>\n"
-							"<h><s width=''0''>ID</s><s width=''"+((prcCntrs.length>1)?"":"0")+"''>"+tr("Container")+"</s><s>"+tr("Source")+"</s>"
-								"<s align=''center''>"+tr("Type")+"</s><s edit=''1''>"+tr("Show in")+"</s></h>\n";
+	//Form the source items table
+	if(items_en) items_items = "<tbl sel=''row'' colsWdthFit=''1'' hHdrVis=''1'' vHdrVis=''1''>\n"
+			"<h><s width=''0''>ID</s><s width=''"+((prcCntrs.length>1)?"":"0")+"''>"+tr("Container")+"</s><s>"+tr("Source")+"</s>"
+			"<s align=''center''>"+tr("Type")+"</s><s edit=''1''>"+tr("Show in")+"</s></h>\n";
 	else showAttrsOfPrms = new Object();
 
 	for(iCntr = 0; iCntr < prcCntrs.length; iCntr++) {
-		if(!(CntrO=SYS.DAQ.nodeAt(prcCntrs[iCntr],".")))	continue;
+		if(!(CntrO=SYS.DAQ.nodeAt(prcCntrs[iCntr],"."))) continue;
 
 		//Update the title
 		if(!titleFIX.length && srcTitle_en)
@@ -14809,10 +14994,10 @@ if(toUpdate) {
 			// Ascend at the hierarchy
 			while(iPrm >= availPrms.length && CntrStack.length) {
 				tVl = CntrStack.pop();
-				iPrm = tVl.i;	availPrms = tVl.lst;
+				iPrm = tVl.i, availPrms = tVl.lst;
 				CntrO = CntrO.nodePrev();
 			}
-			if(iPrm >= availPrms.length)	break;
+			if(iPrm >= availPrms.length) break;
 
 			CntrCurO = CntrO[availPrms[iPrm]];
 			for(SrcPath = availPrms[iPrm], iEl = 0; iEl < CntrStack.length; iEl++)
@@ -14827,32 +15012,123 @@ if(toUpdate) {
 
 			//  Fill the table
 			if(items_en) {
+				//   Getting a list of visual items of using
+				thatSrcs = visualElsO.getElementsBy("src", prcCntrs[iCntr]+"."+SrcPath);
 				//   Parameters
-				if(isComplex)
-					items_items += "<r><s>"+prcCntrs[iCntr]+"."+SrcPath+"</s><s>"+prcCntrs[iCntr]+"</s><s>"+SrcPath+"</s><s>PRM</s><t></t></r>\n";
+				if(isComplex) {
+					for(vItLS = "", iSrc = 0; iSrc < thatSrcs.length; iSrc++)
+						vItLS += (vItLS.length?", ":"") + thatSrcs[iSrc].parent().attr("id");
+					items_items += "<r><s>"+prcCntrs[iCntr]+"."+SrcPath+"</s><s>"+prcCntrs[iCntr]+"</s><s>"+SrcPath+"</s><s>PRM</s><t>"+vItLS+"</t></r>\n";
+				}
 				//   Attributes
 				if(!isComplex || showAttrsOfPrms[prcCntrs[iCntr]+"."+SrcPath] == true)
 					for(iEl = 0; iEl < availAttrs.length; iEl++) {
-						if((tVl=availAttrs[iEl].slice(2)) == "SHIFR" || tVl == "NAME" || tVl == "DESCR"  || tVl == "err")	continue;
-						items_items += "<r><s>"+prcCntrs[iCntr]+"."+SrcPath+".a_"+tVl+"</s><s>"+prcCntrs[iCntr]+"</s><s>"+SrcPath+".a_"+tVl+"</s>"
-												"<s>"+typeof(CntrCurO[availAttrs[iEl]].get())+"</s><t></t></r>\n";
+						if((tVl=availAttrs[iEl].slice(2)) == "SHIFR" || tVl == "NAME" || tVl == "DESCR"  || tVl == "err") continue;
+						for(vItLS = "", iSrc = 0; iSrc < thatSrcs.length; iSrc++)
+							if(thatSrcs[iSrc].attr("sAttr") == ("a_"+tVl))
+								vItLS += (vItLS.length?", ":"") + thatSrcs[iSrc].parent().attr("id")+
+												((tVl2=thatSrcs[iSrc].attr("vAttr")).length?"."+tVl2:"");
+						items_items +=	"<r><s>"+prcCntrs[iCntr]+"."+SrcPath+".a_"+tVl+"</s><s>"+prcCntrs[iCntr]+"</s><s>"+SrcPath+".a_"+tVl+"</s>"
+								"<s>"+typeof(CntrCurO[availAttrs[iEl]].get())+"</s><t>"+vItLS+"</t></r>\n";
 					}
 			}
 
 			// Descend at the hierarchy
 			if((chldPrms=CntrCurO.nodeList("prm_")).length) {
 				CntrStack.push(tVl=new Object());
-				tVl.i = iPrm+1; tVl.lst = availPrms; tVl.prm = availPrms[iPrm];
+				tVl.i = iPrm+1, tVl.lst = availPrms, tVl.prm = availPrms[iPrm];
 				CntrO = CntrCurO;
-				iPrm = 0; availPrms = chldPrms;
+				iPrm = 0, availPrms = chldPrms;
 			} else iPrm++;
 		}
-
-		//Loading present items to the table''s items_items and updating their representing widgets on the frame
-		//????
 	}
 	if(items_en) items_items += "</tbl>";
-}','','',-1,'owner;perm;name;geomX;geomY;geomW;geomH;geomZ;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1747027893);
+
+	//Update items of the terminal panel
+	if(termPanel != null && items_value.length) {
+		src = items_value, src_attr = "";
+		off = src.length;
+		isPrm = ((tVl=src.parseEnd(0,".",off)).indexOf("prm_") == 0);
+		if(!isPrm) src_attr = tVl, src = src.slice(0, off+1);
+
+		// Generic
+		//  Dynamic of adding selected item to the visualisation and list of present visual items
+		for(toAddPrms = "", toSelPrms = "", iV = 0; iV < visualElsO.childSize(); iV++) {
+			visualEl = visualElsO.childGet(iV);
+
+			//  Search for presence such item
+			thatSrcs = visualEl.getElementsBy("src", src);
+			for(iSrc = 0, isPresent = false; !isPresent && iSrc < thatSrcs.length; iSrc++)
+				if((isPresent=(thatSrcs[iSrc].attr("sAttr")==src_attr)))
+					toSelPrms += (toSelPrms.length?"\n":"") + thatSrcs[iSrc].parent().attr("id")+((tVl=thatSrcs[iSrc].attr("vAttr")).length?"."+tVl:"");
+			delete thatSrcs;
+			if(isPresent) continue;
+
+			if(!isPrm) {
+				//  Prepairing list with several attributes
+				for(lnAOff = 0, toAddPrms_ = "", iAttr = 0; (lnkAttr=visualEl.attr("lnkAttrs").parse(0,";",lnAOff)).length; iAttr++)
+					toAddPrms_ += (toAddPrms_.length?"\n":"") + visualEl.attr("id")+"."+lnkAttr.parse(0,"-");
+				toAddPrms += (toAddPrms.length?"\n":"") + ((iAttr > 1) ? toAddPrms_ : visualEl.attr("id"));
+
+				//  Prepairing list of free attributes to link of the present visual items
+				vItsUse = new Object();
+				for(iIt = 0; iIt < visualEl.childSize(); iIt++) {
+					itO = visualEl.childGet(iIt);
+					if(!(vIt=itO.attr("id")).length) continue;
+					if(vItsUse[vIt] == null) vItsUse[vIt] = new Object();
+					for(iSrc = 0; iSrc < itO.childSize(); iSrc++)
+						vItsUse[vIt][itO.childGet(iSrc).attr("vAttr")] = true;
+				}
+				for(var iSrc in vItsUse) {
+					for(lnAOff = 0, toAddPrms_ = "", iAttr = 0; (lnkAttr=visualEl.attr("lnkAttrs").parse(0,";",lnAOff)).length; iAttr++)
+						if(vItsUse[iSrc][lnkAttr] == null) toAddPrms_ += (toAddPrms_.length?"\n":"") + iSrc+"."+lnkAttr;
+					if(iAttr > 1) toAddPrms += (toAddPrms.length?"\n":"") + toAddPrms_;
+				}
+				delete vItsUse;
+			}
+			else {
+				CntrCurO = SYS.DAQ.nodeAt(items_value,".");
+				availAttrs = CntrCurO.nodeList("a_");
+
+				//  Checking for presence at least one linking attribute
+				for(iEl = 0, lnAOffPresent = false; !lnAOffPresent && iEl < availAttrs.length; iEl++)
+					for(lnAOff = 0; !lnAOffPresent && (lnkAttr=visualEl.attr("lnkAttrs").parse(0,";",lnAOff)).length; )
+						lnAOffPresent = availAttrs[iEl].slice(2) == ((tVl=lnkAttr.parse(1,"-")).length?tVl:lnkAttr.parse(0,"-"));
+				if(lnAOffPresent) toAddPrms += (toAddPrms.length?"\n":"") + visualEl.attr("id");
+			}
+		}
+
+		//  Adding
+		termPanel.fItAdd.attrSet("value",tr("<Add>"));
+		if(toAddPrms.length) termPanel.fItAdd.attrSet("active", 1).attrSet("items",toAddPrms);
+		else termPanel.fItAdd.attrSet("active", 0);
+
+		//  Dynamic of the attributes show
+		termPanel.fItShowAttr.attrSet("en", isPrm);
+
+		// Item specific
+		//  Visual item selection
+		termPanel.fItSel.attrSet("items", toSelPrms);
+		fItSel = termPanel.fItSel.attr("value");
+		if(!fItSel.length || (fItSel.length && toSelPrms.indexOf(fItSel) < 0))
+			termPanel.fItSel.attrSet("value", (fItSel=toSelPrms.parseLine(0)));
+		itAccess = fItSel.length && ((visualElO=visualElsO.getElementBy(fItSel.parse(0))) != null);
+		termPanel.fItLabPos.attrSet("en", itAccess);
+		termPanel.fItPosX.attrSet("en", itAccess);
+		termPanel.fItPosY.attrSet("en", itAccess);
+		termPanel.fItLabGeom.attrSet("en", itAccess);
+		termPanel.fItGeomW.attrSet("en", itAccess);
+		termPanel.fItGeomH.attrSet("en", itAccess);
+		if(itAccess) {
+			tVl = visualElO.attr("pos");
+			termPanel.fItPosX.attrSet("value", tVl.parse(0,":"));
+			termPanel.fItPosY.attrSet("value", tVl.parse(1,":"));
+			tVl = visualElO.attr("geom");
+			termPanel.fItGeomW.attrSet("value", tVl.parse(0,":"));
+			termPanel.fItGeomH.attrSet("value", tVl.parse(1,":"));
+		}
+	}
+}','','',-1,'owner;perm;name;geomX;geomY;geomW;geomH;geomZ;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1771773845);
 CREATE TABLE IF NOT EXISTS 'wlb_mnEls' ("ID" TEXT DEFAULT '' ,"ICO" TEXT DEFAULT '' ,"PARENT" TEXT DEFAULT '' ,"PR_TR" INTEGER DEFAULT '1' ,"PROC" TEXT DEFAULT '' ,"uk#PROC" TEXT DEFAULT '' ,"ru#PROC" TEXT DEFAULT '' ,"PROC_PER" INTEGER DEFAULT '-1' ,"ATTRS" TEXT DEFAULT '*' ,"TIMESTAMP" INTEGER DEFAULT '' , PRIMARY KEY ("ID"));
 INSERT INTO wlb_mnEls VALUES('El_round_square1','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABHNCSVQICAgIfAhkiAAAAAlwSFlz
 AAAOxAAADsQBlSsOGwAABaBJREFUeJztm11MU1cAx/+tZVB0027ysctqN2SYKDoEP8aD05XE6hQB
@@ -18401,6 +18677,12 @@ INSERT INTO Trs VALUES('Start_Stop_Count (4)','Кількість Запускі
 INSERT INTO Trs VALUES('Reallocated_Sector_Ct (5)','Кільк. Переміщ. Секторів (5)','','');
 INSERT INTO Trs VALUES('Seek_Error_Rate (7)','Рейтинг Помилок Пошуку (7)','','');
 INSERT INTO Trs VALUES('Battery charge (percent of full)','Заряд батареї (відсоток від повного)','','');
+INSERT INTO Trs VALUES('Battery current (A)','Струм батареї (A)','','');
+INSERT INTO Trs VALUES('Beeper disable','Вимкнення бузеру','','');
+INSERT INTO Trs VALUES('Battery charge absorption voltage (V)','Напруга абсорбації заряду батареї (В)','','');
+INSERT INTO Trs VALUES('Battery charge float voltage (V)','Плаваюча напруга заряду батареї (В)','','');
+INSERT INTO Trs VALUES('Battery shutdown voltage (V)','Напруга вимкнення батареї (В)','','');
+INSERT INTO Trs VALUES('Display highlight enable','Увімкнення підсвітлення дисплею','','');
 INSERT INTO Trs VALUES('Remaining battery level when UPS switches to LB (percent)','Залишок рівня заряду для перемикання ДБЖ у LB (відсоток)','','');
 INSERT INTO Trs VALUES('Battery level when UPS switches to Warning state (percent)','Рівень заряду для перемикання ДБЖ у стан Попередження (відсоток)','','');
 INSERT INTO Trs VALUES('Battery change date','Дата зміни батареї','','');
@@ -29847,12 +30129,15 @@ In the format "{type}.{cntr}[;{type}.{cntr}]", where:
 - cntr: controller ID strictly or by RE as "/{RE}/".',131077,'System.AutoDA',9,'','System.AutoDA','','','','','','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('dynFrame','srcFIX','Fixed source(s)',131072,'0',9,'','0','','','','','','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('dynFrame','titleFIX','Fixed title',131077,'',9,'','','','','','','','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('dynFrame','signalPrmsO','Parameter''s Object of the signals placing',131078,'<TVarObj>
-</TVarObj>
-',8,'','','','','','','','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmNotPID','Parameter: Force disable PID
 Use when you want to disable PID representing for parameters with SP.',131072,'0',10,'<page>|notPID','','','Параметр: Примусово вимкнути ПІД
 Використати за бажання вимкнути представлення ПІД для параметрів із завданням.','','','','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('dynFrame','visualEls','Visual elements',131205,'<vEls>
+	<el id=''Main.anShow'' wId="aShw" lnkAttrs=''pVal-var'' lnkAttrsAdd=''pName-NAME;pPrec-prec;pErr-err;pDscr-DESCR;pModeA-auto;pModeC-casc;spName;redEVAL'' />
+	<el id=''Main.anShow1'' wId="aShw1" lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />
+	<el id=''Main.anShow1s'' wId="aShw1s" lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />
+	<el id=''Main.TextLab'' wId="txtLb" lnkAttrs=''st_open;st_close;st_text;com;close;com_text'' lnkAttrsAdd=''digStts-;digComs-;NAME-;err-;DESCR-'' />
+</vEls>',8,'','','','','','','','','','','','','');
 CREATE TABLE IF NOT EXISTS 'wlb_doc_io' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"IO_VAL" TEXT DEFAULT '' ,"SELF_FLG" INTEGER DEFAULT '' ,"CFG_TMPL" TEXT DEFAULT '' ,"CFG_VAL" TEXT DEFAULT '' ,"IDC" TEXT DEFAULT '' ,"uk#IO_VAL" TEXT DEFAULT '' ,"uk#CFG_TMPL" TEXT DEFAULT '' ,"ru#IO_VAL" TEXT DEFAULT '' ,"ru#CFG_TMPL" TEXT DEFAULT '' ,"ru#CFG_VAL" TEXT DEFAULT '' ,"uk#CFG_VAL" TEXT DEFAULT '' ,"sr#IO_VAL" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID","IDC"));
 INSERT INTO wlb_doc_io VALUES('docRepDay','name','Day report of the hour-averaged values',32,'','','','Добовий звіт середніх за годину значень','','Суточный отчёт среднечасовых значений','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepDay','geomZ','1',32,'','','doc','','','','','','','');

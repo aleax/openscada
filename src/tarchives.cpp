@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tarchives.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -1280,7 +1280,7 @@ void TArchiveS::cntrCmdProc( XMLNode *opt )
 		for(unsigned iC = 0; iC < cls.size(); iC++) {
 		    arh = at(mls[iM]).at().messAt(cls[iC]);
 		    if(nId)	nId->childAdd("el")->setText(mls[iM]+"."+cls[iC]);
-		    if(nNm)	nNm->childAdd("el")->setText(arh.at().name());
+		    if(nNm)	nNm->childAdd("el")->setText(trD(arh.at().name()));
 		    if(nStart)	nStart->childAdd("el")->setText(arh.at().startStat()?"1":"0");
 		    if(nRdndt)	nRdndt->childAdd("el")->setText(i2s(arh.at().redntMode()));
 		    if(nPrefRun)nPrefRun->childAdd("el")->setText(arh.at().redntRun());

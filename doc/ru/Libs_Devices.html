@@ -943,7 +943,7 @@ Considering the purpose and the application area, the protocol does not provide 
 <tr>
 <td> <span id="IEC62056" title="#IEC62056"><h3><span class="mw-headline" id="IEC-62056_.28IEC62056.29"><span class="mw-headline-number">1.9</span> IEC-62056 (<a href="Libs_Devices.html#IEC62056" title="Special:MyLanguage/Libs/Devices">IEC62056</a>)</span></h3></span>
 </td>
-<td> 1.1 </td>
+<td> 2.0 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk, ru
@@ -951,40 +951,36 @@ Considering the purpose and the application area, the protocol does not provide 
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a>
 </td></tr></table>
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsIEC62056Op.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="805" src="../en/files/LibsDevsIEC62056Op.png" width="428" /></a></div>
-<p><a class="external text" href="https://en.wikipedia.org/wiki/IEC_62056" rel="nofollow noreferrer noopener" target="_blank">IEC 62056</a> is a set of standards for electricity metering data exchange. The IEC 62056 standards are the international standard versions of the DLMS/COSEM specification.
+<p><a class="external text" href="https://en.wikipedia.org/wiki/IEC_62056" rel="nofollow noreferrer noopener" target="_blank">IEC-62056</a> is a set of standards for electricity metering data exchange. The IEC-62056 standards are the international standard versions of the DLMS/COSEM specification.
+</p><p>Complex postprocessing and complete generation-imitation of the separate attributes on the internal programming language of OpenSCADA into the configuration IO <b>inProc</b> (with appending the builtin syntax highlight rules), that is you are allowed for customizing without changing the template, where you can operate next service parameters:
 </p>
+<dl><dd><ul><li> <i>tErr</i> [IN|OUT] — text of the error (the attribute "err" format);</li>
+<li> <i>f_frq</i> [IN] — frequency of calculation, the template IO;</li>
+<li> <i>this</i> [IN] — reference to the parameter object, what executing the template;</li>
+<li> <i>ctx</i> [IN] — object of the user context, what saved between the execution cycles;</li>
+<li> <i>args</i> [IN] — object of arguments of the procedure.</li></ul></dd></dl>
 <ul><li> <b>State of the protocol implementing:</b>
 <ul><li> CLIENT of the specification PART 46;</li>
-<li> reading of the directly specified OBISes.</li></ul></li>
-<li> <b>Total complexity:</b> 3.3 <span title="human-days, 1 HD — 10 hours">HD<sup style="color: blue">[!]</sup></span></li>
-<li> <b>Sponsored by, for whole complexity:</b> SVItoVYR Ltd</li></ul>
+<li> CLIENT of the specification PART 21;</li>
+<li> reading of the directly specified OBISes;</li>
+<li> post-processing read OBISes in calculated fields.</li></ul></li>
+<li> <b>Total complexity:</b> 4.3 <span title="human-days, 1 HD — 10 hours">HD<sup style="color: blue">[!]</sup></span></li>
+<li> <b>Sponsored by, for 3.3 HD complexity:</b> SVItoVYR Ltd</li>
+<li> <b>Sponsored by, for 1.0 HD complexity:</b> Vinnica Poultry Farm</li></ul>
 <p><b><u>Details</u></b><br />
-DLMS or Device Language Message Specification (originally Distribution Line Message Specification), is the suite of standards developed and maintained by the DLMS User Association (DLMS UA) and has been adopted by the IEC TC13 WG14 into the IEC 62056 series of standards.
+DLMS or Device Language Message Specification (originally Distribution Line Message Specification), is the suite of standards developed and maintained by the DLMS User Association (DLMS UA) and has been adopted by the IEC TC13 WG14 into the IEC-62056 series of standards.
 </p><p>COSEM or Companion Specification for Energy Metering, includes a set of specifications that defines the transport and application layers of the DLMS protocol. The DLMS User Association defines the protocols into a set of four specification documents namely Green Book, Yellow Book, Blue Book and White Book. The Blue Book describes the COSEM meter object model and the OBIS object identification system, the Green Book describes the architecture and protocols, the Yellow Book treats all the questions concerning conformance testing, the White Book contains the glossary of terms.
 </p><p>In the template implementation were used the follow standards:
 </p>
-<ul><li> "IEC 62056-46:2007" — Data link layer using HDLC protocol.</li>
+<ul><li> "IEC 62056-21:2002" — Direct local data exchange.</li>
+<li> "IEC 62056-46:2007" — Data link layer using HDLC protocol.</li>
 <li> "IEC 13239:2002" — Telecommunications and information exchange between systems — High-level data link control (HDLC) procedures.</li>
 <li> "IEC 62056-53:2006" — COSEM application layer.</li>
 <li> "IEC 62056-61:2006" — Object identification system (OBIS).</li>
 <li> "IEC 62056-62:2006" — Interface classes.</li></ul>
 <p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> This protocol doesn't specify a way of requesting-acquisition all available variables of the device, like to the protocols <a href="#IEC60870">IEC-60870</a> and <a href="#DNP3">DNP3</a>, so we need to point their directly and obtain their before that anywhere for the concrete device.
-</p><p>The template was initially implemented to work with the electricity counter <b>Actaris SL7000</b>, for which there were obtained follow useful requesting OBIS codes:
-</p>
-<dl><dd> <i>Single items</i></dd></dl>
-<ul><li> "1-0.0.96.1.255.255-2" — serial number;</li>
-<li> "1-0.0.142.1.1.255-2" — software version;</li>
-<li> "8-0.0.1.0.0.255-2" — counter time;</li>
-<li> "3-1.1.14.7.0.255-0" — Frequency Instantaneous (mains frequency);</li></ul>
-<dl><dd> <i>Multiple-group items</i></dd></dl>
-<ul><li> "7-255.255.98.133.2.255-2" — Total Energy Registers;</li>
-<li> "7-1.1.98.128.1.255-2" — phase angle;</li>
-<li> "7-1.1.98.128.2.255-2" — neutral;</li>
-<li> "7-1.1.98.128.3.255-2" — Power;</li>
-<li> "7-1.1.98.128.4.255-2" — RMS;</li>
-<li> "7-1.1.98.128.5.255-2" — Power factor;</li>
-<li> "7-1.1.98.128.6.255-2" — phase offset.</li></ul>
-<p><b><u>Template IOs</u></b><br />
+</p><p>The template was initially implemented to work with the electricity counter <b>Actaris SL7000</b> and next was adapted to <b>Nik2300</b> new and old versions. Common OBIS codes were included and which substitute at selecting correspond preset device, also as there is performed setting specific flags.
+</p><p><b><u>Template IOs</u></b><br />
 </p>
 <table class="mw-collapsible mw-collapsed wikitable sortable">
 <caption style="white-space:nowrap">
@@ -1005,11 +1001,33 @@ DLMS or Device Language Message Specification (originally Distribution Line Mess
 <td> Input </td>
 <td> Not attribute </td>
 <td> Constant </td>
-<td> Serial.out_IEC62056
+<td> Sockets.IEC62056
+</td></tr>
+<tr>
+<td> isDir </td>
+<td> Direct local data exchange at the 21 part </td>
+<td> Boolean </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Constant </td>
+<td> 0
+</td></tr>
+<tr>
+<td> isLE </td>
+<td> Represent integer data in LE </td>
+<td> Boolean </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Constant </td>
+<td> 0
 </td></tr>
 <tr>
 <td> dest </td>
-<td> Destination "{UHDLC}[:{LHDLC}]", [0...16383] </td>
+<td> Destination in "{UHDLC}:{LHDLC}" or one SN digit
+<p>{UHDLC} and {LHDLC} — Digits in range [0...16383].<br />
+SN is in range [0...268435456].
+</p>
+</td>
 <td> String </td>
 <td> Input </td>
 <td> Not attribute </td>
@@ -1045,7 +1063,10 @@ DLMS or Device Language Message Specification (originally Distribution Line Mess
 </td></tr>
 <tr>
 <td> tmPollAll </td>
-<td> Poll all time, seconds </td>
+<td> Poll all time, seconds
+<p>Only for non direct mode of part 46.
+</p>
+</td>
 <td> Real </td>
 <td> Input </td>
 <td> Not attribute </td>
@@ -1053,13 +1074,42 @@ DLMS or Device Language Message Specification (originally Distribution Line Mess
 <td> 10
 </td></tr>
 <tr>
+<td> inProc </td>
+<td> Input procedure </td>
+<td> Text </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Constant </td>
+<td>
+</td></tr>
+<tr>
+<td> presetDev </td>
+<td> Preset device
+<p>That is a known device with setting <i>isDir</i>, <i>isLE</i>, main OBISes and some address specific.
+</p>
+</td>
+<td> Strings selection </td>
+<td> Input </td>
+<td> Full access </td>
+<td> Variable </td>
+<td> None
+<p>Actaris SL7000;Nik2300;Nik2300 (OLD);None
+</p>
+</td></tr>
+<tr>
 <td> itemsSet </td>
-<td> Items set by: "{ClassId}-{OBIS}-{attr}" </td>
+<td> Items set by: "{ClassId}-{OBIS}-{attr}"
+<p>{ClassId} — Digit in range [0...65535].<br />
+{attr} — Digit in range [0...255].<br />
+{OBIS} — Six digits in range [0...255] like to "{d}.{d}.{d}.{d}.{d}.{d}".
+</p>
+</td>
 <td> Text </td>
 <td> Input </td>
 <td> Full access </td>
 <td> Variable </td>
-<td>
+<td> #&lt;SnthHgl font="monospace"&gt;&lt;rule expr="^#[^\n]*" color="gray" font_italic="1"/&gt;&lt;rule expr="^[0-9]+-[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+-[0-9]+" color="blue"/&gt;&lt;/SnthHgl&gt;
+
 </td></tr>
 <tr>
 <td> items </td>
@@ -1071,24 +1121,6 @@ DLMS or Device Language Message Specification (originally Distribution Line Mess
 <td>
 </td></tr>
 <tr>
-<td> tr </td>
-<td> Output transport </td>
-<td> Object </td>
-<td> Input </td>
-<td> Not attribute </td>
-<td> Variable </td>
-<td>
-</td></tr>
-<tr>
-<td> ctx </td>
-<td> IO context </td>
-<td> Object </td>
-<td> Input </td>
-<td> Not attribute </td>
-<td> Variable </td>
-<td>
-</td></tr>
-<tr>
 <td> this </td>
 <td> Object </td>
 <td> Object </td>
@@ -1096,6 +1128,15 @@ DLMS or Device Language Message Specification (originally Distribution Line Mess
 <td> Not attribute </td>
 <td> Variable </td>
 <td>
+</td></tr>
+<tr>
+<td> f_start </td>
+<td> Function start flag </td>
+<td> Boolean </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Variable </td>
+<td> 0
 </td></tr>
 <tr>
 <td> f_frq </td>
@@ -1123,33 +1164,28 @@ DLMS or Device Language Message Specification (originally Distribution Line Mess
 <td> Not attribute </td>
 <td> Variable </td>
 <td> 0
-</td></tr>
-<tr>
-<td> f_start </td>
-<td> Function start flag </td>
-<td> Boolean </td>
-<td> Input </td>
-<td> Not attribute </td>
-<td> Variable </td>
-<td> 0
 </td></tr></table>
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsIEC62056Cfg.png" title="Configuration."><img alt="Configuration." height="322" src="../en/files/LibsDevsIEC62056Cfg.png" width="431" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
-<dl><dd>1. Create an output transport of the type "<a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Serial</a>" directly or by the "<a href="Modules/Sockets.html" title="Special:MyLanguage/Modules/Sockets">Sockets</a>" gate, and set its Identifier like to "IEC62056", one for each the devices' used serial bus.</dd>
-<dd>2. Set proper address and timeouts of the <a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Serial</a> device.</dd>
-<dd>3. Create and start <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">a logical controller object</a> or use any present one with need scheduling properties. The interaction period preferred to be about <b>0.1</b> second.</dd>
-<dd>4. Create <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">a logical parameter object</a> and select the template for that, one for each the device-PLC — enable the parameter.</dd>
+<dl><dd>1. [ <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">NonAutomatic</a> ] Create an output transport of the type "<a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Serial</a>" or "<a href="Modules/Sockets.html" title="Special:MyLanguage/Modules/Sockets">Sockets</a>", and set its Identifier like to "IEC62056", one for each the devices' used serial bus.</dd>
+<dd>2. [ <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">NonAutomatic</a> ] Set proper address and timeouts of the device.</dd>
+<dd>3. Create and start <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">a logical controller object</a> or use any present one with need scheduling properties. The interaction period for part 46 preferred to be about <b>0.1</b> second!</dd>
+<dd>4. Create a logical parameter object and select the template for that, one for the devices on one bus — enable the parameter.</dd>
 <dd>5. Into the tab "Template configuration" of the logical parameter object you need to set:
-<ul><li> <i>Transport</i> — to address of the transport into step 1. Tracing for the address changing is supported.</li>
-<li> <i>Destination "{UHDLC}[:{LHDLC}]"</i> — remote station address in the two digits format each of which in the range [0...16383], this address can be pointed as one digit of the range [0...127].</li>
+<ul><li> <i>Transport</i> — to the address of the automatically created transport with its parameters after ":", accordingly to the <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">function SYS.Transport.outAt() address format</a>. Tracing for the address changing is supported.</li>
+<li> <i>Direct local data exchange at the 21 part</i> — switch mode of the data obtaining from part 46 to part 21.</li>
+<li> <i>Represent integer data in LE</i> — switch the bytes packing order in integers from BE to LE.</li>
+<li> <i>Destination in "{UHDLC}:{LHDLC}" or one SN digit</i> — remote station address in the two digit format each of which in range [0...16383] or one SN digit in range [0...268435456].</li>
 <li> <i>Source</i> — the same station address (source) in the integer range [0...127].</li>
 <li> <i>Password the device</i> — the device access password.</li>
 <li> <i>Retry connection time</i> — retry connection time in seconds, at the connection missing and no response detection.</li>
-<li> <i>Poll all time</i> — time in seconds of the complete data requesting, pointed in the "itemsSet".</li></ul></dd>
+<li> <i>Poll all time</i> — time in seconds of the complete data requesting, pointed in the "itemsSet".</li>
+<li> <i>Input processing procedure</i> — form for the complex preprocessing and complete generation of the separate attributes on the internal programming language of OpenSCADA.</li></ul></dd>
 <dd>6. RESULT: The logical parameter object will perform interaction and placing of the gathered data to the object "items", creation/placing the gathered data to the proper value attributes.</dd>
 <dd>7. In the process of the working, through the tab "Attributes" of operational data, in addition to obtaining the result, it is possible to perform operative setup and control on:
-<ul><li> <i>Items set by</i> — for appending the device's OBIS to their reading.</li></ul></dd></dl>
+<ul><li> <i>Preset device</i> — for setting <i>isDir</i>, <i>isLE</i>, main OBISes and some address specific.</li>
+<li> <i>Items set by ...</i> — for appending the device's OBIS to their reading.</li></ul></dd></dl>
 <p><br />
 </p>
 <table class="wikitable">
@@ -9737,5 +9773,5 @@ The field "addr" of the items can be wrote positive, for  the 8 bit address [0..
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Devices/ru">Libs/Devices/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">December 2025</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3053</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Devices/ru">Libs/Devices/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">February 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3055</td></tr></table></body>
 </html>

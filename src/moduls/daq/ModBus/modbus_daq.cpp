@@ -1049,7 +1049,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	ctrMkNode3("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Manual restart of the enabled controller object causes the force reformation of the acquisition blocks.\n"
 		    "Restart to apply the removed PLC links in run."));
-	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PROT",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PROT",EVAL_STR,SEC_RD|SEC_WR);
 	string outHelp, tVl;
 	if((tVl=TSYS::strParse(addr(),1,".")).size() && tVl.find(STR_IN_PREF) != 0 &&
 		SYS->transport().at().modPresent((tVl=TSYS::strParse(addr(),0,"."))))

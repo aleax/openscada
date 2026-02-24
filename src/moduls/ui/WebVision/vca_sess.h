@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.WebVision file: vca_sess.h
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>	   *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>	   *
  *		   2007-2012 by Lysenko Maxim, <mlisenko@oscada.org>	   *
  *		   2007-2008 by Yashina Kseniya, <ksu@oscada.org>	   *
  *									   *
@@ -462,6 +462,7 @@ class VCASess : public TCntrNode
 	string id( )			{ return mId; }
 	string proj( )			{ return mProj; }
 	string user( )			{ return mUser; }
+	string userLast( )		{ return mUserLast; }
 	const string &sender( )		{ return mSender; }
 	const string &userAgent( )	{ return mUserAgent; }
 	time_t openTm( )		{ return open_ses; }
@@ -469,6 +470,7 @@ class VCASess : public TCntrNode
 
 	void projSet( const string &val )	{ mProj = val; }
 	void userSet( const string &val )	{ mUser = val; }
+	void userLastSet( const string &val )	{ mUserLast = val; }
 	void senderSet( const string &val )	{ mSender = val; }
 	void userAgentSet( const string &val )	{ mUserAgent = val; }
 
@@ -524,7 +526,7 @@ class VCASess : public TCntrNode
 	const string		mId;
 	int			id_objs;	//Primitive object's container identifier
 	time_t			open_ses, lst_ses_req;
-	MtxString		mUser;
+	MtxString		mUser, mUserLast; //The last user for detection of reconnection to a running project with last changed user
 	string			mProj, mSender, mUserAgent;
 
 	deque<pair<time_t,string> > mCachePg;	//Pages cache

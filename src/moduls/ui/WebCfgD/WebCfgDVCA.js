@@ -1,7 +1,7 @@
 
 //OpenSCADA system module UI.WebCfgD file: VCA.js
 /***************************************************************************
- *   Copyright (C) 2008-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2008-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -42,6 +42,8 @@ var limTblItmCnt = 300;	//Limit of the table item content
 var limShowOp = 10;	//Limit for items shown in the group operation dialogue
 var Er_NoError = 0;	//Error code of no error
 var Er_Core_CntrWarning = 1; //Error code of warning the Control Interface
+var snthHglObj = null;	//Syntax highlight object to update
+var snthHglTmID = null;	//Syntax highlight timer to update
 
 //Browser type detect
 var isNN = navigator.appName.indexOf('Netscape') != -1;
@@ -184,6 +186,29 @@ function realRound( val, dig, toInt )
 {
     rez = Math.floor(val*Math.pow(10,dig?dig:0)+0.5)/Math.pow(10,dig?dig:0);
     if(toInt) return Math.floor(rez+0.5);
+    return rez;
+}
+
+/***************************************************
+ * getFont( fStr ) - Parse font                    *
+ ***************************************************/
+function getFont( fStr, defSz, defFnt )
+{
+    var rez = '';
+    if(fStr) {
+	var compStl = getComputedStyle(document.body, null);
+	if(!defSz)  defSz = compStl.getPropertyValue('font-size');
+	if(!defFnt) defFnt = compStl.getPropertyValue('font-family');
+
+	var allFnt = fStr.split(' ');
+	if(allFnt.length >= 4 && parseInt(allFnt[3])) rez += (rez.length?' ':'') + 'italic';
+	if(allFnt.length >= 3 && parseInt(allFnt[2])) rez += (rez.length?' ':'') + 'bold';
+	rez += (rez.length?' ':'') + ((allFnt.length >= 2) ? allFnt[1]+'px' : defSz);
+	if(allFnt.length >= 1) rez += (rez.length?' ':'') + ((allFnt.length >= 1) ? "'"+allFnt[0].replace(/_/g,' ')+"'" : defFnt);
+	/*if(allFnt.length >= 5 && parseInt(allFnt[4])) rez += 'text-decoration: underline; ';
+	else if(allFnt.length >= 6 && parseInt(allFnt[5])) rez += 'text-decoration: line-through; ';*/
+    }
+
     return rez;
 }
 
@@ -677,6 +702,7 @@ function selectChildRecArea( node, aPath, cBlk )
 			if(sclIts[iScN].scrollHeight <= sclIts[iScN].clientHeight) continue;
 			sclIt = sclIts[iScN];
 			sclIt.style.height = (sclIt.offsetHeight-((sclIt.nodeName=="SELECT")?0:getSpareHeight(sclIt))+fitStp)+'px';
+			if(sclIt.applySize) sclIt.applySize();
 			sclFitSz -= fitStp;
 		    }
 		    if(!sclIt && sclFromBeg) break;
@@ -1286,7 +1312,7 @@ function selectChildRecArea( node, aPath, cBlk )
 					    if(this.nodeName == "TEXTAREA" && e.ctrlKey) {	//NewLine insertion
 						var selStart = this.selectionStart;
 						this.value = this.value.slice(0, selStart) + "\n" + this.value.slice(this.selectionEnd);
-						this.setSelectionRange(selStart + 1, selStart + 1);
+						this.setSelectionRange(selStart+1, selStart+1);
 						this.blur(); this.focus();
 						return true;
 					    }
@@ -1534,8 +1560,118 @@ function basicFields( t_s, aPath, cBlk, wr, comm )
 	    var lab = null; var edit = null;
 	    if(cBlk) {
 		dBlk = document.createElement('div'); dBlk.className = 'elem';
+		cBlk.appendChild(dBlk);
 		lab = document.createElement('span'); lab.className = 'label';
+		dBlk.appendChild(lab);
+		dBlk.appendChild(document.createElement('br'));
 		edit = document.createElement('textarea');
+
+		// Preparing extended part for syntax highlight
+		TA_Cntr = document.createElement('div'); TA_Cntr.className = 'TA_Cntr';
+		TA_Cntr.innerHTML = '<div class="TA_BD"><div class="TA_HGLs"/></div>';
+		dBlk.appendChild(TA_Cntr);
+		dBlk = TA_Cntr;
+
+		edit.oninput = function() {	//Delayed or immediate call the highlihgting
+		    if(this.prcTm && this.prcTm > 100) {	//More 100ms
+			//Disabling the highlighting
+			this.parentNode.childNodes[0].childNodes[0].innerHTML = "";
+			this.style.color = "";
+
+			//Setting update at a timeout
+			snthHglObj = this;
+			if(snthHglTmID) clearTimeout(snthHglTmID);
+			snthHglTmID = setTimeout(snthHglUpd, 3000);
+		    } else this.applySnthHgl();
+		}
+		edit.onscroll = function() {
+		    this.parentNode.childNodes[0].scrollTop = this.scrollTop;
+		    this.parentNode.childNodes[0].scrollLeft = this.scrollLeft;
+		}
+		edit.applySnthHgl = function(irl, text, lev) {
+		    if(irl == null) {
+			if(this.snthHglRules == null) { this.style.color = ''; return; }	//No highlight
+			irl = this.snthHglRules;
+			if((tVl=irl.getAttribute("font"))) {
+			    var compStl = getComputedStyle(this, null);
+			    this.style.font = this.parentNode.childNodes[0].childNodes[0].style.font = getFont(tVl, compStl.getPropertyValue('font-size'), compStl.getPropertyValue('font-family'));
+			}
+			this.snthHglText = "";
+			this.prcTm = (new Date()).getTime();
+		    }
+		    if(text == null) text = this.value;
+		    if(lev == null)  lev = 0;
+
+		    for(var iT = 0; iT < text.length; ) {
+			var minRule = -1, minPos = -1, minSz = 0, rl, expr;
+
+			for(var iCh = 0; iCh < irl.childNodes.length; iCh++) {
+			    rl =  irl.childNodes[iCh];
+			    if(rl.nodeName == "rule")	expr = new RegExp(rl.getAttribute("expr"),'m');
+			    else if(rl.nodeName == "blk") expr = new RegExp(rl.getAttribute("beg"),'m');
+			    else continue;
+
+			    var mRes = expr.exec(text.slice(iT));
+			    if(!mRes || !mRes[0].length) continue;
+
+			    if(minPos < iT || (iT+mRes.index) < minPos) minPos = iT+mRes.index, minRule = iCh, minSz = mRes[0].length;
+			}
+			if(minRule < 0) { this.snthHglText += text.slice(iT).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); break; }
+
+			//Processing the minimal rule
+			rl = irl.childNodes[minRule];
+			var hglStl = "";
+			if((tVl=rl.getAttribute("color")) && tVl.length)		hglStl += "color: "+tVl+"; ";
+			if((tVl=rl.getAttribute("font_weight")) && parseInt(tVl))	hglStl += "font-weight: bold; ";
+			if((tVl=rl.getAttribute("font_italic")) && parseInt(tVl))	hglStl += "font-style: italic; ";
+
+			if(iT < minPos)
+			    this.snthHglText += text.slice(iT,minPos).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+			if(hglStl.length) this.snthHglText += "<span style='"+hglStl+"'>";
+
+			if(rl.nodeName == "rule") {
+			    iT = minPos + minSz;
+
+			    if(rl.childNodes.length) this.applySnthHgl(rl, text.slice(minPos,iT), lev+1);
+			    else this.snthHglText += text.slice(minPos,iT).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+			}
+			else if(rl.nodeName == "blk") {
+			    expr = new RegExp(rl.getAttribute("end"),'m');
+			    var mRes = expr.exec(text.slice(minPos));
+			    var sizeBlk = (mRes && mRes[0].length) ? mRes.index + mRes[0].length : text.length - minPos;
+			    iT = minPos + sizeBlk;
+
+			    if(rl.childNodes.length) this.applySnthHgl(rl, text.slice(minPos,minPos+sizeBlk), lev+1);
+			    else this.snthHglText += text.slice(minPos,minPos+sizeBlk).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+			}
+			if(hglStl.length) this.snthHglText += "</span>";
+		    }
+
+		    if(lev == 0) {
+			this.parentNode.childNodes[0].childNodes[0].innerHTML = this.snthHglText+' ';
+			this.snthHglText = null;
+			this.style.color = "transparent";
+			this.prcTm = (new Date()).getTime() - this.prcTm;
+		    }
+		}
+		edit.applySize = function() {
+		    this.parentNode.style.height = this.offsetHeight+'px';
+		    this.parentNode.childNodes[0].style.height = (this.offsetHeight-getSpareHeight(this.parentNode.childNodes[0]))+'px';
+		    this.style.width = this.parentNode.childNodes[0].style.width = this.parentNode.clientWidth+'px';
+		}
+		edit.setVal = function(val) {
+		    this.value = this.defaultValue = val;
+
+		    //  Try load from value
+		    if(this.snthHglRules == null && (tVl=val.match("<SnthHgl\\b.*>.*<\\/ *SnthHgl>","gm")) && tVl.length)
+			this.snthHglRules = (new DOMParser()).parseFromString(tVl[0],"text/xml").children[0];
+
+		    this.applySnthHgl();
+		    this.applySize();
+		}
+
+		// Preparing common part
+		dBlk.appendChild(edit);
 		edit.itPath = selPath+'/'+brPath;
 		edit.srcNode = t_s;
 		edit.itComm = comm;
@@ -1543,9 +1679,20 @@ function basicFields( t_s, aPath, cBlk, wr, comm )
 		if(t_s.getAttribute('cols')) edit.setAttribute('cols', parseInt(t_s.getAttribute('cols')));
 		else edit.setAttribute('wrap', 'off');
 		edit.setAttribute('rows',parseInt(t_s.getAttribute('rows')) ? parseInt(t_s.getAttribute('rows')):5);
+		edit.onkeydown = function(e) {	//Inserting the tab symbol
+		    if(e.keyCode == 9) {
+			e.preventDefault();
+			var selStart = this.selectionStart;
+			this.value = this.value.slice(0, selStart) + "\t" + this.value.slice(this.selectionEnd);
+			this.setSelectionRange(selStart+1, selStart+1);
+			this.blur(); this.focus();
+			this.oninput(e);
+			return true;
+		    }
+		}
 		edit.onkeyup = function(e) {
-		    if(this.isChanged && e.keyCode == 13 && e.ctrlKey) { this.parentNode.childNodes[3].childNodes[0].onclick(); return true; }
-		    if(this.isChanged && e.keyCode == 27) { this.parentNode.children[3].children[1].onclick(); return true; }
+		    if(this.isChanged && e.keyCode == 13 && e.ctrlKey) { this.parentNode.parentNode.childNodes[3].childNodes[0].onclick(); return true; }
+		    if(this.isChanged && e.keyCode == 27) { this.parentNode.parentNode.children[3].children[1].onclick(); return true; }
 
 		    if(this.itComm) this.srcNode.textContent = this.value;
 		    else if(!this.isChanged && this.value != this.defaultValue) {
@@ -1553,45 +1700,50 @@ function basicFields( t_s, aPath, cBlk, wr, comm )
 			var btApply = document.createElement('input'); btApply.type = 'button'; btApply.value = 'Apply';
 			btApply.onclick = function( ) {
 			    var wEl = this.parentNode.parentNode;
+			    var edit = wEl.childNodes[2].childNodes[1];
 			    var updTm = pgRefrTmDef;
-			    var rez = servSet(wEl.childNodes[2].itPath, 'com=com', '<set>'+strEncode(wEl.childNodes[2].value,'html')+'</set>', true);
+			    var rez = servSet(edit.itPath, 'com=com', '<set>'+strEncode(edit.value,'html')+'</set>', true);
 			    if(rez && parseInt(rez.getAttribute('rez')) != Er_NoError) alertCntr(rez);
 			    else {
-				wEl.childNodes[2].defaultValue = wEl.childNodes[2].value;
+				edit.defaultValue = edit.value;
 				if(rez.getAttribute('updTm'))
 				    updTm = Math.min(pgRefrTmMax,parseFloat(rez.getAttribute('updTm'))*1000);
 			    }
 			    pageRefresh(updTm);
 			    wEl.removeChild(this.parentNode);
-			    wEl.childNodes[2].isChanged = false;
+			    edit.isChanged = false;
 			    return false;
 			}
 			var btCancel = document.createElement('input'); btCancel.type = 'button'; btCancel.value = 'Cancel';
 			btCancel.onclick = function( ) {
 			    var wEl = this.parentNode.parentNode;
-			    wEl.childNodes[2].value = wEl.childNodes[2].defaultValue;
+			    var edit = wEl.childNodes[2].childNodes[1];
+			    edit.setVal(edit.defaultValue);
 			    wEl.removeChild(this.parentNode);
-			    wEl.childNodes[2].isChanged = false;
+			    edit.isChanged = false;
 			    return false;
 			}
-			btBlk.appendChild(btApply); btBlk.appendChild(btCancel); this.parentNode.appendChild(btBlk);
+			btBlk.appendChild(btApply); btBlk.appendChild(btCancel); this.parentNode.parentNode.appendChild(btBlk);
 			this.isChanged = true;
 		    }
-		    else if(this.isChanged && this.value == this.defaultValue && this.parentNode.childNodes[3])
-		    { this.parentNode.removeChild(this.parentNode.childNodes[3]); this.isChanged = false; }
+		    else if(this.isChanged && this.value == this.defaultValue && this.parentNode.parentNode.childNodes[3])
+		    { this.parentNode.parentNode.removeChild(this.parentNode.parentNode.childNodes[3]); this.isChanged = false; }
 		    return true;
 		}
 		edit.StatusTip = selPath + '/' + brPath;
 		edit.onmouseover = function() { setStatus(this.StatusTip,10000); }
-		dBlk.appendChild(lab); dBlk.appendChild(document.createElement('br')); dBlk.appendChild(edit); cBlk.appendChild(dBlk);
 		t_s.addr_lab = lab; t_s.addr_edit = edit;
 	    }
 	    else { lab = t_s.addr_lab; edit = t_s.addr_edit; }
-	    // Fill Edit
+
+	    // Filling the value
 	    if(lab) lab.innerText = t_s.getAttribute('dscr') + ':';
 	    if(edit && !edit.isChanged) {
 		edit.title = (tVl=t_s.getAttribute('help')) ? tVl : "";
-		edit.value = edit.defaultValue = dataReq.textContent;
+
+		if(t_s.getAttribute('SnthHgl') != '1' || !(edit.snthHglRules=servGet(brPath,'com=SnthHgl')) || typeof(edit.snthHglRules) != 'object')
+		    edit.snthHglRules = null;
+		edit.setVal(dataReq.textContent);
 	    }
 	}
 	//View Data-Time fields
@@ -2398,6 +2550,16 @@ function ReqIdNameDlg( ico, mess, actPath, nmFile )
     if(mess) document.getElementById('wDlgTitle').childNodes[1].innerText = mess;
 
     return window;
+}
+/************************************************************************
+ * snthHglUpd - Updating the pointed textarea for the syntax highlight. *
+ ***********************************************************************/
+function snthHglUpd( )
+{
+    if(snthHglObj != null) {
+	snthHglObj.applySnthHgl();
+	snthHglObj.onscroll();
+    }
 }
 
 //First start data init

@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tsys.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -2958,13 +2958,10 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
     // int fileWrite( string file, string str, bool append = false ) - writes <str> to <file>, removes presented or <append>.
     //	  Return wrote bytes count.
     if(iid == "fileWrite" && prms.size() >= 2) {
-	int wflags = O_WRONLY|O_CREAT|O_TRUNC;
 	int64_t wcnt = 0;
-	string val = prms[1].getS();
-	if(prms.size() >= 3 && prms[2].getB()) wflags = O_WRONLY|O_CREAT|O_APPEND;
-	int hd = open(prms[0].getS().c_str(), wflags, permCrtFiles());
+	int hd = open(prms[0].getS().c_str(), O_WRONLY|O_CREAT|((prms.size()>=3 && prms[2].getB())?O_APPEND:O_TRUNC), permCrtFiles());
 	if(hd >= 0) {
-	    wcnt = write(hd, val.data(), val.size());
+	    wcnt = write(hd, prms[1].getS().data(), prms[1].getS().size());
 	    if(close(hd) != 0)
 		mess_warning(nodePath().c_str(), _("Closing the file %d error '%s (%d)'!"), hd, strerror(errno), errno);
 	}

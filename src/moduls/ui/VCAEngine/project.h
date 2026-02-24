@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VCAEngine file: project.h
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -124,9 +124,12 @@ class Project : public TCntrNode, public TConfig
 	void heritUnreg( Session *s );	//Unregister the heritator
 	void pageEnable( const string &pg, bool vl );	//Process for the page <pg> enabling for herit sessions
 
+	ResMtx &funcM( )		{ return mFuncM; }
+
+	bool justCreated( )		{ return mJustCreated; }
+
 	//Attributes
 	bool	enableByNeed;	//Load and enable by need
-	ResMtx &funcM( )		{ return mFuncM; }
 
     protected:
 	//Methods
@@ -166,6 +169,8 @@ class Project : public TCntrNode, public TConfig
 	ResMtx	mFuncM, mHeritRes;
 
 	vector< AutoHD<Session> > mHerit;	//Heritators
+
+	unsigned mJustCreated: 1;
 };
 
 //************************************************
@@ -245,6 +250,8 @@ class Page : public Widget, public TConfig
 
 	TVariant stlReq( Attr &a, const TVariant &vl, bool wr );
 
+	bool justCreated( )	{ return mJustCreated; }
+
     public:
 	//Attributes
 	bool	manCrt;		//Manual created, mostly for child widget's modification clear after it's inheritance
@@ -275,6 +282,8 @@ class Page : public Widget, public TConfig
 		&mProcPer,	//Process period
 		&mTimeStamp;
 	string	mParentAddrPrev;//Previous parent name after successful enable
+
+	unsigned mJustCreated: 1;
 };
 
 //************************************************

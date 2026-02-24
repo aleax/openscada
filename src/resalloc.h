@@ -1,7 +1,7 @@
 
 //OpenSCADA file: resalloc.h
 /***************************************************************************
- *   Copyright (C) 2003-2018 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -136,7 +136,7 @@ class ResString
 	bool   empty( );
 
 	void setVal( const string &vl );
-	string getVal( );
+	string getVal( ) const;
 	const string &getValRef( )	{ return str; }
 
     private:

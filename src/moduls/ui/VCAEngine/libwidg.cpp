@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VCAEngine file: libwidg.cpp
 /***************************************************************************
- *   Copyright (C) 2006-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -35,7 +35,7 @@ using namespace VCA;
 //* WidgetLib: Widgets library                   *
 //************************************************
 WidgetLib::WidgetLib( const string &id, const string &name, const string &lib_db ) :
-    TConfig(&mod->elWdgLib()), mId(cfg("ID")), mDB(lib_db), mEnable(false), passAutoEn(false)
+    TConfig(&mod->elWdgLib()), mId(cfg("ID")), mDB(lib_db), mEnable(false), passAutoEn(false), mJustCreated(true)
 {
     mId = id;
     cfg("NAME").setS(name);
@@ -191,6 +191,7 @@ void WidgetLib::load_( TConfig *icfg )
     } catch(TError&) { }
 
     passAutoEn = false;
+    mJustCreated = false;
 }
 
 void WidgetLib::save_( )
@@ -198,6 +199,8 @@ void WidgetLib::save_( )
     mess_debug(nodePath().c_str(),_("Saving widgets library."));
 
     TBDS::dataSet(DB()+"."+mod->wlbTable(), mod->nodePath()+"LIB", *this);
+
+    mJustCreated = false;
 
     //Resources copy
     if(mDB_MimeSrc.size() || DB(true).size()) {
@@ -511,7 +514,8 @@ void WidgetLib::cntrCmdProc( XMLNode *opt )
 //* LWidget: Library stored widget               *
 //************************************************
 LWidget::LWidget( const string &iid, const string &isrcwdg ) : Widget(iid), TConfig(&mod->elWdg()),
-    enableByNeed(false), mProcPer(cfg("PROC_PER").getId()), mTimeStamp(cfg("TIMESTAMP").getId()), mFuncM(true)
+    enableByNeed(false), mProcPer(cfg("PROC_PER").getId()), mTimeStamp(cfg("TIMESTAMP").getId()),
+    mFuncM(true), mJustCreated(true)
 {
     cfg("ID").setS(id());
 
@@ -712,6 +716,8 @@ void LWidget::load_( TConfig *icfg )
 
     //Load all other attributes
     loadIO();
+
+    mJustCreated = false;
 }
 
 void LWidget::loadIO( bool onlyIO )
@@ -789,6 +795,8 @@ void LWidget::save_( )
     //Save widget's attributes
     if(enable()) mod->attrsSave(*this, ownerLib().DB()+"."+ownerLib().tbl(), id(), "", false, &errors, &warnings);
 
+    mJustCreated = false;
+
     //Updation/saving here the removing mark "<deleted>" of the included widgets since the storage can be changed
     if(!parent().freeStat()) {
 	TConfig cEl(&mod->elInclWdg());
@@ -808,6 +816,9 @@ void LWidget::save_( )
 
     if(errors.size())		throw TError(TError::Core_CntrError, nodePath(), errors);
     else if(warnings.size())	throw TError(TError::Core_CntrWarning, nodePath(), warnings);
+
+    //Control of saving-storing the containers
+    if(ownerLib().justCreated()) ownerLib().save();
 }
 
 void LWidget::wClear( )

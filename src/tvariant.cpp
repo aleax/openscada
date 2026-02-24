@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tvariant.cpp
 /***************************************************************************
- *   Copyright (C) 2010-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2010-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -307,7 +307,7 @@ void TVariant::setS( const string &ivl )
 		if(ivl.size() > 30000000)	throw TError("TVariant", _("Very large string for non STL string (> 30 MB)!"));
 		if(mStdString) { delete val.s; mStdString = false; }
 		if(mSize < sizeof(val.sMini))	val.sPtr = (char*)malloc(ivl.size()+1);
-		else if(ivl.size() != mSize)	{
+		else if(ivl.size() != mSize) {
 		    char *sPtrTmp = val.sPtr;
 		    val.sPtr = (char*)realloc(val.sPtr, ivl.size()+1);
 		    if(sPtrTmp && !val.sPtr) free(sPtrTmp);
@@ -1256,6 +1256,19 @@ void XMLNodeObj::childDel( unsigned id )
     dataM.unlock();
 }
 
+void XMLNodeObj::childDel( AutoHD<XMLNodeObj> nd )
+{
+    if(nd.at().parent != this) throw TError("XMLNodeObj", _("Error deleting not child."));
+    dataM.lock();
+    for(unsigned iCh = 0; iCh < mChilds.size(); ++iCh)
+	if(&mChilds[iCh].at() == &nd.at()) {
+	    mChilds[iCh].at().parent = NULL;
+	    mChilds.erase(mChilds.begin()+iCh);
+	    break;
+	}
+    dataM.unlock();
+}
+
 AutoHD<XMLNodeObj> XMLNodeObj::childGet( unsigned id )
 {
     if(/*id < 0 || */id >= mChilds.size()) throw TError("XMLNodeObj", _("Child '%d' is not allowed."), id);
@@ -1329,10 +1342,10 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
     // XMLNodeObj setText(string vl) - set node text
     //  vl - value for node text
     if(id == "setText" && prms.size())	{ setText(prms[0].getS()); return this; }
-    // XMLNodeObj setAttr(string id, string vl) - set attribute to value
+    // XMLNodeObj {setAttr,attrSet}(string id, string vl) - set attribute to value
     //  id - attribute identifier
     //  vl - value for attribute
-    if(id == "setAttr" && prms.size() >= 2)	{ propSet(prms[0].getS(), prms[1].getS()); return this; }
+    if((id == "setAttr" || id == "attrSet") && prms.size() >= 2) { propSet(prms[0].getS(), prms[1].getS()); return this; }
     // XMLNodeObj clear( bool full = false ) - clear the node for the childs remove, text and attributes for <full>.
     //  full - full clear include attributes.
     if(id == "clear") {
@@ -1367,8 +1380,16 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
 	return AutoHD<TVarObj>(no);
     }
     // XMLNodeObj childDel(int id) - remove child node from position <id>
+    // XMLNodeObj childDel(ElTp no) - remove child node <no>
     //  id - child node position
-    if(id == "childDel" && prms.size())	{ childDel(prms[0].getI()); return this; }
+    //  no - node object
+    if(id == "childDel" && prms.size()) {
+	AutoHD<XMLNodeObj> no;
+	if(prms[0].type() == TVariant::Object && !(no=prms[0].getO()).freeStat())
+	    childDel(no);
+	else childDel(prms[0].getI());
+	return this;
+    }
     // XMLNodeObj childGet(int id) - get node from position <id>
     // XMLNodeObj childGet(string name, int num = 0) - get node by name <name> and number <num>
     //  id - child node position;

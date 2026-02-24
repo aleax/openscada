@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tcontroller.h
 /***************************************************************************
- *   Copyright (C) 2003-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -123,6 +123,8 @@ class TController : public TCntrNode, public TConfig
 
 	TTypeDAQ &owner( ) const;
 
+	bool justCreated( )	{ return mJustCreated; }
+
     protected:
 	//Methods
 	// User methods
@@ -164,6 +166,7 @@ class TController : public TCntrNode, public TConfig
 	unsigned mPrm	 : 2;
 	unsigned mRdUse	 : 1;
 	unsigned mRdFirst: 1;
+	unsigned mJustCreated: 1;
 };
 
 }

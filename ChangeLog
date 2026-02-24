@@ -1,3 +1,47 @@
+2026-02-24 Roman (stable)
+- !!!!:LibsDB.OscadaLibs: tmplib_DevLib.IEC62056: Expanding by support part 21
+    (direct local data exchange) and improvements:
+	- adding input procedure for processing read OBISes;
+	- list of OBISes appeded by description and the syntax higflight;
+	- adding an option of control bytes LE order of integers;
+	- ID of the attribute of representing OBIS appended by "ClassId" and "a";
+	- "ClassId" of OBIS expanded up to two bytes;
+	- trimming the visible strings up to first zero byte;
+	- adding preset devices with known main OBISes;
+	- address field expanded for support single digit like to SN;
+	- the "tr" and "ctx" attributes moved from IO.
+    tmplib_base:
+	anUnif: The alarm message of signal exceeding hardware border added by the wrong value.
+	UPS: Adding the alarm() function for true control of borders with hysteresis.
+	initRemCntr: Adding of direct deletion data of requests.
+	DiskSMART: Adding by definition the field "Uncorrectable Sector Count (162)".
+- !!!!:LibsDB.vcaBase: wlb_Main.dynFrame: Advancing the frame implementation up to the possibility
+    of items real placing, linking, generic control, saving and restoring.
+- FIX:DAQ.TDAQS,Archive.TArchives: Fixing dynamic translation of names of the redundant objects.
+- DAQ.{TController,TParamContr},UI.VCAEngine.{WidgetLib,LWidget,Project,Page}:
+    Adding of saving just created containers together saving childs.
+- SYS:
+    ResString: getVal() set to constant.
+    Some cleaned the UserAPI function SYS::fileWrite() to prevent spare internal copying.
+    XMLNodeObj: Added by the UserAPI and API function childDel( AutoHD<XMLNodeObj> nd ).
+	The UserAPI::setAttr() added by a synonime attrSet().
+- DAQ:
+    !!:FIX:TFunction: Switching the method <mStor> to ResString since its can be called concurrently and crashed.
+    JavaLikeCalc: The UserAPI functions to string appended by sep2path().
+	Some specific syntax highlight rules added by an old variant for QRegExp.
+    ModBus: The Protocol configuration parameter allowed to change during running the controller object.
+- !!:FIX:Archive.Val: Prevented of crashing at zero period in TVArchEl::getVals().
+- !:FIX:Protocol.ModBus: Prevented from cleaning Node links at its enable/disable even with saving.
+- UI:
+    !:QTCfg,Vision: The tab distance of the TextArea set dynamic and calculated from the font metric
+	for standard eight symbols "00000000".
+    !!!!:WebCfgD: Implemented for syntax highlight in the textareas.
+    !!:QTStarter.lib_qtgen: The syntax highlight algorithm in SnthHgl::rule() cleaned from spare containers
+	and unified.
+    FIX:WebVision: Adding the user of last request for preventing from new sessions opening after changing
+	the user from original.
+
+
 2026-01-05 Roman (stable)
 - LibsDB.vcaBase: The library wlb_Main appended by an extra icon 'weath13n' for
 	the widget "Weather (weather)".
