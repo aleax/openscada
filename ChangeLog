@@ -1,4 +1,8 @@
 2026-03-01 Roman 0.9.9
+- Appending new images.
+
+
+2026-03-01 Roman 0.9.9
 - CONCEPTUAL > Concentration of the different OpenSCADA-hosts on the common server,
 	both for IoT on OpenSCADA and not (fixes of the conceptual changes of the previous updates)
     !!!!:LibsDB.vcaBase.wlb_Main.dynFrame: Advancing the frame implementation up to the possibility
