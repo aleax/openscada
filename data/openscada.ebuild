@@ -13,8 +13,8 @@ inherit eutils autotools
 
 DESCRIPTION="Open SCADA system"
 HOMEPAGE="http://oscada.org"
-SRC_URI="ftp://ftp.oscada.org/OpenSCADA/0.9/${PF}.tar.xz 
-ftp://ftp.oscada.org/OpenSCADA/0.9/${PN}-res-${PVR}.tar.xz"
+SRC_URI="ftp://ftp.oscada.org/OpenSCADA/Work/${PF}.tar.xz 
+ftp://ftp.oscada.org/OpenSCADA/Work/${PN}-res-${PVR}.tar.xz"
 
 LICENSE="GPL-2"
 SLOT="0"

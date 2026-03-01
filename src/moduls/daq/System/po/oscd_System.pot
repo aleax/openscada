@@ -225,6 +225,12 @@ msgstr ""
 msgid "Charge control threshold start, end"
 msgstr ""
 
+msgid "User loading (%)"
+msgstr ""
+
+msgid "System loading (%)"
+msgstr ""
+
 msgid "Number of file descriptor slots currently"
 msgstr ""
 
@@ -356,6 +362,9 @@ msgid "Acquisition schedule"
 msgstr ""
 
 msgid "Priority of the acquisition task"
+msgstr ""
+
+msgid "In cycle call for slow sources"
 msgstr ""
 
 msgid "Standard"

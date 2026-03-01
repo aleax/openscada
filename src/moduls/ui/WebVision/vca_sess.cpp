@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.WebVision file: vca_sess.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>	   *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>	   *
  *		   2007-2012 by Lysenko Maxim, <mlisenko@oscada.org>	   *
  *		   2007-2008 by Yashina Kseniya, <ksu@oscada.org>	   *
  *									   *
@@ -44,7 +44,7 @@ using namespace VCA;
 //* VCASess					  *
 //*************************************************
 VCASess::VCASess( const string &iid ) :
-    toRemoveSelf(false), fStatusOrder(false), fStatusText(dataRes()), mId(iid), mUser(dataRes())
+    toRemoveSelf(false), fStatusOrder(false), fStatusText(dataRes()), mId(iid), mUser(dataRes()), mUserLast(dataRes())
 {
     open_ses = lst_ses_req	= time(NULL);
     id_objs	= grpAdd("obj_");

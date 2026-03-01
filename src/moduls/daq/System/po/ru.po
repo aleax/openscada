@@ -225,6 +225,14 @@ msgstr ""
 msgid "Charge control threshold start, end"
 msgstr ""
 
+#, fuzzy
+msgid "User loading (%)"
+msgstr "Пользователь (%)"
+
+#, fuzzy
+msgid "System loading (%)"
+msgstr "Система (%)"
+
 msgid "Number of file descriptor slots currently"
 msgstr ""
 
@@ -364,6 +372,9 @@ msgstr "Планирование сбора"
 msgid "Priority of the acquisition task"
 msgstr "Приоритет задачи получения данных"
 
+msgid "In cycle call for slow sources"
+msgstr ""
+
 msgid "Standard"
 msgstr "Стандартный"
 
@@ -444,12 +455,6 @@ msgstr ""
 
 #~ msgid "Load (%)"
 #~ msgstr "Загрузка (%)"
-
-#~ msgid "System (%)"
-#~ msgstr "Система (%)"
-
-#~ msgid "User (%)"
-#~ msgstr "Пользователь (%)"
 
 #~ msgid "Idle (%)"
 #~ msgstr "Простой (%)"

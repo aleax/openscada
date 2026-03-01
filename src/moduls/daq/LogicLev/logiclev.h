@@ -65,7 +65,7 @@ class TMdPrm : public TParamContr
 	bool isStd( ) const;
 	bool isPRefl( ) const;
 
-	void calc( bool first, bool last, double frq );	//Calc template's algoritmes
+	void calc( bool first, bool last, double frq, int64_t tm = 0 );	//Calc template's algoritmes
 
 	float tmCalcAll( );
 	float tmCalcMaxAll( );
@@ -86,8 +86,6 @@ class TMdPrm : public TParamContr
 	void vlSet( TVal &vo, const TVariant &vl, const TVariant &pvl );
 	void vlArchMake( TVal &vo );
 
-	TVariant objFuncCall( const string &id, vector<TVariant> &prms, const string &user_lang );
-
 	TMdContr &owner( ) const;
 
     private:
@@ -98,15 +96,15 @@ class TMdPrm : public TParamContr
 	};
 
 	//Methods
-	void loadIO( );
-	void saveIO( );
+	void loadVal( const string &attr = "" );
+	void saveVal( );
 
 	//Attributes
 	TElem	pEl;				//Work atribute elements
 
 	bool	chkLnkNeed;			//Check lnk need flag
-	int	idFreq, idStart, idStop,
-		idErr, idSh, idNm, idDscr;	//Fixed system attributes identifiers
+	int	idFreq, idStart, idStop, idErr,
+		idSh, idNm, idDscr, idThis;	//Fixed system attributes identifiers
 	time_t	lastCheckUpd;
 };
 

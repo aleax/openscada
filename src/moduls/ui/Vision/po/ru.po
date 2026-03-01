@@ -1430,6 +1430,14 @@ msgstr "Выход из редактирования виджета"
 msgid "Press to exit the widget editing."
 msgstr "Нажать для выхода из редактирования виджета."
 
+#, fuzzy
+msgid "Refresh the widget"
+msgstr "Свойства виджета"
+
+#, fuzzy
+msgid "Press for refreshing the widget from VCAEngine."
+msgstr "Нажать для загрузки данных элемента из БД."
+
 msgid "Enter the widget editing"
 msgstr "Вход в редактирование виджета"
 

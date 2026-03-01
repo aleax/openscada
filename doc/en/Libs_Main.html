@@ -159,6 +159,7 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <li> <i>f_frq</i> [IN] — frequency of calculation, the template IO;</li>
 <li> <i>this</i> [IN] — reference to the parameter object, what executing the template;</li>
 <li> <i>ctx</i> [IN] — object of the user context, what saved between the execution cycles;</li>
+<li> <i>args</i> [IN] — object of arguments of the procedure;</li>
 <li> <i>toSave</i> [OUT] — to force save the parameter object at exit.</li></ul></dd></dl>
 <ul><li> Simple substitution for the variable <b>subVar</b> at the error (not valid) input variable (EVAL) in the modes: "no", "last" and "substitute".</li>
 <li> Processing the result variable <b>var</b> for violation some borders and criteria, generating the alarms and proper setting the attribute <b>err</b>. The alarm borders can have some hysteresis <b>HystBnd</b>, can be delayed on the time <b>alDelay</b> and can be suppressed setting <b>alSup</b>. Next borders and criteria are provided:</li></ul>
@@ -1212,7 +1213,8 @@ Completely identical to "<a href="#anUnif">Analog signal, unified</a>]" with the
 <li> <i>levErr</i>, <i>tErr</i> [IN|OUT] — alarm level [-79...0] and text of the error (the attribute "err" format);</li>
 <li> <i>f_frq</i> [IN] — frequency of calculation, the template IO;</li>
 <li> <i>this</i> [IN] — reference to the parameter object, what executing the template;</li>
-<li> <i>ctx</i> [IN] — object of the user context, what saved between the execution cycles.</li></ul></dd></dl>
+<li> <i>ctx</i> [IN] — object of the user context, what saved between the execution cycles;</li>
+<li> <i>args</i> [IN] — object of arguments of the procedure.</li></ul></dd></dl>
 <ul><li> Processing of the discrete input <b>in</b> for the purpose of creating a violation and correspondingly setting the attribute <b>err</b>, at the condition "<b>{st}:{lev}:{mess}</b>", that is violation generation of the level <i>lev</i> and the text <i>mess</i> for the input status <i>st</i> (0|1). What can be delayed on the time <b>alDelay</b> and can be suppressed setting <b>alSup</b>.</li>
 <li> Specific parameters redefinition in the common attribute <b>DESCR</b>:</li></ul>
 <dl><dd><ul><li> <i>the first line</i> — as description of the alarm messages;</li>
@@ -1435,7 +1437,8 @@ Completely identical to "<a href="#anUnif">Analog signal, unified</a>]" with the
 <li> <i>levErr</i>, <i>tErr</i> [IN|OUT] — alarm level [-79...0] and text of the error (the attribute "err" format);</li>
 <li> <i>f_frq</i> [IN] — frequency of the calculation, the template IO;</li>
 <li> <i>this</i> [IN] — reference to the parameter object, what executing the template;</li>
-<li> <i>ctx</i> [IN] — object of the user context, what saved between the execution cycles.</li></ul></dd></dl>
+<li> <i>ctx</i> [IN] — object of the user context, what saved between the execution cycles;</li>
+<li> <i>args</i> [IN] — object of arguments of the procedure.</li></ul></dd></dl>
 <ul><li> Formation of the violation and the corresponding setting of the attribute <b>err</b>, provided at setting in the processing procedure or lack of the communication (<i>in</i> = EVAL). What can be delayed on the time <b>alDelay</b> and can be suppressed setting <b>alSup</b>.</li></ul>
 <p><b><u>Template IOs</u></b><br />
 </p>
@@ -1668,7 +1671,7 @@ Completely identical to "<a href="#anUnif">Analog signal, unified</a>]" with the
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainPidUnifOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="959" src="files/LibsMainPidUnifOp.png" width="386" /></a></div>
 <p>Common, representative and unified template of an interface to the Proportional Integral Differential (PID) regulator based on the common analog input signal, extended by binary states of indication the violations. The template forms a structure of the analog PID-regulator which can be easily connected to some cadres and widgets of <a href="Libs_Main_graphical_elements.html" title="Special:MyLanguage/Libs/Main graphical elements">the main elements library of the user interface</a> just pointing the parameter object.
 </p>
-<ul><li> <b>Sponsored by:</b> <a class="external text" href="http://diyaorg.dp.ua" rel="nofollow noreferrer noopener" target="_blank">DIYA Ltd</a></li></ul>
+<ul><li> <b>Sponsored by:</b> DIYA Ltd</li></ul>
 <p>The representative structure of the analog PID-regulators is:
 </p>
 <ul><li> "Variable (<b>var</b>)" — end variable of the parameter — engineeric real value, allowed and suitable for archiving.</li>
@@ -2249,7 +2252,7 @@ Completely identical to "<a href="#anUnif">Analog signal, unified</a>]" with the
 </td></tr></table>
 <p>Common, representative and unified template of an interface to the Proportional Integral Differential (PID) regulator based on the common analog input signal but with the PWM-output, extended by binary states of indication the violations and mostly like to the template "<a href="#pidUnif">PID signal, unified, violation statuses</a>". The template forms a structure of the impulse PID-regulator which can be easily connected to some cadres of <a href="Libs_Main_graphical_elements.html" title="Special:MyLanguage/Libs/Main graphical elements">the main elements library of the user interface</a> just pointing the parameter object.
 </p>
-<ul><li> <b>Sponsored by:</b> <a class="external text" href="http://diyaorg.dp.ua" rel="nofollow noreferrer noopener" target="_blank">DIYA Ltd</a></li></ul>
+<ul><li> <b>Sponsored by:</b> DIYA Ltd</li></ul>
 <p>The representative structure of the impulse PID-regulators is mostly equal to the template "<a href="#pidUnif">PID signal, unified, violation statuses</a>" and contains a number of attributes specific to the pulse output and the attribute of determining the operation of this regulator in the analog mode, that is, this template is even more generalizable:
 </p>
 <ul><li> "Impulse output up (<b>impQup</b>)" and "Impulse output down (<b>impQdwn</b>)" — signals of the PWM-output.</li>
@@ -2363,17 +2366,18 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <tr>
 <td> <span id="UPS" title="#UPS"><h3><span class="mw-headline" id="Uninterruptible_Power_Supply_.28UPS.29"><span class="mw-headline-number">2.1</span> Uninterruptible Power Supply (<a href="Libs_Main.html#UPS" title="Special:MyLanguage/Libs/Main">UPS</a>)</span></h3></span>
 </td>
-<td> 1.3 </td>
+<td> 2.2 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk, ru 
 </td>
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a>
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="747" src="files/LibsMainUPSOp.png" width="402" /></a></div>
-<p>Data combination of the Uninterruptible Power Supply in a complex object of the attribute "All items". The template designed to use together with the DAQ-module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" in the part "UPS" and to represent this data by the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" as a complex object with properties, signalling at single borders and writing.
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="895" src="files/LibsMainUPSOp.png" width="378" /></a></div>
+<p>Data combination of the Uninterruptible Power Supply in a complex object of the attribute "All items". The template initially designed to use together with the DAQ-module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" in the part "UPS" and to represent this data by the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" as a complex object with properties, signalling at single borders and writing.
+</p><p>Next the template was expanded by direct implementing UPS or Power Inverters which support is missing in <a class="external text" href="https://networkupstools.org/" rel="nofollow noreferrer noopener" target="_blank">NUT</a> (in ground of the part "UPS"), and such the first device became <a class="external text" href="https://www.mustpower.com/product/ep2100-pro-series-dc12v-300-1000w/" rel="nofollow noreferrer noopener" target="_blank">Must EP2100 PRO</a>. And for that there also was appended of custom definition the device's properties to place as DAQ-Attributes with the possibility of the description redefinition.
 </p>
-<ul><li> <b>Sponsored by:</b> <a class="external text" href="http://diyaorg.dp.ua" rel="nofollow noreferrer noopener" target="_blank">DIYA Ltd</a></li></ul>
+<ul><li> <b>Sponsored by:</b> DIYA Ltd</li></ul>
 <p><b><u>Template IOs</u></b><br />
 </p>
 <table class="wikitable">
@@ -2389,7 +2393,10 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 </th></tr>
 <tr>
 <td> srcAddr </td>
-<td> Source object's address </td>
+<td> Source object's address
+<ul><li> "System.slow.prm_UPS" - for connecting to the <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> parameter in the UPS part;</li>
+<li> "Serial.ep21:/dev/ttyUSB0:9600:8N1||500:30" - for connecting to serial port of the Must EP2100 PRO.</li></ul>
+</td>
 <td> String </td>
 <td> Input </td>
 <td> Not attribute </td>
@@ -2418,6 +2425,18 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> items </td>
 <td> All items </td>
 <td> Object </td>
+<td> Output </td>
+<td> Full access </td>
+<td> Variable </td>
+<td>
+</td></tr>
+<tr>
+<td> defs </td>
+<td> Elements definition
+<p>In form of lines - "{id}:{toAttr}:{descr}"
+</p>
+</td>
+<td> Text </td>
 <td> Output </td>
 <td> Full access </td>
 <td> Variable </td>
@@ -2532,6 +2551,15 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> 70
 </td></tr>
 <tr>
+<td> hyst </td>
+<td> Hysteresis of borders,&nbsp;% </td>
+<td> Real </td>
+<td> Input </td>
+<td> Full access </td>
+<td> Variable </td>
+<td> 5
+</td></tr>
+<tr>
 <td> this </td>
 <td> Object </td>
 <td> Object </td>
@@ -2568,8 +2596,8 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td>
 </td></tr>
 <tr>
-<td> f_stop </td>
-<td> Function stop flag </td>
+<td> f_start </td>
+<td> Function start flag </td>
 <td> Boolean </td>
 <td> Input </td>
 <td> Not attribute </td>
@@ -2595,26 +2623,28 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> 0
 </td></tr>
 <tr>
-<td> f_start </td>
-<td> Function start flag </td>
+<td> f_stop </td>
+<td> Function stop flag </td>
 <td> Boolean </td>
 <td> Input </td>
 <td> Not attribute </td>
 <td> Variable </td>
 <td> 0
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSCfg.png" title="Configuration."><img alt="Configuration." height="172" src="files/LibsMainUPSCfg.png" width="356" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainUPSCfg.png" title="Configuration."><img alt="Configuration." height="184" src="files/LibsMainUPSCfg.png" width="455" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
-<dl><dd>1. Create a source controller object in the module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" and set its identifier like to "SYSData".</dd>
-<dd>2. Create a source parameter object in the previous controller object and set its identifier like to "UPS".</dd>
-<dd>3. Create and start a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">logical controller object</a> or use any presented one with the need scheduling properties.</dd>
-<dd>4. Create a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">logical parameter object</a> and select the template for it. Enable the parameter.</dd>
-<dd>5. In the tab "Template configuration" of the logical parameter object you need to set:
-<ul><li> <i>Source object's address</i> — to address of the source UPS parameter object (see to step 1) like to "System.SYSData.UPS".</li></ul></dd>
-<dd>6. RESULT: When running the controller object (where this parameter was created) and if it was not started, we must obtain in the parameter attribute <i>items</i> this object with all the attributes and their properties. In case of some violations, we will get the corresponding information in the attribute of the parameter <i>err</i>, for which you can adjust the attributes of the boundaries of the corresponding violations.</dd>
-<dd>7. In the visual interfaces developing of the module <a href="Modules/Vision.html" title="Special:MyLanguage/Modules/Vision">Vision</a> place the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" to any page and link it to the parameter object, created in step 4.</dd>
-<dd>8. RESULT: In runtime of the page you get a table with data of the object, notifications about violations in the header and the possibility to set of writable properties.</dd></dl>
+<dl><dd>1. [ <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> ] Create a source controller object in the module DAQ.System and set its identifier like to "SYSData".</dd>
+<dd>2. [ <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> ] Create a source parameter object in the previous controller object and set its identifier like to "UPS".</dd>
+<dd>3. Create and start a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">Logical Controller Object</a> or use any presented with the need scheduling properties.</dd>
+<dd>4. Create a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">Logical Parameter Object</a> and select the template for it. Enable the parameter.</dd>
+<dd>5. In the tab "Template configuration" of the Logical Parameter Object you need to set:
+<ul><li> <i>Source object's address</i>:</li></ul>
+<dl><dd><ul><li> [ <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System</a> ] — to address of the source UPS parameter object (see to step 1) like to "System.SYSData.prm_UPS";</li>
+<li> [ Must EP2100 PRO ] — to Serial address of connecting the device like to "Serial.ep21:/dev/ttyUSB0:9600:8N1||500:30".</li></ul></dd></dl></dd>
+<dd>6. RESULT: When running the controller object (where this parameter was created) and if it was not started, we must obtain in the parameter attribute <i>All items (items)</i> this object with all the attributes and their properties. In the case of some violations, we will get the corresponding information in the attribute <i>Error (err)</i>, for which you can adjust the attributes of the boundaries of the corresponding violations. To customize some item's description and to place some in DAQ-Attributes, you can edit "Elements definition (defs)" for ones. From the created DAQ-Attributes you can also control writable ones.</dd>
+<dd>7. In the visual interfaces developing of the module <a href="Modules/Vision.html" title="Special:MyLanguage/Modules/Vision">Vision</a> place the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" to any page and link its to the parameter object, created in step 4.</dd>
+<dd>8. RESULT: In the runtime of the page you'll get a table with data of the object, notifications about violations in the header and the possibility to set of writable properties.</dd></dl>
 <p><br />
 </p>
 <table class="wikitable">
@@ -2783,7 +2813,7 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <tr>
 <td> <span id="DiskSMART" title="#DiskSMART"><h3><span class="mw-headline" id="Disk_SMART_.28DiskSMART.29"><span class="mw-headline-number">2.3</span> Disk SMART (<a href="Libs_Main.html#DiskSMART" title="Special:MyLanguage/Libs/Main">DiskSMART</a>)</span></h3></span>
 </td>
-<td> 1.0 </td>
+<td> 1.1 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk 
@@ -2792,7 +2822,15 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 </td></tr></table>
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainDiskSMARTOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="546" src="files/LibsMainDiskSMARTOp.png" width="367" /></a></div>
 <p>Data combination of the disk SMART in a complex object of the attribute "All items". The template designed to use together with the DAQ-module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" in the part "Disk SMART" and to represent this data by the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" as a complex object with properties and signalling at common errors. Some SMART attributes can be unknown or wrong for specified disk due to their missing in the disks DB, especially for modern SSD, so the template provides a feature to redefine names the attributes.
-</p><p><b><u>Template IOs</u></b><br />
+</p><p>Complex postprocessing and complete generation-imitation of the SMART fields with separate attributes on the internal programming language of OpenSCADA into the configuration IO <b>inProc</b> (with appending the builtin syntax highlight rules), where you can operate next service parameters:
+</p>
+<dl><dd><ul><li> <i>alLev</i>, <i>tErr</i> [IN|OUT] — alarm level [-79...0] and text of the error (the attribute "err" format);</li>
+<li> <i>f_frq</i> [IN] — frequency of calculation, the template IO;</li>
+<li> <i>this</i> [IN] — reference to the parameter object, what executing the template;</li>
+<li> <i>ctx</i> [IN] — object of the user context, what saved between the execution cycles;</li>
+<li> <i>args</i> [IN] — object of arguments of the procedure;</li>
+<li> <i>items</i> [IN|OUT] — object of items of the SMART.</li></ul></dd></dl>
+<p><b><u>Template IOs</u></b><br />
 </p>
 <table class="wikitable">
 
@@ -2815,6 +2853,15 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td>
 </td></tr>
 <tr>
+<td> inProc </td>
+<td> Input processing procedure </td>
+<td> Text </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Constant </td>
+<td>
+</td></tr>
+<tr>
 <td> items </td>
 <td> All items </td>
 <td> Object </td>
@@ -2831,6 +2878,37 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> Full access </td>
 <td> Variable </td>
 <td>
+<pre>161:Number of Valid Spare Blocks (161)
+162:Uncorrectable Sector Count (162)
+163:Number of Initial Invalid Blocks (163)
+164:Total Erase Count (164)
+165:Block Erase Count (165)
+166:Minimum PE Cycles TLC (166)
+167:Max Bad Blocks per Die (167)
+168:Maximum PE Cycles TLC (168)
+168:Max Erase Count of Spec (168)
+168:SATA PHY error count (168)
+169:Total Bad Blocks (169)
+169:Remain Life (169)
+170:Grown Bad Blocks (170)
+170:Bad Block Count (170)
+171:Program Fail Count (171)
+172:Erase Fail Count (172)
+173:Average PE Cycles TLC (173)
+173:Max Erase Count (173)
+174:Unexpected Power Loss (174)
+184:End-to-End Error (184)
+187:Reported Uncorrect (187)
+188:Command Timeout (188)
+218:CRC Error Count (218)
+230:Media Wearout Indicator (230)
+231:SSD Life Left (231)
+233:NAND GB Written TLC (233)
+234:NAND GB Written SLC (234)
+241:Host Writes GB (241)
+242:Host Reads GiB (242)
+244:Temp Throttle Status (244)
+245:Flash Write Sector Count (245)</pre>
 </td></tr>
 <tr>
 <td> this </td>
@@ -2904,14 +2982,15 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <td> Variable </td>
 <td> 1000
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainDiskSMARTCfg.png" title="Configuration."><img alt="Configuration." height="180" src="files/LibsMainDiskSMARTCfg.png" width="365" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsMainDiskSMARTCfg.png" title="Configuration."><img alt="Configuration." height="499" src="files/LibsMainDiskSMARTCfg.png" width="388" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
 <dl><dd>1. Create a source controller object in the module "<a href="Modules/System.html" title="Special:MyLanguage/Modules/System">System</a>" and set its identifier like to "SYSData", set the property "Auto create active data sources" to "All sources" and start by setting "Running".</dd>
 <dd>2. Create and start a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">logical controller object</a> or use any presented one with the need scheduling properties.</dd>
 <dd>3. Create a <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">logical parameter object</a> and select the template for it. Enable the parameter.</dd>
 <dd>4. In the tab "Template configuration" of the logical parameter object you need to set:
-<ul><li> <i>Source object's address</i> — to address of the source disk SMART parameter object like to "System.SYSData.DiskSMARTsda".</li></ul></dd>
+<ul><li> <i>Source object's address</i> — to address of the source disk SMART parameter object like to "System.SYSData.DiskSMARTsda".</li>
+<li> <i>Input processing procedure</i> — form for the complex preprocessing and complete generation of the SMART fields with separate attributes on the internal programming language of OpenSCADA.</li></ul></dd>
 <dd>5. RESULT: When running the controller object (where this parameter was created) and if it was not started, we must obtain in the parameter attribute <i>items</i> this object with all the attributes and their properties. In case of some violations, we will get the corresponding information in the attribute of the parameter <i>err</i>.</dd>
 <dd>6. In the visual interfaces developing of the module <a href="Modules/Vision.html" title="Special:MyLanguage/Modules/Vision">Vision</a> place the frame "<a href="Libs_Main_graphical_elements.html#objProps" title="Special:MyLanguage/Libs/Main graphical elements">Object properties</a>" to any page and link it to the parameter object, created in step 3.</dd>
 <dd>7. RESULT: In runtime of the page you get a table with data of the object, notifications about violations in the header and the possibility to redefine names of the SMART attributes.</dd></dl>
@@ -3236,14 +3315,14 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <li> creating a record in the <a href="Program_manual.html#Transports" title="Special:MyLanguage/Documents/Program manual">OpenSCADA hosts table</a> for the connection and sending all followed requests already through the host;</li>
 <li> creating on the remote host a representative <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">Logical Controller</a>;</li>
 <li> creating on the remote host a representative <a href="Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System Controller Object</a> in the automatic mode, at missing any other there;</li>
-<li> processing the present DAQ.System Controller Objects to link the Logical Level parameters to them and creating some processing logical parameters;</li>
-<li> writing the generated key by a line "<b>SrcKey: {KEY}</b>" to description of the Logical Controller as a sign of finalising the initialisation;</li>
+<li> processing the present DAQ.System Controller Objects to link the Logical Level parameters to them and creating some processing logical parameters, with updating for all sources at any reconnection;</li>
+<li> writing the generated key by a line "<b>SrcKey: {KEY}</b>" to description of the Logical Controller as a sign of finalizing the initialization;</li>
 <li> creating a Controller Object in <a href="Modules/DAQGate.html" title="Special:MyLanguage/Modules/DAQGate">DAQ.DAQGate</a> with connection to the remote Logical Controller.</li></ul>
 <p>ID of the remote host is formed in the view "<b>{HostDomain}{StatName}{RandKey}</b>" and with limiting to 20 symbols, where:
 </p>
 <ul><li> <i>HostDomain</i> — network host name-domain;</li>
 <li> <i>StatName</i> — station name of the OpenSCADA project;</li>
-<li> <i>RandKey</i> — random key in three digits.</li></ul>
+<li> <i>RandKey</i> — random key in two HEX-digits.</li></ul>
 <p>Data model of the representative Logical Controller can contain both the generated links with processing parameters, and custom parameters, when the user is decided to publish some extra data. The generated items from DAQ.System are represents sources currently:
 </p>
 <ul><li> "CPU", "MEM", "sensors", "Power", "uptime" =&gt; links in the "System (SYS)" container parameter;</li>
@@ -3816,5 +3895,5 @@ Zero or negative value for disabling the control!
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main/en">Libs/Main/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main/en">Libs/Main/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

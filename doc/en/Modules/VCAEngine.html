@@ -30,7 +30,7 @@
 <td> <a href="../Modules/VCAEngine.html" title="Special:MyLanguage/Modules/VCAEngine">VCAEngine</a> </td>
 <td> Visual control area engine
 </td>
-<td> 7.17 </td>
+<td> 7.19 </td>
 <td> GPL2 </td>
 <td> ui_VCAEngine.so </td>
 <td> en,uk,ru,de </td>
@@ -970,7 +970,7 @@ The first and the typical method of notifications is screen's light notification
 <ul><li> Line.</li>
 <li> Arc.</li>
 <li> Bézier curve.</li>
-<li> Fill of the enclosed space.<br /></li></ul>
+<li> Fill of the enclosed space.</li></ul>
 <p>For all the figures, contained in the widget, set the common properties of thickness, color, etc., provides the possibility to specify the above-mentioned attributes for each figure separately and their dynamization.
 </p>
 </td></tr>
@@ -1064,13 +1064,12 @@ The first and the typical method of notifications is screen's light notification
 <td> perm </td>
 <td> Permission </td>
 <td> - </td>
-<td>
-<p>Permission to the widget in the view "<b>{user}{group}{other}</b>" of octal number like to "0664-RWRWR_", plus the inheritance flag enables the inheritance for owner and its permissions from the upper widget.<br />
-Where "<b>user</b>", "<b>group</b>" and "<b>other</b>" is:
+<td> Permission to the widget in the view "<b>{user}{group}{other}</b>" of octal number like to "0664-RWRWR_", plus the inheritance flag enables the inheritance for owner and its permissions from the upper widget.
+<p>Where "<b>user</b>", "<b>group</b>" and "<b>other</b>" is:
 </p>
 <ul><li> "__" (0) — no access;</li>
 <li> "R_" (4) — read-only;</li>
-<li> "RW" (6) — read and write.<br /></li></ul>
+<li> "RW" (6) — read and write.</li></ul>
 <p>By default that is in 01000 — inheritance.
 </p>
 </td></tr>
@@ -1171,9 +1170,8 @@ Where "<b>user</b>", "<b>group</b>" and "<b>other</b>" is:
 <td> contextMenu </td>
 <td> Context menu </td>
 <td> 17 </td>
-<td>
-<p>Context menu in the strings list view: "<b>{ItName}:{Signal}</b>".<br />
-Where:
+<td> Context menu in the strings list view: "<b>{ItName}:{Signal}</b>".
+<p>Where:
 </p>
 <ul><li> "ItName" — name of the item;</li>
 <li> "Signal" — name of the signal, which forming at the selecting: "<b>usr_{Signal}</b>". </li></ul>
@@ -1192,7 +1190,7 @@ Where:
 <ul><li> <i>pg_so</i> — direct name of the desired page, with the prefix;</li>
 <li> <i>1</i> — name of the new page in a general way, without a prefix;</li>
 <li> <i>*</i> — the page is taken from the previous page name;</li>
-<li> <i>$</i> — indicates the place relative to which the page opens.<br /></li></ul></li></ul>
+<li> <i>$</i> — indicates the place relative to which the page opens.</li></ul></li></ul>
 <p>Examples:
 </p>
 <ul><li> ws_BtPress:/prev:prev:/pg_so/*/*/$</li>
@@ -1261,6 +1259,33 @@ Where:
 <td> Virtual attribute of the rights of the active user to view and control the widget.
 </td></tr></table>
 <dl><dd> * — Special function of the widget attribute which executing in the project session at any user's modification.</dd></dl>
+<p>The primitives below contain some properties/attributes in unified data formats of OpenSCADA: 
+</p>
+<ul><li> <span id="color" title="#color">Color name</span> in the view "<b>{color}[-{alpha}]</b>", where:</li></ul>
+<dl><dd><ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
+<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.</li></ul></dd>
+<dd>Examples:
+<ul><li> "red" — solid red color;</li>
+<li> "#FF0000" — solid red color by the digital code;</li>
+<li> "red-127" — half transparent red color.</li></ul></dd></dl>
+<ul><li> <span id="image" title="#image">Image name</span> in the view "<b>[{src}:]{name}</b>", where:</li></ul>
+<dl><dd><ul><li> "src" — source of the image:</li></ul>
+<dl><dd><ul><li> <i>file</i> — directly from the local file by the path;</li>
+<li> <i>res</i> — from the resources table of DB.</li></ul></dd></dl>
+<ul><li> "name" — file path or identifier of the resource.</li></ul></dd>
+<dd>Examples:
+<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
+<li> "backLogo" — like toe the previous;</li>
+<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul></dd></dl>
+<ul><li> <span id="font" title="#font">Font name</span> in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", where:</li></ul>
+<dl><dd><ul><li> "family" — font family, for spaces use symbol '_', like: "Arial", "Courier", "Times_New_Roman";</li>
+<li> "size" — font size in pixels;</li>
+<li> "bold" — font bold (0 or 1);</li>
+<li> "italic" — font italic (0 or 1);</li>
+<li> "underline" — font underlined (0 or 1);</li>
+<li> "strike" — font struck (0 or 1).</li></ul></dd>
+<dd>Examples:
+<ul><li> "Arial 10 1 0 0 0" — Arial font size 10 pixels and bold.</li></ul></dd></dl>
 <p>The engine of the visualization environment provides activation of the visualizer specific attributes. The activation process performs at opening a session of the project and means for the project: creation of the specific attribute with the specified properties, at case it lack, and activation for tracing its modification by the engine of the visualization environment, like to the attributes of forming primitive's shapes. To direct specifying such attribute you can also use the prefix "vs_" to the attribute identifiers, what is mach faster and excludes of the activation stage. For the specific attributes list of the visualizer you can see the documentation of the proper visualizer.
 </p>
 <h4><span class="mw-headline" id="Elementary_graphical_figure_.28ElFigure.29"><span class="mw-headline-number">3.9.1</span> <span id="ElFigure" title="#ElFigure">Elementary graphical figure (ElFigure)</span></span></h4>
@@ -1285,14 +1310,7 @@ Where:
 <td> lineClr </td>
 <td> Line: color </td>
 <td> 21 </td>
-<td> Color name in the view "<b>{color}[-{alpha}]</b>", where:
-<ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
-<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "red" — solid red color;</li>
-<li> "#FF0000" — solid red color by the digital code;</li>
-<li> "red-127" — half transparent red color.</li></ul>
+<td> Color name, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> lineStyle </td>
@@ -1310,28 +1328,19 @@ Where:
 <td> bordClr </td>
 <td> Border: color </td>
 <td> 24 </td>
-<td> Border color (details in attribute 21).
+<td> Border color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> fillColor </td>
 <td> Fill: color </td>
 <td> 25 </td>
-<td> Fill color (details in attribute 21).
+<td> Fill color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> fillImg </td>
 <td> Fill: image </td>
 <td> 26 </td>
-<td> Image name in the view "<b>[{src}:]{name}</b>", where:
-<ul><li> "src" — source of the image:
-<ul><li> <i>file</i> — directly from the local file by the path;</li>
-<li> <i>res</i> — from the resources table of DB.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
-<li> "backLogo" — like toe the previous;</li>
-<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul>
+<td> Image name, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> orient </td>
@@ -1343,7 +1352,7 @@ Where:
 <td> mirror </td>
 <td> Mirroring </td>
 <td> 29 </td>
-<td> Mirroring the widget content, <span>limited currently</span>.
+<td> Mirroring the widget content.
 </td></tr>
 <tr>
 <td> elLst </td>
@@ -1366,23 +1375,19 @@ Where:
 <dd>"<b>bezier:{p1}:{p2}:{p3}:{p4}[:w{n}[:c{n}[:w{n}[:c{n}[:s{n}]]]]]</b>"</dd></dl></dd></dl>
 <ul><li> Fill. General form of the entry in the list, for static and dynamic parameters (may be mixed):</li></ul>
 <dl><dd><dl><dd>"<b>fill:({x}|{y}):({x}|{y}):...:({x}|{y})[:{fill_clr}[:{fill_img}]]</b>"</dd>
-<dd>"<b>fill:{p1}:{p2}:...:{pN}[:c{n}[:i{n}]]</b>"<br /></dd></dl></dd></dl>
+<dd>"<b>fill:{p1}:{p2}:...:{pN}[:c{n}[:i{n}]]</b>"</dd></dl></dd></dl>
 <p>Where:
 </p>
 <dl><dd><i>x, y</i> — direct point (x,y), coordinates in pixels with floating point;</dd>
 <dd><i>p1 ... pN</i> — dynamic point 1...N;</dd>
 <dd><i>width, bord_w</i> — direct width of the line and border in pixels with floating point;</dd>
 <dd><i>w{n}</i> — dynamic width 'n';</dd>
-<dd><i>color, bord_clr, fill_clr</i> — direct color of the line, border and fill in name or 32bit code with alpha: {name}[-{AAA}], #RRGGBB-AAA;</dd>
+<dd><i>color, bord_clr, fill_clr</i> — direct color of the line, border and fill, see <a href="#color">details</a>;</dd>
 <dd><i>c{n}</i> — dynamic color 'n';</dd>
 <dd><i>line_stl</i> — direct line style: 0-Solid, 1-Dashed, 2-Dotted;</dd>
 <dd><i>s{n}</i> — dynamic style 'n';</dd>
-<dd><i>fill_img</i> — direct fill image in the view "[{src}%3A]{name}", where:
-<dl><dd>"src" — source of the image:
-<dl><dd><i>file</i> — directly from local file by the path;</dd>
-<dd><i>res</i> — from the resources table of DB.</dd></dl></dd>
-<dd>"name" — file path or identifier of the resource.</dd></dl></dd>
-<dd><i>i{n}</i> — dynamic fill image 'n'.<br /></dd></dl>
+<dd><i>fill_img</i> — direct fill image, see <a href="#image">details</a>.</dd>
+<dd><i>i{n}</i> — dynamic fill image 'n'.</dd></dl>
 <p>For example:
 </p>
 <ul><li> line:(50|25):(90.5|25):2:yellow:3:green:2</li>
@@ -1415,13 +1420,13 @@ Where:
 <td> с{n} </td>
 <td> Color {n} </td>
 <td> 30+n*6+3 </td>
-<td> Color <i>n</i> (details in attribute 21).
+<td> Color <i>n</i>, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> i{n} </td>
 <td> Image {n} </td>
 <td> 30+n*6+4 </td>
-<td> Image <i>n</i> (details in attribute 26).
+<td> Image <i>n</i>, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> s{n} </td>
@@ -1537,16 +1542,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", where:
-<ul><li> "family" — font family, for spaces use symbol '_', like: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — font size in pixels;</li>
-<li> "bold" — font bold (0 or 1);</li>
-<li> "italic" — font italic (0 or 1);</li>
-<li> "underline" — font underlined (0 or 1);</li>
-<li> "strike" — font struck (0 or 1).<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial font size 10 pixels and bold.</li></ul>
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Text edit:</i>
@@ -1573,7 +1569,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Check box:</i>
@@ -1594,7 +1590,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Button:</i>
@@ -1620,35 +1616,19 @@ Where:
 <td> img </td>
 <td> Image </td>
 <td> 22 </td>
-<td> Image on the button. Image name in the view <b>[{src}:]{name}</b>, where:
-<ul><li> "src" — source of the image:
-<ul><li> <i>file</i> — directly from the local file by the path;</li>
-<li> <i>res</i> — from the resources table of DB.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
-<li> "backLogo" — like toe the previous;</li>
-<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul>
+<td> Image on the button, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> color </td>
 <td> Color </td>
 <td> 23 </td>
-<td> Color of the button. Color name form "<b>{color}[-{alpha}]</b>", where:
-<ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
-<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "red" — solid red color;</li>
-<li> "#FF0000" — solid red color by the digital code;</li>
-<li> "red-127" — half transparent red color.</li></ul>
+<td> Color of the button, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> colorText </td>
 <td> Color:text </td>
 <td> 27 </td>
-<td> Color of the text (details above).
+<td> Color of the text, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> mode </td>
@@ -1665,7 +1645,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>List:</i>
@@ -1686,7 +1666,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> mult </td>
@@ -1713,7 +1693,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Table:</i>
@@ -1756,23 +1736,23 @@ Where:
 <dd>"h" — Row of the headers. Possible attributes of the header cell tag for the column as a whole:
 <ul><li> "width" — column width, in pixels or percents (10%); set to 0 for do not show at all;</li>
 <li> "edit" — allowing to the cells of the row edition (0 or 1), by default — no (0);</li>
-<li> "color" — column color as a whole in the color name or code;</li>
-<li> "colorText" — color of the column text as a whole in the color name or code;</li>
-<li> "font" — font of the column text in the typical OpenSCADA string;</li>
+<li> "color" — column color as a whole in the color name or code, see <a href="#color">details</a>;</li>
+<li> "colorText" — color of the column text as a whole in the color name or code, see <a href="#color">details</a>;</li>
+<li> "font" — font of the column text, see <a href="#font">details</a>;</li>
 <li> "prec" — value precision of the real type cells in the column;</li>
 <li> "sort" — sorting by the column [0 - Ascending-default; 1 - Descending];</li>
 <li> "align" — alignment the column for: "left", "right" and "center".</li></ul></dd>
 <dd>"r" — Row of the values. Possible attributes of the row cell tag for the row as a whole:
-<ul><li> "color" — row color as a whole in the color name or code;</li>
-<li> "colorText" — color of the row text as a whole in the color name or code;</li>
-<li> "font" — font of the cell text in the typical OpenSCADA string;</li>
+<ul><li> "color" — row color as a whole in the color name or code, see <a href="#color">details</a>;</li>
+<li> "colorText" — color of the row text as a whole in the color name or code, see <a href="#color">details</a>;</li>
+<li> "font" — font of the cell text, see <a href="#font">details</a>;</li>
 <li> "prec" — value precision of the real type cells in the row.</li></ul></dd>
 <dd>"s", "t", "i", "r", "b" — cells of the data types "String", "Text", "Integer", "Real" and "Logical". Possible attributes:
-<ul><li> "color" — cell color;</li>
-<li> "colorText" — color of the cell text in the color name or code;</li>
-<li> "font" — font of the cell text in the typical OpenSCADA string;</li>
+<ul><li> "color" — cell color, see <a href="#color">details</a>;</li>
+<li> "colorText" — color of the cell text in the color name or code, see <a href="#color">details</a>;</li>
+<li> "font" — font of the cell, see <a href="#font">details</a>;</li>
 <li> "prec" — value precision of the real type cell;</li>
-<li> "img" — image of the cell in the form "<b>[{src}:]{name}</b>", the details above;</li>
+<li> "img" — image of the cell, see <a href="#image">details</a>;</li>
 <li> "edit" — allowing the cell edition (0 or 1), by default - no (0);</li>
 <li> "align" — alignment the cell for: "left", "right" and "center".</li></ul></dd></dl>
 </td></tr>
@@ -1780,7 +1760,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (the details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Slider and Scroll Bar:</i>
@@ -1795,7 +1775,7 @@ Where:
 <td> cfg </td>
 <td> Configuration </td>
 <td> 22 </td>
-<td> Configuration of the slider in the format: "<b>{VertOrient}:{Min}:{Max}:{SinglStep}:{PageStep}</b>".<br />
+<td> Configuration of the slider in the format: "<b>{VertOrient}:{Min}:{Max}:{SinglStep}:{PageStep}</b>".
 <p>Where:
 </p>
 <ul><li> "VertOrient" — sign (0 or 1) of the vertical orientation, the default is the horizontal orientation;</li>
@@ -1820,29 +1800,13 @@ Where:
 <td> backColor </td>
 <td> Background: color </td>
 <td> 20 </td>
-<td> Background color. Color name in the view "<b>{color}[-{alpha}]</b>", where:
-<ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
-<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "red" — solid red color;</li>
-<li> "#FF0000" — solid red color by the digital code;</li>
-<li> "red-127" — half transparent red color.</li></ul>
+<td> Background color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Background: image </td>
 <td> 21 </td>
-<td> Background image. The image name in the view "<b>[{src}:]{name}</b>", where:
-<ul><li> "src" — source of the image:
-<ul><li> <i>file</i> — directly from the local file by the path;</li>
-<li> <i>res</i> — from the resources table of DB.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
-<li> "backLogo" — like toe the previous;</li>
-<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul>
+<td> Background image, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
@@ -1854,7 +1818,7 @@ Where:
 <td> bordColor </td>
 <td> Border: color </td>
 <td> 23 </td>
-<td> Border color (details in attribute 20).
+<td> Border color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
@@ -1866,22 +1830,13 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the view "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", where:
-<ul><li> "family" — font family, for spaces use symbol '_', like: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — font size in pixels;</li>
-<li> "bold" — font bold (0 or 1);</li>
-<li> "italic" — font italic (0 or 1);</li>
-<li> "underline" — font underlined (0 or 1);</li>
-<li> "strike" — font struck (0 or 1).<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial font size 10 pixels and bold.</li></ul>
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> color </td>
 <td> Color </td>
 <td> 26 </td>
-<td> Text color (details in attribute 20).
+<td> Text color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> orient </td>
@@ -1959,29 +1914,13 @@ Where:
 <td> backColor </td>
 <td> Background: color </td>
 <td> 20 </td>
-<td> Background color. Color name in the view "<b>{color}[-{alpha}]</b>", where:
-<ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
-<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "red" — solid red color;</li>
-<li> "#FF0000" — solid red color by the digital code;</li>
-<li> "red-127" — half transparent red color. </li></ul>
+<td> Background color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Background: image </td>
 <td> 21 </td>
-<td> Background image. The image name in the view "<b>[{src}:]{name}</b>", where:
-<ul><li> "src" — source of the image:
-<ul><li> <i>file</i> — directly from the local file by the path;</li>
-<li> <i>res</i> — from the resources table of DB.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
-<li> "backLogo" — like toe the previous;</li>
-<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul>
+<td> Background image, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
@@ -1993,7 +1932,7 @@ Where:
 <td> bordColor </td>
 <td> Border: color </td>
 <td> 23 </td>
-<td> Border color (details in attribute 20).
+<td> Border color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
@@ -2005,15 +1944,13 @@ Where:
 <td> src </td>
 <td> Source </td>
 <td> 25 </td>
-<td>
-<p>Name of the Media source in the view "<b>[{src}:]{name}</b>", where:
-</p>
+<td> Name of the Media source in the view "<b>[{src}:]{name}</b>", where:
 <ul><li> "src" — source:
 <ul><li> <i>file</i> — directly from the local file, visualizer and engine, by the path;</li>
 <li> <i>res</i> — from the resources table of DB;</li>
 <li> <i>data</i> — directly data in the form "data:{mime}\n{base64}";</li>
 <li> <i>stream</i> — stream URL for playback video and audio.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
+<li> "name" — file path or identifier of the resource.</li></ul>
 <p>Examples:
 </p>
 <ul><li> "res:workMedia" — from the resources table of DB for the identifier "workMedia";</li>
@@ -2156,29 +2093,13 @@ Where:
 <td> backColor </td>
 <td> Background: color </td>
 <td> 20 </td>
-<td> Background color. Color name in the view "<b>{color}[-{alpha}]</b>", where:
-<ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
-<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "red" — solid red color;</li>
-<li> "#FF0000" — solid red color by the digital code;</li>
-<li> "red-127" — half transparent red color.</li></ul>
+<td> Background color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Background: image </td>
 <td> 21 </td>
-<td> Background image. The image name in the view "<b>[{src}:]{name}</b>", where:
-<ul><li> "src" — source of the image:
-<ul><li> <i>file</i> — directly from the local file by the path;</li>
-<li> <i>res</i> — from the resources table of DB.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
-<li> "backLogo" — like toe the previous;</li>
-<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul>
+<td> Background image, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
@@ -2190,7 +2111,7 @@ Where:
 <td> bordColor </td>
 <td> Border: color </td>
 <td> 23 </td>
-<td> Border color (details in attribute 20).
+<td> Border color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
@@ -2247,13 +2168,13 @@ Where:
 <td> curColor </td>
 <td> Cursor: color </td>
 <td> 32 </td>
-<td> Cursor color.
+<td> Cursor color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> sclColor </td>
 <td> Scale: color </td>
 <td> 33 </td>
-<td> Color of the scale-grid (details in attribute 20).
+<td> Color of the scale-grid, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> sclHor </td>
@@ -2295,22 +2216,13 @@ Where:
 <td> sclMarkColor </td>
 <td> Scale: Markers: color </td>
 <td> 36 </td>
-<td> Color of the markers of the scale-grid (details in attribute 20).
+<td> Color of the markers of the scale-grid, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> sclMarkFont </td>
 <td> Scale: Markers: font </td>
 <td> 37 </td>
-<td> Font of the markers of the scale-grid. Font name in the view "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", where:
-<ul><li> "family" — font family, for spaces use symbol '_', like: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — font size in pixels;</li>
-<li> "bold" — font bold (0 or 1);</li>
-<li> "italic" — font italic (0 or 1);</li>
-<li> "underline" — font underlined (0 or 1);</li>
-<li> "strike" — font struck (0 or 1).<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial font size 10 pixels and bold.</li></ul>
+<td> Font of the markers of the scale-grid, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> valArch </td>
@@ -2346,11 +2258,11 @@ Where:
 <td> prm{X}addr </td>
 <td> Parameter {X}: address </td>
 <td> 50+10*{X} </td>
-<td> Full address to a DAQ attribute of the parameter <i>X</i> or to an archive.<br />
+<td> Full address to a DAQ attribute of the parameter <i>X</i> or to an archive.
 <p>Direct data set by the prefixes is supported:
 </p>
 <ul><li> "<i>data:{XMLNodeData}</i>" — drawing from the direct set data;</li>
-<li> "<i>line:{value}</i>" — drawing the horizontal line by a value, no sense have for the type "XY".<br /></li></ul>
+<li> "<i>line:{value}</i>" — drawing the horizontal line by a value, no sense have for the type "XY".</li></ul>
 <p>Example:
 </p>
 <ul><li> "/DAQ/System/AutoDA/MemInfo/use" — address to the attribute "use" of the parameter "MemInfo" of the controller "AutoDA" of the DAQ module "System";</li>
@@ -2377,7 +2289,7 @@ Where:
 <td> prm{X}color </td>
 <td> Parametr {X}: color </td>
 <td> 50+10*{X}+3 </td>
-<td> Color for display the chart of the parameter <i>X</i> (details in attribute 20).
+<td> Color for display the chart of the parameter <i>X</i>, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> prm{X}width </td>
@@ -2419,44 +2331,19 @@ Where:
 <td> backColor </td>
 <td> Background: color </td>
 <td> 20 </td>
-<td> Background color. Color name in the view "<b>{color}[-{alpha}]</b>", where:
-<ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
-<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "red" — solid red color;</li>
-<li> "#FF0000" — solid red color by the digital code;</li>
-<li> "red-127" — half transparent red color.</li></ul>
+<td> Background color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Background: image </td>
 <td> 21 </td>
-<td> Background image. The image name in the view "<b>[{src}:]{name}</b>", where:
-<ul><li> "src" — source of the image:
-<ul><li> <i>file</i> — directly from the local file by the path;</li>
-<li> <i>res</i> — from the resources table of DB.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
-<li> "backLogo" — like toe the previous;</li>
-<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul>
+<td> Background image, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> font </td>
 <td> Font </td>
 <td> 22 </td>
-<td> Font name in the view "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", where:
-<ul><li> "family" — font family, for spaces use symbol '_', like: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — font size in pixels;</li>
-<li> "bold" — font bold (0 or 1);</li>
-<li> "italic" — font italic (0 or 1);</li>
-<li> "underline" — font underlined (0 or 1);</li>
-<li> "strike" — font struck (0 or 1).<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial font size 10 pixels and bold.</li></ul>
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> headVis </td>
@@ -2546,13 +2433,13 @@ Where:
 <td> it{X}fnt </td>
 <td> Item {X}: font </td>
 <td> 40+5*{X}+2 </td>
-<td> Font of the element <i>X</i> (details in attribute 22).
+<td> Font of the element <i>X</i>, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> it{X}сolor </td>
 <td> Item {X}: color </td>
 <td> 40+5*{X}+3 </td>
-<td> Color of the element <i>X</i> (details in attribute 20).
+<td> Color of the element <i>X</i>, see <a href="#color">details</a>.
 </td></tr></table>
 <h4><span class="mw-headline" id="Element_of_formation_of_the_documentation_.28Document.29"><span class="mw-headline-number">3.9.7</span> <span id="Document" title="#Document">Element of formation of the documentation (Document)</span></span></h4>
 <p>The primitive is intended for the formation of reporting, operational and other documentation based on document templates.
@@ -2592,16 +2479,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 26 </td>
-<td> Basic font of the text. Font name in the view "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", where:
-<ul><li> "family" — font family, for spaces use symbol '_', like: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — font size in pixels;</li>
-<li> "bold" — font bold (0 or 1);</li>
-<li> "italic" — font italic (0 or 1);</li>
-<li> "underline" — font underlined (0 or 1);</li>
-<li> "strike" — font struck (0 or 1).<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial font size 10 pixels and bold. </li></ul>
+<td> Basic font of the text, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> bTime </td>
@@ -2735,8 +2613,8 @@ Where:
 <td> Indicates the need for multiplication a tag with the attribute, by messages from the message archive for the specified time interval, according to the level "1" and the query template "PLC*", by the message category. In the query template, <a class="extiw" href="https://en.wikipedia.org/wiki/Regular_expression" title="wikipedia:Regular expression">regular expressions</a> can be specified "<b>/{re}/</b>". For this tag, in the process of multiplication, the following attributes are defined: mTime, mTimeU, mLev, mCat and mVal.
 </td></tr>
 <tr>
-<td> *.docAMessArchs="ArchMod0.Archivator0[;ArchModN.ArchivatorN]" </td>
-<td> Appends the attribute "*.docAMess" by the list of archivers for reading messages.
+<td> *.docAMessArchs="AMod.Archiver[;AModN.ArchiverN]" </td>
+<td> Appends the attribute "*.docAMessArchs" by a list of archivers for reading messages from.
 </td></tr>
 <tr>
 <td> *.docRevers="1" </td>
@@ -2782,29 +2660,13 @@ Where:
 <td> backColor </td>
 <td> Background: color </td>
 <td> 20 </td>
-<td> Background color. Color name in the view "<b>{color}[-{alpha}]</b>", where:
-<ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
-<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "red" — solid red color;</li>
-<li> "#FF0000" — solid red color by the digital code;</li>
-<li> "red-127" — half transparent red color.</li></ul>
+<td> Background color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Background: image </td>
 <td> 21 </td>
-<td> Background image. The image name in the view "<b>[{src}:]{name}</b>", where:
-<ul><li> "src" — source of the image:
-<ul><li> <i>file</i> — directly from the local file by the path;</li>
-<li> <i>res</i> — from the resources table of DB.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
-<li> "backLogo" — like toe the previous;</li>
-<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul>
+<td> Background image, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
@@ -2816,7 +2678,7 @@ Where:
 <td> bordColor </td>
 <td> Border: color </td>
 <td> 23 </td>
-<td> Border color (details in attribute 20).
+<td> Border color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
@@ -3432,7 +3294,8 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <span class="nt">&lt;/set&gt;</span>
 </pre></div>
 <dl><dd><b><u>Activating the attribute for using as the visual one and creating that at missing</u></b><br /></dd>
-<dd>REQ: <i>&lt;activate path="/UI/VCAEngine/ses_<b>{wAddr}</b>/%2fserv%2fattr%2f<b>{aID}</b>" aNm="<b>{aName}</b>" aTp="<b>{aType}</b>" aFlg="<b>{aFlags}</b>" aVls="<b>{aValues}</b>" aNms="<b>{aNames}</b>"&gt;<b>{aDef}</b>&lt;/activate&gt;</i>
+<dd>REQ: <i>&lt;activate path="/UI/VCAEngine/ses_<b>{wAddr}</b>/%2fserv%2fattr%2f<b>{aID}</b>" aNm="<b>{aName}</b>"</i>
+<dl><dd><dl><dd><dl><dd> aTp="<b>{aType}</b>" aFlg="<b>{aFlags}</b>" aVls="<b>{aValues}</b>" aNms="<b>{aNames}</b>"&gt;<b>{aDef}</b>&lt;/activate&gt;</dd></dl></dd></dl></dd></dl>
 <ul><li> <i>wAddr</i> — the session widget local address, like to "/ses_AGLKS/pg_so/pg_2/pg_mn/pg_CM101/wdg_ElFigure1";</li>
 <li> <i>aID</i> — identifier of the attribute;</li>
 <li> <i>aName</i> — name of the attribute at it creation;</li>
@@ -3441,7 +3304,8 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <li> <i>aDef</i> — default value of the attribute at it creation;</li>
 <li> <i>aValues</i> — the attribute values for the selective types at it creation;</li>
 <li> <i>aNames</i> — names to values of the attribute for the selective types at it creation.</li></ul></dd></dl>
-<div class="mw-highlight mw-content-ltr" dir="ltr" style="margin-left: 20pt"><pre><span class="nt">&lt;activate</span> <span class="na">path=</span><span class="s">"/UI/VCAEngine/ses_AGLKS/pg_so/%2fserv%2fattr%2frunWin"</span> <span class="na">aNm=</span><span class="s">"Run window"</span> <span class="na">aTp=</span><span class="s">"1"</span> <span class="na">aFlg=</span><span class="s">"1"</span> <span class="na">aVls=</span><span class="s">"0;1;2"</span> <span class="na">aNms=</span><span class="s">"Original size;Maximize;Full screen"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/activate&gt;</span>
+<div class="mw-highlight mw-content-ltr" dir="ltr" style="margin-left: 20pt"><pre><span class="nt">&lt;activate</span> <span class="na">path=</span><span class="s">"/UI/VCAEngine/ses_AGLKS/pg_so/%2fserv%2fattr%2frunWin"</span> <span class="na">aNm=</span><span class="s">"Run window"</span> <span class="na">aTp=</span><span class="s">"1"</span> <span class="na">aFlg=</span><span class="s">"1"</span>
+    <span class="na">aVls=</span><span class="s">"0;1;2"</span> <span class="na">aNms=</span><span class="s">"Original size;Maximize;Full screen"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/activate&gt;</span>
 </pre></div>
 <dl><dd><b><u>Getting for values of the visual attributes of the widget branch of the session, optimised for the networks</u></b><br /></dd>
 <dd>Redefines the common service request of the widgets "<i>&lt;get path='/UI/VCAEngine/{wAddr}/%2fserv%2fattrBr' /&gt;</i>" for the session specific.<br /></dd>
@@ -3555,5 +3419,5 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/en">Modules/VCAEngine/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/en">Modules/VCAEngine/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

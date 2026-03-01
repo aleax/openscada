@@ -1403,6 +1403,12 @@ msgstr "Вихід з редагування віджету"
 msgid "Press to exit the widget editing."
 msgstr "Натиснути для виходу з редагування віджету."
 
+msgid "Refresh the widget"
+msgstr "Освіжити віджет"
+
+msgid "Press for refreshing the widget from VCAEngine."
+msgstr "Натиснути для освіження віджету із VCAEngine."
+
 msgid "Enter the widget editing"
 msgstr "Вхід до редагування віджету"
 

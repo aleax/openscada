@@ -4299,21 +4299,50 @@ if(t_err.toInt()) {
 }
 f_err = t_err;
 ','','',1592158403);
-INSERT INTO tmplib_DevLib VALUES('IEC62056','IEC-62056','','','IEC 62056 part 46 is one from the IEC 62056 set of standards which defines systems used for telecontrol (supervisory control and data acquisition) in electrical engineering and power system automation applications. Part 46 defines Data link layer using HDLC protocol, which uses mostly on serial interfaces.
+INSERT INTO tmplib_DevLib VALUES('IEC62056','IEC-62056','','','IEC-62056 is a set of standards for electricity metering data exchange. The IEC-62056 standards are the international standard versions of the DLMS/COSEM specification.
+
+Complex postprocessing and complete generation-imitation of the separate attributes on the internal programming language of OpenSCADA into the configuration IO inProc (with appending the builtin syntax highlight rules), that is you are allowed for customizing without changing the template, where you can operate next service parameters:
+- tErr [IN|OUT] — text of the error (the attribute "err" format);
+- f_frq [IN] — frequency of calculation, the template IO;
+- this [IN] — reference to the parameter object, what executing the template;
+- ctx [IN] — object of the user context, what saved between the execution cycles;
+- args [IN] — object of arguments of the procedure.
 
 Author: Roman Savochenko <roman@oscada.org>
-State of the protocol implementing: Client of the specification part 46, reading of the directly specified OBIS
-Total complexity: 3.2 HD
-Sponsored by: SVItoVYR Ltd for whole complexity
-Version: 1.1.2
-License: GPLv2','IEC 62056 у частині 46 є одним з набору стандартів IEC 62056 який визначає системи, що використовуються у віддаленому контролі (телемеханіці — диспетчерському контролі та зборі даних) у інженерній електриці та у застосунках автоматизації енергетичних систем. Частина 46 надає шар підключення Даних з використанням протоколу HDLC, який переважно використовується на послідовних інтерфейсах.
+State of the protocol implementing:
+- CLIENT of the specification PART 46;
+- CLIENT of the specification PART 21;
+- reading of the directly specified OBISes;
+- post-processing read OBISes in calculated fields.
+Total complexity: 4.3 HD
+Sponsored by, for 3.3 HD complexity: SVItoVYR Ltd
+Sponsored by, for 1.0 HD complexity: Vinnica Poultry Farm
+Version: 2.0.0
+License: GPLv2','IEC-62056 є набором стандартів для вимірювання електрики та обміну даними. IEC-62056 стандарти є міжнародними версіями специфікації DLMS/COSEM.
+
+Складна післяобробка і повна генерація-імітація окремих атрибутів на внутрішній мові програмування OpenSCADA у конфігураційному ВВ inProc (із доданням вбудованих правил підсвітлення синтаксису), тобто вам доступна персоналізація без зміни шаблону, де ви можете оперувати наступними сервісними параметрами:
+- tErr [IN|OUT] — текст помилки (формат атрибуту "err");
+- f_frq [IN] — частота обрахунку, ВВ шаблону;
+- this [IN] — посилання на об''єкт параметру, який виконує цей шаблон;
+- ctx [IN] — об''єкт контексту користувача, який зберігається між циклами виконання;
+- args [IN] — об''єкт аргументів процедури.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Стан реалізації протоколу: Клієнт частини 46 специфікації, читання прямо визначених OBIS
-Загальна працемісткість: 3.2 ЛД
-Спонсорування: ТОВ "СВІТоВИР АВТоМАТИК" на загальну працемісткість
-Версія: 1.1.2
+Стан реалізації протоколу:
+- КЛІЄНТ ЧАСТИНИ 46 специфікації;
+- КЛІЄНТ ЧАСТИНИ 21 специфікації;
+- читання прямо визначених OBIS;
+- післяобробка прочитаних OBIS у обчислювальних полях.
+Загальна працемісткість: 4.3 ЛД
+Спонсорування, на 3.3ЛД: ТОВ "СВІТоВИР АВТоМАТИК"
+Спонсорування, на 1.0ЛД: Вінницька Птахофабрика
+Версія: 2.0.0
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
+var tr;		//Transport object
+var ctx;	//Object of the IO context
+var destLow;
+var destUp;
+
 function CRC( inSeq ) { return Special.FLibSYS.CRC(inSeq, 16, 0x1021, -1, true, true, 0xFFFF); }
 
 function ASN1_Data( inSeq, offIn ) {
@@ -4321,7 +4350,7 @@ function ASN1_Data( inSeq, offIn ) {
 	offIn += 1;
 	if((vTp=inSeq.charCodeAt(offIn-1)) == 0)	//NULL
 		val = 0;
-	else if(vTp == 1 || vTp == 2) {		//Array, Structure
+	else if(vTp == 1 || vTp == 2) {			//Array, Structure
 		itSz = inSeq.charCodeAt(offIn);
 		val = new Array(itSz);
 		offIn += 1;
@@ -4329,30 +4358,31 @@ function ASN1_Data( inSeq, offIn ) {
 			val[itI] = ASN1_Data(inSeq, offIn);
 	}
 	else if(vTp == 4 || vTp == 18) {		//BIT STRING, Unsigned16
-		val = inSeq.charCodeAt(offIn, "UTF-16BE");
+		val = inSeq.charCodeAt(offIn, isLE?"UTF-16":"UTF-16BE");
 		offIn += 2;
 	}
-	else if(vTp == 5) {							//Integer32
-		val = inSeq.charCodeAt(offIn, "UTF-32BE");
+	else if(vTp == 5) {				//Integer32
+		val = inSeq.charCodeAt(offIn, isLE?"UTF-32":"UTF-32BE");
 		if(val > 2147483647) val -= 4294967296;
 		offIn += 4;
 	}
-	else if(vTp == 6) {							//Unsigned32
-		val = inSeq.charCodeAt(offIn, "UTF-32BE");
+	else if(vTp == 6) {				//Unsigned32
+		val = inSeq.charCodeAt(offIn, isLE?"UTF-32":"UTF-32BE");
 		offIn += 4;
 	}
 	else if(vTp == 9 || vTp == 10) {		//OCTET STRING, VisibleString
 		itSz = inSeq.charCodeAt(offIn);
 		val = inSeq.slice(offIn+1, offIn+1+itSz);
 		offIn += 1+itSz;
+		if(vTp == 10) val = val.parse(0, "\000");
 	}
 	else if(vTp == 13 || vTp == 15) {		//Integer8
 		val = inSeq.charCodeAt(offIn);
 		if(val > 127) val -= 256;
 		offIn += 1;
 	}
-	else if(vTp == 16) {						//Integer16
-		val = inSeq.charCodeAt(offIn, "UTF-16BE");
+	else if(vTp == 16) {				//Integer16
+		val = inSeq.charCodeAt(offIn, isLE?"UTF-16":"UTF-16BE");
 		if(val > 32767) val -= 65536;
 		offIn += 2;
 	}
@@ -4360,8 +4390,8 @@ function ASN1_Data( inSeq, offIn ) {
 		val = inSeq.charCodeAt(offIn);
 		offIn += 1;
 	}
-	else if(vTp == 18) {						//Unsigned16
-		val = inSeq.charCodeAt(offIn, "UTF-16BE");
+	else if(vTp == 18) {				//Unsigned16
+		val = inSeq.charCodeAt(offIn, isLE?"UTF-16":"UTF-16BE");
 		offIn += 2;
 	}
 	else {
@@ -4372,27 +4402,27 @@ function ASN1_Data( inSeq, offIn ) {
 	return val;
 }
 
-function inVal( aId, aVal ) {
-	aId_ = aId.replace(".", "_"); 
+function inVal( aId, aVal, aLab ) {
+	aId_ = aId.replace(".", "_").replace("-", "_"); 
 	if(items[aId_].isEVal()) {
 		items[aId_] = itW = new Object();
-		itW.descr = aId;
+		itW.descr = (aLab!=null&&aLab.length) ? aLab : aId;
 		itW.wr = false; itW.alarm = 0;
 	} else itW = items[aId_];
 	itW.val = aVal;
 	if((aO=this[aId_]).isEVal()) {
-		if((aTp=typeof(aVal)) == "array")	aTp = "object";
+		if((aTp=typeof(aVal)) == "array") aTp = "object";
 		else if(aTp == "real") ;
-		else if(aTp == "int")	aTp = "integer";
+		else if(aTp == "int") aTp = "integer";
 		else aTp = "string";
-		this.attrAdd(aId_, aId, aTp+",ro");
+		this.attrAdd(aId_, (aLab!=null&&aLab.length)?aLab:aId, aTp+",ro");
 		aO = this[aId_];
 	}
 	aO.set(aVal, 0, 0, true);
 }
 
 function processIn( isSync ) {
-	t_err = "";
+	tErr = "";
 	//Parse for packages in general - the transport layer
 	for(waitSz = 0; ctx.in.length; ctx.in = ctx.in.slice(waitSz)) {
 		// Checking for very short
@@ -4457,7 +4487,7 @@ function processIn( isSync ) {
 		}
 		else if(!(cntr&1)) {	//I
 			SYS.messDebug("/IEC62056", "I"+((cntr>>1)&0x7)+","+(cntr>>5)+((cntr&0x10)?"F":""));
-			if(ctx.sendSeq != (cntr>>5)) {
+			if(!isDir && ctx.sendSeq != (cntr>>5)) {
 				SYS.messDebug("/IEC62056", tr("Broken sequence %1, rejected").replace("%1",ctx.sendSeq.toString()));
 				continue;
 			}
@@ -4480,7 +4510,7 @@ function processIn( isSync ) {
 		else if((cntr&0x11) == 0x10) {	//I,F
 			if(ctx.inAMess.slice(0,4) == SYS.strFromCharCode(0xE6,0xE7,0x00,0x61)) {	//LPDU, APPLICATION 1, Initial parameter acquiring
 				if(ctx.inAMess.indexOf(SYS.strFromCharCode(0xA2,0x03,0x02,0x01,0x00)) >= 0) ctx.toInit++;
-				else { t_err += tr("Error the authentication")+"; "; tr.start(false); }
+				else { tErr += tr("Error the authentication")+"; "; tr.start(false); }
 				//!!!! Deep parsing the initial parameter acquiring
 			}
 			else if(ctx.inAMess.slice(0,5) == SYS.strFromCharCode(0xE6,0xE7,0x00,0xC4,0x01)) {	//LPDU, GET-Response-Normal
@@ -4499,16 +4529,16 @@ function processIn( isSync ) {
 							inVal(iIt_OBIS, val[0][iIt][1]*pow(10,val[0][iIt][2][0]));
 						}
 					// Single variable
-					else inVal(ctx.reqOBIS, val);
+					else inVal(ctx.reqOBIS, val, ctx.labOBIS);
 					SYS.messDebug("/IEC62056", "Data value: "+typeof(val));
 				}
 				else if(tVl == 1)										// Error
-					t_err += tr("Error the data %1").replace("%1",ctx.inAMess.charCodeAt(7).toString())+"; ";
+					tErr += tr("Error the data %1").replace("%1",ctx.inAMess.charCodeAt(7).toString())+"; ";
 			}
 		}
 		ctx.inAMess = "";
 	}
-	return "0"+(t_err.length?":"+t_err:"");
+	return "0"+(tErr.length?":"+tErr:"");
 }
 
 //Forming of the message and placing it to the output buffer
@@ -4518,16 +4548,16 @@ function mess( com, data ) {
 	mLen = 10 + (data.length ? data.length+2 : 0);
 	 //SYS.strFromCharCode(ac, func) + objs;
 	aMess = SYS.strFromCharCode(0xA0|(mLen>>8), mLen&0xFF);
-	if(!ctx.destLow && ctx.destUp < 128)					aMess += SYS.strFromCharCode(((ctx.destUp&0x7F)<<1)|1);
+	if(!ctx.destLow && ctx.destUp < 128)		aMess += SYS.strFromCharCode(((ctx.destUp&0x7F)<<1)|1);
 	else if(ctx.destUp < 128 && ctx.destLow < 128)	aMess += SYS.strFromCharCode((ctx.destUp&0x7F)<<1, ((ctx.destLow&0x7F)<<1)|1);
 	else aMess += SYS.strFromCharCode((ctx.destUp>>7)<<1, (ctx.destUp&0x7F)<<1, (ctx.destLow>>7)<<1, ((ctx.destLow&0x7F)<<1)|1);
 	aMess += SYS.strFromCharCode((src<<1)|1);
 	ctx.reqToResp = com;
-	if(com == "SNRM")		aMess += SYS.strFromCharCode(0x93);
+	if(com == "SNRM")	aMess += SYS.strFromCharCode(0x93);
 	else if(com == "RR")	aMess += SYS.strFromCharCode((ctx.readSeq<<5)|0x11);
 	else if(com == "DISC")	aMess += SYS.strFromCharCode(0x53);
 	else if(com == "I") {
-		aMess += SYS.strFromCharCode(0x10|(ctx.readSeq<<5)|(ctx.sendSeq<<1));
+		aMess += SYS.strFromCharCode(0x10|(isDir?0:(ctx.readSeq<<5)|(ctx.sendSeq<<1)));
 		if(ctx.sendSeq >= 7) ctx.sendSeq = 0; else ctx.sendSeq++;
 	} else return;	
 	aMess += SYS.strFromCharUTF("UTF-16LE",CRC(aMess)) + data;
@@ -4540,15 +4570,17 @@ function mess( com, data ) {
 
 	//Synchronous request-response
 	SYS.messDebug("/IEC62056",tr("Good output sequence")+": "+SYS.strDecode(ctx.out,"Bin"," "));
-	t_err = "0";
+	tErr = "0";
 	ctx.in = tr.messIO(ctx.out); ctx.out = "";
-	if(!ctx.in.length)	{ t_err = "10:"+tr("No response"); tr.start(false); }
-	else while((t_err=processIn(true)).toInt() == 10 && (respTail=tr.messIO("")).length) ctx.in += respTail;
+	if(!ctx.in.length) { tErr = "10:"+tr("No response"); tr.start(false); }
+	else while((tErr=processIn(true)).toInt() == 10 && (respTail=tr.messIO("")).length) ctx.in += respTail;
 
-	return t_err;
+	return tErr;
 }
 
 if(f_start) {
+	dest_ = dest;
+	presetDev_ = presetDev;
 	itemsSet_ = "";
 	items = new Object();
 	//oAVals = new Object();
@@ -4557,12 +4589,62 @@ if(f_start) {
 	tmPollAll_ = tmPollAll; offPoll = 0;
 	ctx = new Object();
 
+	//Prepare data for preprocessing
+	inPrcId = this.nodePath("_");
+	inPrcLng = "JavaLikeCalc.JavaScript";
+	inPrcLn = 0;
+	inPrcArgs = new Object();
+	inPrcArgs.this = this;
+	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
+
 	return;
 }
 
-t_err = "0";
+tErr = "0";
 
-if(f_stop)	t_err = mess("DISC");
+if(f_stop)	tErr = mess("DISC");
+
+//Preset device changing
+if(presetDev != presetDev_) {
+	presetDev_ = presetDev;
+
+	itemsSetHdr = "";
+	if((tVl=itemsSet.match("(<SnthHgl\\b.*>.*<\\/ *SnthHgl>)","m")).length)
+		itemsSetHdr = "#"+tVl[1]+"\n\n";
+
+	if(presetDev == "Actaris SL7000") {
+		isDir = isLE = false;
+		itemsSet = itemsSetHdr + "1-0.0.96.1.255.255-2:SN\n"
+			"1-0.0.142.1.1.255-2:Software version\n"
+			"8-0.0.1.0.0.255-2:Counter time\n"
+			"3-1.1.14.7.0.255-0:Frequency Instantaneous (mains frequency)\n"
+			"7-255.255.98.133.2.255-2:Total Energy Registers\n"
+			"7-1.1.98.128.1.255-2:Phase angle\n"
+			"7-1.1.98.128.2.255-2:Neutral\n"
+			"7-1.1.98.128.3.255-2:Power\n"
+			"7-1.1.98.128.4.255-2:RMS\n"
+			"7-1.1.98.128.5.255-2:Power factor\n"
+			"7-1.1.98.128.6.255-2:Phase offset";
+	}
+	else if(presetDev == "Nik2300") {
+		isDir = isLE = true;
+		itemsSet = itemsSetHdr +
+			"3-0.0.96.9.0.1-2:T Counter\n"
+			"3-0.0.96.9.3.1-2:V Bat\n"
+			"1-0.0.96.1.1.0-2:Counter type\n"
+			"3-1.0.32.7.0.0-2:V L1\n"
+			"3-1.0.52.7.0.0-2:V L2\n"
+			"3-1.0.72.7.0.0-2:V L3\n"
+			"3-1.0.31.7.0.0-2:I L1\n"
+			"3-1.0.51.7.0.0-2:I L2";
+	}
+	else if(presetDev == "Nik2300 (OLD)") {
+		isDir = isLE = true;
+		itemsSet = itemsSetHdr +
+			"";
+	}
+}
 
 //Items set changing process
 if(itemsSet != itemsSet_) {
@@ -4570,25 +4652,31 @@ if(itemsSet != itemsSet_) {
 	tmPollAll_ = tmPollAll; offPoll = 0;		//and reread
 }
 
+if(dest != dest_ || destUp == null || destLow == null) {
+	destUp = dest.parse(0,":").toInt();
+	if((tVl=dest.parse(1,":")).length) destLow = tVl.toInt();
+	else destLow = destUp&0x3FFF, destUp = destUp>>14;
+}
+
 //Check for the transport change and connect
-destUp = dest.parse(0,":").toInt(); destLow = dest.parse(1,":").toInt();
-if(tr.isEVal() || transport != transport_)	{
+if(tr == null || transport != transport_) {
 	itemsSet_ = "";
 	items = new Object();
 	//oAVals = new Object();
-	tr = SYS.Transport.nodeAt(transport, ".");
+	tr = SYS.Transport.outAt(transport);
+		//SYS.Transport.nodeAt(transport, ".");
 	transport_ = transport;
-	if(!tr.isEVal()) tr.start(false);
+	if(tr) tr.start(false);
 	tmRetr_ = tmResp_ = tmRetr;
 	tmPollAll_ = tmPollAll; offPoll = 0;
 }
-if(tr.isEVal())	t_err = "1:"+tr("Output transport ''%1'' error.").replace("%1",transport);
+if(!tr) tErr = "1:"+tr("Output transport ''%1'' error.").replace("%1",transport);
 else if(destUp < 0 || destUp > 16383)
-	t_err = "2:"+tr("Upper HDLC destination address ''%1'' out of range [0...16383].").replace("%1",destUp.toString());
+	tErr = "2:"+tr("Upper HDLC destination address ''%1'' out of range [0...16383].").replace("%1",destUp.toString());
 else if(destLow < 0 || destLow > 16383)
-	t_err = "2:"+tr("Lower HDLC destination address ''%1'' out of range [0...16383].").replace("%1",destUp.toString());
+	tErr = "2:"+tr("Lower HDLC destination address ''%1'' out of range [0...16383].").replace("%1",destLow.toString());
 else if(src < 0 || src > 127)
-	t_err = "2:"+tr("Source address ''%1'' out of range [0...127].").replace("%1",src.toString());
+	tErr = "2:"+tr("Source address ''%1'' out of range [0...127].").replace("%1",src.toString());
 else if(!tr.start()) {
 	if(tmRetr_ >= tmRetr) {
 		tr.start(true);
@@ -4599,9 +4687,9 @@ else if(!tr.start()) {
 		ctx.destUp = destUp; ctx.destLow = destLow;
 		pass_ = pass;
 	} else tmRetr_ += 1/f_frq;
-	if(!tr.start())	t_err = "1:"+tr("Output transport ''%1'' stoped.").replace("%1",transport);
+	if(!tr.start())	tErr = "1:"+tr("Output transport ''%1'' stoped.").replace("%1",transport);
 }
-else if(ctx.destUp != destUp || ctx.destLow != destLow || pass != pass_)	tr.start(false);
+else if(ctx.destUp != destUp || ctx.destLow != destLow || pass != pass_) tr.start(false);
 else {
 	//Init the context
 	if(ctx.in.isEVal()) {
@@ -4620,7 +4708,7 @@ else {
 	//ctx.out = "";
 
 	//Input processing
-	//t_err = processIn();
+	//tErr = processIn();
 
 	//Response timeout
 	/*if(ctx.reqToResp.length) {
@@ -4629,74 +4717,112 @@ else {
 	}
 	// Initial parameters setting
 	else*/
-	if(!t_err.toInt() && ctx.toInit == 1)
-		t_err = mess("SNRM", SYS.strFromCharCode(
-			0x81,0x80,0x12,		//format and group identifier, length 18 bytes
-				0x05,0x01,0x80,	//the parameter "Maximum information field length - transmit" = 128
-				0x06,0x01,0x80,	//the parameter "Maximum information field length - receive" = 128
-				0x07,0x04,0x00,0x00,0x00,0x01,	//the parameter "Window size - transmit" = 1
-				0x08,0x04,0x00,0x00,0x00,0x07	//the parameter "Window size - receive" = 7
+	if(!tErr.toInt() && ctx.toInit == 1)
+		tErr = mess("SNRM", isDir ? "" : SYS.strFromCharCode(
+			0x81,0x80,0x12,			//format and group identifier, length 18 bytes
+			0x05,0x01,0x80,			//the parameter "Maximum information field length - transmit" = 128
+			0x06,0x01,0x80,			//the parameter "Maximum information field length - receive" = 128
+			0x07,0x04,0x00,0x00,0x00,0x01,	//the parameter "Window size - transmit" = 1
+			0x08,0x04,0x00,0x00,0x00,0x07	//the parameter "Window size - receive" = 7
 			));
 	// Initial parameter acquiring
-	if(!t_err.toInt() && ctx.toInit == 2)
-		t_err = mess("I", SYS.strFromCharCode(
-			0xE6,								//Destination (remote) LSAP, fixed in COSEM
-			0xE6,								//Source (local) LSAP, fixed in COSEM E6 for command E7 for response
-			0x00,								//Quality, Control byte, Reserved and 00 always
-			0x60, 46+pass.length,		//APPLICATION 0, Length 54
-			0xA1, 0x09, 0x06, 0x07,	//Application-context-name [1] (9 byte), OBJECT IDENTIFIER (7 byte)
+	if(!tErr.toInt() && ctx.toInit == 2)
+		tErr = mess("I",
+			(isDir ? SYS.strFromCharCode(
+				0xE6,				//Destination (remote) LSAP, fixed in COSEM
+				0xE6,				//Source (local) LSAP, fixed in COSEM E6 for command E7 for response
+				0x00,				//Quality, Control byte, Reserved and 00 always
+				0x60, 46+pass.length+1,		//APPLICATION 0, Length 54
+				0xA1, 0x09, 0x06, 0x07,		//Application-context-name [1] (9 byte), OBJECT IDENTIFIER (7 byte)
 				0x60, 0x85, 0x74, 0x05, 0x08, 0x01, 0x01,
-			0x8A, 0x02, 0x07, 0x80,	//ACSE-requirements [10], BIT STRING (7) = 0x80
-			0x8B, 0x07,						//Security Mechanism-name [11]
+				0x8A, 0x02, 0x07, 0x80,		//ACSE-requirements [10], BIT STRING (7) = 0x80
+				0x8B, 0x07,			//Security Mechanism-name [11]
 				0x60, 0x85, 0x74, 0x05, 0x08, 0x02, 0x01,
-			0xAC, pass.length+2, 0x80, pass.length) + //Authentication-value [12], GraphicString (0x80), Key value
+				0xAC, pass.length+2, 0x80, pass.length+1, 0x00) + //Authentication-value [12], GraphicString (0x80), Key value
 				pass + SYS.strFromCharCode(
-			0xBE, 0x10, 0x04, 0x0E,	//Association-information [30], Client information, OCTET STRING (4)
-				0x01,							// Data tag for the request
+				0xBE, 0x10, 0x04, 0x0E,		//Association-information [30], Client information, OCTET STRING (4)
+				0x01,				// Data tag for the request
+				0x00, 0x00, 0x00,		// Flags field
+				0x06, 0x5F, 0x1F,		// Application tag, 31
+				0x04, 0x00, 0x00, 0x08, 0xcb,	// Client side services
+				0x00, 0x80)			// PDU maximum size
+
+				: SYS.strFromCharCode(
+				0xE6,				//Destination (remote) LSAP, fixed in COSEM
+				0xE6,				//Source (local) LSAP, fixed in COSEM E6 for command E7 for response
+				0x00,				//Quality, Control byte, Reserved and 00 always
+				0x60, 46+pass.length,		//APPLICATION 0, Length 54
+				0xA1, 0x09, 0x06, 0x07,		//Application-context-name [1] (9 byte), OBJECT IDENTIFIER (7 byte)
+				0x60, 0x85, 0x74, 0x05, 0x08, 0x01, 0x01,
+				0x8A, 0x02, 0x07, 0x80,		//ACSE-requirements [10], BIT STRING (7) = 0x80
+				0x8B, 0x07,			//Security Mechanism-name [11]
+				0x60, 0x85, 0x74, 0x05, 0x08, 0x02, 0x01,
+				0xAC, pass.length+2, 0x80, pass.length) + //Authentication-value [12], GraphicString (0x80), Key value
+				pass + SYS.strFromCharCode(
+				0xBE, 0x10, 0x04, 0x0E,		//Association-information [30], Client information, OCTET STRING (4)
+				0x01,				// Data tag for the request
 				0x00, 0x00, 0x00,		// Flags field
 				0x06, 0x5F, 0x1F,		// Application tag, 31
 				0x04, 0x00, 0x00, 0x18, 0x1D,	// Client side services
-				0x00, 0x00					// PDU maximum size
+				0x00, 0x00)			// PDU maximum size
 			));
-	if(!t_err.toInt() && ctx.toInit > 2) {
-		if(ctx.sendRR)	{ t_err = mess("RR"); ctx.sendRR = false; }
+	while(!tErr.toInt() && ctx.toInit > 2) {
+		if(ctx.sendRR && !isDir) { tErr = mess("RR"); ctx.sendRR = false; }
 		//Polling
 		// Read all items
-		if(!t_err.toInt() && tmPollAll_ > tmPollAll) {
-			if((iIt=itemsSet.parse(0,"\n",offPoll)).length) {
-				iIt_ClassId = iIt.parse(0, "-");
+		isTrueReq = false;
+		if(!tErr.toInt() && (isDir || tmPollAll_ > tmPollAll)) {
+			if(isTrueReq=((iIt=itemsSet.parse(0,"\n",offPoll)).length && iIt.trim()[0] != "#")) {
+				if((ctx.labOBIS=iIt.parse(1,":")).length) iIt = iIt.parse(0,":");
+				iIt_ClassId = iIt.parse(0, "-").toInt();
 				iIt_OBIS = iIt.parse(1, "-");
-				iIt_a = iIt.parse(2, "-");
-				ctx.reqOBIS = iIt_OBIS;
-				t_err = mess("I", SYS.strFromCharCode(0xE6, 0xE6, 0x00,
+				iIt_a = iIt.parse(2, "-").toInt();
+				ctx.reqOBIS = iIt;		//iIt_OBIS;
+				tErr = mess("I", SYS.strFromCharCode(0xE6, 0xE6, 0x00,
 					0xC0, 0x01, 0x81,	//Get-Request-Normal, Invoke-Id-And-Priority
-					0x00, iIt_ClassId.toInt(),	//Cosem-Class-Id, ?
-					iIt_OBIS.parse(0,".").toInt(), iIt_OBIS.parse(1,".").toInt(), iIt_OBIS.parse(2,".").toInt(), iIt_OBIS.parse(3,".").toInt(), iIt_OBIS.parse(4,".").toInt(), iIt_OBIS.parse(5,".").toInt(),
-					iIt_a.toInt(),		//Cosem-Object-Attribute-Id
-					0x00						//Selective-Access-Descriptor, 0
+					iIt_ClassId>>8, iIt_ClassId&0xFF, //Cosem-Class-Id
+					iIt_OBIS.parse(0,".").toInt(), iIt_OBIS.parse(1,".").toInt(), iIt_OBIS.parse(2,".").toInt(),
+					iIt_OBIS.parse(3,".").toInt(), iIt_OBIS.parse(4,".").toInt(), iIt_OBIS.parse(5,".").toInt(),
+					iIt_a,			//Cosem-Object-Attribute-Id
+					0x00			//Selective-Access-Descriptor, 0
 				));
 			}
-			if(offPoll >= itemsSet.length) { tmPollAll_ = 0; offPoll = 0; }
+			if(offPoll >= itemsSet.length) { tmPollAll_ = 0; offPoll = 0; break; }
 		}
 
-		tmPollAll_ += 1/f_frq;
-		tmResp_ = 0;
+		if(!isDir && (isTrueReq || tmPollAll_ <= tmPollAll)) { tmPollAll_ += 1/f_frq; tmResp_ = 0; break; }
+	}
+
+	//Call the specific preprocessing procedure
+	if(inProc.length) {
+		// Checking the builtin syntax highlight
+		if(inProc.length != inPrcLn) {
+			inPrcLn = inProc.length;
+			if(!inProc.match("<SnthHgl\\b.*>.*<\\/ *SnthHgl>","gm").length)
+				inProc = SYS.DAQ.funcSnthHgl(inPrcLng).replace(new RegExp("^","gm"),"//") + "\n\n" + inProc;
+		}
+
+		// Same calculation
+		inPrcArgs.f_frq = f_frq;
+		inPrcArgs.tErr = tErr;
+		SYS.DAQ.funcCall(inPrcLng, inPrcArgs, inProc, inPrcId);
+		tErr = inPrcArgs.tErr;
 	}
 }
 
 //Error set
-if(t_err.toInt()) {
+if(tErr.toInt()) {
 	if(!tr.isEVal() && tr.start()) tr.start(false);
-	if(f_err != t_err) {
+	if(f_err != tErr) {
 		for(var iIt in items)
 			this[iIt].set(EVAL_REAL, 0, 0, true);
 		items = new Object();
-		SYS.messDebug("/IEC62056", tr("Error")+": "+t_err);
+		SYS.messDebug("/IEC62056", tr("Error")+": "+tErr);
 	}
 }
-f_err = t_err;
+f_err = tErr;
 
-if(f_stop && !tr.isEVal()) tr.start(false);','','',1614260893);
+if(f_stop && !tr.isEVal()) tr.start(false);','','',1771861695);
 INSERT INTO tmplib_DevLib VALUES('MTP4D','MTP 4D','','','The connection template of a simple vaccuumeter MTP 4D of the firm "Erstevak Ltd (http://www.erstvak.com/)".
 
 Author: Roman Savochenko <roman@oscada.org>
@@ -9259,7 +9385,7 @@ Functions:
   - the field "CustomAlarms" — redefinition of the standard alarm levels of the alarm messages in the form "CustomAlarms: {ConErr};{BrdAlarm};{BrdWarn}".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.4.2
+Version: 2.4.3
 License: GPLv2','Загальний, представницький та уніфікований шаблон обробки аналогових вхідних сигналів. Шаблон формує структуру складного аналогового параметру (тегу) який може бути легко підключений до більшості віджетів та кадрів бібліотеки основних елементів інтерфейсу користувача просто вказавши об''єкт параметру.
 
 Функції:
@@ -9300,7 +9426,7 @@ levErr, tErr [IN|OUT] — рівень аварії [-7...0] та текст п�
   - поле "CustomAlarms" — перевизначення стандартних рівнів порушень для повідомлень порушень у формі "CustomAlarms: {ConErr};{BrdAlarm};{BrdWarn}".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.4.2
+Версія: 2.4.3
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 function custAlarm(lev) {
 	rez = 0;
@@ -9379,13 +9505,13 @@ if(in.isEVal()) {
 	else if(subMode == 2) var = subVar;
 }
 else if(in > (max(pMax,pMin)+plcExcess*abs(pMax-pMin)/100)) {
-	tErr = "1:"+tr("The signal exceed to upper hardware border"); levErr = -custAlarm(0);
+	tErr = "1:"+tr("The signal exceed to upper hardware border")+" ("+in+")"; levErr = -custAlarm(0);
 	var = EVAL_REAL;
 	if(subMode == 1) var = prevVar.isEVal() ? max+plcExcess*(max-min)/100 : prevVar;
 	else if(subMode == 2) var = subVar;
 }
 else if(in < (min(pMax,pMin)-plcExcess*abs(pMax-pMin)/100)) {
-	tErr = "2:"+tr("The signal exceed to bottom hardware border"); levErr = -custAlarm(0);
+	tErr = "2:"+tr("The signal exceed to bottom hardware border")+" ("+in+")"; levErr = -custAlarm(0);
 	var = EVAL_REAL;
 	if(subMode == 1) var = prevVar.isEVal() ? min-plcExcess*(max-min)/100 : prevVar;
 	else if(subMode == 2) var = subVar;
@@ -9431,7 +9557,7 @@ else {
 	else	this.alarmSet(DESCR.parseLine(0)+((tVl=DESCR.match("^CustomFlds: *(.+?) *$","m")).length?" [["+tVl[1]+"]]":"")+": "+tr("NORM"), 1, firstNorm);
 	f_err = tErr;
 	alDelay_ = 0; firstNorm = false;
-}','','',1686917407);
+}','','',1768981464);
 INSERT INTO tmplib_base VALUES('digitBlockUnif','Discrete block, unified','Блок дискретних, уніфікований','Блок дискретных, унифицированный','Common, representative and unified template of the block for union of Discrete parameters for the common control device. The template forms a structure of discrete parameter-block (complex tag) which can be easily connected to most widgets and cadres of the main elements library of the user interface just pointing the parameter object.
 
 The representative structure of discrete parameters (complex tags) is a latch object with two characteristic states and three commands, which in the final representation may have a different meaning and name:
@@ -10407,110 +10533,333 @@ INSERT INTO tmplib_base VALUES('UPS','Uninterruptible Power Supply','Джере�
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: DIYA LTD
-Version: 1.3.4
+Version: 2.2.0
 License: GPLv2','Об''єднання даних Джерела Безперебійного Живлення у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "ДБЖ" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями, сигналізацією за окремими границями та записом.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано: ТОВ "ДІЯ"
-Версія: 1.3.4
+Версія: 2.2.0
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
-if(f_start)	{ srcPrm = false; items = new Object(); alDelay_ = 0; }
+//Source types:
+//null - Unknown/Disabled
+//   0 - DAQ.System parameter of the UPS type
+//   1 - Must EP2X - RS232 9600 8N1 (or through USB)
+//                  on ModBus/RTU (address 10, registers from 0x7530-operative and 0x7918-config)
+var srcTp;
+
+//Transport object of the directly requested device
+var srcTr;
+
+//Source UPS parameter from DAQ.System
+var srcPrm;
+
+//Registering item-attribute
+function reg(id, dscr, wr, vl)
+{
+	items[id] = itW = new Object();
+	itW.descr = dscr, itW.alarm = 0, itW.wr = (wr==null)?false:wr;
+	if(vl != null)	itW.val = vl;
+
+	return itW;
+}
+
+//Same request to the device
+function req(PDU) {
+	if(srcTp == 1 && srcTr != null) {
+		reqO = SYS.XMLNode("RTU").setAttr("id","UPS").setAttr("node",10).setText(PDU);
+		if((rez=srcTr.messIO(reqO,"ModBus")).length)	return "10:"+rez;
+		PDU = reqO.text();
+
+		return reqO.attr("err");
+	}
+	return "1:"+tr("Unknown device");
+}
+
+//Setting value
+function set(itId, toVal)
+{
+	var itemsO = items[itId];
+	if(itemsO == null)	return EVAL;
+
+	// ... to the internal structure and attributes
+	if(toVal != null) {
+		if(itemsO.isAttr == true)	{
+			//  Detected of the attribute changing
+			if((itemsO.wr || typeof(itemsO.wr) == "string") && this[itId].get() != itemsO.val)
+				return itemsO.val;
+			this[itId].set(toVal, 0, 0, true);
+		}
+		itemsO.val = toVal;
+		return toVal;
+	}
+
+	// ... to the device
+	if((selV=itemsO.set.match(".+\\((.+)\\)$")).length) itemsO.set = selV[1];
+
+	if(srcTp == 0)
+		srcPrm["a_"+itId].set(itemsO.set);
+	else if(srcTp == 1) {
+		rAddr = null, rVl = 0;
+		if(itId == "ups_voltage")					rAddr = 0x7919, rVl = max(220,min(230,itemsO.set.toInt()));
+		else if(itId == "battery_shutdown_voltage")	rAddr = 0x791A, rVl = max(10,min(12,itemsO.set.toReal()))*10;
+		else if(itId == "battery_charge_absorb_voltage")	rAddr = 0x791B, rVl = max(13.8,min(14.5,itemsO.set.toReal()))*10;
+		else if(itId == "battery_charge_float_voltage")	rAddr = 0x791C, rVl = max(13.5,min(14.5,itemsO.set.toReal()))*10;
+		else if(itId == "battery_charge_current")		rAddr = 0x791D, rVl = max(5,min(25,itemsO.set.toInt()));
+		else if(itId == "beeper_disable")		rAddr = 0x791E, rVl = itemsO.set.toInt()?1:0;
+		else if(itId == "grid_charge_enable")	rAddr = 0x791F, rVl = itemsO.set.toInt()?1:0;
+		else if(itId == "display_highlight_enable")	rAddr = 0x7921, rVl = itemsO.set.toInt()?1:0;
+
+		if(rAddr != null)
+			req("\x10"+SYS.strFromCharUTF("UTF-16BE",rAddr,1) + "\x02" + SYS.strFromCharUTF("UTF-16BE",rVl));
+	}
+	itemsO.set = EVAL;
+}
+
+function alarm(val, brdId, dir)
+{
+	var brdAlarms;
+	if(brdAlarms == null)	brdAlarms = new Object();
+	if(brdAlarms[brdId] == null)	brdAlarms[brdId] = false;
+
+	//Entry to the alarm
+	if(dir*(val-arguments[brdId]) > 0)
+		brdAlarms[brdId] = true;
+	//Exiting the alarm with the hysteresis
+	else if(brdAlarms[brdId] && dir*(val-arguments[brdId]*(1-dir*hyst/100)) < 0)
+		brdAlarms[brdId] = false;
+
+	return brdAlarms[brdId];
+}
+
+if(f_start)	{ items = new Object(); alDelay_ = 0; srcAddr_ = srcAddr; defs_ = ""; brdAlarms = new Array(); }
 
 alLev = 0;
 tErr = "";
 
-//Connect to source
-if(typeof(srcPrm) != "TCntrNode:TValue:TParamContr") srcPrm = SYS.DAQ.nodeAt(srcAddr,".");
-if(!srcPrm) { tErr = tr("No connection to source object"); alLev = 3; }
-else if(srcPrm.err.get() != 0)	 { tErr = tr("Source error")+": "+srcPrm.err.get().parse(1,":"); alLev = 3; }
-else {
-	//Attributes list get and "items" update
-	nLst = srcPrm.nodeList("a_");
-	for(i_n = 0; i_n < nLst.length; i_n++) {
-		aId = nLst[i_n].slice(2);
-		aNd = srcPrm[nLst[i_n]];
-		if(items[aId].isEVal()) {
-			items[aId] = itW = new Object();
-			itW.descr = aNd.descr();
-			// Writeable check
-			//SYS.messInfo("UPS test", aId+": aNd.flg()="+aNd.flg());
-			if((itW.wr=!(aNd.flg()&0x04)) && aNd.flg()&0x01) {
-				itW.wr = "";
-				for(off = 0, pos = 0; (selId=aNd.values().parse(0,";",off)).length; pos++)
-					itW.wr += ((selId==(selNm=aNd.selNames().parse(pos,";")))?selId:(selNm+" ("+selId+")"))+";";
-			}
-			itW.alarm = 0;
+//Connect to the source with detection its type
+if(srcTp == null || srcAddr != srcAddr_) {
+	srcAddr_ = srcAddr, srcTp = null;
+
+	// Trying DAQ.System parameter of the UPS type firstly
+	if((srcPrm=SYS.DAQ.nodeAt(srcAddr,".")) && typeof(srcPrm) == "TCntrNode:TValue:TParamContr")
+		srcTp = 0;	//DAQ.System parameter of the UPS type
+	if(srcTp == null && (srcTr=SYS.Transport.outAt(srcAddr))) {
+		srcTp = 1;	//Must EP2X
+		if(req("\x03\x79\x18\x00\x0a").toInt()) srcTp = null;
+		else {
+			//  Initiate the items
+			reg("ups_mfr", tr("UPS manufacturer"), false, "Must");
+			reg("ups_model", tr("UPS model"), false, "EP2000");
+			reg("ups_voltage", tr("Nominal output voltage (V)"));//, "220;230");	// The writing is broken and sets 0 for 220 or 1 for 230
+			reg("ups_frequency", tr("UPS frequency (Hz)"));//, "50;60");			// It is not in the configuration block
+			reg("battery_charge_current", tr("Battery charge current (A)")); //, "5;10;15;20");	// Show 10 instead 5 - set from the front panel
+			reg("battery_charge_absorb_voltage", tr("Battery charge absorption voltage (V)"), "13.8;14.1;14.5");
+			reg("battery_charge_float_voltage", tr("Battery charge float voltage (V)"), "13.5;13.8;14.1;14.5");
+			reg("battery_shutdown_voltage", tr("Battery shutdown voltage (V)"), "10.0;10.5;11.0;11.3;12.0");
+			reg("display_highlight_enable", tr("Display highlight enable"), "Disabled (0);Enabled (1)");
+			reg("beeper_disable", tr("Beeper disable"), "Enabled (0);Disabled (1)");
+			reg("grid_charge_enable", tr("Grid charge enable"), "Disabled (0);Enabled (1)");	// Not actual on EP21
+			reg("ups_status", tr("UPS status"));
+			reg("ups_battery_voltage", tr("UPS battery voltage (V)"));
+			reg("ups_power", tr("UPS power (W)"));
+			reg("input_voltage", tr("Input voltage (V)"));
+			reg("input_frequency", tr("Input line frequency (Hz)"));
+			reg("output_voltage", tr("Output voltage (V)"));
+			reg("output_frequency", tr("Output frequency (Hz)"));
+			reg("output_current", tr("Output Current"));
+			reg("ups_load_w", tr("Load on UPS (W)"));
+			reg("ups_load_va", tr("Load on UPS (VA)"));
+			reg("ups_load", tr("Load on UPS (percent of full)"));
+			reg("battery_voltage", tr("Battery voltage (V)"));
+			reg("battery_current", tr("Battery current (A)"));
+			reg("battery_charge", tr("Battery charge (percent of full)"));
+			reg("ups_temperature", tr("UPS temperature (°С)"));
 		}
-		items[aId].val = aNd.get();
 	}
 
-	//Alarms process and mark
+	if(srcTp == null) { delete srcPrm; delete srcTr; }
+}
+
+if(srcTp == null) { tErr = tr("No connection to the source ''%1''").replace("%1",srcAddr); alLev = 3; }
+else {
+	if(srcTp == 0 && srcPrm.err.get().toInt())	{ tErr = tr("Source error")+": "+srcPrm.err.get().parse(1,":"); alLev = 3; }
+	else if(srcTp == 0) {	//DAQ.System parameter of the UPS type
+		//Attributes list get and "items" update
+		nLst = srcPrm.nodeList("a_");
+		for(iN = 0; iN < nLst.length; iN++) {
+			aId = nLst[iN].slice(2);
+			aNd = srcPrm[nLst[iN]];
+			if((itW=items[aId]) == null) {
+				// Checking the writability
+				//SYS.messInfo("UPS test", aId+": aNd.flg()="+aNd.flg());
+				if((aWr=!(aNd.flg()&0x04)) && aNd.flg()&0x01) {
+					aWr = "";
+					for(off = 0, pos = 0; (selId=aNd.values().parse(0,";",off)).length; pos++)
+						aWr += ((selId==(selNm=aNd.selNames().parse(pos,";")))?selId:(selNm+" ("+selId+")"))+";";
+				}
+				itW = reg(aId, aNd.descr(), aWr);
+			}
+			set(aId, aNd.get());
+		}
+	}
+	else if(srcTp == 1) {	//Must EP2X
+		// Configuration
+		PDU = "\x03\x79\x18\x00\x0a";
+		if((tErr=req(PDU)).toInt()) alLev = 3;
+		else {
+			io = Special.FLibSYS.IO(PDU, "", "b");
+			io.pos = 4;
+			set("ups_voltage", io.read("uint16",1));
+			set("battery_shutdown_voltage", io.read("uint16",1)/10);
+			set("battery_charge_absorb_voltage", io.read("uint16",1)/10);
+			set("battery_charge_float_voltage", io.read("uint16",1)/10);
+			set("battery_charge_current", io.read("uint16",1));
+			set("beeper_disable", io.read("uint16",1));
+			set("grid_charge_enable", io.read("uint16",1));
+			io.read("uint16", 1);	//Unknown zero
+			set("display_highlight_enable", io.read("uint16",1));
+		}
+		// Operative
+		PDU = "\x03\x75\x30\x00\x1b";
+		if(tErr.toInt() || (tErr=req(PDU)).toInt()) alLev = 3;
+		else {
+			io = Special.FLibSYS.IO(PDU, "", "b");
+			io.pos = 4;
+			set("ups_frequency", io.read("uint16",1)/10);
+			if((tVl=io.read("uint16",1)) == 4)	stVl = "OL";
+			else if(tVl == 3)	stVl = "OB";
+			else stVl = "??";
+			set("ups_battery_voltage", io.read("uint16",1));
+			set("ups_power", io.read("uint16",1));
+			set("input_voltage", io.read("uint16",1)/10);
+			set("input_frequency", io.read("uint16",1)/10);
+			set("output_voltage", io.read("uint16",1)/10);
+			set("output_frequency", io.read("uint16",1)/10);
+			set("output_current", io.read("uint16",1)/10);
+			set("ups_load_w", io.read("uint16",1));
+			set("ups_load_va", io.read("uint16",1));
+			set("ups_load", io.read("uint16",1));
+			io.read("uint16", 1);	//Unknown zero
+			set("battery_voltage", io.read("uint16",1)/10);
+			set("battery_current", io.read("int16",1)/10);
+			io.read("uint16", 1);	//Unknown zero
+			set("battery_charge", io.read("uint16",1));
+			set("ups_temperature", io.read("uint16",1));
+			if((tVl=io.read("uint16",1)) == 1)	stVl += " TRIM";
+			else if(tVl) stVl += " BOOST";
+			set("ups_status", stVl);
+		}
+	}
+
+	//Processing the items custom definition
+	if(defs != defs_) {
+		defs_ = defs;
+		defsReg = new Object();
+
+		//Listing and adding the attributes
+		for(off = 0; (tVl=defs.parseLine(0,off)).length; ) {
+			itId = tVl.parse(0,":");
+			if((itemsO=items[itId]) == null)	continue;
+			defsReg[itId] = true;
+			itAttr = tVl.parse(1,":").toInt();
+			itDscr = tVl.parse(2,":");
+			if(itDscr.length)	itemsO.descr = itDscr;
+			if(itAttr && itemsO.isAttr != true) {
+				itemsO.isAttr = true;
+				//Selection obtaining
+				selVls = selNms = "";
+				if(typeof(itemsO.wr) == "string")
+					for(off2 = 0; (tVl=itemsO.wr.parse(0,";",off2)).length; )
+						if((tVl2=tVl.match("([^ ]+) +\\((.+)\\)$")).length) {
+							selVls += (selVls.length?";":"") + tVl2[2];
+							selNms += (selNms.length?";":"") + tVl2[1];
+						} else selVls += (selVls.length?";":"") + tVl;
+
+				//Creating
+				this.attrAdd(itId, itemsO.descr,
+						typeof(itemsO.val)+((!itemsO.wr && typeof(itemsO.wr) != "string")?"|ro":"")+
+						(selVls.length?(selNms.length?"|sel":"|seled"):""),
+					selVls+"\n"+selNms);
+			}
+		}
+
+		//Removing the attributes
+		for(var itId in items)
+			if((itemsO=items[itId]).isAttr && defsReg[itId] == null) {
+				itemsO.isAttr = null;
+				this.attrDel(itId);
+			}
+
+		delete defsReg;
+	}
+
+	//Processing the alarms and marks
 	varS = "ups_status";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl == "OB")	{ items[varS].alarm = 1; tErr += tr("Status")+" \""+tr("On battery")+"\"; "; }
-		else if(tVl == "LB")	{ items[varS].alarm = 2; tErr += tr("Status")+" \""+tr("Low battery")+"\"; "; }
-		else if(tVl == "SD")	{ items[varS].alarm = 2; tErr += tr("Status")+" \""+tr("Shutdown load")+"\"; "; }
-		else if(tVl.indexOf("ALARM") != -1)	{ items[varS].alarm = 2; tErr += tr("Status")+" \""+tr("ALARM")+"\"; "; }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		if(tVl == "OB")			{ tP.alarm = 1; tErr += tr("Status")+" \""+tr("On battery")+"\"; "; }
+		else if(tVl == "LB")	{ tP.alarm = 2; tErr += tr("Status")+" \""+tr("Low battery")+"\"; "; }
+		else if(tVl == "SD")	{ tP.alarm = 2; tErr += tr("Status")+" \""+tr("Shutdown load")+"\"; "; }
+		else if(tVl.indexOf("ALARM") != -1) { tP.alarm = 2; tErr += tr("Status")+" \""+tr("ALARM")+"\"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "battery_packs";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl.toInt() == 0)	{ items[varS].alarm = 2; tErr += tr("None of good battery present")+"; "; }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		if(tVl.toInt() == 0)	{ tP.alarm = 2; tErr += tr("None of good battery present")+"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "battery_charge";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl.toReal() < bChL) { items[varS].alarm = 1; tErr += tr("Battery charge low")+"; "; }
-		else if(tVl.toReal() < bChLL) { items[varS].alarm = 2; tErr += tr("Battery charge critical")+"; "; }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		tVl = tVl.toReal();
+		if(alarm(tVl,"bChL",-1))			{ tP.alarm = 1; tErr += tr("Battery charge low")+"; "; }
+		else if(alarm(tVl,"bChLL",-1))	{ tP.alarm = 2; tErr += tr("Battery charge critical")+"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "battery_packs_bad";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl.toInt())	{ items[varS].alarm = 1; tErr += tr("Bad %1 batteries present").replace("%1",tVl); }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		if(tVl.toInt())			{ tP.alarm = 1; tErr += tr("Bad %1 batteries present").replace("%1",tVl); }
+		else tP.alarm = 0;
 	}
 	noPower = false;
 	varS = "input_voltage";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
 		tVl = tVl.toReal();
-		if(tVl < 0.1*inVL)	{ items[varS].alarm = 2; tErr += tr("No powernet")+"; "; noPower = true; }
-		else if(tVl < inVL)	{ items[varS].alarm = 1; tErr += tr("Input voltage low")+"; "; }
-		else if(tVl > inVH)	{ items[varS].alarm = 1; tErr += tr("Input voltage high")+"; "; }
-		else items[varS].alarm = 0;
+		if(tVl < 0.1*inVL)				{ tP.alarm = 2; tErr += tr("No powernet")+"; "; noPower = true; }
+		else if(alarm(tVl,"inVL",-1)){ tP.alarm = 1; tErr += tr("Input voltage low")+"; "; }
+		else if(alarm(tVl,"inVH",1))	{ tP.alarm = 1; tErr += tr("Input voltage high")+"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "input_frequency";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
 		tVl = tVl.toReal();
-		if(tVl < 0.1*inFLL)		{ items[varS].alarm = 2; if(!noPower) tErr += tr("No powernet")+"; "; }
-		else if(tVl < inFLL)	{ items[varS].alarm = 2; tErr += tr("Input frequency too low")+"; "; }
-		else if(tVl > inFHH)	{ items[varS].alarm = 2; tErr += tr("Input frequency too high")+"; "; }
-		else if(tVl < inFL)		{ items[varS].alarm = 1; tErr += tr("Input frequency low")+"; "; }
-		else if(tVl > inFH)		{ items[varS].alarm = 1; tErr += tr("Input frequency high")+"; "; }
-		else items[varS].alarm = 0;
+		if(tVl < 0.1*inFLL)	{ tP.alarm = 2; if(!noPower) tErr += tr("No powernet")+"; "; }
+		else if(alarm(tVl,"inFLL",-1))	{ tP.alarm = 2; tErr += tr("Input frequency too low")+"; "; }
+		else if(alarm(tVl,"inFHH",1))	{ tP.alarm = 2; tErr += tr("Input frequency too high")+"; "; }
+		else if(alarm(tVl,"inFL",-1))	{ tP.alarm = 1; tErr += tr("Input frequency low")+"; "; }
+		else if(alarm(tVl,"inFH",1))		{ tP.alarm = 1; tErr += tr("Input frequency high")+"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "ups_load";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl.toReal() > loadHH)		{ items[varS].alarm = 2; tErr += tr("UPS overloaded")+"; "; }
-		else if(tVl.toReal() > loadH)	{ items[varS].alarm = 1; tErr += tr("UPS load high")+"; "; }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		tVl = tVl.toReal();
+		if(alarm(tVl,"loadHH",1))		{ tP.alarm = 2; tErr += tr("UPS overloaded")+"; "; }
+		else if(alarm(tVl,"loadH",1)){ tP.alarm = 1; tErr += tr("UPS load high")+"; "; }
+		else tP.alarm = 0;
 	}
 	varS = "ups_temperature";
-	if((tP=srcPrm[varS]) != null && (tVl=tP.get()) != null) {
-		if(tVl.toReal() > tHH) 		{ items[varS].alarm = 2; tErr += tr("UPS overheated")+"; "; }
-		else if(tVl.toReal() > tH)	{ items[varS].alarm = 1; tErr += tr("Temperature high")+"; "; }
-		else items[varS].alarm = 0;
+	if((tP=items[varS]) != null && (tVl=tP.val) != null) {
+		tVl = tVl.toReal();
+		if(alarm(tVl,"tHH",1)) 	{ tP.alarm = 2; tErr += tr("UPS overheated")+"; "; }
+		else if(alarm(tVl,"tH",1)){ tP.alarm = 1; tErr += tr("Temperature high")+"; "; }
+		else tP.alarm = 0;
 	}
 
-	//Set variables process
-	for(var aIt in items) {
-		it = items[aIt];
-		if(!it.set.isEVal()) {
-			aNd = srcPrm["a_"+aIt];
-			if(aNd.flg()&0x01 && (selV=it.set.match(".+\\((.+)\\)$")).length) it.set = selV[1];
-			aNd.set(it.set);
-			it.set = EVAL_REAL;
-		}
-		alLev = max(alLev, it.alarm);
+	//Processing the variables setting
+	for(var itId in items) {
+		itemsO = items[itId];
+		alLev = max(alLev, itemsO.alarm);
+		if(itemsO.isAttr == true && (itemsO.wr || typeof(itemsO.wr) == "string") && (tVl=this[itId].get()) != itemsO.val)
+			itemsO.set = itemsO.val = tVl;
+		if(itemsO.set != EVAL) set(itId);
 	}
 }
 
@@ -10531,7 +10880,7 @@ else {
 	else	this.alarmSet(DESCR+": "+tr("NORM"), 1);
 	f_err = tErr;
 	alDelay_ = 0;
-}','','',1711718569);
+}','','',1768979418);
 INSERT INTO tmplib_base VALUES('initConAssociateTrs','Initiative connections processing for the associated output transports','Опрацювання ініціативних підключень щодо асоційованих вихідних транспортів','Обработка инициативных подключений на предмет ассоциированных выходных транспортов','
 The template of processing input initiative connections was created to provide the last link of implementation and support for conception of data acquisition in the passive mode and the initiative connection, that is — the control of associative connections, created by the input transport at each connection.
 
@@ -10828,7 +11177,7 @@ f_err = tErr;','','',1714665270);
 INSERT INTO tmplib_base VALUES('DiskSMART','Disk SMART','Дисковий SMART','','Data combination of the disk SMART in a complex object of the attribute "All items". The template designed to use together with the DAQ-module "System" in the part "Disk SMART" and to represent this data by the frame "Object properties" as a complex object with properties and signalling at common errors. Some SMART attributes can be unknown or wrong for specified disk due to their missing in the disks DB, especially for modern SSD, so the template provides a feature to redefine names the attributes.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.0.1
+Version: 1.1.1
 License: GPLv2','Об''єднання даних дискового SMART у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "SMART Диску" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями і сигналізацією за загальних помилок. Деякі атрибути SMART можуть бути невідомими або помилковими для визначеного диску через їх відсутність у БД дисків, особливо для сучасних SSD, тож шаблоном надається властивість перевизначення назв атрибутів.
 
 Автор: Роман Савоченко <roman@oscada.org>
@@ -10999,7 +11348,7 @@ Data model of the representative Logical Controller can contain both the generat
 The aggregated data in DAQ.GAQGate can be lifted to up, or used in derivative DAQ objects, or whether directly on custom frames, or in future on a Dynamic Frame, which scheduled to implement; and without any additional action you will get notification about violations on the hosts.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.1.5
+Version: 1.1.6
 License: GPLv2','Шаблон опрацювання вхідних ініціативних підключень розширює попередній шаблон опрацювання ініціативних підключень щодо асоційованих вихідних транспортів повним представлення даних віддалених хостів OpenSCADA на деякому агрегувальному сервері, чим завершуючи концепцію збору даних у пасивному режимі та ініціативного підключення.
 
 Шаблон загалом здійснює:
@@ -11027,7 +11376,7 @@ License: GPLv2','Шаблон опрацювання вхідних ініціа
 Агреговані дані у DAQ.GAQGate можуть бути підняті на гору, або використані у похідних DAQ об''єктах, або прямо на користувацьких кадрах, або у майбутньому на Динамічному Кадрі, який заплановано до реалізації; та без жодних додаткових дій ви отримаєте сповіщення про порушення на хостах.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.1.5
+Версія: 1.1.6
 Ліцензія: GPLv2','',60,0,'JavaLikeCalc.JavaScript
 function prmAdd(req, path, pId, pNm, pTp, pSrc, pLogLnk) {
 	req.childAdd("add").setAttr("path",path+"/%2fbr%2fprm_").setAttr("id",pId).setText(pNm);
@@ -11087,7 +11436,11 @@ else {
 				delete prcCon[stNm];
 			}
 		}
-		if(rez.toInt() || !req.childGet(0).text().length || noAccess[stNm] != null) { oTrO.start(false); continue; }
+		if(rez.toInt() || !req.childGet(0).text().length || noAccess[stNm] != null) {
+			oTrO.start(false);
+			delete req;
+			continue;
+		}
 
 		stSrcKey = rand(255).toString(16, 2);
 		isSrcInited = isHostReqPresent = false;
@@ -11150,6 +11503,7 @@ else {
 											.replace("%1",stNm).replace("%2",req.childGet(0).text())));
 
 				oTrO.start(false);
+				delete req;
 				continue;
 			}
 
@@ -11248,6 +11602,8 @@ else {
 				req.childAdd("del").setAttr("path","/Transport/%2fsub%2fehost").setAttr("key_id",daqID);
 				req.childAdd("save").setAttr("path","/Transport/%2fobj");
 				SYS.cntrReq(req);
+
+				delete req;
 			}
 		delete daqO;
 	}
@@ -11260,7 +11616,7 @@ for(var iEl in prcCon)
 
 //Error set
 if(tErr.length)	f_err = tErr;
-else f_err = "0";','','',1741452855);
+else f_err = "0";','','',1768489977);
 CREATE TABLE IF NOT EXISTS 'flb_Controller' ("ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"ru#DESCR" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"START" INTEGER DEFAULT '1' ,"MAXCALCTM" INTEGER DEFAULT '10' ,"PR_TR" INTEGER DEFAULT '1' ,"FORMULA" TEXT DEFAULT '' ,"ru#FORMULA" TEXT DEFAULT '' ,"uk#FORMULA" TEXT DEFAULT '' ,"TIMESTAMP" INTEGER DEFAULT '' , PRIMARY KEY ("ID"));
 INSERT INTO flb_Controller VALUES('prescr','Prescriptions manager (moved)','','','!!!!: Moved and replaced by the template PrescrTempl.manager. Will be removed soon
 Prescriptions manager and controller. Used in addition with user interface''s cadre "Prescription: editing" and "Prescription: runtime" for which into a parameter of the controller you must pass that parameters: "mode", "prog", "startTm", "curCom", "comLs", "work".
@@ -16840,25 +17196,29 @@ INSERT INTO tmplib_base_io VALUES('codeState','out','Output',1,145,'Signal|out',
 INSERT INTO tmplib_base_io VALUES('codeState','com_text','Command "Text"',0,32,'',7,'Команда "Текст"','','Команда "Текст"','','');
 INSERT INTO tmplib_base_io VALUES('codeState','coms','Commands-states, rows "{code}:{State}"',0,36,'',8,'Команди-стани, рядки "{code}:{State}"','','Команды-состояния, строки "{code}:{State}"','','');
 INSERT INTO tmplib_base_io VALUES('codeState','digComs','Commands',0,20,'',9,'Команди','','Команды','','Команде');
-INSERT INTO tmplib_base_io VALUES('UPS','srcAddr','Source object''s address',0,64,'',0,'Адреса вихідного об''єкту','','Адрес исходного объекта','','');
+INSERT INTO tmplib_base_io VALUES('UPS','srcAddr','Source object''s address
+- "System.slow.prm_UPS" - for connecting to the DAQ.System parameter in the UPS part;
+- "Serial.ep21:/dev/ttyUSB0:9600:8N1||500:30" - for connecting to serial port of the Must EP2100 PRO.',0,64,'',0,'Адреса вихідного об''єкту
+- "System.slow.prm_UPS" - для підключення до DAQ.System параметру у частині ДБЖ;
+- "Serial.ep21:/dev/ttyUSB0:9600:8N1||500:30" - для підключення до послідовного порту Must EP2100 PRO.','','','','');
 INSERT INTO tmplib_base_io VALUES('UPS','items','All items',4,33,'',3,'Всі елементи','','Все элементы','','');
 INSERT INTO tmplib_base_io VALUES('UPS','alDelay','Violations delay, seconds',2,32,'0',2,'Затримка порушень, секунди','','Задержка нарушений, секунды','','');
-INSERT INTO tmplib_base_io VALUES('UPS','bChL','Battery charge low',2,32,'20',4,'Низький заряд батареї','','Низкий заряд батареи','','');
-INSERT INTO tmplib_base_io VALUES('UPS','bChLL','Battery charge critical',2,32,'5',5,'Критичний заряд батареї','','Критический заряд батареи','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inVL','Input voltage low',2,32,'210',6,'Низька вхідна напруга','','Низкое входное напряжение','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inVH','Input voltage high',2,32,'250',7,'Висока вхідна напруга','','Высокое входное напряжение','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inFLL','Input frequency too low',2,32,'40',8,'Дуже низька вхідна частота','','Очень низкая входная частота','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inFL','Input frequency low',2,32,'45',9,'Низька вхідна частота','','Низкая входная частота','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inFH','Input frequency high',2,32,'55',10,'Висока вхідна частота','','Высокая входная частота','','');
-INSERT INTO tmplib_base_io VALUES('UPS','inFHH','Input frequency too high',2,32,'60',11,'Дуже висока вхідна частота','','Очень высокая входная частота','','');
-INSERT INTO tmplib_base_io VALUES('UPS','loadH','Load high',2,32,'80',12,'Навантаження високе','','Нагрузка высокая','','');
-INSERT INTO tmplib_base_io VALUES('UPS','loadHH','Load too high',2,32,'100',13,'Навантаження дуже високе','','Нагрузка очень высокая','','');
-INSERT INTO tmplib_base_io VALUES('UPS','tH','Temperature high',2,32,'50',14,'Висока температура','','Высокая температура','','');
-INSERT INTO tmplib_base_io VALUES('UPS','tHH','Temperature too high',2,32,'70',15,'Температура дуже висока','','Температура очень высокая','','');
-INSERT INTO tmplib_base_io VALUES('UPS','this','Object',4,0,'',16,'Об''єкт','','Объект','','');
-INSERT INTO tmplib_base_io VALUES('UPS','SHIFR','Code',0,0,'',17,'Шифр','','Шифр','','');
-INSERT INTO tmplib_base_io VALUES('UPS','NAME','Name',0,4096,'',18,'Ім''я','','Имя','','Име');
-INSERT INTO tmplib_base_io VALUES('UPS','DESCR','Description',0,4100,'',19,'Опис','','Описание','','Опис');
+INSERT INTO tmplib_base_io VALUES('UPS','bChL','Battery charge low',2,32,'20',5,'Низький заряд батареї','','Низкий заряд батареи','','');
+INSERT INTO tmplib_base_io VALUES('UPS','bChLL','Battery charge critical',2,32,'5',6,'Критичний заряд батареї','','Критический заряд батареи','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inVL','Input voltage low',2,32,'210',7,'Низька вхідна напруга','','Низкое входное напряжение','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inVH','Input voltage high',2,32,'250',8,'Висока вхідна напруга','','Высокое входное напряжение','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inFLL','Input frequency too low',2,32,'40',9,'Дуже низька вхідна частота','','Очень низкая входная частота','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inFL','Input frequency low',2,32,'45',10,'Низька вхідна частота','','Низкая входная частота','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inFH','Input frequency high',2,32,'55',11,'Висока вхідна частота','','Высокая входная частота','','');
+INSERT INTO tmplib_base_io VALUES('UPS','inFHH','Input frequency too high',2,32,'60',12,'Дуже висока вхідна частота','','Очень высокая входная частота','','');
+INSERT INTO tmplib_base_io VALUES('UPS','loadH','Load high',2,32,'80',13,'Навантаження високе','','Нагрузка высокая','','');
+INSERT INTO tmplib_base_io VALUES('UPS','loadHH','Load too high',2,32,'100',14,'Навантаження дуже високе','','Нагрузка очень высокая','','');
+INSERT INTO tmplib_base_io VALUES('UPS','tH','Temperature high',2,32,'50',15,'Висока температура','','Высокая температура','','');
+INSERT INTO tmplib_base_io VALUES('UPS','tHH','Temperature too high',2,32,'70',16,'Температура дуже висока','','Температура очень высокая','','');
+INSERT INTO tmplib_base_io VALUES('UPS','this','Object',4,0,'',18,'Об''єкт','','Объект','','');
+INSERT INTO tmplib_base_io VALUES('UPS','SHIFR','Code',0,0,'',19,'Шифр','','Шифр','','');
+INSERT INTO tmplib_base_io VALUES('UPS','NAME','Name',0,4096,'',20,'Ім''я','','Имя','','Име');
+INSERT INTO tmplib_base_io VALUES('UPS','DESCR','Description',0,4100,'',21,'Опис','','Описание','','Опис');
 INSERT INTO tmplib_base_io VALUES('initConAssociateTrs','inTransport','Input transport',0,64,'InitiateCons',0,'Вхідний транспорт','','Входной транспорт','','');
 INSERT INTO tmplib_base_io VALUES('initConAssociateTrs','outTrTm','Output transport timeouts',0,64,'10:0.1',1,'Таймаути вихідних транспортів','','Таймауты выходных транспортов','','');
 INSERT INTO tmplib_base_io VALUES('initConAssociateTrs','prcTr','Processed transports',4,17,'',3,'Опрацьовані транспорти','','Обработанные транспорты','','');
@@ -16896,6 +17256,7 @@ INSERT INTO tmplib_base_io VALUES('DiskSMART','srcAddr','Source object''s addres
 INSERT INTO tmplib_base_io VALUES('DiskSMART','items','All items',4,33,'',2,'Всі елементи','','Все элементы','','');
 INSERT INTO tmplib_base_io VALUES('DiskSMART','defs','Item definitions',0,36,'160:Uncorrectable sectors count when read/write (160)
 161:Number of Valid Spare Blocks (161)
+162:Uncorrectable Sector Count (162)
 163:Number of Initial Invalid Blocks (163)
 164:Total Erase Count (164)
 165:Block Erase Count (165)
@@ -16946,7 +17307,11 @@ Zero or negative value for disabling the control!',1,64,'24',2,'Час дост�
 і для видалення старих підключень.
 Нуль або негативне для вимкнення контролю!','','','','');
 INSERT INTO tmplib_base_io VALUES('initRemCntr','this','Object',4,0,'0',7,'Об''єкт','','','','');
+INSERT INTO tmplib_base_io VALUES('UPS','defs','Elements definition
+In form of lines - "{id}:{toAttr}:{descr}"',0,37,'',4,'Визначення елементів
+У формі рядків - "{id}:{toAttr}:{descr}"','','','','');
 INSERT INTO tmplib_base_io VALUES('DiskSMART','inProc','Input processing procedure',0,68,'',1,'Вхідна процедура обробки','','Входная процедура обработки','','');
+INSERT INTO tmplib_base_io VALUES('UPS','hyst','Hysteresis of borders, %',2,32,'5',17,'Гістерезис границь, %','','','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_DevLib_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"FLAGS" INTEGER DEFAULT '' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_DevLib_io VALUES('SCU750','transport','Transport',0,64,'SCU750',0,'Транспорт','','Транспорт','','');
 INSERT INTO tmplib_DevLib_io VALUES('SCU750','addr','Device address (-1...255)',1,64,'1',1,'Адрес устройства (-1...255)','','Адреса пристрою (-1...255)','','');
@@ -17469,17 +17834,28 @@ INSERT INTO tmplib_DevLib_io VALUES('DNP3','tmPoolAll','Poll all time, seconds',
 INSERT INTO tmplib_DevLib_io VALUES('DNP3','oAVals','Output values',4,1,'',10,'Выходные значения','','Вихідні значення','','');
 INSERT INTO tmplib_DevLib_io VALUES('IEC60870','tmPoolAll','Poll all time, seconds',2,64,'60',3,'Время опроса всего, секунд','','Час опитування всього, секунд','','');
 INSERT INTO tmplib_DevLib_io VALUES('IEC60870','oAVals','Output values',4,0,'',12,'Выходные значения','','Вихідні значення','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','transport','Transport',0,64,'Serial.out_IEC62056',0,'Транспорт','','Транспорт','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','dest','Destination "{UHDLC}[:{LHDLC}]", [0...16383]',0,64,'17:6168',1,'Назначение "{UHDLC}[:{LHDLC}]", [0...16383]','','Призначення "{UHDLC}[:{LHDLC}]", [0...16383]','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','src','Source [0...127]',1,64,'1',2,'Источник [0...127]','','Джерело [0...127]','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','tmRetr','Retry connection time, seconds',2,64,'10',4,'Время восстановления подключения, секунд','','Час відновлення підключення, секунд','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','itemsSet','Items set by: "{ClassId}-{OBIS}-{attr}"',0,36,'',6,'Набор элементов по: "{OBIS}-{attr}"','','Набір елементів за: "{OBIS}-{attr}"','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','items','All items',4,33,'',7,'Все элементы','','Всі елементи','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','tr','Output transport',4,0,'',8,'Выходной транспорт','','Вихідний транспорт','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','ctx','IO context',4,0,'',9,'Контекст ВВ','','Контекст ВВ','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','this','Object',4,0,'',10,'Объект','','Об''єкт','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','pass','Password the device',0,64,'ABCDEFGH',3,'Пароль устройства','','Пароль пристрою','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','tmPollAll','Poll all time, seconds',2,64,'10',5,'Время опроса всего, секунд','','Час опитування всього, секунд','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','transport','Transport',0,64,'Sockets.IEC62056',0,'Транспорт','','Транспорт','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','dest','Destination in "{UHDLC}:{LHDLC}" or one SN digit
+{UHDLC} and {LHDLC} — Digits in range [0...16383].
+SN is in range [0...268435456].',0,64,'17:6168',3,'','','Призначення у "{UHDLC}:{LHDLC}" або одна цифра SN
+{UHDLC} і {LHDLC} — Цифри у діапазоні [0...16383].
+SN у діапазоні [0...268435456].','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','src','Source [0...127]',1,64,'1',4,'Источник [0...127]','','Джерело [0...127]','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','tmRetr','Retry connection time, seconds',2,64,'10',6,'Время восстановления подключения, секунд','','Час відновлення підключення, секунд','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','itemsSet','Items set by: "{ClassId}-{OBIS}-{attr}"
+{ClassId} — Digit in range [0...65535].
+{attr} — Digit in range [0...255].
+{OBIS} — Six digits in range [0...255] like to "{d}.{d}.{d}.{d}.{d}.{d}".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr="^[0-9]+-[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+-[0-9]+" color="blue"/></SnthHgl>
+',10,'','','Набір елементів за: "{ClassId}-{OBIS}-{attr}"
+{ClassId} — Число у діапазоні [0...65535].
+{attr} — Число у діапазоні [0...255].
+{OBIS} — Шість чисел у діапазоні [0...255] на кшталт "{d}.{d}.{d}.{d}.{d}.{d}".','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','items','All items',4,33,'',11,'Все элементы','','Всі елементи','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','this','Object',4,0,'',12,'Объект','','Об''єкт','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','pass','Password the device',0,64,'ABCDEFGH',5,'Пароль устройства','','Пароль пристрою','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','tmPollAll','Poll all time, seconds
+Only for non direct mode of part 46.',2,64,'10',7,'','','Час опитування всього, секунд
+Лише для непрямого режиму частини 46.','','');
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','transport','Transport',0,64,'Serial.MTP',0,'Транспорт','','Транспорт','','');
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','addr','Device address, [1...999]',1,64,'1',1,'Адрес устройства, [1...999]','','Адреса пристрою, [1...999]','','');
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','type','Device type',0,16,'',2,'Тип устройства','','Тип пристрою','','');
@@ -17896,6 +18272,14 @@ INSERT INTO tmplib_DevLib_io VALUES('ergomera125','arhLastD','Daily archive last
 INSERT INTO tmplib_DevLib_io VALUES('ergomera125','arhLastH','Hourly archive last item',1,0,'0',67,'','','','','');
 INSERT INTO tmplib_DevLib_io VALUES('ergomera125','this','The object',4,0,'',68,'Объект','','Об''єкт','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','inProc','Input processing procedure',0,68,'',5,'Входная процедура обработки','','Вхідна процедура обробки','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','isDir','Direct local data exchange at the 21 part',3,64,'0',1,'','','Прямий обмін локальними даними за частиною 21','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','inProc','Input procedure',0,68,'',8,'','','Вхідна процедура','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','presetDev','Preset device
+That is a known device with setting <isDir>, <isLE>, main OBISes and some address specific.',0,40,'None
+Actaris SL7000;Nik2300;Nik2300 (OLD);None',9,'','','Предвстановлений пристрій
+Це відомий пристрій із встановленням <isDir>, <isLE>, основних OBIS і деякої специфіки адреси.','None
+Actaris SL7000;Nik2300;Nik2300 (OLD);None','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','isLE','Represent integer data in LE',3,64,'0',2,'','','Представляти цілі дані у LE','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_LowDevLib_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '0' ,"FLAGS" INTEGER DEFAULT '0' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '0' ,"uk#NAME" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_LowDevLib_io VALUES('1602A','transport','Transport of the I2C, Serial (i2c) or
 GPIO address with function put(), mostly it''s BCM2835 (DAQ.BCM2835.pi.pi)',0,64,'i2c',0,'','','','','');

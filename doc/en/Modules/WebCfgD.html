@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Modules/WebCfgD</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/WebCfgD.html" title="Модули/Динамический конфигуратор на Web (91% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/WebCfgD.html" title="Модулі/Динамічний конфігуратор на Web (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/WebCfgD.html" title="Модули/Динамический конфигуратор на Web (88% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/WebCfgD.html" title="Модулі/Динамічний конфігуратор на Web (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -30,7 +30,7 @@
 <td> <a href="../Modules/WebCfgD.html" title="Special:MyLanguage/Modules/WebCfgD">WebCfgD</a> </td>
 <td> Program configurator (Dynamic WEB)
 </td>
-<td> 2.8 </td>
+<td> 3.0 </td>
 <td> GPL2 </td>
 <td> ui_WebCfgD.so </td>
 <td> en,uk,ru,de </td>
@@ -45,8 +45,7 @@
 <tr>
 <td colspan="9"> Provides the WEB-based configurator of OpenSCADA. The technologies are used: XHTML, CSS and JavaScript.
 <ul><li> <b><a href="../To_do.html" title="Special:MyLanguage/Works/To do">To Do</a>:</b></li></ul>
-<dl><dd> - implement non locking access to the external stations;</dd>
-<dd> - implement the syntax highlighting for Text fields.</dd></dl>
+<dl><dd> - implement non locking access to the external stations.</dd></dl>
 </td></tr></table>
 <p>This module provides the configurator of OpenSCADA. The configurator is implemented on the basis of Web-technologies:
 </p>
@@ -83,8 +82,10 @@
 <dd>4 <i>Status line</i> — indicating the configurator status.</dd></dl>
 <p>The toolbar contains the following control buttons (from left to right):
 </p>
-<ul><li> <i>Load from the DB</i> — loads the selected object or branch of the object from the database.</li>
-<li> <i>Save to the DB</i> — saves the selected object or branch of the object to the database.</li>
+<ul><li> <i>Load</i> — loads the selected object or branch of the object from the storage.</li>
+<li> <i>Load forcibly</i> — loads the selected object or branch of the object from the storage forcibly (even without the modification sign).</li>
+<li> <i>Save</i> — saves the selected object or branch of the object to the storage.</li>
+<li> <i>Save forcibly</i> — saves the selected object or branch of the object to the storage forcibly (even without the modification sign).</li>
 <li> <i>Up</i> — goes to the parent page.</li>
 <li> <i>Back</i> — goes back to the previous page.</li>
 <li> <i>Forward</i> — goes forward to the forward page.</li>
@@ -121,6 +122,7 @@
 <h2><span class="mw-headline" id="Basic_elements"><span class="mw-headline-number">2</span> Basic elements</span></h2>
 <p>Into the number of the basic elements are included: information elements, the field to input values, the elements of combo box, flags, text fields. In the case of absence of an element name, the basic element connects to the previous basic element. Examples of the basic elements with the connection is shown in Figure 4.
 </p><p>For input elements that do not provide immediate changes and can be edited for a long time before final completion, a confirmation mechanism is provided. This mechanism eliminates the delay when editing, especially in the case of the remote stations configuration, and to make changes on the confirmation. The input elements with confirmation include: fields for entering text strings or numerical values and text fields. Confirmation is made by pressing the button that appears next to the input field after the start of editing.
+</p><p>Text fields support the syntax highlighting, the rules are transmitted in the form of regular expressions from the control interface or can be builtin to the text value as a commentary in <a href="../API.html#SnthHgl" title="Special:MyLanguage/Documents/API">the XML-tag "SnthHgl"</a>.
 </p>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:1005px;"><a class="image" href="http://oscada.org/wiki/File:WebCfgD_genelem.png"><img class="thumbimage" height="586" src="../files/WebCfgD_genelem.png" width="1003" /></a>  <div class="thumbcaption">Fig.4. Connection of the basic elements.</div></div></div></div>
 <h2><span class="mw-headline" id="Commands"><span class="mw-headline-number">3</span> Commands</span></h2>
@@ -134,7 +136,7 @@
 <h2><span class="mw-headline" id="Tables"><span class="mw-headline-number">5</span> Tables</span></h2>
 <p>The tables contain values of the basic elements. Type of the basic element is an individual for each column. Example of the table is given in Figure 7. Operations on the structure of the table for editable tables are accessible through the context menu, by the mouse clicking on the service button with the line number. Editing of the table is done by double-clicking on the desired cell.
 </p>
-<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:840px;"><a class="image" href="http://oscada.org/wiki/File:WebCfgD_tableelem.png"><img class="thumbimage" height="606" src="../files/WebCfgD_tableelem.png" width="838" /></a>  <div class="thumbcaption">Fig.7. The table.</div></div></div></div>
+<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:876px;"><a class="image" href="http://oscada.org/wiki/File:WebCfgD_tableelem.png"><img class="thumbimage" height="566" src="../files/WebCfgD_tableelem.png" width="874" /></a>  <div class="thumbcaption">Fig.7. The table.</div></div></div></div>
 <h2><span class="mw-headline" id="Images"><span class="mw-headline-number">6</span> Images</span></h2>
 <p>The images are designed to transmit graphic information into the configurators. Example of the image is shown in Figure 8.
 </p>
@@ -226,5 +228,5 @@
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/WebCfgD/en">Modules/WebCfgD/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/WebCfgD/en">Modules/WebCfgD/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VCAEngine file: libwidg.h
 /***************************************************************************
- *   Copyright (C) 2006-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -79,6 +79,8 @@ class WidgetLib : public TCntrNode, public TConfig
 	void add( LWidget *iwdg );
 	void del( const string &id, bool full = false )	{ chldDel(mWdg, id, -1, full?NodeRemove:NodeNoFlg); }
 
+	bool justCreated( )	{ return mJustCreated; }
+
     protected:
 	//Methods
 	const char *nodeName( ) const	{ return mId.getSd(); }
@@ -106,7 +108,8 @@ class WidgetLib : public TCntrNode, public TConfig
 	string	mDB,
 		mDB_MimeSrc;	//After the copy mostly
 	bool	mEnable;
-	bool	passAutoEn;
+	unsigned passAutoEn  : 1;
+	unsigned mJustCreated: 1;
 };
 
 //************************************************
@@ -169,6 +172,8 @@ class LWidget : public Widget, public TConfig
 
 	TVariant stlReq( Attr &a, const TVariant &vl, bool wr );
 
+	bool justCreated( )	{ return mJustCreated; }
+
     protected:
 	//Methods
 	void postDisable( int flag );
@@ -189,6 +194,8 @@ class LWidget : public Widget, public TConfig
 		&mTimeStamp;
 	string	mParentAddrPrev;//Previous parent name after successful enable
 	ResMtx	mFuncM;
+
+	unsigned mJustCreated: 1;
 };
 
 //************************************************

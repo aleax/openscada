@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tprmtmpl.h
 /***************************************************************************
- *   Copyright (C) 2005-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -87,7 +87,7 @@ class TPrmTempl: public TFunction, public TConfig
 	    virtual void cleanLnks( bool andFunc = false );
 	    void inputLinks( );
 	    void outputLinks( );
-	    void archAttrs( TValue *vl );
+	    void archAttrs( TValue *vl, int64_t tm = 0 );
 
 	    virtual bool cntrCmdProc( XMLNode *opt, const string &pref = "/cfg" );
 

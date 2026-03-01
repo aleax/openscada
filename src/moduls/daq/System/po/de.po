@@ -246,6 +246,12 @@ msgstr "Ladeschwelle Start, Stopp"
 msgid "Charge control threshold start, end"
 msgstr "Ladekontrollschwelle Anfang, Ende"
 
+msgid "User loading (%)"
+msgstr "Benutzerauslastung (%)"
+
+msgid "System loading (%)"
+msgstr "Systemauslastung (%)"
+
 msgid "Number of file descriptor slots currently"
 msgstr "Anzahl der aktuellen Dateideskriptor-Slots"
 
@@ -292,7 +298,9 @@ msgid "Page table entries size (KiB)"
 msgstr "Größe der Seitentabelleneinträge (KiB)"
 
 msgid "Swapped-out virtual memory size by anonymous private pages (KiB)"
-msgstr "Größe des ausgelagerten virtuellen Speichers nach anonymen privaten Seiten (KiB)"
+msgstr ""
+"Größe des ausgelagerten virtuellen Speichers nach anonymen privaten Seiten "
+"(KiB)"
 
 msgid "Size of hugetlb memory portions (KiB)"
 msgstr "Größe der Hugetlb-Speicherportionen (KiB)"
@@ -385,6 +393,9 @@ msgstr "Planung der Befragung"
 msgid "Priority of the acquisition task"
 msgstr "Priorität der Erwerbsaufgabe"
 
+msgid "In cycle call for slow sources"
+msgstr "Im Zyklus-Aufruf für langsame Quellen"
+
 msgid "Standard"
 msgstr "Standard"
 
@@ -454,3 +465,4 @@ msgstr "Festplatte SMART"
 
 msgid "Up Time"
 msgstr "Betriebszeit"
+

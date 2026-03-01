@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Documents/API</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-translate-header noprint nomobile" dir="ltr" lang="en">This page contains <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Documents/API&amp;oldid=91226&amp;diff=91578" rel="nofollow noreferrer noopener" target="_blank">changes</a></span> which are not marked for translation.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../ru/API.html" title="Документы/API (2% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--low" href="../uk/API.html" title="Документи/API (32% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../ru/API.html" title="Документы/API (2% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--low" href="../uk/API.html" title="Документи/API (32% translated)">Українська</a></div></div>
 <div style="float:right; border:1px solid gray; width:300px; padding:2px; margin-left: 10pt; margin-bottom: 10pt;">
 <ul><li> <b>Author:</b> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a><br />&nbsp;&nbsp;<font size="-2"><i>Maxim Lysenko (2012) — the page initial translation</i></font></li>
 <li> <b>Initially created:</b> in <a class="external text" href="http://wiki.oscada.org/HomePageEn/Doc/API" rel="nofollow noreferrer noopener" target="_blank">the old Wiki</a> </li></ul>
@@ -272,20 +272,21 @@ Information variables of the program:
 <li> <i>int64_t tm_beg, tm_end, tm_per, tm_pnt, cycleLost, lagMax, consMax;</i> — statistic variables of the task execution.</li></ul>
 <p><b>Templates/definitions:</b>
 </p>
-<ul><li> <i>NSTR_BUF_LEN</i> — Length of string buffers for numbers (50 symbols).</li>
-<li> <i>CFG_A_LEN</i> — Maximum attribute size of the configuration cell in XML (100 symbols).</li>
-<li> <i>DAQ_APER_FRQ</i> — Frequency of representing the aperiodic invokes, like to "f_start", of the periodic processes in Hz (1000000).</li>
-<li> <i>RECURS_DET_HOPS</i> — Hops/depth number of the recursion detection.</li>
-<li> <i>ARCH_BUF</i> — Name of requesting the messages buffer ("&lt;buffer&gt;").</li>
-<li> <i>ARCH_ALRM</i> — Name of requesting the actual alarms table ("&lt;alarms&gt;").</li>
-<li> <i>ARCH_ALRM_CH</i> — Name of requesting for records change of the the actual alarms table ("&lt;alarmsChange&gt;").</li>
-<li> <i>ARCH_NOALRM</i> — Name of requesting for the buffer and archivers and without the actual alarms table ("&lt;noalarms&gt;").</li>
-<li> <i>DB_GEN</i> — Code name of the Generic Storage ("&lt;gen&gt;").</li>
-<li> <i>DB_CFG</i> — Code name of the Configuration File ("&lt;cfg&gt;").</li>
-<li> <i>DB_NULL</i> — Mark of the DB NULL value ("&lt;NULL&gt;").</li>
-<li> <i>__func__</i> — The full name of the calling function.</li>
-<li> <i>vmin (a,b)</i> — Determination of the minimum value.</li>
-<li> <i>vmax (a,b)</i> — Definition of the maximum value.</li></ul>
+<ul><li> <i>NSTR_BUF_LEN</i> — length of string buffers for numbers (50 symbols);</li>
+<li> <i>CFG_A_LEN</i> — maximum attribute size of the configuration cell in XML (100 symbols);</li>
+<li> <i>DAQ_APER_FRQ</i> — frequency of representing the aperiodic invokes, like to "f_start", of the periodic processes in Hz (1000000);</li>
+<li> <i>RECURS_DET_HOPS</i> — hops/depth number of the recursion detection;</li>
+<li> <i>ARCH_BUF</i> — name of requesting the messages buffer ("&lt;buffer&gt;");</li>
+<li> <i>ARCH_ALRM</i> — name of requesting the actual alarms table ("&lt;alarms&gt;");</li>
+<li> <i>ARCH_ALRM_CH</i> — name of requesting for records change of the the actual alarms table ("&lt;alarmsChange&gt;");</li>
+<li> <i>ARCH_NOALRM</i> — name of requesting for the buffer and archivers and without the actual alarms table ("&lt;noalarms&gt;");</li>
+<li> <i>DB_GEN</i> — code name of the Generic Storage ("&lt;gen&gt;");</li>
+<li> <i>DB_CFG</i> — code name of the Configuration File ("&lt;cfg&gt;");</li>
+<li> <i>DB_NULL</i> — mark of the DB NULL value ("&lt;NULL&gt;");</li>
+<li> <i>__func__</i> — the full name of the calling function;</li>
+<li> <i>vmin (a,b)</i> — determination of the minimum value;</li>
+<li> <i>vmax (a,b)</i> — definition of the maximum value;</li>
+<li> <i>starts_with(str)</i> — link to STL::String function <i>compare(0,strlen(str),str) == 0</i> to replace <i>compare()</i> and <i>find()</i> in this role.</li></ul>
 <p><b>Public methods:</b>
 </p>
 <ul><li> <i>TSYS( int argi, char **argb, char **env );</i> — The initialisation constructor.</li>
@@ -473,8 +474,8 @@ Types (levels) of messages (enum — TMess::Type):
 <p>The structure of the message (class — TMess::SRec):
 </p>
 <ul><li> <i>SRec( ); SRec( time_t itm, int iutime = 0, const string &amp;icat = "", int8_t ilev = 0, const string &amp;imess = "" );</i> — the class constructors;</li>
-<li> <i>bool operator==( SRec &amp;vl );</i> — the object comparing;</li>
-<li> <i>time_t time; </i> — time of the message;</li>
+<li> <i>bool operator==( SRec &amp;vl );</i> — the message <i>vl</i> comparing;</li>
+<li> <i>time_t time;</i> — time of the message;</li>
 <li> <i>int utime;</i> — microsecond of the message time;</li>
 <li> <i>string categ;</i> — category of messages (usually the way inside the system);</li>
 <li> <i>int8_t level;</i> — the level of the message;</li>
@@ -950,7 +951,8 @@ Redundancy modes (enum TController::Redundant):
 <li> <i>virtual string catsPat( );</i> — List of the regular expression rules, separated by '|', for matching by category the messages generated by the object.</li>
 <li> <i>virtual void messSet( const string &amp;mess, int lev, const string &amp;type2Code = "OP", const string &amp;prm = "", const string &amp;cat = "" );</i> — Formation of the DAQ-sourced messages for the parameter object <i>prm</i> (<b>{PrmId}</b>), or the controller object in whole if the parameter object is not specified, for the message <i>mess</i>, level <i>lev</i> and for the type code <i>type2Code</i>. This function generates the messages with the unified DAQ-transparency category <b>{type2Code}{ModId}:{CntrId}[.{prm}][:{cat}]</b>.</li>
 <li> <i>void alarmSet( const string &amp;mess, int lev = -TMess::Crit, const string &amp;prm = "", bool force = false );</i> — Formation of alarms (a violation) for the parameter object <i>prm</i> (<b>{PrmId}\n{PrmNm}</b>), or the controller object in whole if the object is not specified, the message <i>mess</i> and level <i>lev</i>. The negative value of the level <i>lev</i> is used to set and positive for removal of the violation. This function generates the violation and message with the category <b>al{ModId}:{CntrId}[.{prm}]</b> and the text <b>{CntrNm} &gt; {PrmNm}: {MessText}</b>. The alarms clearance, as the setting also, works in the toggling mode, so means of passing the clearance messages to the message buffer, and the same clearance, only at the according violations presence, what may be disabled setting <i>force</i>.</li>
-<li> <i>TTypeDAQ &amp;owner( ) const;</i> — The type of the data source (module) - the owner of the controller.</li></ul>
+<li> <i>TTypeDAQ &amp;owner( ) const;</i> — The type of the data source (module) - the owner of the controller.</li>
+<li> <i>bool justCreated( );</i> — The sign of just creating the container object and needing of its saving together children.</li></ul>
 <p><b>Protected attributes:</b>
 </p>
 <ul><li> <i>bool enSt;</i> — The sign "Enable".</li>
@@ -1031,10 +1033,12 @@ Flags of the enabling/disabling modes of the node (enum TParamContr::EnDisFlag):
 <li> <i>virtual TElem *dynElCntr( );</i> — Container of the dynamic elements of the DAQ attributes.</li>
 <li> <i>virtual void enable( );</i> — Enable the parameter object, the formation of the attributes set and filling them with the value of unreliability is made.</li>
 <li> <i>virtual void disable( );</i> — Disable the parameter object.</li>
-<li> <i>TController &amp;owner( ) const;</i> — Controller – the parameter's owner.</li></ul>
+<li> <i>TController &amp;owner( ) const;</i> — Controller – the parameter's owner.</li>
+<li> <i>bool justCreated( );</i> — The sign of just creating the container object and needing of its saving together children.</li></ul>
 <p><b>Protected methods:</b>
 </p>
-<ul><li> <i>virtual void setType( const string &amp;tpId );</i> — called to change the parameter type to <i>tpId</i> and can be processed in the module object to change own data.</li></ul>
+<ul><li> <i>virtual void loadVal( const string &amp;attr = "" );</i> — Reloading all or one stored values, with using in the function <i>attrAdd()</i> of the User API for loading stored values.</li>
+<li> <i>virtual void setType( const string &amp;tpId );</i> — Called to change the parameter type to <i>tpId</i> and can be processed in the module object to change own data.</li></ul>
 <h3><span class="mw-headline" id="Object_of_the_value_.28TValue.29"><span class="mw-headline-number">4.6</span> <span id="TValue" title="#TValue">Object of the value (TValue)</span></span></h3>
 <table class="wikitable">
 
@@ -1210,7 +1214,7 @@ Structure of template links (class — TPrmTempl::Impl::SLnk):
 <li> <i>virtual void cleanLnks( bool andFunc = false );</i> — Cleans all the links and the function, for <i>andFunc</i>.</li>
 <li> <i>void inputLinks( );</i> — Gets for values of all the links.</li>
 <li> <i>void outputLinks( );</i> — Sets for values of all the links.</li>
-<li> <i>void archAttrs( TValue *vl );</i> — Updating the attribute values in <i>vl</i> from the Logical Level context and with writing them to the archive for the archivating attributes.</li>
+<li> <i>void archAttrs( TValue *vl, int64_t tm = 0 );</i> — Updating the attribute values in <i>vl</i> from the Logical Level context and with writing them to the archive for the archivation attributes for timestamp <i>tm</i>.</li>
 <li> <i>virtual bool cntrCmdProc( XMLNode *opt, const string &amp;pref = "/cfg" );</i> — Calls for control interface of the links with the prefix "pref".</li></ul>
 <p><b>Protected attributes:</b><br />
 </p>
@@ -1439,6 +1443,12 @@ The data acquisition mode/source (enumeration — TVArchive::SrcMode):
 <td><b>Inherited:</b></td>
 <td>By the objects of the archivers of messages of modules of the subsystem "Archives".
 </td></tr></table>
+<p><b>Data:</b><br />
+Re-implementation the structure of the message <a href="#TMess">TMess::SRec</a> (class — TMArchivator::SMRecDbl):
+</p>
+<ul><li> <i>SMRecDbl &amp;operator=( const TMess::SRec mess );</i> — the message <i>mess</i> assigning with filling double messages in <i>extM</i> for equal second of <i>time</i>;</li>
+<li> <i>bool operator==( SRec &amp;vl );</i> — the message <i>vl</i> comparing including double messages in <i>extM</i>;</li>
+<li> <i>map&lt;string, bool&gt; extM;</i> — double messages in the form "<b>&lt;lev&gt;:&lt;cat&gt;::&lt;mess&gt;</b>" for equal second of <i>time</i>.</li></ul>
 <p><b>Public methods:</b>
 </p>
 <ul><li> <i>TMArchivator( const string &amp;id, const string &amp;db, TElem *cf_el );</i> — Initializing constructor of the messages' archiver with the ID <i>id</i>, for the storage in the database <i>db</i> with the structure <i>&lt;cf_el&gt;</i>.</li>
@@ -1947,6 +1957,7 @@ Requests parameters (enum — GetOpts):
 <li> <i>string longDescr( );</i> — User long description.</li>
 <li> <i>string picture( );</i> — User image.</li>
 <li> <i>string lang( );</i> — User language, only into the dynamic translation text variables mode.</li>
+<li> <i>bool alowRemAuth( );</i> — Allowing of the remote authenticate.</li>
 <li> <i>bool sysItem( );</i> — Sign of the system user.</li>
 <li> <i>bool auth( const string &amp;pass, string *hash = NULL );</i> — Check the authenticity of the user by the password <i>pass</i>. The password hash, if it is supports, placing into the <i>hash</i>.</li>
 <li> <i>int permitCmpr( const string &amp;user );</i> — Comparing the <i>user</i> permition with the user object. Returns -1 for lesser, 1 for greater and 0 for even permition.</li>
@@ -1957,6 +1968,7 @@ Requests parameters (enum — GetOpts):
 <li> <i>void setLongDescr( const string &amp;vl );</i> — Setting user's long description to <i>vl</i>.</li>
 <li> <i>void setPicture( const string &amp;pct );</i> — Setting user's image to <i>pct</i>.</li>
 <li> <i>void setLang( const string &amp;vl );</i> — Setting user's language to <i>vl</i>.</li>
+<li> <i>void setAlowRemAuth( bool vl );</i> — Setting the allowing of the remote authenticate to <i>vl</i>.</li>
 <li> <i>void setPass( const string &amp;pass );</i> — Setting user's password to <i>pass</i>.</li>
 <li> <i>void setSysItem( bool vl );</i> — Setting the sign of system user to <i>vl</i>.</li>
 <li> <i>void setDB( const string &amp;vl, bool qTop = false );</i> — Setting the user's storage address, <i>qTop</i> for the storage queue top.</li>
@@ -2072,9 +2084,11 @@ The structure of information about the shared library (struct – TModSchedul::S
 <p><b>Protected attributes:</b>
 </p>
 <ul><li> <i>string mId;</i> — Function ID.</li>
+<li> <i>ResString mStor;</i> — Storing container.</li>
 <li> <i>bool runSt;</i> — Sign - "Running".</li>
 <li> <i>bool beStart;</i> — Sign - "Start".</li>
-<li> <i>TValFunc *mTVal;</i> — Reference to the values' object, used for testing the function. May be absent.</li></ul>
+<li> <i>TValFunc *mTVal;</i> — Reference to the values' object, used for testing the function. May be absent.</li>
+<li> <i>vector&lt;TValFunc*&gt; used;</i> — Using by function values.</li></ul>
 <h3><span class="mw-headline" id="The_object_of_the_function.27s_parameter_.28IO.29"><span class="mw-headline-number">12.2</span> <span id="IO" title="#IO">The object of the function's parameter (IO)</span></span></h3>
 <p><b>Data:</b><br />
 Parameter's type (enum — IO::Type):
@@ -2094,7 +2108,7 @@ Parameter's type (enum — IO::Type):
 <li> <i>IO::TransltText</i> (0x1000) — being translated string, <a href="#TPrmTempl">TPrmTempl</a> reserves the flags range [0x10...0x0800].</li></ul>
 <p><b>Public methods:</b>
 </p>
-<ul><li> <i>IO( const char *id, const char *name, IO::Type type, unsigned flgs, const char *def = "", bool hide = false, const char *rez = "" );</i> — Initializing constructor.</li>
+<ul><li> <i>IO( const char *id, const string &amp;name, IO::Type type, unsigned flgs, const string &amp;def = "", bool hide = false, const char *rez = "" );</i> — Initializing constructor.</li>
 <li> <i>IO( const IO &amp;src );</i> — Copying constructor.</li>
 <li> <i>IO &amp;operator=( const IO &amp;iio );</i> — Copying of the function parameters.</li>
 <li> <i>const string &amp;id( ) const;</i> — ID of the function's parameter.</li>
@@ -3947,7 +3961,8 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <span class="nt">&lt;/set&gt;</span>
 </pre></div>
 <dl><dd><b><u>Activating the attribute for using as the visual one and creating that at missing</u></b><br /></dd>
-<dd>REQ: <i>&lt;activate path="/UI/VCAEngine/ses_<b>{wAddr}</b>/%2fserv%2fattr%2f<b>{aID}</b>" aNm="<b>{aName}</b>" aTp="<b>{aType}</b>" aFlg="<b>{aFlags}</b>" aVls="<b>{aValues}</b>" aNms="<b>{aNames}</b>"&gt;<b>{aDef}</b>&lt;/activate&gt;</i>
+<dd>REQ: <i>&lt;activate path="/UI/VCAEngine/ses_<b>{wAddr}</b>/%2fserv%2fattr%2f<b>{aID}</b>" aNm="<b>{aName}</b>"</i>
+<dl><dd><dl><dd><dl><dd> aTp="<b>{aType}</b>" aFlg="<b>{aFlags}</b>" aVls="<b>{aValues}</b>" aNms="<b>{aNames}</b>"&gt;<b>{aDef}</b>&lt;/activate&gt;</dd></dl></dd></dl></dd></dl>
 <ul><li> <i>wAddr</i> — the session widget local address, like to "/ses_AGLKS/pg_so/pg_2/pg_mn/pg_CM101/wdg_ElFigure1";</li>
 <li> <i>aID</i> — identifier of the attribute;</li>
 <li> <i>aName</i> — name of the attribute at it creation;</li>
@@ -3956,7 +3971,8 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <li> <i>aDef</i> — default value of the attribute at it creation;</li>
 <li> <i>aValues</i> — the attribute values for the selective types at it creation;</li>
 <li> <i>aNames</i> — names to values of the attribute for the selective types at it creation.</li></ul></dd></dl>
-<div class="mw-highlight mw-content-ltr" dir="ltr" style="margin-left: 20pt"><pre><span class="nt">&lt;activate</span> <span class="na">path=</span><span class="s">"/UI/VCAEngine/ses_AGLKS/pg_so/%2fserv%2fattr%2frunWin"</span> <span class="na">aNm=</span><span class="s">"Run window"</span> <span class="na">aTp=</span><span class="s">"1"</span> <span class="na">aFlg=</span><span class="s">"1"</span> <span class="na">aVls=</span><span class="s">"0;1;2"</span> <span class="na">aNms=</span><span class="s">"Original size;Maximize;Full screen"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/activate&gt;</span>
+<div class="mw-highlight mw-content-ltr" dir="ltr" style="margin-left: 20pt"><pre><span class="nt">&lt;activate</span> <span class="na">path=</span><span class="s">"/UI/VCAEngine/ses_AGLKS/pg_so/%2fserv%2fattr%2frunWin"</span> <span class="na">aNm=</span><span class="s">"Run window"</span> <span class="na">aTp=</span><span class="s">"1"</span> <span class="na">aFlg=</span><span class="s">"1"</span>
+    <span class="na">aVls=</span><span class="s">"0;1;2"</span> <span class="na">aNms=</span><span class="s">"Original size;Maximize;Full screen"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/activate&gt;</span>
 </pre></div>
 <dl><dd><b><u>Getting for values of the visual attributes of the widget branch of the session, optimised for the networks</u></b><br /></dd>
 <dd>Redefines the common service request of the widgets "<i>&lt;get path='/UI/VCAEngine/{wAddr}/%2fserv%2fattrBr' /&gt;</i>" for the session specific.<br /></dd>
@@ -4185,7 +4201,7 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <li> <i>size_t size( );</i> — The string size.</li>
 <li> <i>bool empty( );</i> — The string empty.</li>
 <li> <i>void setVal( const string &amp;vl );</i> — Setting the string's value to <i>vl</i>.</li>
-<li> <i>const string &amp;getVal( );</i> — Getting the string's value.</li>
+<li> <i>string getVal( ) const;</i> — Getting string's value.</li>
 <li> <i>const string &amp;getValRef( );</i> — Getting a direct reference to the string <i>std::string</i>. The resource is ignored when you use this function!</li></ul>
 <h3><span class="mw-headline" id="Conditional_variable_object.2C_by_mutex_.28CondVar.29"><span class="mw-headline-number">15.6</span> <span id="CondVar" title="#CondVar">Conditional variable object, by mutex (CondVar)</span></span></h3>
 <p><b>Public methods:</b>
@@ -4222,21 +4238,23 @@ Options for XML-file loading (enum — XMLNode::LoadFlgs):
 </p>
 <ul><li> <i>XMLNode::LD_NO</i> (0x00) — no the loading flag;</li>
 <li> <i>XMLNode::LD_Full</i> (0x01) — load XML full;</li>
-<li> <i>XMLNode::LD_NoTxtSpcRemEnBeg</i> (0x02) — no remove spaces for begin and end tag's text, for not full mode.</li></ul>
+<li> <i>XMLNode::LD_NoTxtSpcRemEnBeg</i> (0x02) — don't remove spaces for begin and end tag's text, for not full mode;</li>
+<li> <i>XMLNode::LD_HTML</i> (0x04) — process for specific the pure HTML like to: tags without closing, attributes without a value, attribute values without quoting, closing tags switching; sets already from the DOCTYPE HTML header.</li></ul>
 <p>Options of the function of XML-file generation (enum - XMLNode::SaveView):
 </p>
-<ul><li> <i>XMLNode::BrOpenPrev</i> (0x01) — insert the end of the line before the opening tag;</li>
-<li> <i>XMLNode::BrOpenPast</i> (0x02) — insert the end of the line after the opening tag;</li>
-<li> <i>XMLNode::BrClosePast</i> (0x04) — insert the end of the line after the closing tag;</li>
-<li> <i>XMLNode::BrTextPast</i> (0x08) — insert the end of the line after the tag text;</li>
-<li> <i>XMLNode::BrSpecBlkPast</i> (0x10) — insert the end of the line after the computed instruction;</li>
-<li> <i>XMLNode::BrAllPast</i> (0x1E) — insert the end of the line after the all elements;</li>
-<li> <i>XMLNode::XMLHeader</i> (0x20) — insert the standard xml-header;</li>
-<li> <i>XMLNode::XHTMLHeader</i> (0x40) — insert the standard XHTML-header;</li>
-<li> <i>XMLNode::Clean</i> (0x80) — result clean from comments and procedure insertions;</li>
-<li> <i>XMLNode::MissTagEnc</i> (0x100) — to miss for tags name encoding;</li>
-<li> <i>XMLNode::MissAttrEnc</i> (0x200) — to miss for attributes name encoding;</li>
-<li> <i>XMLNode::BinShield</i> (0x400) — shield the binary symbols [\x0-\x8\xB-\xC\x0E-\x1F] and wrong UTF-8.</li></ul>
+<ul><li> <i>XMLNode::BrOpenPrev</i> (0x01) — break before the open tag;</li>
+<li> <i>XMLNode::BrOpenPast</i> (0x02) — break after the open tag;</li>
+<li> <i>XMLNode::BrClosePast</i> (0x04) — break after the close tag;</li>
+<li> <i>XMLNode::BrTextPast</i> (0x08) — break after the text;</li>
+<li> <i>XMLNode::BrSpecBlkPast</i> (0x10) — break after the special block;</li>
+<li> <i>XMLNode::BrAllPast</i> (0x1E) — break after all;</li>
+<li> <i>XMLNode::XMLHeader</i> (0x20) — include standard XML header;</li>
+<li> <i>XMLNode::XHTMLHeader</i> (0x40) — include standard XHTML header;</li>
+<li> <i>XMLNode::Clean</i> (0x80) — clean the service tags: &lt;??&gt;, &lt;!-- --&gt;;</li>
+<li> <i>XMLNode::MissTagEnc</i> (0x100) — omit for tag's name encoding;</li>
+<li> <i>XMLNode::MissAttrEnc</i> (0x200) — omit for attribute's name encoding;</li>
+<li> <i>XMLNode::BinShield</i> (0x400) — shield the binary symbols [\x0-\x8\xB-\xC\x0E-\x1F] and wrong UTF-8;</li>
+<li> <i>XMLNode::HoldEmptyAttr</i> (0x800) — hold empty attributes, mostly as the sign in the pure HTML.</li></ul>
 <p><b>Public methods:</b>
 </p>
 <ul><li> <i>XMLNode( const string &amp;name = "" );</i> — Initialization of the tag with the <i>name</i>.</li>
@@ -5034,5 +5052,5 @@ Error codes (enum — TError::Codes):
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/en">Documents/API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/en">Documents/API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

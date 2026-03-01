@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Modules/HTTP</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/HTTP.html" title="Модули/HTTP (81% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/HTTP.html" title="Модулі/HTTP (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--high" href="../../ru/Modules/HTTP.html" title="Модули/HTTP (71% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/HTTP.html" title="Модулі/HTTP (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -31,7 +31,7 @@
 <td> <a href="../Modules/HTTP.html" title="Special:MyLanguage/Modules/HTTP">HTTP</a> </td>
 <td> HTTP-realization
 </td>
-<td> 3.9 </td>
+<td> 3.11 </td>
 <td> GPL2 </td>
 <td> prot_HTTP.so </td>
 <td> en,uk,ru,de </td>
@@ -71,7 +71,8 @@
 <li> "/^[^/]+/[^/]*$/" — pages of the module with all their resources;</li>
 <li> "*/login/*" — the login page;</li>
 <li> "/^[^/]+/WebVision/[^/]*($|\?)/" — <a href="../Modules/WebVision.html" title="Special:MyLanguage/Modules/WebVision">the WebVision module</a> main page without the VCA projects accessing;</li>
-<li> "/^[^/]+/WebVision/.+_aviariesOril\d*/.*/" — the VCA project "aviariesOril" of <a href="../Modules/WebVision.html" title="Special:MyLanguage/Modules/WebVision">the module WebVision</a>.</li></ul></li></ul></li>
+<li> "/^[^/]+/WebVision/.+_aviariesOril\d*/.*/" — the VCA project "aviariesOril" of <a href="../Modules/WebVision.html" title="Special:MyLanguage/Modules/WebVision">the module WebVision</a>;</li>
+<li> "/^[^/]+/WebVision/Archive/.*/" — accessing archive data of the <a href="../Modules/VCAEngine.html#Protocol" title="Special:MyLanguage/Modules/VCAEngine">Protocol primitive</a> for all <a href="../Modules/WebVision.html" title="Special:MyLanguage/Modules/WebVision">WebVision</a> projects.</li></ul></li></ul></li>
 <li> HTML-template of the user interface and user main-page. In the HTML-template's fields you must specify an address of the file HTML/XHTML, which will be used for formation of the internal-service and main-page interfaces. Internal-service interfaces for example, it's the WEB-modules selection, the login page and like ones of the WEB-modules. From the template required correct XHTML, allowing parse the file by XML-parser, and the presence of the tag "#####CONTEXT#####" at the location of the dynamic content, for internal-service interfaces it's necessarily. Resource files of the templates represented by images, CSS and JavaScript files and their are searching from the directory in which located the specified template file and from the current directory. If errors are found in the template there will be use a standard builtin interface. For different, to the language, template file you can add the language suffix to the file end like "{My template}_{lang}.html" but select the generic-base template file "{My template}.html" into these configuration fields. For the templates example you can see to the most used templates:
 <ul><li> <a class="external" href="http://oscada.org/wiki/File:HTTP_webopenscada.html.gz" title="File:HTTP webopenscada.html.gz">Internal-service and main-page interfaces template, includes the modules index</a>.</li>
 <li> <a class="external" href="http://oscada.org/wiki/File:HTTP_webopenscada_main.html.gz" title="File:HTTP webopenscada main.html.gz">Main-page's template</a> with a direct link to the <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Using/Model_AGLKS" title="Special:MyLanguage/Using/Model AGLKS">AGLKS</a> main interface by <a href="../Modules/WebVision.html" title="Special:MyLanguage/Modules/WebVision">UI.WebVision</a> and without the WEB-modules index.</li>
@@ -79,7 +80,7 @@
 <li> DB of the active authentication sessions provides an external table of the active authentication sessions — "HTTP_AuthSessions", which is enabled for not empty value and provides a possibility of sharing the authentication between different OpenSCADA stations and its short storing at the station shut down time.</li>
 <li> Authentication UID generation space, accessible with the common authentication sessions table to guaranty the cookie difference for different OpenSCADA processes.</li>
 <li> Lifetime of the authentication, list of the users allowed for authentication and set up of the automatic login. </li></ul></li></ul>
-<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:784px;"><a class="image" href="http://oscada.org/wiki/File:HTTP_mod.png"><img class="thumbimage" height="774" src="../files/HTTP_mod.png" width="782" /></a>  <div class="thumbcaption">Fig.3. The module configuring page.</div></div></div></div>
+<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:772px;"><a class="image" href="http://oscada.org/wiki/File:HTTP_mod.png"><img class="thumbimage" height="779" src="../files/HTTP_mod.png" width="770" /></a>  <div class="thumbcaption">Fig.3. The module configuring page.</div></div></div></div>
 <div class="toc" id="toc"><div id="toctitle"><h2>Contents</h2></div>
 <ul>
 <li class="toclevel-1 tocsection-1"><a href="#Authentication"><span class="tocnumber">1</span> <span class="toctext">Authentication</span></a></li>
@@ -131,7 +132,7 @@
 <h2><span class="mw-headline" id="Function_of_the_output_requests_of_the_user_API"><span class="mw-headline-number">3</span> Function of the output requests of the user API</span></h2>
 <p>The output request function <a href="../User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">messIO()</a> operates the exchange of contents of HTTP requests wrapped in XML packets. The query structure has the form:
 </p>
-<div class="mw-highlight mw-content-ltr" dir="ltr"><pre><span class="nt">&lt;req</span> <span class="na">Host=</span><span class="s">"host"</span> <span class="na">URI=</span><span class="s">"uri"</span><span class="nt">&gt;</span>
+<div class="mw-highlight mw-content-ltr" dir="ltr"><pre><span class="nt">&lt;req</span> <span class="na">Host=</span><span class="s">"host"</span> <span class="na">HostHdr=</span><span class="s">"host"</span> <span class="na">URI=</span><span class="s">"uri"</span><span class="nt">&gt;</span>
   <span class="nt">&lt;prm</span> <span class="na">id=</span><span class="s">"pId"</span><span class="nt">&gt;</span>pVal<span class="nt">&lt;/prm&gt;</span>
   <span class="nt">&lt;cnt</span> <span class="na">name=</span><span class="s">"cName"</span> <span class="na">filename=</span><span class="s">"cFileName"</span><span class="nt">&gt;</span>
     <span class="nt">&lt;prm</span> <span class="na">id=</span><span class="s">"cpId"</span><span class="nt">&gt;</span>cpVal<span class="nt">&lt;/prm&gt;</span>
@@ -142,26 +143,26 @@
 </pre></div>
 <dl><dd>Where:
 <ul><li> <i>req</i> — request method, supported methods "GET" and "POST".</li>
-<li> <i>host</i> — http-server address in the format <i>{HostAddr}:{HostIp}</i>. If this field is omitted, then the host address specified in the transport address field is used.</li>
-<li> <i>uri</i> — resource address at the http server, file or directory.</li>
-<li> <i>pId</i>, <i>pVal</i> — identifier and value of addition http-parameters. You can set multiply http-parameters setting different <i>prm</i> tags.</li>
+<li> <i>host</i> — HTTP-Server address in the format <i>{HostAddr}:{HostIp}</i>, when this field is omitted both in the attributes "Host" and "HostHdr", the transport's host address is used; the "HostHdr" attribute is used for setting the address only into HTTP-Header without touching the output transport.</li>
+<li> <i>uri</i> — resource address at HTTP-Server, file or directory.</li>
+<li> <i>pId</i>, <i>pVal</i> — identifier and value of addition HTTP-Parameters. You can set multiply HTTP-Parameters by setting different <i>prm</i> tags.</li>
 <li> <i>cName</i>, <i>cFileName</i>, <i>cVal</i> — name, file-name and value of the content-element of the POST-request. You can set multiply content-elements setting different <i>cnt</i> tags.</li>
 <li> <i>cpId</i>, <i>cpVal</i> — identifier and value of addition content-parameters. You can set multiply content-parameters setting different <i>prm</i> tags;</li>
 <li> <i>reqVal</i> — single content of the POST request.</li></ul></dd></dl>
 <p>The query result is the response structure:
 </p>
-<div class="mw-highlight mw-content-ltr" dir="ltr"><pre><span class="nt">&lt;req</span> <span class="na">Host=</span><span class="s">"host"</span> <span class="na">URI=</span><span class="s">"uri"</span> <span class="na">err=</span><span class="s">"err"</span> <span class="na">Protocol=</span><span class="s">"prt"</span> <span class="na">RezCod=</span><span class="s">"rCod"</span> <span class="na">RezStr=</span><span class="s">"rStr"</span><span class="nt">&gt;</span>
+<div class="mw-highlight mw-content-ltr" dir="ltr"><pre><span class="nt">&lt;req</span> <span class="na">Host=</span><span class="s">"host"</span> <span class="na">HostHdr=</span><span class="s">"host"</span> <span class="na">URI=</span><span class="s">"uri"</span> <span class="na">err=</span><span class="s">"err"</span> <span class="na">Protocol=</span><span class="s">"prt"</span> <span class="na">RezCod=</span><span class="s">"rCod"</span> <span class="na">RezStr=</span><span class="s">"rStr"</span><span class="nt">&gt;</span>
   <span class="nt">&lt;prm</span> <span class="na">id=</span><span class="s">"pId"</span><span class="nt">&gt;</span>pVal<span class="nt">&lt;/prm&gt;</span>
   respVal
 <span class="nt">&lt;/req&gt;</span>
 </pre></div>
 <dl><dd>Where:
 <ul><li> <i>req</i> — request method.</li>
-<li> <i>host</i> — http-server address.</li>
+<li> <i>host</i> — HTTP-Server address.</li>
 <li> <i>uri</i> — resource address.</li>
 <li> <i>err</i> — error occurring during the request. In the case of a successful request, this field is empty.</li>
 <li> <i>RezCod</i>, <i>RezStr</i> — query result in the form of code and text.</li>
-<li> <i>pId</i>, <i>pVal</i> — identifier and value of the addition http-parameter. Http-parameters can be many, defined by the individual <i>prm</i> tags.</li>
+<li> <i>pId</i>, <i>pVal</i> — identifier and value of the addition HTTP-Parameter. HTTP-Parameters can be many, defined by the individual <i>prm</i> tags.</li>
 <li> <i>respVal</i> — content of the response.</li></ul></dd></dl>
 <p>Here is the formation of GET and POST requests in the JavaLikeCalc.JavaScript language, as an example of using this function in user procedures:
 </p>
@@ -229,5 +230,5 @@
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/HTTP/en">Modules/HTTP/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/HTTP/en">Modules/HTTP/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

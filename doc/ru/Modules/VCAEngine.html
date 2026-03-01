@@ -30,7 +30,7 @@
 <td> <a href="../Modules/VCAEngine.html" title="Special:MyLanguage/Modules/VCAEngine">VCAEngine</a> </td>
 <td> Движок Среды Визуализации и Управления
 </td>
-<td> 7.17 </td>
+<td> 7.19 </td>
 <td> GPL2 </td>
 <td> ui_VCAEngine.so </td>
 <td> en,uk,ru,de </td>
@@ -971,7 +971,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <ul><li> Линия.</li>
 <li> Дуга.</li>
 <li> Кривая Безье.</li>
-<li> Заливка замкнутого пространства.<br /></li></ul>
+<li> Заливка замкнутого пространства.</li></ul>
 <p>Для всех фигур, содержащихся в виджете, устанавливаются единые свойства толщины, цвета и т.д., также, предусматривается возможность указания вышеперечисленных атрибутов для каждой фигуры отдельно и их динамизация.
 </p>
 </td></tr>
@@ -1065,13 +1065,12 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> perm </td>
 <td> Permission </td>
 <td> - </td>
-<td>
-<p>Permission to the widget in the view "<b>{user}{group}{other}</b>" of octal number like to "0664-RWRWR_", plus the inheritance flag enables the inheritance for owner and its permissions from the upper widget.<br />
-Where "<b>user</b>", "<b>group</b>" and "<b>other</b>" is:
+<td> Permission to the widget in the view "<b>{user}{group}{other}</b>" of octal number like to "0664-RWRWR_", plus the inheritance flag enables the inheritance for owner and its permissions from the upper widget.
+<p>Where "<b>user</b>", "<b>group</b>" and "<b>other</b>" is:
 </p>
 <ul><li> "__" (0) — no access;</li>
 <li> "R_" (4) — read-only;</li>
-<li> "RW" (6) — read and write.<br /></li></ul>
+<li> "RW" (6) — read and write.</li></ul>
 <p>By default that is in 01000 — inheritance.
 </p>
 </td></tr>
@@ -1172,9 +1171,8 @@ Where "<b>user</b>", "<b>group</b>" and "<b>other</b>" is:
 <td> contextMenu </td>
 <td> Context menu </td>
 <td> 17 </td>
-<td>
-<p>Context menu in the strings list view: "<b>{ItName}:{Signal}</b>".<br />
-Where:
+<td> Context menu in the strings list view: "<b>{ItName}:{Signal}</b>".
+<p>Where:
 </p>
 <ul><li> "ItName" — name of the item;</li>
 <li> "Signal" — name of the signal, which forming at the selecting: "<b>usr_{Signal}</b>". </li></ul>
@@ -1193,7 +1191,7 @@ Where:
 <ul><li> <i>pg_so</i> — direct name of the desired page, with the prefix;</li>
 <li> <i>1</i> — name of the new page in a general way, without a prefix;</li>
 <li> <i>*</i> — the page is taken from the previous page name;</li>
-<li> <i>$</i> — indicates the place relative to which the page opens.<br /></li></ul></li></ul>
+<li> <i>$</i> — indicates the place relative to which the page opens.</li></ul></li></ul>
 <p>Examples:
 </p>
 <ul><li> ws_BtPress:/prev:prev:/pg_so/*/*/$</li>
@@ -1262,179 +1260,180 @@ Where:
 <td> Virtual attribute of the rights of the active user to view and control the widget.
 </td></tr></table>
 <dl><dd> * — Специальная функция атрибута виджета, выполняемая в сеансе проекта при пользовательской модификации.</dd></dl>
+<p>The primitives below contain some properties/attributes in unified data formats of OpenSCADA: 
+</p>
+<ul><li> <span id="color" title="#color">Color name</span> in the view "<b>{color}[-{alpha}]</b>", where:</li></ul>
+<dl><dd><ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
+<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.</li></ul></dd>
+<dd>Examples:
+<ul><li> "red" — solid red color;</li>
+<li> "#FF0000" — solid red color by the digital code;</li>
+<li> "red-127" — half transparent red color.</li></ul></dd></dl>
+<ul><li> <span id="image" title="#image">Image name</span> in the view "<b>[{src}:]{name}</b>", where:</li></ul>
+<dl><dd><ul><li> "src" — source of the image:</li></ul>
+<dl><dd><ul><li> <i>file</i> — directly from the local file by the path;</li>
+<li> <i>res</i> — from the resources table of DB.</li></ul></dd></dl>
+<ul><li> "name" — file path or identifier of the resource.</li></ul></dd>
+<dd>Examples:
+<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
+<li> "backLogo" — like toe the previous;</li>
+<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul></dd></dl>
+<ul><li> <span id="font" title="#font">Font name</span> in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", where:</li></ul>
+<dl><dd><ul><li> "family" — font family, for spaces use symbol '_', like: "Arial", "Courier", "Times_New_Roman";</li>
+<li> "size" — font size in pixels;</li>
+<li> "bold" — font bold (0 or 1);</li>
+<li> "italic" — font italic (0 or 1);</li>
+<li> "underline" — font underlined (0 or 1);</li>
+<li> "strike" — font struck (0 or 1).</li></ul></dd>
+<dd>Examples:
+<ul><li> "Arial 10 1 0 0 0" — Arial font size 10 pixels and bold.</li></ul></dd></dl>
 <p>Движок среды визуализации предусматривает активацию атрибутов, специфичных для визуализатора. Процесс активации осуществляется при открытии сеанса визуализации проекта и предусматривает, в этом проекте: создание специфичного атрибута с указанными свойствами, если он отсутствует, и активацию отслеживания его модификации движком среды визуализации, как для атрибутов формирования образов примитивов. Для непосредственного определения такого атрибута можно также использовать префикс идентификатора атрибута "vs_", что быстрее и исключает стадию активации. С перечнем специфичных для визуализатора атрибутов можно ознакомиться в документации соответствующего визуализатора.
 </p>
 <h4><span class="mw-headline" id=".D0.AD.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82.D0.B0.D1.80.D0.BD.D0.B0.D1.8F_.D0.B3.D1.80.D0.B0.D1.84.D0.B8.D1.87.D0.B5.D1.81.D0.BA.D0.B0.D1.8F_.D1.84.D0.B8.D0.B3.D1.83.D1.80.D0.B0_.28ElFigure.29"><span class="mw-headline-number">3.9.1</span> <span id="ElFigure" title="#ElFigure">Элементарная графическая фигура (ElFigure)</span></span></h4>
 <p>Примитив является основой в отрисовке элементарных графических фигур со всевозможной их комбинацией в одном объекте. Учитывая широкий спектр всевозможных фигур, которые должен поддерживать примитив, и, в тоже время, являться достаточно простым в использовании и, по возможности, в реализации, было решено ограничить перечень базовых фигур, используемых для построения результирующих графических объектов, до таких: линия, дуга, кривая Безье и заливка замкнутых контуров. Основываясь уже на этих базовых фигурах, можно строить производные фигуры, комбинируя базовые. В рамках примитива существует возможность задания прозрачности цвета в диапазоне [0...255], где '0' — полная прозрачность.
-</p><p><b>Таблица.</b> Набор дополнительных свойств/атрибутов примитива "Элементарная фигура (ElFigure)"
+</p><p><b>Table.</b> List of additional properties/attributes of the primitive "Elementary figure (ElFigure)"
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Номер </th>
-<th> Значение
+<th> Identifier </th>
+<th> Name </th>
+<th> Number </th>
+<th> Value
 </th></tr>
 <tr>
 <td> lineWdth </td>
-<td> Линия: ширина </td>
+<td> Line:width </td>
 <td> 20 </td>
-<td> Ширина линии.
+<td> Line width.
 </td></tr>
 <tr>
 <td> lineClr </td>
-<td> Линия: цвет </td>
+<td> Line: color </td>
 <td> 21 </td>
-<td>
-<p>Имя цвета в виде "<b>{color}[-{alpha}]</b>", где:
-</p>
-<ul><li> "color" — стандартное имя цвета или его числовое представление из трёх шестнадцатеричных чисел отдельных цветов "#RRGGBB";</li>
-<li> "alpha" — уровень альфа-канала [0...255], где 0 — полностью прозрачный.<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "red" — сплошной красный цвет;</li>
-<li> "#FF0000" — сплошной красный цвет в цифровом коде;</li>
-<li> "red-127" — полупрозрачный красный цвет.</li></ul>
+<td> Color name, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> lineStyle </td>
-<td> Линия: стиль </td>
+<td> Line: style </td>
 <td> 22 </td>
-<td> Стиль линии: сплошная, пунктир, точечная.
+<td> Line style: solid, dashed, dotted.
 </td></tr>
 <tr>
 <td> bordWdth </td>
-<td> Граница: ширина </td>
+<td> Border: width </td>
 <td> 23 </td>
-<td> Ширина бордюра линии. Нулевая ширина указывает на отсутствие бордюра.
+<td> Border width of the line. Zero width indicates the absence of the border.
 </td></tr>
 <tr>
 <td> bordClr </td>
-<td> Граница: цвет </td>
+<td> Border: color </td>
 <td> 24 </td>
-<td> Цвет бордюра (детали в атрибуте 21).
+<td> Border color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> fillColor </td>
-<td> Заполнение: цвет </td>
+<td> Fill: color </td>
 <td> 25 </td>
-<td> Цвет заливки (детали в атрибуте 21).
+<td> Fill color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> fillImg </td>
-<td> Заполнение: изображение </td>
+<td> Fill: image </td>
 <td> 26 </td>
-<td>
-<p>Имя изображения в виде "<b>[{src}:]{name}</b>", где:
-</p>
-<ul><li> "src" — источник изображения:
-<ul><li> <i>file</i> — прямо из локального файла по пути;</li>
-<li> <i>res</i> — из таблицы ресурсов БД.</li></ul></li>
-<li> "name" — путь файла или идентификатор ресурса.<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "res:backLogo" — из таблицы ресурсов БД для идентификатора "backLogo";</li>
-<li> "backLogo" — как и предыдущий;</li>
-<li> "file:/var/tmp/backLogo.png" — из локального файла по пути "/var/tmp/backLogo.png".</li></ul>
+<td> Image name, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> orient </td>
-<td> Угол поворота </td>
+<td> Orientation angle </td>
 <td> 28 </td>
-<td> Угол поворота содержимого виджета.
+<td> Rotation angle of the widget content.
 </td></tr>
 <tr>
 <td> mirror </td>
-<td> Отражение </td>
+<td> Mirroring </td>
 <td> 29 </td>
-<td> Отражение содержимого виджета, <span>ограничено на данный момент</span>.
+<td> Mirroring the widget content.
 </td></tr>
 <tr>
 <td> elLst </td>
-<td> Список элементов </td>
+<td> Elements list </td>
 <td> 27 </td>
-<td>
-<p>Список графических элементов в формате:
-</p>
-<ul><li> Линия. Общая форма записи в списке, для статических и динамических параметров (могут смешиваться):</li></ul>
+<td> List of the graphic elements in the format:
+<ul><li> Line. General form of the entry in the list, for static and dynamic parameters (may be mixed):</li></ul>
 <dl><dd><dl><dd>"<b>line:({x}|{y}):({x}|{y})[:{width}[:{color}[:{bord_w}[:{bord_clr}[:{line_stl}]]]]]</b>"</dd>
 <dd>"<b>line:{p1}:{p2}[:w{n}[:c{n}[:w{n}[:c{n}[:s{n}]]]]]</b>"</dd></dl></dd></dl>
-<ul><li> Дуга. Общая форма записи в списке, для статических и динамических параметров (могут смешиваться):</li></ul>
+<ul><li> Arc. General form of the entry in the list, for static and dynamic parameters (may be mixed):</li></ul>
 <dl><dd><dl><dd>"<b>arc:({x}|{y}):({x}|{y}):({x}|{y}):({x}|{y}):({x}|{y})[:{width}[:{color}[:{bord_w}[:{bord_clr}[:{line_stl}]]]]]</b>"</dd>
 <dd>"<b>arc:{p1}:{p2}:{p3}:{p4}:{p5}[:w{n}[:c{n}[:w{n}[:c{n}[:s{n}]]]]]</b>"</dd></dl></dd>
-<dd><a class="image" href="http://oscada.org/wiki/File:VCA_arc.png"><img alt="VCA arc.png" height="215" src="../../en/files/VCA_arc.png" width="164" /></a>
-<dl><dd>p1, p2 — начальная и конечная точки эллиптической дуги, соответственно;</dd>
-<dd>p3 — центр дуги;</dd>
-<dd>p4 — первый радиус;</dd>
-<dd>p5 — второй радиус.</dd></dl></dd></dl>
-<ul><li> Кривая Безье. Форма записи в списке, для статических и динамических параметров (могут смешиваться):</li></ul>
+<dd> <a class="image" href="http://oscada.org/wiki/File:VCA_arc.png"><img alt="VCA arc.png" height="215" src="../../en/files/VCA_arc.png" width="164" /></a>
+<dl><dd>p1, p2 — start and end points of the elliptic arc, respectively;</dd>
+<dd>p3 — center of the arc;</dd>
+<dd>p4 — first radius;</dd>
+<dd>p5 — second radius.</dd></dl></dd></dl>
+<ul><li> Bézier curve. General form of the entry in the list, for static and dynamic parameters (may be mixed):</li></ul>
 <dl><dd><dl><dd>"<b>bezier:({x}|{y}):({x}|{y}):({x}|{y}):({x}|{y})[:{width}[:{color}[:{bord_w}[:{bord_clr}[:{line_stl}]]]]]</b>"</dd>
 <dd>"<b>bezier:{p1}:{p2}:{p3}:{p4}[:w{n}[:c{n}[:w{n}[:c{n}[:s{n}]]]]]</b>"</dd></dl></dd></dl>
-<ul><li> Заливка. Форма записи в списке, для статических и динамических параметров (могут смешиваться):</li></ul>
+<ul><li> Fill. General form of the entry in the list, for static and dynamic parameters (may be mixed):</li></ul>
 <dl><dd><dl><dd>"<b>fill:({x}|{y}):({x}|{y}):...:({x}|{y})[:{fill_clr}[:{fill_img}]]</b>"</dd>
-<dd>"<b>fill:{p1}:{p2}:...:{pN}[:c{n}[:i{n}]]</b>"<br /></dd></dl></dd></dl>
-<p>Где:
+<dd>"<b>fill:{p1}:{p2}:...:{pN}[:c{n}[:i{n}]]</b>"</dd></dl></dd></dl>
+<p>Where:
 </p>
-<dl><dd><i>x, y</i> — прямая точка (x,y), координаты в пикселах с плавающей точкой;</dd>
-<dd><i>p1 ... pN</i> — динамическая точка 1...N;</dd>
-<dd><i>width, bord_w</i> — прямая ширина линии и бордюра в пикселах с плавающей точкой;</dd>
-<dd><i>w{n}</i> — динамическая ширина 'n';</dd>
-<dd><i>color, bord_clr, fill_clr</i> — прямой цвет линии, бордюра и заполнения, в виде имени или 32-битного кода с альфа: {имя}[-{AAA}], #RRGGBB-AAA;</dd>
-<dd><i>c{n}</i> — динамический цвет 'n';</dd>
-<dd><i>line_stl</i> — прямой стиль линии: 0-Сплошная, 1-Пунктирная, 2-Точечная;</dd>
-<dd><i>s{n}</i> — динамический стиль 'n';</dd>
-<dd><i>fill_img</i> — прямое изображение заполнения в виде "[{src}%3A]{name}", где:
-<dl><dd>"src" — источник изображения:
-<dl><dd><i>file</i> — непосредственно из локального файла по пути;</dd>
-<dd><i>res</i> — из таблицы ресурсов БД.</dd></dl></dd>
-<dd>"name" — путь файла или идентификатор ресурса.</dd></dl></dd>
-<dd><i>i{n}</i> — динамическое изображение заполнения 'n'.<br /></dd></dl>
-<p>Например:
+<dl><dd><i>x, y</i> — direct point (x,y), coordinates in pixels with floating point;</dd>
+<dd><i>p1 ... pN</i> — dynamic point 1...N;</dd>
+<dd><i>width, bord_w</i> — direct width of the line and border in pixels with floating point;</dd>
+<dd><i>w{n}</i> — dynamic width 'n';</dd>
+<dd><i>color, bord_clr, fill_clr</i> — direct color of the line, border and fill, see <a href="#color">details</a>;</dd>
+<dd><i>c{n}</i> — dynamic color 'n';</dd>
+<dd><i>line_stl</i> — direct line style: 0-Solid, 1-Dashed, 2-Dotted;</dd>
+<dd><i>s{n}</i> — dynamic style 'n';</dd>
+<dd><i>fill_img</i> — direct fill image, see <a href="#image">details</a>.</dd>
+<dd><i>i{n}</i> — dynamic fill image 'n'.</dd></dl>
+<p>For example:
 </p>
 <ul><li> line:(50|25):(90.5|25):2:yellow:3:green:2</li>
 <li> arc:(25|50):(25|50):1:4:(25|50)::#000000-0</li>
 <li> fill:(25|50):(25|50):c2:i2</li>
-<li> fill:(50|25):(90.5|25):(90|50):(50|50):#d3d3d3:h_31 </li></ul>
+<li> fill:(50|25):(90.5|25):(90|50):(50|50):#d3d3d3:h_31</li></ul>
 </td></tr>
 <tr>
-<td colspan="4"> <i>Атрибуты каждой точки из списка графических фигур <b>elLst</b></i>
+<td colspan="4"> <i>Attributes of each point from the graphic figures list <b>elLst</b></i>
 </td></tr>
 <tr>
 <td> p{n}x </td>
-<td> Точка {n}:x </td>
+<td> Point {n}:x </td>
 <td> 30+n*6 </td>
-<td> Координата 'x' точки <i>n</i>.
+<td> Coordinate 'x' of the point <i>n</i>.
 </td></tr>
 <tr>
 <td> p{n}y </td>
-<td> Точка {n}:y </td>
+<td> Point {n}:y </td>
 <td> 30+n*6+1 </td>
-<td> Координата 'y' точки <i>n</i>.
+<td> Coordinate 'y' of the point <i>n</i>.
 </td></tr>
 <tr>
 <td> w{n} </td>
-<td> Ширина {n} </td>
+<td> Width {n} </td>
 <td> 30+n*6+2 </td>
-<td> Ширина <i>n</i>.
+<td> Width <i>n</i>.
 </td></tr>
 <tr>
 <td> с{n} </td>
-<td> Цвет {n} </td>
+<td> Color {n} </td>
 <td> 30+n*6+3 </td>
-<td> Цвет <i>n</i> (детали в атрибуте 21).
+<td> Color <i>n</i>, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> i{n} </td>
-<td> Изображение {n} </td>
+<td> Image {n} </td>
 <td> 30+n*6+4 </td>
-<td> Изображение <i>n</i> (детали в атрибуте 26).
+<td> Image <i>n</i>, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> s{n} </td>
-<td> Стиль {n} </td>
+<td> Style {n} </td>
 <td> 30+n*6+5 </td>
-<td> Стиль <i>n</i>.
+<td> Style <i>n</i>.
 </td></tr></table>
 <h4><span class="mw-headline" id=".D0.AD.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82_.D1.84.D0.BE.D1.80.D0.BC.D1.8B_.28FormEl.29"><span class="mw-headline-number">3.9.2</span> <span id="FormEl" title="#FormEl">Элемент формы (FormEl)</span></span></h4>
 <p>Примитив, предназначенный для предоставления, в распоряжение пользователя, стандартных элементов формы. Общий перечень атрибутов зависит от типа элемента.
@@ -1544,16 +1543,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", where:
-<ul><li> "family" — font family, for spaces use symbol '_', like: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — font size in pixels;</li>
-<li> "bold" — font bold (0 or 1);</li>
-<li> "italic" — font italic (0 or 1);</li>
-<li> "underline" — font underlined (0 or 1);</li>
-<li> "strike" — font struck (0 or 1).<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial font size 10 pixels and bold.</li></ul>
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Text edit:</i>
@@ -1580,7 +1570,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Check box:</i>
@@ -1601,7 +1591,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Button:</i>
@@ -1627,35 +1617,19 @@ Where:
 <td> img </td>
 <td> Image </td>
 <td> 22 </td>
-<td> Image on the button. Image name in the view <b>[{src}:]{name}</b>, where:
-<ul><li> "src" — source of the image:
-<ul><li> <i>file</i> — directly from the local file by the path;</li>
-<li> <i>res</i> — from the resources table of DB.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
-<li> "backLogo" — like toe the previous;</li>
-<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul>
+<td> Image on the button, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> color </td>
 <td> Color </td>
 <td> 23 </td>
-<td> Color of the button. Color name form "<b>{color}[-{alpha}]</b>", where:
-<ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
-<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "red" — solid red color;</li>
-<li> "#FF0000" — solid red color by the digital code;</li>
-<li> "red-127" — half transparent red color.</li></ul>
+<td> Color of the button, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> colorText </td>
 <td> Color:text </td>
 <td> 27 </td>
-<td> Color of the text (details above).
+<td> Color of the text, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> mode </td>
@@ -1672,7 +1646,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>List:</i>
@@ -1693,7 +1667,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> mult </td>
@@ -1720,7 +1694,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Table:</i>
@@ -1763,23 +1737,23 @@ Where:
 <dd>"h" — Row of the headers. Possible attributes of the header cell tag for the column as a whole:
 <ul><li> "width" — column width, in pixels or percents (10%); set to 0 for do not show at all;</li>
 <li> "edit" — allowing to the cells of the row edition (0 or 1), by default — no (0);</li>
-<li> "color" — column color as a whole in the color name or code;</li>
-<li> "colorText" — color of the column text as a whole in the color name or code;</li>
-<li> "font" — font of the column text in the typical OpenSCADA string;</li>
+<li> "color" — column color as a whole in the color name or code, see <a href="#color">details</a>;</li>
+<li> "colorText" — color of the column text as a whole in the color name or code, see <a href="#color">details</a>;</li>
+<li> "font" — font of the column text, see <a href="#font">details</a>;</li>
 <li> "prec" — value precision of the real type cells in the column;</li>
 <li> "sort" — sorting by the column [0 - Ascending-default; 1 - Descending];</li>
 <li> "align" — alignment the column for: "left", "right" and "center".</li></ul></dd>
 <dd>"r" — Row of the values. Possible attributes of the row cell tag for the row as a whole:
-<ul><li> "color" — row color as a whole in the color name or code;</li>
-<li> "colorText" — color of the row text as a whole in the color name or code;</li>
-<li> "font" — font of the cell text in the typical OpenSCADA string;</li>
+<ul><li> "color" — row color as a whole in the color name or code, see <a href="#color">details</a>;</li>
+<li> "colorText" — color of the row text as a whole in the color name or code, see <a href="#color">details</a>;</li>
+<li> "font" — font of the cell text, see <a href="#font">details</a>;</li>
 <li> "prec" — value precision of the real type cells in the row.</li></ul></dd>
 <dd>"s", "t", "i", "r", "b" — cells of the data types "String", "Text", "Integer", "Real" and "Logical". Possible attributes:
-<ul><li> "color" — cell color;</li>
-<li> "colorText" — color of the cell text in the color name or code;</li>
-<li> "font" — font of the cell text in the typical OpenSCADA string;</li>
+<ul><li> "color" — cell color, see <a href="#color">details</a>;</li>
+<li> "colorText" — color of the cell text in the color name or code, see <a href="#color">details</a>;</li>
+<li> "font" — font of the cell, see <a href="#font">details</a>;</li>
 <li> "prec" — value precision of the real type cell;</li>
-<li> "img" — image of the cell in the form "<b>[{src}:]{name}</b>", the details above;</li>
+<li> "img" — image of the cell, see <a href="#image">details</a>;</li>
 <li> "edit" — allowing the cell edition (0 or 1), by default - no (0);</li>
 <li> "align" — alignment the cell for: "left", "right" and "center".</li></ul></dd></dl>
 </td></tr>
@@ -1787,7 +1761,7 @@ Where:
 <td> font </td>
 <td> Font </td>
 <td> 25 </td>
-<td> Font name in the form "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (the details above).
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Slider and Scroll Bar:</i>
@@ -1802,7 +1776,7 @@ Where:
 <td> cfg </td>
 <td> Configuration </td>
 <td> 22 </td>
-<td> Configuration of the slider in the format: "<b>{VertOrient}:{Min}:{Max}:{SinglStep}:{PageStep}</b>".<br />
+<td> Configuration of the slider in the format: "<b>{VertOrient}:{Min}:{Max}:{SinglStep}:{PageStep}</b>".
 <p>Where:
 </p>
 <ul><li> "VertOrient" — sign (0 or 1) of the vertical orientation, the default is the horizontal orientation;</li>
@@ -1813,150 +1787,117 @@ Where:
 </td></tr></table>
 <h4><span class="mw-headline" id=".D0.AD.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82_.D1.82.D0.B5.D0.BA.D1.81.D1.82.D0.B0_.28Text.29"><span class="mw-headline-number">3.9.3</span> <span id="Text" title="#Text">Элемент текста (Text)</span></span></h4>
 <p>Данный примитив предназначен для вывода простого и HTML текста, используемого в роли меток и различных подписей. С целью создания декоративных оформлений, примитив поддерживает обвод текста рамкой.
-</p><p><b>Таблица.</b> Набор дополнительных свойств/атрибутов примитива "Элемент текста (Text)"
+</p><p><b>Table.</b> List of additional properties/attributes of the primitive "Text element (Text)"
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Номер </th>
-<th> Значение
+<th> Identifier </th>
+<th> Name </th>
+<th> Number </th>
+<th> Value
 </th></tr>
 <tr>
 <td> backColor </td>
-<td> Фон: цвет </td>
+<td> Background: color </td>
 <td> 20 </td>
-<td>
-<p>Фоновый цвет. Имя цвета в виде "<b>{color}[-{alpha}]</b>", где:
-</p>
-<ul><li> "color" — стандартное имя цвета или его числовое представление из трёх шестнадцатеричных чисел отдельных цветов "#RRGGBB";</li>
-<li> "alpha" — уровень альфа-канала [0...255], где 0 — полностью прозрачный.<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "red" — сплошной красный цвет;</li>
-<li> "#FF0000" — сплошной красный цвет в цифровом коде;</li>
-<li> "red-127" — полупрозрачный красный цвет.</li></ul>
+<td> Background color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
-<td> Фон: изображение </td>
+<td> Background: image </td>
 <td> 21 </td>
-<td>
-<p>Фоновое изображение. Имя изображения в виде "<b>[{src}:]{name}</b>", где:
-</p>
-<ul><li> "src" — источник изображения:
-<ul><li> <i>file</i> — прямо из локального файла по пути;</li>
-<li> <i>res</i> — из таблицы ресурсов БД.</li></ul></li>
-<li> "name" — путь файла или идентификатор ресурса.<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "res:backLogo" — из таблицы ресурсов БД для идентификатора "backLogo";</li>
-<li> "backLogo" — как и предыдущий;</li>
-<li> "file:/var/tmp/backLogo.png" — из локального файла по пути "/var/tmp/backLogo.png". </li></ul>
+<td> Background image, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
-<td> Граница: ширина </td>
+<td> Border: width </td>
 <td> 22 </td>
-<td> Ширина бордюра.
+<td> Border width.
 </td></tr>
 <tr>
 <td> bordColor </td>
-<td> Граница: цвет </td>
+<td> Border: color </td>
 <td> 23 </td>
-<td> Цвет бордюра (детальнее в атрибуте 20).
+<td> Border color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
-<td> Граница: стиль </td>
+<td> Border: style </td>
 <td> 24 </td>
-<td> Стиль бордюра: "Нет" (0), "Точечный" (1), "Пунктирный" (2), "Сплошной" (3), "Двойной" (4), "Канавка" (5), "Кромка" (6), "Вдавлен" (7), "Выступающий" (8).
+<td> Border style: "None" (0), "Dotted" (1), "Dashed" (2), "Solid" (3), "Double" (4), "Groove" (5), "Ridge" (6), "Inset" (7), "Outset" (8).
 </td></tr>
 <tr>
 <td> font </td>
-<td> Шрифт </td>
+<td> Font </td>
 <td> 25 </td>
-<td>
-<p>Имя шрифта в виде "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", где:
-</p>
-<ul><li> "family" — семейство шрифта, для пробелов используйте символ '_', вроде: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — размер шрифта в пикселях;</li>
-<li> "bold" — усиление шрифта (0 или 1);</li>
-<li> "italic" — наклонность шрифта (0 или 1);</li>
-<li> "underline" — подчёркивание шрифта (0 или 1);</li>
-<li> "strike" — перечёркивание шрифта (0 или 1).<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial шрифт размером 10 пикселей и усиленный.</li></ul>
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> color </td>
-<td> Цвет </td>
+<td> Color </td>
 <td> 26 </td>
-<td> Цвет текста (детальнее в атрибуте 20).
+<td> Text color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> orient </td>
-<td> Угол поворота </td>
+<td> Orientation angle </td>
 <td> 27 </td>
-<td> Ориентация текста, угол поворота.
+<td> Orientation of the text, the angle of rotation.
 </td></tr>
 <tr>
 <td> wordWrap </td>
-<td> Перенос слов </td>
+<td> Word wrap </td>
 <td> 28 </td>
-<td> Автоматический перенос текста по словам.
+<td> Automatically wrap text by words.
 </td></tr>
 <tr>
 <td> alignment </td>
-<td> Выравнивание </td>
+<td> Alignment </td>
 <td> 29 </td>
-<td> Выравнивание текста: "Вверху слева" (0), "Вверху справа" (1), "Вверху по центру" (2), "Вверху по ширине" (3), "Внизу слева" (4), "Внизу справа" (5), "Внизу по центру" (6), "Внизу по ширине" (7), "По центру слева" (8), "По центру справа" (9), "По середине" (10), "По центру по ширине" (11).
+<td> Alignment of the text: "Top left" (0), "Top right" (1), "Top center" (2), "Top justify" (3), "Bottom left" (4), "Bottom right" (5), "Bottom center" (6), "Bottom justify" (7), "V center left" (8), "V center right" (9), "Center" (10), "V center justify" (11).
 </td></tr>
 <tr>
 <td> inHtml </td>
-<td> В HTML </td>
+<td> In HTML </td>
 <td> 31 </td>
-<td> Отображение и поддержка содержимого аргумента <i>text</i> в HTML.
+<td> Displays and supports the content of the argument <i>text</i> in HTML.
 </td></tr>
 <tr>
 <td> text </td>
-<td> Текст </td>
+<td> Text </td>
 <td> 30 </td>
-<td> Значение текста. Используйте "<b>%{x}</b>" для помещения значения аргумента "x" (от 1).
+<td> Text value. Use "<b>%{x}</b>" to place the value of the argument 'x' (from 1).
 </td></tr>
 <tr>
 <td> numbArg </td>
-<td> Количество аргументов </td>
+<td> Arguments number </td>
 <td> 40 </td>
-<td> Количество аргументов.
+<td> Arguments number.
 </td></tr>
 <tr>
-<td colspan="4"> <i>Атрибуты аргументов</i>
+<td colspan="4"> <i>Attributes of the arguments</i>
 </td></tr>
 <tr>
 <td> arg{x}val </td>
-<td> Аргумент {x}: значение </td>
+<td> Argument {x}: value </td>
 <td> 50+10*x </td>
-<td> Значение аргумента <i>x</i>.
+<td> Argument <i>x</i> value.
 </td></tr>
 <tr>
 <td> arg{x}tp </td>
-<td> Аргумент {x}: тип </td>
+<td> Argument {x}: type </td>
 <td> 50+10*x+1 </td>
-<td> Тип аргумента <i>x</i>: "Целый" (0), "Вещественный" (1), "Строка" (2).
+<td> Argument <i>x</i> type: "Integer" (0), "Real" (1), "String" (2).
 </td></tr>
 <tr>
 <td> arg{x}cfg </td>
-<td> Аргумент {x}: конфигурация </td>
+<td> Argument {x}: config </td>
 <td> 50+10*x+2 </td>
-<td>
-<p>Конфигурация аргумента <i>x</i>:
-</p>
-<ul><li> "Строка": <b>{len}</b> — ширина строки;</li>
-<li> "Вещественный": <b>{wdth};{form};{prec}</b> — ширина, форма ('g', 'e', 'f') и точность значения;</li>
-<li> "Целый": <b>{len}</b> — ширина значения. </li></ul>
+<td> Argument <i>x</i> configuration:
+<ul><li> "String": <b>{len}</b> — string length;</li>
+<li> "Real": <b>{wdth};{form};{prec}</b> — width, form ('g', 'e', 'f') and precision of the value;</li>
+<li> "Integer": <b>{len}</b> — value length. </li></ul>
 </td></tr></table>
 <h4><span class="mw-headline" id=".D0.AD.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82_.D0.BE.D1.82.D0.BE.D0.B1.D1.80.D0.B0.D0.B6.D0.B5.D0.BD.D0.B8.D1.8F_.D0.BC.D0.B5.D0.B4.D0.B8.D0.B0-.D0.BC.D0.B0.D1.82.D0.B5.D1.80.D0.B8.D0.B0.D0.BB.D0.BE.D0.B2_.28Media.29"><span class="mw-headline-number">3.9.4</span> <span id="Media" title="#Media">Элемент отображения медиа-материалов (Media)</span></span></h4>
 <p>Данный примитив предназначен для проигрывания различных медиа-материалов, начиная от простых изображений и заканчивая полноценными аудио и видео потоками.
@@ -1974,29 +1915,13 @@ Where:
 <td> backColor </td>
 <td> Background: color </td>
 <td> 20 </td>
-<td> Background color. Color name in the view "<b>{color}[-{alpha}]</b>", where:
-<ul><li> "color" — standard color name or its numeric representation of three hexadecimal numbers of individual colors "#RRGGBB";</li>
-<li> "alpha" — level of the alpha [0...255], where 0 — completely transparent.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "red" — solid red color;</li>
-<li> "#FF0000" — solid red color by the digital code;</li>
-<li> "red-127" — half transparent red color. </li></ul>
+<td> Background color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Background: image </td>
 <td> 21 </td>
-<td> Background image. The image name in the view "<b>[{src}:]{name}</b>", where:
-<ul><li> "src" — source of the image:
-<ul><li> <i>file</i> — directly from the local file by the path;</li>
-<li> <i>res</i> — from the resources table of DB.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
-<p>Examples:
-</p>
-<ul><li> "res:backLogo" — from the resources table of DB for the identifier "backLogo";</li>
-<li> "backLogo" — like toe the previous;</li>
-<li> "file:/var/tmp/backLogo.png" — from local file by the path "/var/tmp/backLogo.png".</li></ul>
+<td> Background image, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
@@ -2008,7 +1933,7 @@ Where:
 <td> bordColor </td>
 <td> Border: color </td>
 <td> 23 </td>
-<td> Border color (details in attribute 20).
+<td> Border color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
@@ -2020,15 +1945,13 @@ Where:
 <td> src </td>
 <td> Source </td>
 <td> 25 </td>
-<td>
-<p>Name of the Media source in the view "<b>[{src}:]{name}</b>", where:
-</p>
+<td> Name of the Media source in the view "<b>[{src}:]{name}</b>", where:
 <ul><li> "src" — source:
 <ul><li> <i>file</i> — directly from the local file, visualizer and engine, by the path;</li>
 <li> <i>res</i> — from the resources table of DB;</li>
 <li> <i>data</i> — directly data in the form "data:{mime}\n{base64}";</li>
 <li> <i>stream</i> — stream URL for playback video and audio.</li></ul></li>
-<li> "name" — file path or identifier of the resource.<br /></li></ul>
+<li> "name" — file path or identifier of the resource.</li></ul>
 <p>Examples:
 </p>
 <ul><li> "res:workMedia" — from the resources table of DB for the identifier "workMedia";</li>
@@ -2157,542 +2080,462 @@ Where:
 <li> прямого блока данных пользователя.</li></ul>
 <p>Поддерживается режим слеживания за текущими значениями и значениями с архива, а также, возможно построение графиков параметров, не имеющих архива значений, путём накопления текущих значений в буфере диаграммы и только на момент активного отображения этой диаграммы.
 </p><p>Процесс доступа к архивным данным оптимизирован путём ведения промежуточного буфера отображения, а также, упаковки трафика данных при запросе, путем приведения данных к качеству достаточного для отображения.
-</p><p><b>Таблица.</b> Набор дополнительных свойств/атрибутов примитива "Элемент построения диаграмм (Diagram)"
+</p><p><b>Table.</b> List of additional properties/attributes of the primitive "Element of constructing diagrams (Diagram)"
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Номер </th>
-<th> Значение
+<th> Identifier </th>
+<th> Name </th>
+<th> Number </th>
+<th> Value
 </th></tr>
 <tr>
 <td> backColor </td>
-<td> Фон: цвет </td>
+<td> Background: color </td>
 <td> 20 </td>
-<td>
-<p>Фоновый цвет. Имя цвета в виде "<b>{color}[-{alpha}]</b>", где:
-</p>
-<ul><li> "color" — стандартное имя цвета или его числовое представление из трёх шестнадцатеричных чисел отдельных цветов "#RRGGBB";</li>
-<li> "alpha" — уровень альфа-канала [0...255], где 0 — полностью прозрачный.<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "red" — сплошной красный цвет;</li>
-<li> "#FF0000" — сплошной красный цвет в цифровом коде;</li>
-<li> "red-127" — полупрозрачный красный цвет.</li></ul>
+<td> Background color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
-<td> Фон: изображение </td>
+<td> Background: image </td>
 <td> 21 </td>
-<td>
-<p>Фоновое изображение. Имя изображения в виде "<b>[{src}:]{name}</b>", где:
-</p>
-<ul><li> "src" — источник изображения:
-<ul><li> <i>file</i> — прямо из локального файла по пути;</li>
-<li> <i>res</i> — из таблицы ресурсов БД.</li></ul></li>
-<li> "name" — путь файла или идентификатор ресурса.<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "res:backLogo" — из таблицы ресурсов БД для идентификатора "backLogo";</li>
-<li> "backLogo" — как и предыдущий;</li>
-<li> "file:/var/tmp/backLogo.png" — из локального файла по пути "/var/tmp/backLogo.png". </li></ul>
+<td> Background image, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
-<td> Граница: ширина </td>
+<td> Border: width </td>
 <td> 22 </td>
-<td> Ширина бордюра.
+<td> Border width.
 </td></tr>
 <tr>
 <td> bordColor </td>
-<td> Граница: цвет </td>
+<td> Border: color </td>
 <td> 23 </td>
-<td> Цвет бордюра (детальнее в атрибуте 20).
+<td> Border color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
-<td> Граница: стиль </td>
+<td> Border: style </td>
 <td> 24 </td>
-<td> Стиль бордюра: "Нет", "Точечный", "Пунктирный", "Сплошной", "Двойной", "Канавка", "Кромка", "Вдавлен", "Выступающий".
+<td> Border style: "None", "Dotted", "Dashed", "Solid", "Double", "Groove", "Ridge", "Inset", "Outset".
 </td></tr>
 <tr>
 <td> trcPer </td>
-<td> Период слежения, секунд </td>
+<td> Tracing period, seconds </td>
 <td> 25 </td>
-<td> Режим и периодичность слежения.
+<td> Mode and periodicity of the tracing.
 </td></tr>
 <tr>
 <td> type </td>
-<td> Тип </td>
+<td> Type </td>
 <td> 26 </td>
-<td> Тип диаграммы: "График", "Спектр", "XY".
+<td> Diagram type: "Trend", "Spectrum", "XY".
 </td></tr>
 <tr>
-<td colspan="4"> <i>Атрибуты, общие для всех типов</i>
+<td colspan="4"> <i>General attributes for all the types</i>
 </td></tr>
 <tr>
 <td> tSek </td>
-<td> Время: секунды </td>
+<td> Time: seconds </td>
 <td> 27 </td>
-<td> Текущее время, секунд.
+<td> Current time, seconds.
 </td></tr>
 <tr>
 <td> tUSek </td>
-<td> Время: микросекунды </td>
+<td> Time: microseconds </td>
 <td> 28 </td>
-<td> Текущее время, микросекунды.
+<td> Current time, microseconds.
 </td></tr>
 <tr>
 <td> tSize </td>
-<td> Размер, секунды </td>
+<td> Size, seconds </td>
 <td> 29 </td>
-<td> Размер данных, секунды.
+<td> Size of the data, seconds.
 </td></tr>
 <tr>
 <td> curSek </td>
-<td> Курсор: секунды </td>
+<td> Cursor: seconds </td>
 <td> 30 </td>
-<td> Положение курсора, секунды.
+<td> Cursor position, seconds.
 </td></tr>
 <tr>
 <td> curUSek </td>
-<td> Курсор: микросекунды </td>
+<td> Cursor: microseconds </td>
 <td> 31 </td>
-<td> Положение курсора, микросекунды.
+<td> Cursor position, microseconds.
 </td></tr>
 <tr>
 <td> curColor </td>
-<td> Курсор: цвет </td>
+<td> Cursor: color </td>
 <td> 32 </td>
-<td> Цвет курсора.
+<td> Cursor color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> sclColor </td>
-<td> Шкала: цвет </td>
+<td> Scale: color </td>
 <td> 33 </td>
-<td> Цвет шкалы-решетки (детальнее в атрибуте 20).
+<td> Color of the scale-grid, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> sclHor </td>
-<td> Шкала: горизонтальная </td>
+<td> Scale: horizontal </td>
 <td> 34 </td>
-<td> Режим горизонтальной шкалы-решетки: "Не рисовать", "Решетка", "Маркеры", "Решетка и маркеры", "Решетка (лог)", "Маркеры (лог)", "Решетка и маркеры (лог)".
+<td> Horizontal mode of the scale-grid: "No draw", "Grid", "Markers", "Grid and markers", "Grid (log)", "Markers (log)", "Grid and markers (log)".
 </td></tr>
 <tr>
 <td> sclHorScl </td>
-<td> Шкала: гориз. масштаб (%) </td>
+<td> Scale: horizontal scale (%) </td>
 <td> 44 </td>
-<td> Горизонтальный масштаб графика в процентах, исключительно для типа "XY".
+<td> Horizontal scale of the graphic in percents, exclusively for the type "XY".
 </td></tr>
 <tr>
 <td> sclHorSclOff </td>
-<td> Шкала: смещ. гориз. масштаба (%) </td>
+<td> Scale: horizontal scale offset (%) </td>
 <td> 45 </td>
-<td> Смещение горизонтального маштаба в процентах, исключительно для типа "XY".
+<td> Offset of the horizontal scale of the graphic in percents, exclusively for type "XY".
 </td></tr>
 <tr>
 <td> sclVer </td>
-<td> Шкала: вертикальная </td>
+<td> Scale: vertical </td>
 <td> 35 </td>
-<td> Режим вертикальной шкалы-решетки: "Не рисовать", "Решетка", "Маркеры", "Решетка и маркеры", "Решетка (лог)", "Маркеры (лог)", "Решетка и маркеры (лог)".
+<td> Vertical mode of the scale-grid: "No draw", "Grid", "Markers", "Grid and markers", "Grid (log)", "Markers (log)", "Grid and markers (log)".
 </td></tr>
 <tr>
 <td> sclVerScl </td>
-<td> Шкала: верт. масштаб (%) </td>
+<td> Scale: vertical scale (%) </td>
 <td> 40 </td>
-<td> Вертикальный масштаб графика в процентах.
+<td> Vertical scale of the graphic in percents.
 </td></tr>
 <tr>
 <td> sclVerSclOff </td>
-<td> Шкала: смещ. верт. масштаба (%) </td>
+<td> Scale: vertical scale offset (%) </td>
 <td> 41 </td>
-<td> Смещение вертикального масштаба в процентах.
+<td> Offset of the vertical scale of the graphic in percents.
 </td></tr>
 <tr>
 <td> sclMarkColor </td>
-<td> Шкала: Маркеры: цвет </td>
+<td> Scale: Markers: color </td>
 <td> 36 </td>
-<td> Цвет маркеров шкалы-решетки (детальнее в атрибуте 20).
+<td> Color of the markers of the scale-grid, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> sclMarkFont </td>
-<td> Шкала: Маркеры: шрифт </td>
+<td> Scale: Markers: font </td>
 <td> 37 </td>
-<td>
-<p>Шрифт маркеров шкалы-решетки. Имя шрифта в виде "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", где:
-</p>
-<ul><li> "family" — семейство шрифта, для пробелов используйте символ '_', вроде: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — размер шрифта в пикселях;</li>
-<li> "bold" — усиление шрифта (0 или 1);</li>
-<li> "italic" — наклонность шрифта (0 или 1);</li>
-<li> "underline" — подчёркивание шрифта (0 или 1);</li>
-<li> "strike" — перечёркивание шрифта (0 или 1).<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial шрифт размером 10 пикселей и усиленный.</li></ul>
+<td> Font of the markers of the scale-grid, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> valArch </td>
-<td> Архиватор значений </td>
+<td> Value archiver </td>
 <td> 38 </td>
-<td> Архиватор значений в виде "<b>{МодульАрхивов}.{IdАрхиватора}</b>".
+<td> Value archiver in the view "<b>{ArchMod}.{ArchivatorId}</b>".
 </td></tr>
 <tr>
 <td> valsForPix </td>
-<td> Значений на пиксель </td>
+<td> Values per pixel </td>
 <td> 42 </td>
-<td> Количество значений на пиксель. Увеличить для расширения точности экспорта на больших интервалах времени.
+<td> Number of values per pixel. Increase to enhance the accuracy of export at the large time intervals.
 </td></tr>
 <tr>
 <td> parNum </td>
-<td> Количество параметров </td>
+<td> Parameters number </td>
 <td> 39 </td>
-<td> Количество параметров, отображаемых на одном тренде.
+<td> Number of parameters that can be displayed on the one trend.
 </td></tr>
 <tr>
-<td colspan="4"> <i>Атрибуты типа: "График"</i>
+<td> <i>Attributes for type: "Graph"</i>
 </td></tr>
 <tr>
 <td> sclHorPer </td>
-<td> Шкала: размер гор. решетки, секунды </td>
+<td> Scale: horizontal grid size, seconds </td>
 <td> 43 </td>
-<td> Фиксированный период решётки горизонтальной шкалы — отключает автоматическое вычисление периода решётки. Активируется если количество периодов на общий размер более двух и размер одного периода не менее 15 пикселей.
+<td> Fixed period of the horizontal scale grid — disables automatic calculation of the grid period. Activates if the number of periods for a total size greater than two and a size of one period is at least 15 pixels.
 </td></tr>
 <tr>
-<td colspan="4"> <i><u>Индивидуальные атрибуты параметров</u></i>
+<td colspan="4"> <i><u>Individual attributes of the parameters</u></i>
 </td></tr>
 <tr>
 <td> prm{X}addr </td>
-<td> Параметр {X}: адрес </td>
+<td> Parameter {X}: address </td>
 <td> 50+10*{X} </td>
-<td>
-<p>Полный адрес к атрибуту параметра <i>X</i> DAQ или архиву.<br />
-Поддерживается прямая установка данных по префиксу:
+<td> Full address to a DAQ attribute of the parameter <i>X</i> or to an archive.
+<p>Direct data set by the prefixes is supported:
 </p>
-<ul><li> "<b>data:{XMLNodeData}</b>" — изображение из прямо установленных данных;</li>
-<li> "<b>line:{значение}</b>" — изображение горизонтальной линии по значению, не имеет смысла для типа "XY".<br /></li></ul>
-<p>Пример:
+<ul><li> "<i>data:{XMLNodeData}</i>" — drawing from the direct set data;</li>
+<li> "<i>line:{value}</i>" — drawing the horizontal line by a value, no sense have for the type "XY".</li></ul>
+<p>Example:
 </p>
-<ul><li> "/DAQ/System/AutoDA/MemInfo/use" — адрес к атрибуту "use" параметра "MemInfo" объекта контроллера "AutoDA" DAQ модуля "System";</li>
-<li> "/Archive/va_CPULoad_load" — адрес к архиву "CPULoad_load";</li>
+<ul><li> "/DAQ/System/AutoDA/MemInfo/use" — address to the attribute "use" of the parameter "MemInfo" of the controller "AutoDA" of the DAQ module "System";</li>
+<li> "/Archive/va_CPULoad_load" — address to the archive "CPULoad_load".</li>
 <li> "data:&lt;d s="1" aprox="1" tm="1369465209" tm_grnd="1369465200" per="1"&gt;</li></ul>
 <dl><dd>0 3.14</dd>
 <dd>1 3.141</dd>
-<dd>5 3.1415&lt;/d&gt;" — 10 секунд данных с периодом 1 секунда от "25.05.2013 10:00:00"; возможно "tm" и "tm_grnd" не указывать, в результате чего будут подставлены значения диапазона диаграммы, также, установкой атрибута "s", можно указать на время в секундах; "aprox" — аппроксимировать переход от одной точки к другой вместо подстановки предыдущего значения во все точки периодичности от упаковки;</dd></dl>
-<ul><li> "line:3.14159265" — горизонтальная линия по значению "3.14159265".</li></ul>
+<dd>5 3.1415&lt;/d&gt;" — data for 10 seconds and period 1 second from "25.05.2013 10:00:00"; at pass "tm" and "tm_grnd" it will takes the values from the diagram range, and also by set the attribute "s" it will allows the time setting in seconds; "aprox" — approximate the transition from one point to another instead of the previous value to all the periodicity points from the packaging;</dd></dl>
+<ul><li> "line:3.14159265" — horizontal line at the value "3.14159265".</li></ul>
 </td></tr>
 <tr>
 <td> prm{X}bordL </td>
-<td> Параметр {X}: граница отображ.: нижняя </td>
+<td> Parametr {X}: view border: lower </td>
 <td> 50+10*{X}+1 </td>
-<td> Нижняя граница значений параметра <i>X</i>.
+<td> Lower limit of the parameter <i>X</i>.
 </td></tr>
 <tr>
 <td> prm{X}bordU </td>
-<td> Параметр {X}: граница отображ.: верхняя </td>
+<td> Parametr {X}: view border: upper </td>
 <td> 50+10*{X}+2 </td>
-<td> Верхняя граница значений параметра <i>X</i>.
+<td> Upper limit of the parameter <i>X</i>.
 </td></tr>
 <tr>
 <td> prm{X}color </td>
-<td> Параметр {X}: цвет </td>
+<td> Parametr {X}: color </td>
 <td> 50+10*{X}+3 </td>
-<td> Цвет отображения графика параметра <i>X</i> (детальнее в атрибуте 20).
+<td> Color for display the chart of the parameter <i>X</i>, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> prm{X}width </td>
-<td> Параметр {X}: ширина </td>
+<td> Parametr {X}: width </td>
 <td> 50+10*{X}+6 </td>
-<td> Ширина линии графика параметра <i>X</i>, в пикселях.
+<td> Line width for display the chart of the parameter <i>X</i>, in pixels.
 </td></tr>
 <tr>
 <td> prm{X}scl </td>
-<td> Параметр {X}: шкала </td>
+<td> Parametr {X}: scale </td>
 <td> 50+10*{X}+5 </td>
-<td> Режим отдельной вертикальной шкалы параметра <i>X</i>: "Глобально", "Маркеры", "Решетка и маркеры", "Маркеры (лог)", "Решетка и маркеры (лог)".
+<td> Separated vertical scale mode of the parameter <i>X</i>: "Global", "Markers", "Grid and markers", "Markers (log)", "Grid and markers (log)".
 </td></tr>
 <tr>
 <td> prm{X}val </td>
-<td> Параметр {X}: значение </td>
+<td> Parametr {X}: value </td>
 <td> 50+10*{X}+4 </td>
-<td> Значение параметра <i>X</i> под курсором, или на текущее время, для типа "XY".
+<td> Value of the parameter <i>X</i> under the cursor.
 </td></tr>
 <tr>
 <td> prm{X}prop </td>
-<td> Параметр {X}: свойства </td>
+<td> Parametr {X}: properties </td>
 <td> 50+10*{X}+7 </td>
-<td> Свойства реального архива в виде "<b>{BegArh}:{EndArh}:{DataPeriod}</b>", где "BegArh", "EndArh", "DataPeriod" — начало, конец и период данных архива, в секундах, в вещественном представлении, вплоть до микросекунд (1e-6).
+<td> Real archive properties in the view "<b>{BegArh}:{EndArh}:{DataPeriod}</b>", where "BegArh", "EndArh", "DataPeriod" — begin, end and period of the archive's data, in seconds, in real up to microseconds (1e-6).
 </td></tr></table>
 <h4><span class="mw-headline" id=".D0.AD.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82_.D0.BF.D0.BE.D1.81.D1.82.D1.80.D0.BE.D0.B5.D0.BD.D0.B8.D1.8F_.D0.BF.D1.80.D0.BE.D1.82.D0.BE.D0.BA.D0.BE.D0.BB.D0.BE.D0.B2_.D0.BD.D0.B0_.D0.BE.D1.81.D0.BD.D0.BE.D0.B2.D0.B5_.D0.B0.D1.80.D1.85.D0.B8.D0.B2.D0.BE.D0.B2_.D1.81.D0.BE.D0.BE.D0.B1.D1.89.D0.B5.D0.BD.D0.B8.D0.B9_.28Protocol.29"><span class="mw-headline-number">3.9.6</span> <span id="Protocol" title="#Protocol">Элемент построения протоколов на основе архивов сообщений (Protocol)</span></span></h4>
 <p>Данный примитив предназначен для визуализации данных архива сообщений путём формирования протоколов с различными способами визуализации, начиная от статического сканирующего просмотра и заканчивая динамическим слеживанием.
-</p><p><b>Таблица.</b> Набор дополнительных свойств/атрибутов примитива "Элемент построения протоколов на основе архивов сообщений (Protocol)"
+</p><p><b>Table.</b> List of additional properties/attributes of the primitive "Element of building the protocols based on the message archives (Protocol)"
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Номер </th>
-<th> Значение
+<th> Identifier </th>
+<th> Name </th>
+<th> Number </th>
+<th> Value
 </th></tr>
 <tr>
 <td> backColor </td>
-<td> Фон: цвет </td>
+<td> Background: color </td>
 <td> 20 </td>
-<td>
-<p>Фоновый цвет. Имя цвета в виде "<b>{color}[-{alpha}]</b>", где:
-</p>
-<ul><li> "color" — стандартное имя цвета или его числовое представление из трёх шестнадцатеричных чисел отдельных цветов "#RRGGBB";</li>
-<li> "alpha" — уровень альфа-канала [0...255], где 0 — полностью прозрачный.<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "red" — сплошной красный цвет;</li>
-<li> "#FF0000" — сплошной красный цвет в цифровом коде;</li>
-<li> "red-127" — полупрозрачный красный цвет.</li></ul>
+<td> Background color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
-<td> Фон: изображение </td>
+<td> Background: image </td>
 <td> 21 </td>
-<td>
-<p>Фоновое изображение. Имя изображения в виде "<b>[{src}:]{name}</b>", где:
-</p>
-<ul><li> "src" — источник изображения:
-<ul><li> <i>file</i> — прямо из локального файла по пути;</li>
-<li> <i>res</i> — из таблицы ресурсов БД.</li></ul></li>
-<li> "name" — путь файла или идентификатор ресурса.<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "res:backLogo" — из таблицы ресурсов БД для идентификатора "backLogo";</li>
-<li> "backLogo" — как и предыдущий;</li>
-<li> "file:/var/tmp/backLogo.png" — из локального файла по пути "/var/tmp/backLogo.png".</li></ul>
+<td> Background image, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> font </td>
-<td> Шрифт </td>
+<td> Font </td>
 <td> 22 </td>
-<td>
-<p>Имя шрифта в виде "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", где:
-</p>
-<ul><li> "family" — семейство шрифта, для пробелов используйте символ '_', вроде: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — размер шрифта в пикселях;</li>
-<li> "bold" — усиление шрифта (0 или 1);</li>
-<li> "italic" — наклонность шрифта (0 или 1);</li>
-<li> "underline" — подчёркивание шрифта (0 или 1);</li>
-<li> "strike" — перечёркивание шрифта (0 или 1).<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial шрифт размером 10 пикселей и усиленный.</li></ul>
+<td> Font name, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> headVis </td>
-<td> Заголовок видим </td>
+<td> Header visible </td>
 <td> 23 </td>
-<td> Видимость заголовка таблицы.
+<td> Visibility for header of the table.
 </td></tr>
 <tr>
 <td> time </td>
-<td> Время, секунды </td>
+<td> Time, seconds </td>
 <td> 24 </td>
-<td> Текущее время, секунды.
+<td> Current time, seconds.
 </td></tr>
 <tr>
 <td> tSize </td>
-<td> Размер, секунды </td>
+<td> Size, seconds </td>
 <td> 25 </td>
-<td> Размер запроса данных, секунды. Установить значение в '0' для получения всех нарушений, для "lev" &lt; 0.
+<td> Query data size, seconds. Set value to '0' for get all alarms, for "lev" &lt; 0.
 </td></tr>
 <tr>
 <td> trcPer </td>
-<td> Период слежения, секунды </td>
+<td> Tracing period, seconds </td>
 <td> 26 </td>
-<td> Режим и периодичность слежения.
+<td> Mode and periodicity of the tracing.
 </td></tr>
 <tr>
 <td> arch </td>
-<td> Архиватор </td>
+<td> Archiver </td>
 <td> 27 </td>
-<td> Архиватор сообщений в виде "<b>{МодульАрхивов}.{IdАрхиватора}</b>".
+<td> Message archiver in the view "<b>{ArchMod}.{ArchivatorId}</b>".
 </td></tr>
 <tr>
 <td> tmpl </td>
-<td> Шаблон </td>
+<td> Template </td>
 <td> 28 </td>
-<td>
-<p>Шаблон категории или регулярное выражение "<b>/{re}/</b>". Для шаблона зарезервированы символы:
-</p>
-<ul><li> '*' — множество любых, группа символов;</li>
-<li> '?' — любой, один символ;</li>
-<li> '\\' — используйте для экранирования специальных символов.</li></ul>
+<td> Category template or regular expression "<b>/{re}/</b>". For the template the special symbols are reserved:
+<ul><li> '*' — any multiply, symbols group;</li>
+<li> '?' — any, one symbol;</li>
+<li> '\\' — use for shielding the special symbols.</li></ul>
 </td></tr>
 <tr>
 <td> lev </td>
-<td> Уровень </td>
+<td> Level </td>
 <td> 29 </td>
-<td> Уровень сообщений. Установите значение &lt; 0 для получения текущих нарушений.
+<td> Level of the messages. Set value to &lt; 0 for get the current alarms.
 </td></tr>
 <tr>
 <td> viewOrd </td>
-<td> Порядок отображения </td>
+<td> View order </td>
 <td> 30 </td>
-<td> Порядок отображения: "По времени", "По уровню", "По категории", "По сообщению", "По времени (обратно)", "По уровню (обратно)", "По категории (обратно)", "По сообщению (обратно)".
+<td> View order: "By time", "By level", "By category", "By messages", "By time (reverse)", "By level (reverse)", "By category (reverse)", "By messages (reverse)".
 </td></tr>
 <tr>
 <td> col </td>
-<td> Показать колонки </td>
+<td> Show columns </td>
 <td> 31 </td>
-<td>
-<p>Список видимых и порядок колонок, разделённый символом ';'. Предусматриваются колонки:
-</p>
-<ul><li> "pos" — номер строки;</li>
-<li> "tm" — дата и время сообщения;</li>
-<li> "utm" — микросекундная часть времени сообщения;</li>
-<li> "lev" — уровень сообщения;</li>
-<li> "cat" — категория сообщения;</li>
-<li> "mess" — текст сообщения. </li></ul>
+<td> List of the visible and order of the columns separated by the symbol ';'. The columns are provided:
+<ul><li> "pos" — row number;</li>
+<li> "tm" — date and time of the message;</li>
+<li> "utm" — microseconds part of the message time;</li>
+<li> "lev" — level of the message;</li>
+<li> "cat" — category of the message;</li>
+<li> "mess" — text of the message.</li></ul>
 </td></tr>
 <tr>
 <td> itProp </td>
-<td> Свойства элемента </td>
+<td> Item properties </td>
 <td> 32 </td>
-<td> Количество свойств элемента.
+<td> Number of the item properties.
 </td></tr>
 <tr>
-<td colspan="4"> <i><u>Индивидуальные атрибуты свойств элемента</u></i>
+<td colspan="4"> <i><u>Individual attributes of the item properties</u></i>
 </td></tr>
 <tr>
 <td> it{X}lev </td>
-<td> Элемент {X}: уровень </td>
+<td> Item {X}: level </td>
 <td> 40+5*{X} </td>
-<td> Критерий: уровень элемента <i>X</i> более или равно указанному.
+<td> Criterion: level of the element <i>X</i>, more or equal for the pointed.
 </td></tr>
 <tr>
 <td> it{X}tmpl </td>
-<td> Элемент {X}: шаблон </td>
+<td> Item {X}: template </td>
 <td> 40+5*{X}+1 </td>
-<td> Критерий: шаблон категории элемента <i>X</i> (детальнее в атрибуте 28).
+<td> Criterion: category template of the element <i>X</i> (details in attribute 28).
 </td></tr>
 <tr>
 <td> it{X}fnt </td>
-<td> Элемент {X}: шрифт </td>
+<td> Item {X}: font </td>
 <td> 40+5*{X}+2 </td>
-<td> Шрифт элемента <i>X</i> (детальнее в атрибуте 22).
+<td> Font of the element <i>X</i>, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> it{X}сolor </td>
-<td> Элемент {X}: цвет </td>
+<td> Item {X}: color </td>
 <td> 40+5*{X}+3 </td>
-<td> Цвет элемента <i>X</i> (детальнее в атрибуте 20).
+<td> Color of the element <i>X</i>, see <a href="#color">details</a>.
 </td></tr></table>
 <h4><span class="mw-headline" id=".D0.AD.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82_.D1.84.D0.BE.D1.80.D0.BC.D0.B8.D1.80.D0.BE.D0.B2.D0.B0.D0.BD.D0.B8.D1.8F_.D0.BE.D1.82.D1.87.D1.91.D1.82.D0.BD.D0.BE.D0.B9_.D0.B4.D0.BE.D0.BA.D1.83.D0.BC.D0.B5.D0.BD.D1.82.D0.B0.D1.86.D0.B8.D0.B8_.28Document.29"><span class="mw-headline-number">3.9.7</span> <span id="Document" title="#Document">Элемент формирования отчётной документации (Document)</span></span></h4>
 <p>Примитив предназначен для формирования отчётной, оперативной и иной документации на основе шаблонов документов.
-</p><p><b>Таблица.</b> Набор дополнительных свойств/атрибутов примитиве "Элемент формирования отчётной документации (Document)"
+</p><p><b>Table.</b> List of additional properties/attributes of the primitive "Element of formation of the documentation (Document)"
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Номер </th>
-<th> Значение
+<th> Identifier </th>
+<th> Name </th>
+<th> Number </th>
+<th> Value
 </th></tr>
 <tr>
 <td> style </td>
 <td> CSS </td>
 <td> 20 </td>
-<td> Правила CSS в строках, вида "<b>body { background-color:#818181; }</b>".
+<td> CSS rules in lines like to "<b>body { background-color:#818181; }</b>".
 </td></tr>
 <tr>
 <td> tmpl </td>
-<td> Шаблон </td>
+<td> Template </td>
 <td> 21 </td>
-<td>
-<p>Шаблон документа в XHTML, начиная с тега "body" и включая процедурные вставки:
-</p>
+<td> Template of the document in XHTML, starts from the tag "body" and includes the procedure parts:
 <div class="mw-highlight mw-content-ltr" dir="ltr"><pre><span class="nt">&lt;body</span> <span class="na">docProcLang=</span><span class="s">"JavaLikeCalc.JavaScript"</span><span class="nt">&gt;</span>
-  <span class="nt">&lt;h1&gt;</span>Значение<span class="cp">&lt;?dp return wCod+1.314;?&gt;</span><span class="nt">&lt;/h1&gt;</span>
+  <span class="nt">&lt;h1&gt;</span>Value<span class="cp">&lt;?dp return wCod+1.314;?&gt;</span><span class="nt">&lt;/h1&gt;</span>
 <span class="nt">&lt;/body&gt;</span>
 </pre></div> 
 </td></tr>
 <tr>
 <td> doc </td>
-<td> Документ </td>
+<td> Document </td>
 <td> 22 </td>
-<td> Финальный документ в XHTML, начинается с тега "body".
+<td> Final document in XHTML, starts from the tag "body".
 </td></tr>
 <tr>
 <td> font </td>
-<td> Шрифт </td>
+<td> Font </td>
 <td> 26 </td>
-<td>
-<p>Базовый шрифт текста документа. Имя шрифта в виде "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", где:
-</p>
-<ul><li> "family" — семейство шрифта, для пробелов используйте символ '_', вроде: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — размер шрифта в пикселях;</li>
-<li> "bold" — усиление шрифта (0 или 1);</li>
-<li> "italic" — наклонность шрифта (0 или 1);</li>
-<li> "underline" — подчёркивание шрифта (0 или 1);</li>
-<li> "strike" — перечёркивание шрифта (0 или 1).<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial шрифт размером 10 пикселей и усиленный.</li></ul>
+<td> Basic font of the text, see <a href="#font">details</a>.
 </td></tr>
 <tr>
 <td> bTime </td>
-<td> Время: начало </td>
+<td> Time: begin </td>
 <td> 24 </td>
-<td> Время начала документа, секунды.
+<td> Start time of the document, seconds.
 </td></tr>
 <tr>
 <td> time </td>
-<td> Время: текущее </td>
+<td> Time: current </td>
 <td> 23 </td>
-<td> Время генерации документа, секунды. Записать время для генерации документа от этой точки или нуль для перегенерации.
+<td> Time of the document generation, seconds. Write the time for the document generation from that point or zero for regeneration.
 </td></tr>
 <tr>
 <td> process </td>
-<td> В процессе </td>
+<td> In the process </td>
 <td> 27 </td>
-<td> Признак процесса формирования документа отдельным потоком.
+<td> Indication of the process of forming a document in a separate thread.
 </td></tr>
 <tr>
 <td> n </td>
-<td> Размер архива </td>
+<td> Archive size </td>
 <td> 25 </td>
-<td> Количество документов или глубина архива.
+<td> Number of the documents or the depth of the archive.
 </td></tr>
 <tr>
-<td colspan="4"> <i>Атрибуты включеного режима архивирования</i>
+<td colspan="4"> <i>Attributes of the enabled archival mode</i>
 </td></tr>
 <tr>
 <td> aCur </td>
-<td> Архив: курсор: текущий </td>
+<td> Archive: cursor: current </td>
 <td> - </td>
-<td> Позиция текущего документа в архиве. Запись значения <i>&lt;0</i> производит архивацию текущего документа.
+<td> Position of the current document in the archive. Record of the value <i>&lt;0</i> produces the archiving of this document.
 </td></tr>
 <tr>
 <td> vCur </td>
-<td> Архив: курсор: вид </td>
+<td> Archive: cursor: view </td>
 <td> - </td>
 <td>
-<p>Текущий визуализируемый документ архива. Запись значения:
+<p>Current visual document of the archive. Writing a value of:
 </p>
-<ul><li> <i>-1</i> — выбор следующего документа;</li>
-<li> <i>-2</i> — выбор предыдущего документа.</li></ul>
+<ul><li> <i>-1</i> — selecting the next document;</li>
+<li> <i>-2</i> — selecting the previous document.</li></ul>
 </td></tr>
 <tr>
 <td> aDoc </td>
-<td> Архив: текущий документ </td>
+<td> Archive: current document </td>
 <td> - </td>
-<td> Текущий документ архива в XHTML, начинается с тега "body".
+<td> Current archive document in XHTML, starts from the tag "body".
 </td></tr>
 <tr>
 <td> aSize </td>
-<td> Архив: размер </td>
+<td> Archive: size </td>
 <td> - </td>
-<td> Реальный размер архива документа.
+<td> Real size of the archive document.
 </td></tr></table>
 <p>Возможности примитива "Документ":
 </p>
@@ -2712,159 +2555,137 @@ Where:
 <li> "vCur == -1" — выбор следующего документа для отображения, выбранный документ копируется в атрибут <i>doc</i>.</li>
 <li> "vCur == -2" — выбор предыдущего документа для отображений, выбранный документ копируется в атрибут <i>doc</i>.</li></ul>
 <p>Как было указано выше, динамика шаблона документа определяется вставками исполняемых инструкций вида "<b>&lt;?dp {procedure}&nbsp;?&gt;</b>". В процедурах могут использоваться одноимённые атрибуты виджета и функции пользовательского интерфейса программирования OpenSCADA. Кроме атрибутов виджета, зарезервированы специальные атрибуты, смотри таблицу.
-</p><p><b>Таблица.</b> Специальные и зарезервированные элементы шаблона.
+</p><p><b>Table 3.8.7.a.</b> Special and reserved elements of the template.
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Имя </th>
-<th> Назначение
+<th> Name </th>
+<th> Assignment
 </th></tr>
 <tr>
-<td colspan="2"> <i>Атрибуты</i>
+<td colspan="2"> <i>Attributes</i>
 </td></tr>
 <tr>
 <td> rez </td>
-<td> Атрибут результата исполнения процедуры, содержимое которого помещается в дерево документа.
+<td> Attribute of the result of the procedure, the contents of which is placed in the document tree.
 </td></tr>
 <tr>
 <td> lTime </td>
-<td> Время последнего формирования. Если документ формируется впервые то <i>lTime</i> равен <i>bTime</i>.
+<td> Last formation time. If the document is formed for the first time, <i>lTime</i> is equal to the <i>bTime</i>.
 </td></tr>
 <tr>
 <td> rTime </td>
-<td> Содержит время перебираемых значений, секунды, определяется внутри тегов с атрибутом "docRept".
+<td> Contains the time of look through values, seconds, defined within tags with the attribute docRept.
 </td></tr>
 <tr>
 <td> rTimeU </td>
-<td> Содержит время перебираемых значений, микросекунды, определяется внутри тегов с атрибутом "docRept".
+<td> Contains the time of look through values, microseconds, defined within tags with the attribute docRept.
 </td></tr>
 <tr>
 <td> rPer </td>
-<td> Содержит период перебора значений, атрибут "docRept".
+<td> Contains the period of look through values, the attribute "docRept".
 </td></tr>
 <tr>
 <td> mTime, mTimeU, mLev, mCat, mVal </td>
-<td>
-<p>Определяются внутри тегов с атрибутом "docAMess" при разборе сообщений архива сообщений:
-</p>
-<dl><dd><i>mTime</i> — время сообщения, секунды;</dd>
-<dd><i>mTimeU</i> — время сообщения, микросекунды;</dd>
-<dd><i>mLev</i> — уровень сообщения;</dd>
-<dd><i>mCat</i> — категория сообщения;</dd>
-<dd><i>mVal</i> — значение сообщения.</dd></dl>
+<td> Defined inside tags with the attribute "docAMess" when parsing messages of the message archive:
+<dl><dd><i>mTime</i> — time of the message, seconds;</dd>
+<dd><i>mTimeU</i> — time of the message, microseconds;</dd>
+<dd><i>mLev</i> — level of the message;</dd>
+<dd><i>mCat</i> — category of the message;</dd>
+<dd><i>mVal</i> — value of the message.</dd></dl>
 </td></tr>
 <tr>
-<td colspan="2"> <i>Специальные теги</i>
+<td colspan="2"> <i>Special tags</i>
 </td></tr>
 <tr>
-<td colspan="2"> <i>Специальные атрибуты стандартных тегов</i>
+<td colspan="2"> <i>Special attributes of the standard tags</i>
 </td></tr>
 <tr>
 <td> body.docProcLang </td>
-<td> Язык исполняемых процедур документа, по умолчанию это "JavaLikeCalc.JavaScript".
+<td> Language of the executable procedures of the document, by defaults it is "JavaLikeCalc.JavaScript".
 </td></tr>
 <tr>
 <td> *.docRept="1s" </td>
-<td> Тег с указанным атрибутом размножается, при формировании, путём смещения времени в атрибуте "rTime" на значение, указанное в данном атрибуте.
+<td> Tag with the specified attribute multiplies, during the formation, by shifting the time in the attribute "rTime" to the value specified in this attribute.
 </td></tr>
 <tr>
 <td> *.docAMess="1:PLC*" </td>
-<td> Указывает на необходимость размножения тега с атрибутом, сообщениями из архива сообщений за указанный интервал времени, согласно уровня "1" и шаблона запроса "PLC*", по категории сообщения. В шаблоне запроса могут указываться <a class="extiw" href="https://en.wikipedia.org/wiki/Regular_expression" title="wikipedia:Regular expression">регулярные выражения</a> в виде "<b>/{re}/</b>". Для данного тега, в процессе размножения, определяются атрибуты: "mTime", "mTimeU", "mLev", "mCat" и "mVal".
+<td> Indicates the need for multiplication a tag with the attribute, by messages from the message archive for the specified time interval, according to the level "1" and the query template "PLC*", by the message category. In the query template, <a class="extiw" href="https://en.wikipedia.org/wiki/Regular_expression" title="wikipedia:Regular expression">regular expressions</a> can be specified "<b>/{re}/</b>". For this tag, in the process of multiplication, the following attributes are defined: mTime, mTimeU, mLev, mCat and mVal.
 </td></tr>
 <tr>
-<td> *.docAMessArchs="ArchMod0.Archivator0[;ArchModN.ArchivatorN]" </td>
-<td> Дополняет атрибут "*.docAMess" перечнем архиваторов для чтения сообщений.
+<td> *.docAMessArchs="AMod.Archiver[;AModN.ArchiverN]" </td>
+<td> Appends the attribute "*.docAMessArchs" by a list of archivers for reading messages from.
 </td></tr>
 <tr>
 <td> *.docRevers="1" </td>
-<td> Указывает на инвертирование порядка размножения — последний сверху.
+<td> Indicates the inverting of the multiplication order — the last one above.
 </td></tr>
 <tr>
 <td> *.docAppend="1" </td>
-<td> Признак необходимости добавления результата выполнения процедуры в тег процедуры. Иначе результат исполнения заменяет содержимое тега.
+<td> Indication of the need to add the result of the procedure to the procedure tag. Otherwise, the result will replace the tag content.
 </td></tr>
 <tr>
 <td> body.docTime </td>
-<td> Время формирования документа, используется для установки атрибута <i>lTime</i> при следующем формировании документа. Не устанавливается пользователем!
+<td> Time of formation of the document. Used to set the attribute <i>lTime</i> in the time of the next formation of the document. It is not set by the user!
 </td></tr>
 <tr>
 <td> table.export="1" </td>
-<td> Включение возможности экспорта содержимого указанной таблицы в CSV-файл и другие табличные форматы.
+<td> Enable the ability to export the contents of the specified table to a CSV-file or other spreadsheet formats.
 </td></tr></table>
 <h4><span class="mw-headline" id=".D0.9A.D0.BE.D0.BD.D1.82.D0.B5.D0.B9.D0.BD.D0.B5.D1.80_.28Box.29"><span class="mw-headline-number">3.9.8</span> <span id="Box" title="#Box">Контейнер (Box)</span></span></h4>
 <p>Примитив контейнера, используется для формирования составных виджетов и/или страниц пользовательского интерфейса.
-</p><p><b>Таблица.</b> Набор дополнительных свойств/атрибутов примитива "Контейнер (Box)"
+</p><p><b>Table.</b> List of additional properties/attributes of the primitive "Container (Box)"
 </p>
 <table class="wikitable">
 
 <tr>
-<th> Идентификатор </th>
-<th> Имя </th>
-<th> Номер </th>
-<th> Значение
+<th> Identifier </th>
+<th> Name </th>
+<th> Number </th>
+<th> Value
 </th></tr>
 <tr>
 <td> pgOpenSrc </td>
-<td> Страница: источник открытия </td>
+<td> Page: source of the opening </td>
 <td> 3 </td>
-<td> Полный адрес страницы, которая включена внутрь данного контейнера.
+<td> Full address of the page, included inside of the container.
 </td></tr>
 <tr>
 <td> pgGrp </td>
-<td> Страница: группа </td>
+<td> Page: group </td>
 <td> 4 </td>
-<td> Группа контейнера включаемых страниц. Только страницы в такой группе будут включаться в этот бокс как контейнер.
+<td> Group of the container of the included pages. Only pages in such group will be included to that box as a container.
 </td></tr>
 <tr>
 <td> backColor </td>
-<td> Фон: цвет </td>
+<td> Background: color </td>
 <td> 20 </td>
-<td>
-<p>Фоновый цвет. Имя цвета в виде "<b>{color}[-{alpha}]</b>", где:
-</p>
-<ul><li> "color" — стандартное имя цвета или его числовое представление из трёх шестнадцатеричных чисел отдельных цветов "#RRGGBB";</li>
-<li> "alpha" — уровень альфа-канала [0...255], где 0 — полностью прозрачный.<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "red" — сплошной красный цвет;</li>
-<li> "#FF0000" — сплошной красный цвет в цифровом коде;</li>
-<li> "red-127" — полупрозрачный красный цвет.</li></ul>
+<td> Background color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
-<td> Фон: изображение </td>
+<td> Background: image </td>
 <td> 21 </td>
-<td>
-<p>Фоновое изображение. Имя изображения в виде "<b>[{src}:]{name}</b>", где:
-</p>
-<ul><li> "src" — источник изображения:
-<ul><li> <i>file</i> — прямо из локального файла по пути;</li>
-<li> <i>res</i> — из таблицы ресурсов БД.</li></ul></li>
-<li> "name" — путь файла или идентификатор ресурса.<br /></li></ul>
-<p>Примеры:
-</p>
-<ul><li> "res:backLogo" — из таблицы ресурсов БД для идентификатора "backLogo";</li>
-<li> "backLogo" — как и предыдущий;</li>
-<li> "file:/var/tmp/backLogo.png" — из локального файла по пути "/var/tmp/backLogo.png". </li></ul>
+<td> Background image, see <a href="#image">details</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
-<td> Граница: ширина </td>
+<td> Border: width </td>
 <td> 22 </td>
-<td> Ширина бордюра.
+<td> Border width.
 </td></tr>
 <tr>
 <td> bordColor </td>
-<td> Граница: цвет </td>
+<td> Border: color </td>
 <td> 23 </td>
-<td> Цвет бордюра (детальнее в атрибуте 20).
+<td> Border color, see <a href="#color">details</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
-<td> Граница: стиль </td>
+<td> Border: style </td>
 <td> 24 </td>
-<td> Стиль бордюра: "Нет", "Точечный", "Пунктирный", "Сплошной", "Двойной", "Канавка", "Кромка", "Вдавлен", "Выступающий".
+<td> Border style: "None", "Dotted", "Dashed", "Solid", "Double", "Groove", "Ridge", "Inset", "Outset".
 </td></tr></table>
 <p><br />
 </p>
@@ -3474,7 +3295,8 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <span class="nt">&lt;/set&gt;</span>
 </pre></div>
 <dl><dd><b><u>Activating the attribute for using as the visual one and creating that at missing</u></b><br /></dd>
-<dd>REQ: <i>&lt;activate path="/UI/VCAEngine/ses_<b>{wAddr}</b>/%2fserv%2fattr%2f<b>{aID}</b>" aNm="<b>{aName}</b>" aTp="<b>{aType}</b>" aFlg="<b>{aFlags}</b>" aVls="<b>{aValues}</b>" aNms="<b>{aNames}</b>"&gt;<b>{aDef}</b>&lt;/activate&gt;</i>
+<dd>REQ: <i>&lt;activate path="/UI/VCAEngine/ses_<b>{wAddr}</b>/%2fserv%2fattr%2f<b>{aID}</b>" aNm="<b>{aName}</b>"</i>
+<dl><dd><dl><dd><dl><dd> aTp="<b>{aType}</b>" aFlg="<b>{aFlags}</b>" aVls="<b>{aValues}</b>" aNms="<b>{aNames}</b>"&gt;<b>{aDef}</b>&lt;/activate&gt;</dd></dl></dd></dl></dd></dl>
 <ul><li> <i>wAddr</i> — the session widget local address, like to "/ses_AGLKS/pg_so/pg_2/pg_mn/pg_CM101/wdg_ElFigure1";</li>
 <li> <i>aID</i> — identifier of the attribute;</li>
 <li> <i>aName</i> — name of the attribute at it creation;</li>
@@ -3483,7 +3305,8 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <li> <i>aDef</i> — default value of the attribute at it creation;</li>
 <li> <i>aValues</i> — the attribute values for the selective types at it creation;</li>
 <li> <i>aNames</i> — names to values of the attribute for the selective types at it creation.</li></ul></dd></dl>
-<div class="mw-highlight mw-content-ltr" dir="ltr" style="margin-left: 20pt"><pre><span class="nt">&lt;activate</span> <span class="na">path=</span><span class="s">"/UI/VCAEngine/ses_AGLKS/pg_so/%2fserv%2fattr%2frunWin"</span> <span class="na">aNm=</span><span class="s">"Run window"</span> <span class="na">aTp=</span><span class="s">"1"</span> <span class="na">aFlg=</span><span class="s">"1"</span> <span class="na">aVls=</span><span class="s">"0;1;2"</span> <span class="na">aNms=</span><span class="s">"Original size;Maximize;Full screen"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/activate&gt;</span>
+<div class="mw-highlight mw-content-ltr" dir="ltr" style="margin-left: 20pt"><pre><span class="nt">&lt;activate</span> <span class="na">path=</span><span class="s">"/UI/VCAEngine/ses_AGLKS/pg_so/%2fserv%2fattr%2frunWin"</span> <span class="na">aNm=</span><span class="s">"Run window"</span> <span class="na">aTp=</span><span class="s">"1"</span> <span class="na">aFlg=</span><span class="s">"1"</span>
+    <span class="na">aVls=</span><span class="s">"0;1;2"</span> <span class="na">aNms=</span><span class="s">"Original size;Maximize;Full screen"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/activate&gt;</span>
 </pre></div>
 <dl><dd><b><u>Getting for values of the visual attributes of the widget branch of the session, optimised for the networks</u></b><br /></dd>
 <dd>Redefines the common service request of the widgets "<i>&lt;get path='/UI/VCAEngine/{wAddr}/%2fserv%2fattrBr' /&gt;</i>" for the session specific.<br /></dd>
@@ -3597,5 +3420,5 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/ru">Modules/VCAEngine/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/ru">Modules/VCAEngine/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

@@ -4,7 +4,7 @@ Summary(ru_RU.UTF8): Открытая SCADA система
 Summary(uk_UA.UTF8): Відкрита SCADA система
 Summary(de_DE.UTF8): Open SCADA-System
 Name: openscada
-Version: 0.9.8
+Version: 0.9.9
 Release: 1
 Source: openscada-%version.tar.xz
 Source1: openscada-res-%version.tar.xz
@@ -1610,6 +1610,9 @@ ln -s `relative %_defaultdocdir/%name-docUK-%version %_datadir/openscada/docs/uk
 
 
 %changelog
+* Sun Mar 01 2026 Roman Savochenko <roman@oscada.org>
+- Update 9 of OpenSCADA 0.9 LTS.
+
 * Sat Mar 01 2025 Roman Savochenko <roman@oscada.org>
 - Update 8 of OpenSCADA 0.9 LTS.
 

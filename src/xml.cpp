@@ -20,6 +20,7 @@
 
 #include <strings.h>
 
+#include "tsys.h"
 #include "terror.h"
 #include "tmess.h"
 #include "xml.h"
@@ -31,9 +32,23 @@ using namespace OSCADA;
 //*************************************************
 //* XMLNode                                       *
 //*************************************************
+XMLNode::XMLNode( const string &name ) : mName(name), mText(""), mParent(NULL)
+{
+    if(SYS && mess_lev() == TMess::Debug) SYS->cntrIter("XMLNode", 1);
+}
+
 XMLNode::XMLNode( const XMLNode &nd ) : mName("nd"), mText(""), mParent(NULL)
 {
+    if(SYS && mess_lev() == TMess::Debug) SYS->cntrIter("XMLNode", 1);
+
     this->operator=(nd);
+}
+
+XMLNode::~XMLNode( )
+{
+    clear();
+
+    if(SYS && mess_lev() == TMess::Debug) SYS->cntrIter("XMLNode", -1);
 }
 
 XMLNode &XMLNode::operator=( const XMLNode &prm )
@@ -279,7 +294,7 @@ void XMLNode::saveNode( unsigned flg, string &xml, const string &cp ) const
     else encode(name(), xml, false, flg);
 
     for(unsigned iA = 0; iA < mAttr.size(); iA++) {
-	if(mAttr[iA].second.empty()) continue;
+	if(mAttr[iA].second.empty() && !(flg&HoldEmptyAttr)) continue;
 	xml.append(" ");
 	if(flg&MissAttrEnc) xml.append(mAttr[iA].first);
 	else encode(mAttr[iA].first, xml, false, flg);
@@ -392,22 +407,26 @@ nextTag:
 	    //Special "DOCTYPE" block
 	    else if(ctx.vl.compare(pos,10,"<!DOCTYPE ") == 0) {
 		// Find subblock
-		for(cpos += 10; ctx.vl[cpos] != '['; cpos++)
+		for(cpos += 10; ctx.vl[cpos] != '['; ++cpos)
 		    if(cpos >= ctx.vl.size()) throw TError("XMLNode", _("Unfinished '!DOCTYPE' block. Pos: %d"), pos);
-		    else if(ctx.vl[cpos] == '>') { pos = cpos+1; goto nextTag; }
+		    else if(ctx.vl[cpos] == '>') {
+			if(ctx.vl.substr(pos,cpos-pos).find(" HTML ") != string::npos)
+			    ctx.flg |= LD_HTML;
+			pos = cpos+1; goto nextTag;
+		    }
 		// Process entities container
-		for(cpos += 1; ctx.vl[cpos] != ']'; cpos++)
+		for(cpos += 1; ctx.vl[cpos] != ']'; ++cpos)
 		    if(cpos >= ctx.vl.size()) throw TError("XMLNode", _("Unfinished '!DOCTYPE [ ]' container. Pos: %d"), pos);
 		    else if(ctx.vl.compare(cpos,9,"<!ENTITY ") == 0) {
 			for(cpos += 9; parseAttr(ctx,cpos,0); )
 			    if(ctx.aVl.size()) ctx.ent.insert(pair<string,string>(ctx.aNm,ctx.aVl));
-			while(isSpace(ctx.vl[cpos])) cpos++;
-			if(ctx.vl[cpos] != '>')	throw TError("XMLNode", _("Unexpected or error end tag. Pos: %d"), cpos);
-			cpos++;
+			while(isSpace(ctx.vl[cpos])) ++cpos;
+			if(ctx.vl[cpos] != '>')	throw TError("XMLNode", _("Unexpected or error end tag '%s'. Pos: %d"), "!ENTITY", cpos);
+			++cpos;
 		    }
 		cpos++;
 		while(isSpace(ctx.vl[cpos])) cpos++;
-		if(ctx.vl[cpos] != '>')	throw TError("XMLNode", _("Unexpected or error end tag. Pos: %d"), cpos);
+		if(ctx.vl[cpos] != '>')	throw TError("XMLNode", _("Unexpected or error end tag '%s'. Pos: %d"), "!DOCTYPE", cpos);
 		pos = cpos+1;
 	    }
 	    else throw TError("XMLNode", _("Unfinished start of comment or unknown block. Pos: %d"), pos);
@@ -433,9 +452,9 @@ nextTag:
 	    pos = tpos+2;
 	    goto nextTag;
 	case '/':	//End tag
-	    if(ctx.vl.compare(cpos+2,mName.size(),mName) == 0) {
+	    if(ctx.vl.compare(cpos+2,mName.size(),mName) == 0 || ctx.flg&LD_HTML) {	//Allow of the closing tags resettle in pure HTML
 		cpos += 2+mName.size();
-		while(isSpace(ctx.vl[cpos])) cpos++;
+		while(isSpace(ctx.vl[cpos])) ++cpos;
 		if(ctx.vl[cpos] == '>') {
 		    if(mText.size() && (ctx.flg&LD_Full)) { childAdd("<*>")->mText = Mess->codeConvIn(ctx.enc, mText); mText.clear(); }
 		    if(mText.size()) {
@@ -450,7 +469,8 @@ nextTag:
 		    return cpos+1;
 		}
 	    }
-	    throw TError("XMLNode", _("Unexpected or error end tag. Pos: %d"), cpos);
+	    throw TError("XMLNode", _("Unexpected or error end tag '%s' in not closed '%s'. Pos: %d"),
+					ctx.vl.substr(cpos+2,mName.size()).c_str(), mName.c_str(), cpos);
     }
     //Process for standard XML node
     // It's my node
@@ -467,7 +487,10 @@ nextTag:
 	//  Pass spaces
 	while(isSpace(ctx.vl[cpos])) cpos++;
 	//  Process close tag or the tag content
-	if(ctx.vl[cpos] == '>') { pos = cpos+1; goto nextTag; }
+	if(ctx.vl[cpos] == '>') {
+	    if(ctx.flg&LD_HTML && (mName == "br" || mName == "input" || mName == "hr")) return cpos+1;	//Tags without closing in HTML
+	    pos = cpos+1; goto nextTag;
+	}
 	else if(ctx.vl.compare(cpos,2,"/>") == 0) return cpos+2;
 	throw TError("XMLNode", _("Start tag error. Pos: %d"), cpos);
     }
@@ -483,37 +506,46 @@ nextTag:
 
 bool XMLNode::parseAttr( LoadCtx &ctx, unsigned &pos, char sep )
 {
+    char tCh;
+
     //Get attribute name
     // Pass spaces
-    while(isSpace(ctx.vl[pos])) pos++;
+    while(isSpace(ctx.vl[pos])) ++pos;
     if(!isalpha(ctx.vl[pos]) && !isxdigit(ctx.vl[pos])) return false;
 
     unsigned bpos = pos;
-    for( ; !isSpace(ctx.vl[pos]) && ctx.vl[pos] != '='; pos++)
+    for( ; !isSpace(tCh=ctx.vl[pos]) && tCh != sep &&
+		(!(ctx.flg&LD_HTML) || isalpha(tCh) || isxdigit(tCh) || tCh == '_' || tCh == '-'); ++pos)
 	if(pos >= ctx.vl.size()) throw TError("XMLNode", _("Unexpected end. Pos: %d"), pos);
-    ctx.aNm.assign(ctx.vl,bpos,pos-bpos);
+
+    ctx.aNm.assign(ctx.vl, bpos, pos-bpos);
     //Get symbol '='
     // Pass spaces
-    while(isSpace(ctx.vl[pos])) pos++;
+    while(isSpace(ctx.vl[pos])) ++pos;
     if(sep) {
-	if(ctx.vl[pos] != sep)
+	if(ctx.vl[pos] != sep) {
+	    if(ctx.flg&LD_HTML)	{ ctx.aVl.clear(); return true; }	//Only name in HTML
 	    throw TError("XMLNode", _("Unfinished attribute '%s'. Pos: %d"), ctx.vl.substr(bpos,pos-bpos).c_str(), bpos);
-	pos++;
+	}
+	++pos;
     }
     //Get symbol "'" or '"'
     // Pass spaces
-    while(isSpace(ctx.vl[pos])) pos++;
-    if(ctx.vl[pos] != '\'' && ctx.vl[pos] != '"')
-	throw TError("XMLNode", _("Unfinished attribute '%s'. Pos: %d"), ctx.vl.substr(bpos,pos-bpos).c_str(), bpos);
+    while(isSpace(ctx.vl[pos])) ++pos;
     char brc = ctx.vl[pos];
+    if(brc != '\'' && brc != '"') {
+	if(ctx.flg&LD_HTML) brc = ' ';	//Value without quotes in HTML
+	else throw TError("XMLNode", _("Unfinished attribute '%s'. Pos: %d"), ctx.vl.substr(bpos,pos-bpos).c_str(), bpos);
+    }
     //Get value
     ctx.aVl.clear();
-    for(pos++; ctx.vl[pos] != brc; pos++) {
+    if(brc != ' ') ++pos;
+    for( ; (tCh=ctx.vl[pos]) != brc && (brc != ' ' || (tCh != '>' && tCh != '/')); ++pos) {
 	if(pos >= ctx.vl.size()) throw TError("XMLNode", _("Unexpected end. Pos: %d"), pos);
 	if(!ctx.aVl.size())	ctx.aVl.reserve(20);
-	if(ctx.vl[pos] != '&')	ctx.aVl += ctx.vl[pos]; else parseEntity(ctx, pos, ctx.aVl);
+	if(tCh != '&')	ctx.aVl += tCh; else parseEntity(ctx, pos, ctx.aVl);
     }
-    pos++;
+    if(brc != ' ') ++pos;
 
     return true;
 }

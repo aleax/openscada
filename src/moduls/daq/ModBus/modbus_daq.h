@@ -45,7 +45,7 @@ using namespace OSCADA;
 #define DAQ_NAME	trS("Client ModBus")
 #define DAQ_TYPE	SDAQ_ID
 #define DAQ_SUBVER	SDAQ_VER
-#define DAQ_MVER	"3.9.12"
+#define DAQ_MVER	"3.11.5"
 #define DAQ_AUTHORS	trS("Roman Savochenko")
 #define DAQ_DESCR	trS("Provides implementation of the client ModBus service. ModBus/TCP, ModBus/RTU and ModBus/ASCII protocols are supported.")
 #define DAQ_LICENSE	"GPL2"
@@ -75,13 +75,11 @@ class TMdPrm: public TParamContr
 	void enable( );
 	void disable( );
 
-	void upValStd( );
-	void upValLog( bool first, bool last, double frq );
+	void upValStd( int64_t tm = 0 );
+	void upValLog( bool first, bool last, double frq, int64_t tm = 0 );
 
 	TElem *dynElCntr( )	{ return &pEl; }
 	TElem &elem( )		{ return pEl; }
-
-	TVariant objFuncCall( const string &id, vector<TVariant> &prms, const string &user_lang );
 
 	AutoHD<TMdPrm> at( const string &nm )	{ return TParamContr::at(nm); }
 
@@ -128,7 +126,7 @@ class TMdPrm: public TParamContr
 
 	    //Attributes
 	    bool chkLnkNeed;	// Check lnks need flag
-	    int	idFreq, idStart, idStop, idErr, idSh, idNm, idDscr;	//Fixed system attributes identifiers
+	    int	idFreq, idStart, idStop, idErr, idSh, idNm, idDscr, idThis;	//Fixed system attributes identifiers
 
 	    protected:
 	    //Methods
@@ -136,8 +134,8 @@ class TMdPrm: public TParamContr
 	};
 
 	//Methods
-	void loadIO( );
-	void saveIO( );
+	void loadVal( const string &attr = "" );
+	void saveVal( );
 
 	//Attributes
 	TLogCtx	*lCtx;
@@ -163,6 +161,7 @@ class TMdContr: public TController
 
 	AutoHD<TMdPrm> at( const string &nm )	{ return TController::at(nm); }
 
+	string regVal( const string &addr );	//Register value for acquisition at generic address
 	void regVal( int reg, const string &dt = "R", bool separate = false );	//Register value for acquisition
 	TVariant getVal( const string &addr, MtxString &err );		//Unified value request from string address
 	int64_t getValR( int addr, MtxString &err, bool in = false, bool isLE = false );	//Get register value

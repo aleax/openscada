@@ -174,13 +174,16 @@
 Встановлення:
 </p>
 <div class="mw-highlight mw-content-ltr" dir="ltr"><pre>apt-get update
-apt-get install openscada-model-aglks
+apt-get purge openscada*                   <span class="c"># Цілковите видалення перед встановленням іншої гілки</span>
+apt-get install openscada-model-aglks      <span class="c"># Встановлення Work</span>
+apt-get install openscada-lts-model-aglks  <span class="c"># Встановлення LTS</span>
 </pre></div>
 <p><i>ALTLinux (LTS і Work, <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive#ALTLinux" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">репозиторій Linux автоматизації</a>):</i> "rpm <a class="external free" href="http://ftp.oscada.org/ALTLinux/7" rel="nofollow noreferrer noopener" target="_blank">http://ftp.oscada.org/ALTLinux/7</a> openscada main"<br />
 Встановлення:
 </p>
 <div class="mw-highlight mw-content-ltr" dir="ltr"><pre>apt-get update
-apt-get install openscada-Model.AGLKS
+apt-get install openscada-Model.AGLKS      <span class="c"># Встановлення Work</span>
+apt-get install openscada_LTS-Model.AGLKS  <span class="c"># Встановлення LTS</span>
 </pre></div>
 <p>Додання ключа перевірки підпису (дійсності) репозиторію та пакетів у ньому (необов'язково і використовується не у всіх репозиторіях):
 </p>
@@ -936,5 +939,5 @@ fill:(50|165):(100|140):(150|165)
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Quick_start/uk">Documents/Quick_start/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Quick_start/uk">Documents/Quick_start/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

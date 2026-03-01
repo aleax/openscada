@@ -4,7 +4,7 @@ Priority: optional
 Standards-Version: 3.9.6
 Maintainer: Roman Savochenko <roman@oscada.org>
 Homepage: http://oscada.org
-Build-Depends: debhelper (>= 5), dh-autoreconf, sqlite3, g++, autotools-dev, pkg-config, gettext, libgd-dev | libgd2-xpm-dev | libgd2-noxpm-dev, libpcre3-dev,
+Build-Depends: debhelper (>= 5), dh-autoreconf, sqlite3, g++, autotools-dev, pkg-config, gettext, libgd-dev | libgd2-xpm-dev | libgd2-noxpm-dev, libpcre2-dev | libpcre3-dev,
  default-libmysqlclient-dev | libmysqlclient-dev | libmariadb-dev, libsqlite3-dev, firebird-dev, libpq-dev, libldap2-dev,
  libsensors-dev | libsensors4-dev, portaudio19-dev, bison, libsnmp-dev, libcomedi-dev,
  libssl-dev, libfftw3-dev,

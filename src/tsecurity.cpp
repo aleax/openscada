@@ -46,6 +46,7 @@ TSecurity::TSecurity( ) : TSubSYS(SSEC_ID, false)
     userEl.fldAdd(new TFld("PASS",trS("Password"),TFld::String,0,"100"));
     userEl.fldAdd(new TFld("LANG",trS("Language"),TFld::String,0,"50"));
     userEl.fldAdd(new TFld("PICTURE",trS("User picture"),TFld::String,0,"100000"));
+    userEl.fldAdd(new TFld("REM_AUTH",trS("Allow remote authentication"),TFld::Boolean,0,"1","1"));
 
     //Group BD structure
     grpEl.fldAdd(new TFld("NAME",trS("Name"),TFld::String,TCfg::Key|TFld::NoWrite,i2s(limObjID_SZ).c_str()));
@@ -450,8 +451,15 @@ void TUser::save_( )
     //Save used groups
     vector<string> ls;
     owner().grpList(ls);
-    for(unsigned iG = 0; iG < ls.size(); iG++)
+    for(unsigned iG = 0; iG < ls.size(); iG++) {
+	if(!owner().grpAt(ls[iG]).at().isModify()) continue;
+
+	// Setting group's DB in the user's one at its emptiness
+	if(owner().grpAt(ls[iG]).at().DB().empty())
+	    owner().grpAt(ls[iG]).at().setDB(DB());
+
 	owner().grpAt(ls[iG]).at().save();
+    }
 }
 
 TVariant TUser::objFuncCall( const string &iid, vector<TVariant> &prms, const string &user_lang )

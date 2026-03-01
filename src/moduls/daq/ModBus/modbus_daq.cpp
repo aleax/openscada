@@ -27,7 +27,6 @@
 #include <sys/ioctl.h>
 #include <string.h>
 #include <stdint.h>
-#include <algorithm>
 
 #include <ttypeparam.h>
 
@@ -243,6 +242,51 @@ void TMdContr::prmEn( TMdPrm *prm, bool val )
 
     if(val && iPrm >= pHd.size())	pHd.push_back(prm);
     if(!val && iPrm < pHd.size())	pHd.erase(pHd.begin()+iPrm);
+}
+
+string TMdContr::regVal( const string &addr )
+{
+    int off = 0;
+    string atp = TSYS::strParse(addr, 0, ":", &off);
+    if(atp.empty()) return "";
+    string atp_m = TSYS::strParse(atp, 0, "_");
+    string atp_sub = TSYS::strParse(atp, 1, "_");
+    string ai = TSYS::strParse(addr, 0, ":", &off);
+    if(ai.empty()) return "";
+    int reg = strtol(ai.c_str(), NULL, 0);
+    string aflg = TSYS::strParse(addr, 0, ":", &off);
+    bool justWr = (aflg.find("w") != string::npos && aflg.find("r") == string::npos);
+    if(!justWr) regVal(reg, atp_m, (aflg.find("s") != string::npos));
+    if(atp[0] == 'R') {
+	if(atp_sub == "b") {
+	    atp += TSYS::strParse(ai, 1, ".");
+	    ai = TSYS::strParse(ai, 0, ".");
+	}
+	else if(atp_sub == "i4" || atp_sub == "u4" || atp_sub == "f") {
+	    int reg2 = TSYS::strParse(ai,1,",").empty() ? (reg+1) : strtol(TSYS::strParse(ai,1,",").c_str(), NULL, 0);
+	    if(!justWr) regVal(reg2, atp_m);
+	    ai = (aflg.find("~") == string::npos)
+			? TSYS::strMess("%d,%d", reg, reg2)
+			: TSYS::strMess("%d,%d", reg2, reg);
+	}
+	else if(atp_sub == "i8" || atp_sub == "d") {
+	    int reg2 = TSYS::strParse(ai,1,",").empty() ? (reg+1) : strtol(TSYS::strParse(ai,1,",").c_str(),NULL,0);
+	    int reg3 = TSYS::strParse(ai,2,",").empty() ? (reg2+1) : strtol(TSYS::strParse(ai,2,",").c_str(),NULL,0);
+	    int reg4 = TSYS::strParse(ai,3,",").empty() ? (reg3+1) : strtol(TSYS::strParse(ai,3,",").c_str(),NULL,0);
+	    if(!justWr) { regVal(reg2, atp_m); regVal(reg3, atp_m); regVal(reg4, atp_m); }
+	    ai = (aflg.find("~") == string::npos)
+			? TSYS::strMess("%d,%d,%d,%d", reg, reg2, reg3, reg4)
+			: TSYS::strMess("%d,%d,%d,%d", reg4, reg3, reg2, reg);
+	}
+	else if(atp_sub[0] == 's') {
+	    int rN = vmax(0,vmin(100,strtol(TSYS::strParse(ai,1,",").c_str(), NULL, 0)));
+	    if(rN == 0) rN = 10;
+	    if(!justWr) for(int iR = reg; iR < reg+rN; iR++) regVal(iR, atp_m);
+	    ai = TSYS::strMess("%d,%d", reg, rN);
+	}
+    } else if(atp != "C" && atp != "CI") return "";
+
+    return atp+":"+ai+":"+aflg;
 }
 
 void TMdContr::regVal( int reg, const string &dt, bool separate )
@@ -732,6 +776,8 @@ void *TMdContr::Task( void *icntr )
     bool isStop  = false;
 
     while(true) {
+	int64_t tm = TSYS::curTime();
+
 	try {
 	    if(!cntr.redntUse()) {
 	    if(cntr.tmDelay > 0) {
@@ -739,10 +785,10 @@ void *TMdContr::Task( void *icntr )
 		//Get data from blocks to parameters or calc for logical type parameters
 		MtxAlloc prmRes(cntr.enRes, true);
 		for(unsigned iP = 0; iP < cntr.pHd.size(); iP++)
-		    cntr.pHd[iP].at().upValStd();
+		    cntr.pHd[iP].at().upValStd(tm);
 		for(unsigned iP = 0; iP < cntr.pHd.size(); iP++)
 		    cntr.pHd[iP].at().upValLog(isStart, isStop,
-			(isStart||isStop) ? DAQ_APER_FRQ : (tsk.period()?(1/tsk.period()):1e9/vmax(1e9/DAQ_APER_FRQ,cntr.period())));
+			(isStart||isStop) ? DAQ_APER_FRQ : (tsk.period()?(1/tsk.period()):1e9/vmax(1e9/DAQ_APER_FRQ,cntr.period())), tm);
 		prmRes.unlock();
 
 		cntr.tmDelay = vmax(0, cntr.tmDelay-(cntr.period()?(1e-9*(float)cntr.period()):1));
@@ -887,10 +933,10 @@ void *TMdContr::Task( void *icntr )
 	    //Get data from blocks to parameters or calc for logical type parameters
 	    MtxAlloc prmRes(cntr.enRes, true);
 	    for(unsigned iP = 0; iP < cntr.pHd.size(); iP++)
-		cntr.pHd[iP].at().upValStd();
+		cntr.pHd[iP].at().upValStd(tm);
 	    for(unsigned iP = 0; iP < cntr.pHd.size(); iP++)
 		cntr.pHd[iP].at().upValLog(isStart, isStop,
-		    (isStart||isStop) ? DAQ_APER_FRQ : (tsk.period()?(1/tsk.period()):1e9/vmax(1e9/DAQ_APER_FRQ,cntr.period())));
+		    (isStart||isStop) ? DAQ_APER_FRQ : (tsk.period()?(1/tsk.period()):1e9/vmax(1e9/DAQ_APER_FRQ,cntr.period())), tm);
 	    isStart = false;
 	    prmRes.unlock();
 
@@ -951,17 +997,32 @@ void TMdContr::setCntrDelay( const string &err )
     tmDelay = restTm;
 }
 
-TVariant TMdContr::objFuncCall( const string &iid, vector<TVariant> &prms, const string &user_lang )
+TVariant TMdContr::objFuncCall( const string &id, vector<TVariant> &prms, const string &user_lang )
 {
     // string messIO(string pdu) - sending the PDU <pdu> through the controller transpot by ModBus protocol.
     //  pdu - PDU request/response
-    if(iid == "messIO" && prms.size() >= 1 && prms[0].type() == TVariant::String) {
+    if(id == "messIO" && prms.size() >= 1 && prms[0].type() == TVariant::String) {
 	string req = prms[0].getS();
 	string rez = modBusReq(req);
 	prms[0].setS(req); prms[0].setModify();
 	return rez;
     }
-    return TController::objFuncCall(iid, prms, user_lang);
+    //ElTp value( string addr, ElTp setVl = NULL ) - direct accessing a value-registers with registering for acquisition.
+    //  addr - the value-registers address in the standard format
+    //  setVl - setting value, NULL (not specified) only for getting
+    if(id == "value" && prms.size() >= 1) {
+	if(!startStat()) return EVAL_REAL;
+	string addr = prms[0].getS();
+	MtxString err(dataRes());
+	TVariant vl = getVal(addr, err);
+	if(vl.isEVal()) regVal(addr);
+	if(prms.size() >= 2 && !prms[1].isNull())
+	    setVal(vl=prms[1], addr, err, true);
+
+	return vl;
+    }
+
+    return TController::objFuncCall(id, prms, user_lang);
 }
 
 bool TMdContr::inWr( const string &addr )
@@ -988,7 +1049,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	ctrMkNode3("fld",opt,-1,"/cntr/st/runSt",EVAL_STR,SEC_RD|SEC_WR,
 	    "help",_("Manual restart of the enabled controller object causes the force reformation of the acquisition blocks.\n"
 		    "Restart to apply the removed PLC links in run."));
-	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PROT",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/PROT",EVAL_STR,SEC_RD|SEC_WR);
 	string outHelp, tVl;
 	if((tVl=TSYS::strParse(addr(),1,".")).size() && tVl.find(STR_IN_PREF) != 0 &&
 		SYS->transport().at().modPresent((tVl=TSYS::strParse(addr(),0,"."))))
@@ -996,7 +1057,7 @@ void TMdContr::cntrCmdProc( XMLNode *opt )
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/ADDR",EVAL_STR,SEC_RD|SEC_WR,
 	    "tp","str", "dest","sel_ed", "select","/cntr/cfg/trLst",
 	    "help",(TMess::labStdOutTrs()+(outHelp.size()?"\n\n"+outHelp+"\n\n"+_("Default port of the ModuBus/TCP is 502!")+"\n":"")).c_str());
-	ctrMkNode3("fld",opt,-1,"/cntr/cfg/NODE",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
+	ctrMkNode3("fld",opt,-1,"/cntr/cfg/NODE",EVAL_STR,SEC_RD|SEC_WR);
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/MAX_BLKSZ",EVAL_STR,SEC_RD|(startStat()?0:SEC_WR));
 	ctrMkNode3("fld",opt,-1,"/cntr/cfg/SCHEDULE",EVAL_STR,SEC_RD|SEC_WR,
 	    "tp","str", "dest","sel_ed", "sel_list",TMess::labSecCRONsel().c_str(), "help",TMess::labSecCRON().c_str());
@@ -1164,16 +1225,14 @@ void TMdPrm::loadDATA( bool incl )
 
     //Parse ModBus attributes and convert to string list for standard type parameter
     if(isStd()) {
-	string ai, sel, atp, atp_m, atp_sub, aid, anm, aflg;
+	string sel, atp, atp_sub, ai, aflg, aid, anm;
 	string m_attrLs = cfg("ATTR_LS").getS();
 	for(int ioff = 0; (sel=TSYS::strLine(m_attrLs,0,&ioff)).size() || ioff < (int)m_attrLs.size(); ) {
 	    if(sel.empty() || sel[0] == '#') continue;
 	    int elOff = 0;
-	    atp = TSYS::strParse(sel, 0, ":", &elOff);
-	    if(atp.empty()) atp = "R";
-	    atp_m = TSYS::strParse(atp, 0, "_");
+	    if((atp=TSYS::strParse(sel,0,":",&elOff)).empty()) continue;
 	    atp_sub = TSYS::strParse(atp, 1, "_");
-	    ai  = TSYS::strParse(sel, 0, ":", &elOff);
+	    if((ai=TSYS::strParse(sel,0,":",&elOff)).empty()) continue;
 	    aflg = TSYS::strParse(sel, 0, ":", &elOff);
 	    aid = TSYS::strEncode(sTrm(TSYS::strParse(sel,0,":",&elOff)),TSYS::oscdID);
 	    if(aid.empty()) aid = TSYS::strEncode(sTrm(ai),TSYS::oscdID);
@@ -1196,42 +1255,10 @@ void TMdPrm::loadDATA( bool incl )
 	    unsigned flg = (aflg.find("r") != string::npos && aflg.find("w") != string::npos) ? TVal::DirWrite|TVal::DirRead :
 			   ((aflg.find("w") != string::npos) ? TVal::DirWrite : TFld::NoWrite|TVal::DirRead);
 
-	    bool strict = (aflg.find("s") != string::npos);
 	    if(atp.size() >= 2 && atp[1] == 'I') flg = (flg & (~TVal::DirWrite)) | TFld::NoWrite;
 	    pEl.fldAt(el_id).setFlg(flg);
 	    pEl.fldAt(el_id).setDescr(anm);
-
-	    if(flg&(TVal::DirRead|TVal::DirWrite)) {
-		int reg = strtol(ai.c_str(), NULL, 0);
-		if(flg&TVal::DirRead) owner().regVal(reg, atp_m, strict);
-		if(atp[0] == 'R') {
-		    if(atp_sub == "b") {
-			atp += TSYS::strParse(ai, 1, ".");
-			ai = TSYS::strParse(ai, 0, ".");
-		    }
-		    else if(atp_sub == "i4" || atp_sub == "u4" || atp_sub == "f") {
-			int reg2 = TSYS::strParse(ai,1,",").empty() ? (reg+1) : strtol(TSYS::strParse(ai,1,",").c_str(),NULL,0);
-			if(flg&TVal::DirRead) owner().regVal(reg2, atp_m);
-			ai = (aflg.find("~") == string::npos) ?	TSYS::strMess("%d,%d", reg, reg2) :
-								TSYS::strMess("%d,%d", reg2, reg);
-		    }
-		    else if(atp_sub == "i8" || atp_sub == "d") {
-			int reg2 = TSYS::strParse(ai,1,",").empty() ? (reg+1) : strtol(TSYS::strParse(ai,1,",").c_str(),NULL,0);
-			int reg3 = TSYS::strParse(ai,2,",").empty() ? (reg2+1) : strtol(TSYS::strParse(ai,2,",").c_str(),NULL,0);
-			int reg4 = TSYS::strParse(ai,3,",").empty() ? (reg3+1) : strtol(TSYS::strParse(ai,3,",").c_str(),NULL,0);
-			if(flg&TVal::DirRead) { owner().regVal(reg2, atp_m); owner().regVal(reg3, atp_m); owner().regVal(reg4, atp_m); }
-			ai = (aflg.find("~") == string::npos) ?	TSYS::strMess("%d,%d,%d,%d", reg, reg2, reg3, reg4) :
-								TSYS::strMess("%d,%d,%d,%d", reg4, reg3, reg2, reg);
-		    }
-		    else if(atp_sub[0] == 's') {
-			int rN = vmax(0,vmin(100,strtol(TSYS::strParse(ai,1,",").c_str(), NULL, 0)));
-			if(rN == 0) rN = 10;
-			if(flg&TVal::DirRead) for(int iR = reg+1; iR < (reg+rN); iR++) owner().regVal(iR, atp_m);
-			ai = TSYS::strMess("%d,%d", reg, rN);
-		    }
-		}
-	    }
-	    pEl.fldAt(el_id).setReserve(atp+":"+ai+":"+aflg);
+	    pEl.fldAt(el_id).setReserve(owner().regVal(sel));
 
 	    als[aid] = true;
 	}
@@ -1252,10 +1279,10 @@ void TMdPrm::loadDATA( bool incl )
 		lCtx->addLinksAttrs(&pEl);
 
 		// Load IO at enabling
-		loadIO();
+		loadVal();
 
 		// Init links
-		lCtx->chkLnkNeed = lCtx->initLnks(/*true*/);	//!!!! Do not reconnect but that can be done in loadIO() early
+		lCtx->chkLnkNeed = lCtx->initLnks(/*true*/);	//!!!! Do not reconnect but that can be done in loadVal() early
 
 		// Init system attributes identifiers
 		lCtx->idFreq  = lCtx->ioId("f_frq");
@@ -1265,8 +1292,8 @@ void TMdPrm::loadDATA( bool incl )
 		lCtx->idSh    = lCtx->ioId("SHIFR");
 		lCtx->idNm    = lCtx->ioId("NAME");
 		lCtx->idDscr  = lCtx->ioId("DESCR");
-		int id_this    = lCtx->ioId("this");
-		if(id_this >= 0) lCtx->setO(id_this, new TCntrNodeObj(AutoHD<TCntrNode>(this),"root"));
+		lCtx->idThis  = lCtx->ioId("this");
+		if(lCtx->idThis >= 0) lCtx->setO(lCtx->idThis, new TCntrNodeObj(AutoHD<TCntrNode>(this),"root"));
 
 		// First call
 		if(owner().startStat() && !owner().redntUse()) upValLog(true, false, DAQ_APER_FRQ);
@@ -1317,10 +1344,10 @@ void TMdPrm::disable( )
 void TMdPrm::load_( )
 {
     if(SYS->cfgCtx() && toEnable() && !enableStat())	enable();
-    loadIO();
+    loadVal();
 }
 
-void TMdPrm::loadIO( )
+void TMdPrm::loadVal( const string &attr )
 {
     if(!enableStat() || !isLogic() || !lCtx || !lCtx->func()) return;
 
@@ -1330,45 +1357,74 @@ void TMdPrm::loadIO( )
     cfg.cfg("VALUE").setExtVal(true);
     string io_bd = owner().DB()+"."+owner().tbl(type())+"_io";
 
-    //IO values loading and links set, by seek
-    for(int iIO = 0; iIO < lCtx->ioSize(); iIO++) {
-	cfg.cfg("ID").setS(lCtx->func()->io(iIO)->id());
+    //IO values loading and links set
+    for(int iIO = 0; attr.empty() && iIO < lCtx->ioSize(); iIO++) {
+	IO *oIO = lCtx->func()->io(iIO);
+	cfg.cfg("ID").setS(oIO->id());
 	if(!TBDS::dataGet(io_bd,owner().owner().nodePath()+owner().tbl(type())+"_io",cfg,TBDS::NoException)) continue;
-	if(lCtx->func()->io(iIO)->flg()&TPrmTempl::CfgLink)
+	if(oIO->flg()&TPrmTempl::CfgLink)
 	    lCtx->lnkAddrSet(iIO, cfg.cfg("VALUE").getS(TCfg::ExtValOne));	//Force to no translation
-	else if(lCtx->func()->io(iIO)->type() != IO::String || !(lCtx->func()->io(iIO)->flg()&IO::TransltText))
+	else if(oIO->type() != IO::String || !(oIO->flg()&IO::TransltText))
 	    lCtx->setS(iIO, cfg.cfg("VALUE").getS(TCfg::ExtValOne));		//Force to no translation
 	else lCtx->setS(iIO, cfg.cfg("VALUE").getS());
     }
     lCtx->chkLnkNeed = lCtx->initLnks();
+
+    //Load the dynamic parameters
+    vector<string> list;
+    vlList(list);
+    for(unsigned iL = 0; iL < list.size(); iL++) {
+	if((attr.size() && list[iL] != attr) || !(vlAt(list[iL]).at().fld().flg()&TVal::Dynamic)) continue;
+	cfg.cfg("ID").setS(list[iL]);
+	if(!TBDS::dataGet(io_bd,owner().owner().nodePath()+owner().tbl(type())+"_io",cfg,TBDS::NoException)) continue;
+	vlAt(list[iL]).at().setS(cfg.cfg("VALUE").getS(TCfg::ExtValOne), 0, true);
+    }
 }
 
 void TMdPrm::save_( )
 {
     TParamContr::save_();
-    saveIO();
+    saveVal();
 }
 
-void TMdPrm::saveIO( )
+void TMdPrm::saveVal( )
 {
     if(!enableStat() || !isLogic() || !lCtx || !lCtx->func()) return;
 
-    //Save IO and init links
     TConfig cfg(&mod->prmIOE());
     cfg.cfg("PRM_ID").setS(ownerPath(true));
     string io_bd = owner().DB()+"."+owner().tbl(type())+"_io";
+
+    //Save IOs and links from the template
     for(int iIO = 0; iIO < lCtx->func()->ioSize(); iIO++) {
-	cfg.cfg("ID").setS(lCtx->func()->io(iIO)->id());
-	cfg.cfg("VALUE").setNoTransl(!(lCtx->func()->io(iIO)->type() == IO::String &&
-		(lCtx->func()->io(iIO)->flg()&IO::TransltText) && !(lCtx->func()->io(iIO)->flg()&TPrmTempl::CfgLink)));
-	if(lCtx->func()->io(iIO)->flg()&TPrmTempl::CfgLink)
+	// Do not save dynamically updated and fixed ones
+	if(iIO == lCtx->idFreq || iIO == lCtx->idStart || iIO == lCtx->idStop || iIO == lCtx->idErr ||
+		iIO == lCtx->idSh || iIO == lCtx->idNm || iIO == lCtx->idDscr || iIO == lCtx->idThis)
+	    continue;
+
+	IO *oIO = lCtx->func()->io(iIO);
+	cfg.cfg("ID").setS(oIO->id());
+	cfg.cfg("VALUE").setNoTransl(!(oIO->type() == IO::String &&
+		(oIO->flg()&IO::TransltText) && !(oIO->flg()&TPrmTempl::CfgLink)));
+	if(oIO->flg()&TPrmTempl::CfgLink)
 	    cfg.cfg("VALUE").setS(lCtx->lnkAddr(iIO));
 	else cfg.cfg("VALUE").setS(lCtx->getS(iIO));
 	TBDS::dataSet(io_bd, owner().owner().nodePath()+owner().tbl(type())+"_io", cfg);
     }
+
+    //Save the dynamic parameters
+    vector<string> list;
+    vlList(list);
+    cfg.cfg("VALUE").setNoTransl(true);
+    for(unsigned iL = 0; iL < list.size(); iL++) {
+	if(!(vlAt(list[iL]).at().fld().flg()&TVal::Dynamic)) continue;
+	cfg.cfg("ID").setS(list[iL]);
+	cfg.cfg("VALUE").setS(vlAt(list[iL]).at().getS());
+	TBDS::dataSet(io_bd, owner().owner().nodePath()+owner().tbl(type())+"_io", cfg);
+    }
 }
 
-void TMdPrm::upValStd( )
+void TMdPrm::upValStd( int64_t tm )
 {
     if(!isStd()) return;
 
@@ -1381,14 +1437,14 @@ void TMdPrm::upValStd( )
 	pVal = vlAt(ls[iEl]);
 	if(!(pVal.at().fld().flg()&TVal::DirRead) || (pVal.at().fld().flg()&TVal::Dynamic) || owner().inWr(pVal.at().fld().reserve()))
 	    continue;
-	pVal.at().set(owner().getVal(pVal.at().fld().reserve(),w_err), 0, true);
+	pVal.at().set(owner().getVal(pVal.at().fld().reserve(),w_err), tm, true);
     }
 
     //Alarm set
     acqErr.setVal(w_err.getVal());
 }
 
-void TMdPrm::upValLog( bool first, bool last, double frq )
+void TMdPrm::upValLog( bool first, bool last, double frq, int64_t tm )
 {
     if(!isLogic() || !lCtx->func())	return;
 
@@ -1419,68 +1475,13 @@ void TMdPrm::upValLog( bool first, bool last, double frq )
 	if(lCtx->idDscr >= 0 && lCtx->ioMdf(lCtx->idDscr)) setDescr(lCtx->getS(lCtx->idDscr));
 
 	//Put values to the attributes and archives in the passive archiving mode
-	lCtx->archAttrs(this);
+	lCtx->archAttrs(this, tm);
     } catch(TError &err) {
 	mess_warning(err.cat.c_str(),"%s",err.mess.c_str());
 	mess_warning(nodePath().c_str(),_("Error of the calculation template."));
     }
 
     acqErr.setVal("");	//But it is not used for the type
-}
-
-TVariant TMdPrm::objFuncCall( const string &iid, vector<TVariant> &prms, const string &user_lang )
-{
-    //bool attrAdd( string id, string name, string tp = "real", string selValsNms = "" ) - attribute <id> and <name> for type <tp> add.
-    //  id, name - new attribute id and name;
-    //  tp - attribute type [boolean | integer | real | string | text | object] + selection mode [sel | seled] + read only [ro];
-    //  selValsNms - two lines with values in first and it's names in first (separated by ";").
-    if(iid == "attrAdd" && prms.size() >= 1) {
-	if(!enableStat() || !isLogic())	return false;
-	TFld::Type tp = TFld::Real;
-	string stp, stp_ = (prms.size() >= 3) ? prms[2].getS() : "real";
-	stp.resize(stp_.length());
-	std::transform(stp_.begin(), stp_.end(), stp.begin(), ::tolower);
-	if(stp.find("boolean") != string::npos)		tp = TFld::Boolean;
-	else if(stp.find("integer") != string::npos)	tp = TFld::Integer;
-	else if(stp.find("real") != string::npos)	tp = TFld::Real;
-	else if(stp.find("string") != string::npos ||
-		stp.find("text") != string::npos)	tp = TFld::String;
-	else if(stp.find("object") != string::npos)	tp = TFld::Object;
-
-	unsigned flg = TVal::Dynamic;
-	if(stp.find("sel") != string::npos)	flg |= TFld::Selectable;
-	if(stp.find("seled") != string::npos)	flg |= TFld::SelEdit;
-	if(stp.find("text") != string::npos)	flg |= TFld::FullText;
-	if(stp.find("ro") != string::npos)	flg |= TFld::NoWrite;
-
-	string	sVals = (prms.size() >= 4) ? prms[3].getS() : "";
-	string	sNms = TSYS::strLine(sVals, 1);
-	sVals = TSYS::strLine(sVals, 0);
-
-	MtxAlloc res(elem().resEl(), true);
-	unsigned aId = elem().fldId(prms[0].getS(), true);
-	if(aId < elem().fldSize()) {
-	    if(prms.size() >= 2 && prms[1].getS().size()) elem().fldAt(aId).setDescr(prms[1].getS());
-	    elem().fldAt(aId).setFlg(elem().fldAt(aId).flg()^((elem().fldAt(aId).flg()^flg)&(TFld::Selectable|TFld::SelEdit|TFld::FullText|TFld::NoWrite)));
-	    elem().fldAt(aId).setValues(sVals);
-	    elem().fldAt(aId).setSelNames(sNms);
-	    elem().fldAt(aId).setLen(SYS->sysTm());
-	}
-	else if(!vlPresent(prms[0].getS()))
-	    elem().fldAdd(new TFld(prms[0].getS().c_str(),prms[(prms.size()>=2)?1:0].getS(),tp,flg,i2s(SYS->sysTm()).c_str(),"",sVals,sNms));
-	return true;
-    }
-    //bool attrDel( string id ) - attribute <id> remove.
-    if(iid == "attrDel" && prms.size() >= 1) {
-	if(!enableStat() || !isLogic())	return false;
-	MtxAlloc res(elem().resEl(), true);
-	unsigned aId = elem().fldId(prms[0].getS(), true);
-	if(aId == elem().fldSize())	return false;
-	try { elem().fldDel(aId); } catch(TError&) { return false; }
-	return true;
-    }
-
-    return TParamContr::objFuncCall(iid, prms, user_lang);
 }
 
 void TMdPrm::vlGet( TVal &val )
@@ -1607,7 +1608,7 @@ void TMdPrm::cntrCmdProc( XMLNode *opt )
 //***************************************************
 //* Logical type parameter's context                *
 TMdPrm::TLogCtx::TLogCtx( TCntrNode *iobj, const string &name ) : TPrmTempl::Impl(iobj, name.c_str()),
-    chkLnkNeed(false), idFreq(-1), idStart(-1), idStop(-1), idErr(-1), idSh(-1), idNm(-1), idDscr(-1)
+    chkLnkNeed(false), idFreq(-1), idStart(-1), idStop(-1), idErr(-1), idSh(-1), idNm(-1), idDscr(-1), idThis(-1)
 {
 
 }
@@ -1630,56 +1631,7 @@ bool TMdPrm::TLogCtx::lnkInit( int num, bool toRecnt )
     map<int,SLnk>::iterator it = lnks.find(num);
     if(it == lnks.end() || it->second.addrSpec.size())	return false;
 
-    string atp, atp_m, atp_sub, ai, mode;
-    int reg, off;
-
-    it->second.addrSpec = "";
-    off = 0;
-    atp = TSYS::strParse(it->second.addr, 0, ":", &off);
-    if(atp.empty()) return true;
-    atp_m = TSYS::strParse(atp, 0, "_");
-    atp_sub = TSYS::strParse(atp, 1, "_");
-    ai  = TSYS::strParse(it->second.addr, 0, ":", &off);
-    if(ai.empty()) return true;
-    reg = strtol(ai.c_str(), NULL, 0);
-    mode  = TSYS::strParse(it->second.addr, 0, ":", &off);
-    bool justWr = (mode.find("w") != string::npos && mode.find("r") == string::npos);
-    if(!justWr)	((TMdPrm*)obj)->owner().regVal(reg, atp_m);
-    if(atp[0] == 'R') {
-	if(atp_sub == "b") {
-	    atp += TSYS::strParse(ai, 1, ".");
-	    ai = TSYS::strParse(ai, 0, ".");
-	}
-	else if(atp_sub == "i4" || atp_sub == "u4" || atp_sub == "f") {
-	    int reg2 = TSYS::strParse(ai,1,",").empty() ? (reg+1) : strtol(TSYS::strParse(ai,1,",").c_str(), NULL, 0);
-	    if(!justWr) ((TMdPrm*)obj)->owner().regVal(reg2, atp_m);
-	    ai = (mode.find("~") == string::npos) ? TSYS::strMess("%d,%d", reg, reg2) :
-						    TSYS::strMess("%d,%d", reg2, reg);
-	}
-	else if(atp_sub == "i8" || atp_sub == "d") {
-	    int reg2 = TSYS::strParse(ai,1,",").empty() ? (reg+1) : strtol(TSYS::strParse(ai,1,",").c_str(),NULL,0);
-	    int reg3 = TSYS::strParse(ai,2,",").empty() ? (reg2+1) : strtol(TSYS::strParse(ai,2,",").c_str(),NULL,0);
-	    int reg4 = TSYS::strParse(ai,3,",").empty() ? (reg3+1) : strtol(TSYS::strParse(ai,3,",").c_str(),NULL,0);
-	    if(!justWr) {
-		((TMdPrm*)obj)->owner().regVal(reg2, atp_m);
-		((TMdPrm*)obj)->owner().regVal(reg3, atp_m);
-		((TMdPrm*)obj)->owner().regVal(reg4, atp_m);
-	    }
-	    ai = (mode.find("~") == string::npos) ? TSYS::strMess("%d,%d,%d,%d", reg, reg2, reg3, reg4) :
-						    TSYS::strMess("%d,%d,%d,%d", reg4, reg3, reg2, reg);
-	}
-	else if(atp_sub[0] == 's') {
-	    int rN = vmax(0,vmin(100,strtol(TSYS::strParse(ai,1,",").c_str(), NULL, 0)));
-	    if(rN == 0) rN = 10;
-	    if(!justWr) for(int iR = reg; iR < reg+rN; iR++) ((TMdPrm*)obj)->owner().regVal(iR, atp_m);
-	    ai = TSYS::strMess("%d,%d", reg, rN);
-	}
-    }
-    else if(atp != "C" && atp != "CI")	return false;
-
-    it->second.addrSpec = atp+":"+ai+":"+mode;
-
-    return true;
+    return (it->second.addrSpec=((TMdPrm*)obj)->owner().regVal(it->second.addr)).size();
 }
 
 bool TMdPrm::TLogCtx::lnkActive( int num )
@@ -1721,7 +1673,7 @@ bool TMdPrm::TLogCtx::lnkOutput( int num, const TVariant &vl )
 void TMdPrm::TLogCtx::cleanLnks( bool andFunc )
 {
     TPrmTempl::Impl::cleanLnks(andFunc);
-    idFreq = idStart = idStop = idErr = idSh = idNm = idDscr = -1;
+    idFreq = idStart = idStop = idErr = idSh = idNm = idDscr = idThis = -1;
 }
 
 string TMdPrm::TLogCtx::lnkHelp( )

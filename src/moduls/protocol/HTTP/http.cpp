@@ -36,7 +36,7 @@
 #define MOD_NAME	trS("HTTP-realization")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"3.9.5"
+#define MOD_VER		"3.11.0"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides support for the HTTP protocol for WWW-based user interfaces.")
 #define LICENSE		"GPL2"
@@ -580,7 +580,7 @@ void TProt::cntrCmdProc( XMLNode *opt )
 		ctrMkNode("fld",opt,-1,"/prm/cfg/tmplMainPage",_("HTML template of the main page"),RWRWR_,"root",SPRT_ID,3,
 		    "tp","str", "dest","sel_ed", "select","/prm/cfg/tmplMainPageList");
 		ctrMkNode("fld",opt,-1,"/prm/cfg/authSesDB",_("DB of the active authentication sessions"),RWRWR_,"root",SPRT_ID,4,
-		    "tp","str", "dest","select", "select","/db/list:onlydb",
+		    "tp","str", "dest","select", "select","/db/list:onlydb|nostor",
 		    "help",(TMess::labStor()+"\n"+
 			_("Set to empty to disable using the external table of the active authentication sessions.")).c_str());
 		if(authSessTbl().size())
@@ -815,8 +815,9 @@ bool TProtIn::mess( const string &reqst, string &answer )
 		    if((cntEl=cnt.find("user")) != cnt.end())	user = cntEl->second;
 		    if((cntEl=cnt.find("pass")) != cnt.end())	pass = cntEl->second;
 		    if(mod->autoLogGet(sender) == user ||
-			((!mod->allowUsersAuth().size() || (allowUser=TRegExp("(^|;)"+user+"(;|$)").test(mod->allowUsersAuth()))) &&
-			    SYS->security().at().usrPresent(user) && SYS->security().at().usrAt(user).at().auth(pass)))
+			((mod->allowUsersAuth().empty() || (allowUser=TRegExp("(^|;)"+user+"(;|$)").test(mod->allowUsersAuth()))) &&
+			    SYS->security().at().usrPresent(user) && (allowUser=SYS->security().at().usrAt(user).at().alowRemAuth()) &&
+			    SYS->security().at().usrAt(user).at().auth(pass)))
 		    {
 			string prevUser;
 			if(sesId) { prevUser = mod->sesCheck(sesId); mod->sesClose(sesId); }

@@ -2482,6 +2482,7 @@ void DevelWdgView::wdgPopup( )
     int sel_cnt;
     vector<DevelWdgView*> sel_wdgs;
     QMenu popup;
+    QAction *actRefresh = NULL;
 
     //Cancel new widget inserting
     QAction *act = mainWin()->actGrpWdgAdd->checkedAction();
@@ -2503,6 +2504,14 @@ void DevelWdgView::wdgPopup( )
 	popup.addAction(actExitEdit);
     }
     else {
+	// Refresh the widget from VCAEngine
+	QImage ico_t;
+	if(!ico_t.load(TUIS::icoGet("reload",NULL,true).c_str())) ico_t.load(":/images/reload.png");
+	actRefresh = new QAction(QPixmap::fromImage(ico_t), _("Refresh the widget"), this);
+	actRefresh->setStatusTip(_("Press for refreshing the widget from VCAEngine."));
+	popup.addAction(actRefresh);
+	popup.addSeparator();
+
 	// Insert item actions
 	if(!selectChilds(&sel_cnt,&sel_wdgs).empty()) {
 	    popup.addAction(mainWin()->actVisItDel);
@@ -2577,7 +2586,8 @@ void DevelWdgView::wdgPopup( )
     }
 
     //Execute of menu
-    popup.exec(QCursor::pos());
+    QAction *rez = popup.exec(QCursor::pos());
+    if(rez && rez == actRefresh) load("");
     popup.clear();
 }
 

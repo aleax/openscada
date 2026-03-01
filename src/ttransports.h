@@ -54,6 +54,8 @@ class TTransportIn : public TCntrNode, public TConfig
 	TTransportIn( const string &id, const string &db, TElem *el );
 	virtual ~TTransportIn( );
 
+	string objName( );
+
 	TCntrNode &operator=( const TCntrNode &node );
 
 	string	id( )		{ return mId; }
@@ -142,6 +144,8 @@ class TTransportIn : public TCntrNode, public TConfig
 	int	mLogItLim	:21;
 	int	mLogTp		:3;
 	int	mLogAgrTm	:4;
+	int	mLogFSize	:8;
+	int	mLogFCnt	:8;
 	int	mLogLstDt, mLogFHD;
 	time_t	mLogLstDtTm;
 	deque<string>	mLog;
@@ -158,6 +162,8 @@ class TTransportOut : public TCntrNode, public TConfig
 	//Methods
 	TTransportOut( const string &id, const string &db, TElem *el );
 	virtual ~TTransportOut( );
+
+	string objName( );
 
 	bool isNetwork( );
 	bool isFromInput( )		{ return !mAssociateSrcO.freeStat(); }
@@ -246,6 +252,8 @@ class TTransportOut : public TCntrNode, public TConfig
 	int	mLogItLim	:21;
 	int	mLogTp		:3;
 	int	mLogAgrTm	:4;
+	int	mLogFSize	:8;
+	int	mLogFCnt	:8;
 	int	mLogLstDt, mLogFHD;
 	time_t	mLogLstDtTm;
 	deque<string>	mLog;

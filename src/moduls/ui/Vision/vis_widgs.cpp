@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_widgs.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -858,11 +858,6 @@ TextEdit::TextEdit( QWidget *parent, bool prev_dis ) :
 
     edFld = new QTextEdit(this);
     edFld->setContextMenuPolicy(Qt::CustomContextMenu);
-#if QT_VERSION >= 0x050A00
-    edFld->setTabStopDistance(20);
-#else
-    edFld->setTabStopWidth(20);
-#endif
     edFld->setAcceptRichText(false);
     edFld->setLineWrapMode(QTextEdit::NoWrap);
     setFocusProxy(edFld);
@@ -934,6 +929,13 @@ void TextEdit::setText( const QString &itext )
     isInit = false;
 
     mText = itext;
+
+    int tabW = QFontMetrics(edFld->document()->defaultFont()).size(Qt::TextSingleLine,"00000000").width();
+#if QT_VERSION >= 0x050A00
+    edFld->setTabStopDistance(tabW);
+#else
+    edFld->setTabStopWidth(tabW);
+#endif
 }
 
 void TextEdit::setSnthHgl( XMLNode nd )

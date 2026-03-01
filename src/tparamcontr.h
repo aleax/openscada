@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tparamcontr.h
 /***************************************************************************
- *   Copyright (C) 2003-2022 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -86,6 +86,8 @@ class TParamContr : public TConfig, public TValue
 
 	TController &owner( ) const;
 
+	bool justCreated( )	{ return mJustCreated; }
+
 	//Attributes
 	time_t	mRdPrcTm;	//Redundancy processing time, mostly for the dynamic DAQ attributes
 
@@ -94,6 +96,7 @@ class TParamContr : public TConfig, public TValue
 	void cntrCmdProc( XMLNode *opt );	//Control interface command process
 
 	void load_( TConfig *cfg );
+	virtual void loadVal( const string &attr = "" )	{ }
 	void save_( );
 	void postEnable( int flag );
 	void preDisable( int flag );
@@ -122,6 +125,8 @@ class TParamContr : public TConfig, public TValue
 	string	mId;
 
 	TTypeParam	*tpParm;
+
+	unsigned mJustCreated: 1;
 };
 
 }

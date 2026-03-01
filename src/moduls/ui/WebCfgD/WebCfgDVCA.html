@@ -44,8 +44,13 @@
     #gen-pnl-right td.content div.elem span { padding-right: 5px; }
     #gen-pnl-right td.content div.elem span.label { white-space: nowrap; }
     #gen-pnl-right td.content div.elem span.const { font-weight: bold; white-space: normal; }
-    #gen-pnl-right td.content div.elem textarea { width: 98%; }
-    #gen-pnl-right td.content div.elem textarea + div { padding-left: 10px; }
+    #gen-pnl-right td.content div.elem textarea { width: 98%; font: 15px 'Open Sans', monospace; }
+    #gen-pnl-right td.content div.elem div.TA_Cntr + div { padding-left: 10px; }
+    #gen-pnl-right td.content div.elem div.TA_Cntr { width: 98%; text-indent: 0; }
+    #gen-pnl-right td.content div.elem div.TA_Cntr textarea { display: block; white-space: pre; position: absolute; margin: 0; border-radius: 0; border: 2px solid #685972; padding: 2px; background-color: transparent; resize: none; caret-color: black; }
+    #gen-pnl-right td.content div.elem div.TA_Cntr div.TA_BD { display: block; position: absolute; overflow: auto; background-color: #fff; border: 2px solid #685972; padding: 2px; }
+    #gen-pnl-right td.content div.elem div.TA_Cntr div.TA_HGLs { white-space: pre; word-wrap: break-word; /*color: transparent;*/ font: 15px 'Open Sans', monospace; }
+    #gen-pnl-right td.content div.elem div.TA_Cntr div.TA_HGLs span { padding: 0; }
     #gen-pnl-right td.content fieldset.elem { margin : 0px; margin-bottom: 2px; padding: 3px; }
     #gen-pnl-right td.content div.table { width: 800px; border: 1px solid gray; height: 200px; background-color: white; overflow: auto; padding: 2px; }
     #gen-pnl-right td.content table.elem { border: 1px solid black; border-collapse: collapse; empty-cells: show; text-indent: 0px; }
@@ -83,7 +88,9 @@
 <body alink='#33ccff' link='#3366ff' text='#000000' vlink='#339999'>
 <div id='gen-pnl-up'><div>
   <button id='actLoad' class='inactive' title='###Load###'><img src='/WebCfgD/img_load' /></button>
+  <button id='actLoad_f' class='active' title='###Load forcibly###'><img src='/WebCfgD/img_load_f' /></button>
   <button id='actSave' class='inactive' title='###Save###'><img src='/WebCfgD/img_save' /></button>
+  <button id='actSave_f' class='active' title='###Save forcibly###'><img src='/WebCfgD/img_save_f' /></button>
   <img src='/WebCfgD/img_line' />
   <button id='actUp' class='inactive' title='###Up###'><img src='/WebCfgD/img_up' /></button>
   <button id='actPrevious' class='inactive' title='###Back###'><img src='/WebCfgD/img_previous' /></button>

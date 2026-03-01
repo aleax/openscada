@@ -652,9 +652,10 @@
 <li> <i>Пароль</i> — поле для зміни пароля користувача. Завжди відображає "********".</li>
 <li> <i>Мова</i> — мова користувача для контексту динамічних повідомлень та синтезу мови користувацького інтерфейсу. Порожньо для системної мови.</li>
 <li> <i>Зображення користувача</i> — вказує зображення користувача. Зображення може бути завантажено або вивантажено.</li>
+<li> <i>Дозволити віддалену автентифікацію</i> — використовується модулями віддаленого доступу для дозволу автентифікації користувача.</li>
 <li> <i>Групи</i> — таблиця з переліком груп користувачів та ознакою приналежності користувача до відповідної групи.</li>
 <li> <i>Сховище</i> — зберігання даних користувача, з відстеженням наявності даних у різних сховищах та наданням послідовного видалення дублікатів.</li></ul>
-<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:778px;"><a class="image" href="http://oscada.org/wiki/File:QTCfg_subsys_sec_user_uk.png"><img class="thumbimage" height="736" src="files/QTCfg_subsys_sec_user_uk.png" width="776" /></a>  <div class="thumbcaption">Рис. 4.2b. Вкладка "Користувач" сторінки користувача підсистеми "Безпека".</div></div></div></div>
+<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:772px;"><a class="image" href="http://oscada.org/wiki/File:QTCfg_subsys_sec_user_uk.png"><img class="thumbimage" height="779" src="files/QTCfg_subsys_sec_user_uk.png" width="770" /></a>  <div class="thumbcaption">Рис. 4.2b. Вкладка "Користувач" сторінки користувача підсистеми "Безпека".</div></div></div></div>
 <p>Для конфігурації групи користувачів надається сторінка, що містить тільки вкладку "Група" (Рис.4.2c). Вкладка містить конфігураційні дані профілю групи користувачів, які може змінити тільки привілейований користувач:
 </p>
 <ul><li> <i>Ім'я</i> — інформація про ім'я (ідентифікатор) групи користувачів.</li>
@@ -721,9 +722,9 @@
 <li> <i>Запит</i> — містить дані запиту у обраному режимі представлення.</li>
 <li> <i>Відповідь</i> — надає дані відповіді у обраному режимі представлення.</li></ul>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:783px;"><a class="image" href="http://oscada.org/wiki/File:QTCfg_subsys_tr_mod_tr_otr_req_uk.png"><img class="thumbimage" height="713" src="files/QTCfg_subsys_tr_mod_tr_otr_req_uk.png" width="781" /></a>  <div class="thumbcaption">Рис. 4.3e. Вкладка "Запит" сторінки вихідного транспорту модуля підсистеми "Транспорти".</div></div></div></div>
-<p><span id="TrDiagnostic" title="#TrDiagnostic">Вхідний та вихідний транспорти також містять вкладку "Лог ВВ"</span> (Рис.4.3f). Вкладка надається для загального контролю, спостереження та вивчення трафіку через транспорти і включає поле логу щодо довжини, обмеження блоку, тип, час агрегації і сам текстовий простір. Для вимкнення логу можете поле довжини логу встановити у нуль (0) та -1 для запису до файлу.
+<p><span id="TrDiagnostic" title="#TrDiagnostic">Вхідний та вихідний транспорти також містять вкладку "Лог ВВ"</span> (Рис.4.3f). Вкладка надається для загального контролю, спостереження та вивчення трафіку через транспорти і включає поле логу щодо довжини, обмеження блоку, тип, час агрегації і сам текстовий простір. Для вимкнення логу можете поле довжини логу встановити у нуль (0) та -1 для запису до файлу. Запис до файлу відбувається для ім'я файлів "<b>[in|out]_{TrModule}_{TrId}.log</b>", із їх ротацією за визначеним розміром і кількістю, і стисненням файлів ротації. 
 </p>
-<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:1053px;"><a class="image" href="http://oscada.org/wiki/File:QTCfg_subsys_tr_mod_tr_log_uk.png"><img class="thumbimage" height="764" src="files/QTCfg_subsys_tr_mod_tr_log_uk.png" width="1051" /></a>  <div class="thumbcaption">Рис. 4.3f. Вкладка "Лог ВВ" сторінки вхідного транспорту модуля підсистеми "Транспорти".</div></div></div></div>
+<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:1053px;"><a class="image" href="http://oscada.org/wiki/File:QTCfg_subsys_tr_mod_tr_log_uk.png"><img class="thumbimage" height="1250" src="files/QTCfg_subsys_tr_mod_tr_log_uk.png" width="1051" /></a>  <div class="thumbcaption">Рис. 4.3f. Вкладка "Лог ВВ" сторінки вхідного і вихідного транспорту модуля підсистеми "Транспорти".</div></div></div></div>
 <h3><span class="mw-headline" id=".D0.9F.D1.96.D0.B4.D1.81.D0.B8.D1.81.D1.82.D0.B5.D0.BC.D0.B0_.22.D0.A2.D1.80.D0.B0.D0.BD.D1.81.D0.BF.D0.BE.D1.80.D1.82.D0.BD.D1.96_.D0.BF.D1.80.D0.BE.D1.82.D0.BE.D0.BA.D0.BE.D0.BB.D0.B8.22"><span class="mw-headline-number">4.4</span> Підсистема "Транспортні протоколи"</span></h3>
 <p>Підсистема є модульною. Для конфігурації підсистеми передбачено кореневу сторінку підсистеми "Транспортні протоколи", що містить вкладку "Модулі". Вкладка "Модулі" (Рис.4.1b) містить перелік модулів підсистеми "Транспортні протоколи" та ідентична для всіх модульних підсистем.
 </p><p>Кожний модуль підсистеми "Транспортні протоколи" надає конфігураційну сторінку з вкладкою "Модуль". У вкладці "Модуль" міститься інформація про модулі підсистеми "Транспортні протоколи" (Рис.4.1d), склад якої ідентичний для всіх модулів.
@@ -907,12 +908,11 @@
 </p>
 <ul><li> <i>Період отримання даних</i> — вказує на періодичність задачі активного архівування, у мілісекундах. Максимальна деталізація або мінімальний період активних архівів фактично визначається цим значенням.</li>
 <li> <i>Рівень пріоритету задачі отримання даних</i> — встановлює пріоритет задачі активного архівування. Використовується при плануванні задач операційною системою. У випадку наявності доступу це поле включає планування задачі архівації у режимі реального часу та з визначеним пріоритетом інакше модифікує параметр "nice" задачі.</li>
-<li> <i>Примусово встановлювати мітку часу у поточний час</i> — мітка часу отриманих при активній архівації значень примусово встановлюється у поточний час, замінюючи час джерела даних.</li>
 <li> <i>Режим формування ID атрибуту автоматично створюваних архівів</i> — режим формування ідентифікатору при обранні архівування у вкладці "Архівування" DAQ-параметрів.</li>
 <li> <i>Кількість</i> — деталізована кількість архівів значень із загальною статистикою щодо них: увімкнено, без джерела (пасивне), помилка (відсутнє джерело), втрачене (порожнє сховище), подвійних посилань.</li>
 <li> <i>Архіви значень</i> — сам перелік архівів значень.</li>
 <li> <i>Видалити усе ...</i> — групові операції видалення усього без джерела - пасивні, із помилкою джерела - джерело відсутнє, втрачені архіви - порожня сховище, подвійних посилань.</li></ul>
-<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:875px;"><a class="image" href="http://oscada.org/wiki/File:QTCfg_subsys_arch_val_uk.png"><img class="thumbimage" height="724" src="files/QTCfg_subsys_arch_val_uk.png" width="873" /></a>  <div class="thumbcaption">Рис. 4.6c. Вкладка "Значення" підсистеми "Архіви-Історія".</div></div></div></div>
+<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:868px;"><a class="image" href="http://oscada.org/wiki/File:QTCfg_subsys_arch_val_uk.png"><img class="thumbimage" height="700" src="files/QTCfg_subsys_arch_val_uk.png" width="866" /></a>  <div class="thumbcaption">Рис. 4.6c. Вкладка "Значення" підсистеми "Архіви-Історія".</div></div></div></div>
 <p>Вкладка "Модулі" (Рис.4.1b) містить перелік модулів підсистеми "Архіви-Історія" та ідентична для всіх модульних підсистем.
 </p><p>Архів значень підсистеми "Архіви-Історія" надає конфігураційну сторінку з вкладками "Архів", "Архіватори" та "Значення".
 </p><p>Вкладка "Архів" (Рис.4.6d) містить основні налаштування архіву у складі:
@@ -1934,5 +1934,5 @@ service openscada-lts-server start           <span class="c"># для SysVinit</
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Program_manual/uk">Documents/Program_manual/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Program_manual/uk">Documents/Program_manual/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

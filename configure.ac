@@ -2,11 +2,11 @@ AC_PREREQ(2.50)
 
 # After any LTS release append there the third stabilisation level/number to the version
 #  Don't change the version string but it uses in whole to replace by a real one into the automatic builder.
-AC_INIT(OpenSCADA, [0.9.8.5], roman@oscada.org)
+AC_INIT(OpenSCADA, [0.9.9], roman@oscada.org)
 
 # Increase the major for next Work version.
 # Increase the minor after any significant changes into API of the Work/LTS version
-oscd_LIBREVISION="3:15:0"
+oscd_LIBREVISION="3:16:0"
 
 AC_PREFIX_DEFAULT(/usr)
 oscd_modulpref="oscd_"
@@ -159,12 +159,19 @@ AC_CHECK_HEADERS([crypt.h], AC_SEARCH_LIBS(crypt,[crypt]), AC_MSG_NOTICE([crypt.
 AC_SEARCH_LIBS(deflate, [z], [], AC_MSG_ERROR([Z library isn't found. Install or check the libz package!]))
 
 # Check for the PCRE library using in the OpenSCADA core
-CXXFLAGS="$CXXFLAGS $($PKG_CONFIG --cflags libpcre)"
-AC_CHECK_HEADERS([pcre.h], [], AC_MSG_ERROR([The PCRE header isn't found. Install or check the PCRE developing package!]))
-AC_SEARCH_LIBS(pcre_compile, [pcre], [
-    AC_SEARCH_LIBS(pcre16_compile, [pcre16], AC_DEFINE(HAVE_PCRE16, 1, [PCRE16 is allowed]))
-    AC_SEARCH_LIBS(pcre32_compile, [pcre32], AC_DEFINE(HAVE_PCRE32, 1, [PCRE32 is allowed]))
-], AC_MSG_ERROR([The PCRE library isn't found. Install or check the PCRE package!]))
+PKG_CHECK_MODULES([libpcre2], [libpcre2-8 > 10.0], [
+    CXXFLAGS="$CXXFLAGS $($PKG_CONFIG --cflags libpcre2-8)"
+    AC_SEARCH_LIBS(pcre2_compile_8, [pcre2-8], AC_DEFINE(HAVE_PCRE_2, 1, [PCRE2 is allowed]))
+    AC_SEARCH_LIBS(pcre2_compile_16, [pcre2-16], AC_DEFINE(HAVE_PCRE16, 1, [PCRE2-16 is allowed]))
+    AC_SEARCH_LIBS(pcre2_compile_32, [pcre2-32], AC_DEFINE(HAVE_PCRE32, 1, [PCRE2-32 is allowed]))
+], [
+    CXXFLAGS="$CXXFLAGS $($PKG_CONFIG --cflags libpcre)"
+    AC_CHECK_HEADERS([pcre.h], [], AC_MSG_ERROR([The PCRE header isn't found. Install or check the PCRE developing package!]))
+    AC_SEARCH_LIBS(pcre_compile, [pcre], [
+	AC_SEARCH_LIBS(pcre16_compile, [pcre16], AC_DEFINE(HAVE_PCRE16, 1, [PCRE16 is allowed]))
+	AC_SEARCH_LIBS(pcre32_compile, [pcre32], AC_DEFINE(HAVE_PCRE32, 1, [PCRE32 is allowed]))
+    ], AC_MSG_ERROR([The PCRE library isn't found. Install or check the PCRE package!]))
+])
 
 # Check for the GD library using into the OpenSCADA core
 if test $enable_LibGD = yes; then

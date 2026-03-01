@@ -1277,6 +1277,12 @@ msgstr ""
 msgid "Press to exit the widget editing."
 msgstr ""
 
+msgid "Refresh the widget"
+msgstr ""
+
+msgid "Press for refreshing the widget from VCAEngine."
+msgstr ""
+
 msgid "Enter the widget editing"
 msgstr ""
 

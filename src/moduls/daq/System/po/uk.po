@@ -241,6 +241,12 @@ msgstr "Поріг зарядження початок, зупинка"
 msgid "Charge control threshold start, end"
 msgstr "Поріг контролю зарядження початок, кінець"
 
+msgid "User loading (%)"
+msgstr "Користувацьке навантаження (%)"
+
+msgid "System loading (%)"
+msgstr "Системне навантаження (%)"
+
 msgid "Number of file descriptor slots currently"
 msgstr "Поточна кількість слотів файлових дескрипторів"
 
@@ -287,8 +293,7 @@ msgid "Page table entries size (KiB)"
 msgstr "Розмір таблиці записів (КіБ)"
 
 msgid "Swapped-out virtual memory size by anonymous private pages (KiB)"
-msgstr ""
-"Розмір віртуальної пам'яті, вилучений анонімними приватними сторінками (КіБ)"
+msgstr "Розмір віртуальної пам'яті, вилучений анонімними приватними сторінками (КіБ)"
 
 msgid "Size of hugetlb memory portions (KiB)"
 msgstr "Розмір порцій пам'яті hugetlb (КіБ)"
@@ -381,6 +386,9 @@ msgstr "Планування збору"
 msgid "Priority of the acquisition task"
 msgstr "Пріоритет задачі збору даних"
 
+msgid "In cycle call for slow sources"
+msgstr "Цикл виклику повільних джерел"
+
 msgid "Standard"
 msgstr "Стандартний"
 
@@ -450,3 +458,4 @@ msgstr "SMART Диску"
 
 msgid "Up Time"
 msgstr "Час Дії"
+

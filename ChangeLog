@@ -1,5 +1,300 @@
+2026-03-01 Roman 0.9.9
+- CONCEPTUAL > Concentration of the different OpenSCADA-hosts on the common server,
+	both for IoT on OpenSCADA and not (fixes of the conceptual changes of the previous updates)
+    !!!!:LibsDB.vcaBase.wlb_Main.dynFrame: Advancing the frame implementation up to the possibility
+	of items real placing, linking, generic control, saving and restoring.
+    FIX:LibsDB.OscadaLibs.tmplib_base.initRemCntr: Fixing of saving the table of the remote OpenSCADA hosts
+	    after removing old ones.
+	Adding of direct freeing data of requests.
+	The key changed to force two symbols in HEX.
+	Allowed of updating the remote logical source objects for new sources.
+	The protection time of the execution increased to 60 seconds.
+    data/{oscada_plc.xml,oscada_server.xml}: Simplifying the station name for short remote identifiers.
+
+- CONCEPTUAL > Messages Translation (fixes of the conceptual changes of the previous updates)
+    LibsDB.vcaBase:
+	FIX:wlb_Main.ElViewGraph: The attribute "Dimension (ed)" set to the type "String (translate)" to restore
+	    the transitive translation of the DAQ-Source messages at the links in the DYNAMIC-MULTILANGUAGE mode.
+    FIX:DAQ.TDAQS,Archive.TArchives: Fixing dynamic translation of names of the redundant objects.
+    FIX:SYS,DAQ.{.,JavaLikeCalc}: TFunction::IO: Fixing-finishing of the default value translation
+	in the constructor and for the DAQ-Templates with its implementations.
+    FIX:SYS.TMess: Adding of processing prestored I18N messages in the long TMess::translGet() variant,
+	    which is called from objFuncCall(), instead the translation loss here.
+    FIX:DB: Preventing the warnings "Some messages completely cleaned for the base ..." for items with
+	no translation fields.
+    FIX:UI.VCAEngine: The configuration value fixed in translation on the tab "Links" and processing the field translation
+	    for values with the prefix "val:" and switching to its.
+
+- OpenSCADA libraries and projects:
+    LibsDB.OscadaLibs:
+	!:FIX:{tmplib_base,tmplib_DevLib}.UPS: Fixing of writing to the writable attributes.
+	tmplib_base:
+	    digAlarm,anUnif,anUnifSt,codeState: The input processing procedure added by a parameter "args"
+		as a link to arguments of the main procedure.
+	    !!!!:UPS: Expanding by implementing devices directly in this template starting from Must EP2X.
+		!!!: Appending of attributes transferring in parameters on the template base with their definition
+		    in the new attribute "Elements definition (defs)".
+		Adding the alarm() function for true control of borders with hysteresis.
+	    !!:FIX:manInUnif: Preventing of setting stored value to PLC at start, so overwriting actual one,
+		also at the signal out the scale.
+	    !!:FIX:DiskSMART: Adding the input processing procedure for processing
+		    specific fields and adding new derivative fields.
+		The "Item definitions" field added a default list of specific interpretation the SMART fields.
+		Improving some original messages.
+	    anUnif: The alarm message of signal exceeding hardware border added by this wrong value.
+	tmplib_DevLib:
+	    mbBase,ergomera625: Improving the syntax highlight rules for types like to "u4".
+	    !!!!:IEC62056: Expanding by support part 21 (direct local data exchange) and improvements:
+		- adding input procedure for processing read OBISes;
+		- list of OBISes appeded by description and the syntax higflight;
+		- adding an option of control bytes LE order of integers;
+		- ID of the attribute of representing OBIS appended by "ClassId" and "a";
+		- "ClassId" of OBIS expanded up to two bytes;
+		- trimming the visible strings up to first zero byte;
+		- adding preset devices with known main OBISes;
+		- address field expanded for support single digit like to SN;
+		- the "tr" and "ctx" attributes moved from IO.
+	    !!:mbBase: Expanded by an input procedure for customizing without changing the template.
+		!!: Expanding in support by the types "Int8 (i8)" and "Double (d)", also as by recreation
+		    attributes with changed type and removing attributes are missing in the items list.
+		Allowing to specify address of the register in HEX and OCTAL.
+	Security_user,Transport_in.{Sockets,SSL}::RemCntr: Appending detailed description of the objects
+	    target and using.
+    LibsDB.vcaBase:
+	wlb_Main:
+	    The library appended by an extra icon 'weath13n' for the widget "Weather (weather)".
+	    !!:FIX:TextLab,ImgLab: Expanding for processing conflict states "false && false"
+		    and "true && true" taking the parameters from item [2] and [3].
+		!!: Adding alarms generation from the "Error (err)" attribute.
+		FIX: Renaming the states name "Enable" to "Enabled" and "Disable" to "Disabled".
+		FIX: Unifying the alarms blinking with just changing work color to alarm one in the second cycle.
+	    alarmsAct,alarmsSt: Adaptation to human-readable names in messages.
+	    !!!:FIX:storeHouse: Moving the Control Panel formation and updating to
+		    the table updating code.
+		!!:FIX: Separating data preparing part from formation the visual data
+		    for early preparing the lists and with limiting time of processed items.
+		!: Appending to processing the event ws_TableEdit of checking validity row and column.
+		!: The retry cycles and updating rewrote for specifying time in toCalcCycles in seconds
+		    and updating after its elapsing.
+		FIX: Preventing of show second filter field in the item form after change the user.
+		FIX: Fixing the images overview at selecting in the file combobox.
+		Specifying the transaction mode in all SQLReq() calls.
+		The control panel appended by the selection fields.
+		Rewrote in preparing the column list for filters with using redefined names of the standard fields
+		    "NAME", "DSCR", and with true sorting.
+		In file sizes used new function SYS.cpct2str().
+	    FIX:ImgLab: Taking the background color even empty from images list at its presence.
+		FIX: Setting width of the border to 2 when it is zero at the selection blinking,
+		    that is for active elements.
+		Format of the attribute "Images (imgs)" moved to the help, that is to the second line.
+	    FIX:objProps: Appending of tracing the user changing, appending for support real properties.
+	    ElCadr: Adding the attribute "Parameter: Force disable PID (prmNotPID)" for disabling
+		PID show at presence SP.
+	    cntrPaspExt: Hide attributes in EVAL.
+		Generating for user action messages at changing the editable properties.
+	    TextLab: Adapted to use the default background at its missing in "st_text".
+	wlb_doc:
+	    FIX:docRepYear: Fixing of processing the last value in year for data from archives.
+	    docUsersSet: Expanding by a possibility to specify-configure of used archivers.
+    Model.AGLKS.Model.DAQ_BlockCalc.gen_cnt: Appending the description by the field "MessName: {Name}".
+
+- API:
+    !!!!:Changes:
+	SYS.ResString: getVal() set to constant.
+	DAQ.TFunction: Switching the method <mStor> to ResString.
+    Appends:
+	SYS.CntrNode,Protocol.HTTP: Adding the service requests "select:/db/list" by an option "nostor"
+	    for the empty item.
+	SYS,UI.VCAEngine: Appending the definition "starts_with" as link to the STL::String function
+	    "compare(0,strlen(str),str) == 0" to replace compare() and find() in this role.
+	Archives,DAQ.DAQGate: The TMArchivator object appended by a reimplementation TMess::SRec with a container
+	    of storing double messages in one second.
+	SYS: The file's User API functions appended by fileRotate() for files rotation mostly the logging type.
+	    TCntrNode: new function nodeMessSnthHgl().
+	    XMLNode: The function load() appended of parsing pure HTML with an option LD_HTML.
+		The function save() appended by an option HoldEmptyAttr of holding empty attributes.
+	    XMLNodeObj: Added by the User API and API function childDel( AutoHD<XMLNodeObj> nd ).
+		The User API function setAttr() added by a synonym attrSet().
+	DAQ:
+	    TController,TParamContr: Adding a function justCreated() of detection the just creation.
+	    TParamContr: Added by a virtual function loadVal() of reloading all or one stored values.
+	    TPrmTempl.Impl.archAttrs(): Appended by a timestamp argument for using common timestamp in archiving.
+	    ModBus,OPC_UA,Siemens: The Controller Object added by a User API function value() of direct
+		value getting and setting at the source-specific address and through the address registering
+		for getting-setting in the generic pooling cycle of the source.
+	    JavaLikeCalc: The User API functions to string appended by sep2path().
+
+- SYS:
+    !!!!:Building: configure.ac: Core library version risen to 3:16:0 and the program version risen to 0.9.9.
+	!!!!: The module version of the subsystem "DAQ" risen to 16.
+	!!!!:.,DAQ.Siemens: Generic adaptation for building on Debian 13,
+	    adaptation for support PCRE2 since missing old PCRE libraries on Debian 13
+	    with moving the variable "vSz" to a definition TRegExp_vSz for old libraries.
+    DAQ.{TController,TParamContr},UI.VCAEngine.{WidgetLib,LWidget,Project,Page}:
+	Adding of saving just created containers together saving childs.
+    !!:XMLNode: The function load() appended of parsing pure HTML with: tags without closing,
+	    attributes without a value, attribute values without quoting, closing tags switching.
+	Added by the dubugging counters of creation/deletion.
+	The warning messages "Unfinished attribute ..." appended by the attribute name.
+    FIX:XMLNodeObj: The User API function load() switched to store result XML-tree after parsing errors.
+    FIX:TCntrNode: Treating the renamed IDs by TSYS::Code::oscdID before copying the Control Nodes.
+	The global function save() prevented in cleaning the node's modification state at warnings
+	    - for the possibility to repeat the saving on complex nodes.
+    Debug: Appending a menu item of clearing the Counters.
+    Some cleaned the User API function SYS::fileWrite() to prevent spare internal copying.
+
+- Security.User: The users appended by an option of allowing the remote authentication,
+    also as the empty storage of the changed groups is set to storage of this user at saving.
+
+- DAQ:
+    FIX: Preventing of freezing no connection to relative attribute links like "../test" with presence
+	this one as "test" parameter also.
+    FIX:messSet(),alarmSet(): Expanded in using the desription field "MessName: {Name}" of the top-level parameters
+	and the Controller Object for taking name of insertion to the text.
+    TPrmTempl::Impl: Storing the property "onlAttr" moved in generic to the controller object.
+    Appending the Parameter object by copying dynamic attributes with archives on the source attributes.
+    The User API functions attrAdd() of the DAQ-Parameter Object expanded in detection short form
+	of the attribute type - "bool", "int", "str" and "obj".
+    !!:FIX:{ModBus,OPC_UA,Siemens}.LogicLev: Preventing of wrong writing to PLC at RO links,
+	when the value changed in the procedure.
+    !!:LogicLev,ModBus,OPC_UA,Siemens: The User API functions attrAdd() and attrDel() of managing user
+	    attributes moved from LogicLev, ModBus, OPC_UA, Siemens to the core parameter object and for
+	    all dynamic parameters at dynElCntr().
+	!!: Adding of storing values of the user's dynamic attributes.
+	Stopping the controller object also with finishing the task, for finishing the stopping of long tasks.
+	Renaming loadIO() to loadVal() and saveIO() to saveVal().
+	The "updTm" attribute is set only for not "/cfg/attr_only".
+	Moving idThis to the attributes and used all them in preventing to storing.
+    Siemens,GPIO: Cleaning from spare virtual functions.
+    !!!!:FIX:Siemens: Moving the SELF_ISO_TCP mode to the generic outAt() function.
+	!!:FIX: Debugging the connection errors for the modes SELF_ISO_TCP and ISO_TCP on the actual S7-1500 connection.
+	FIX: Appending of the flags "F" parsing also in getVal() and setVal() for its accessing
+	    in the value direct reading/writing.
+	FIX: Repeating ISO_TCP initialisation after errors of timeout reading.
+    !!!:System: Adding the data acquisition of the slow sources per some cycle
+	    by the new configuration field "In cycle call for slow sources".
+	!!!:DA_SMART: Adding for support reading the NVMe Log with moving on parsing by RE
+		and reading string fields, like to temperature.
+	    Unification of devices detection with support by SMART.
+	    Expanded by cleaning attributes, which missing on disk at its switch.
+	!!:DA_PROC: Appended by obtaining the field "User loading (%)" and "System loading (%)"
+		from the file "/proc/{PID}/stat" also with the value concatenation for group selection.
+	    !: Appended by an attribute "Number of processes".
+	    FIX: Fixed in applying RE on content of the "cmdline" file, which is zero terminated per argument.
+	    Removing the spare mechanism of setting single value since missing such attributes right now,
+		only concatenated.
+	DA_UPS: Clearing the modification state of the transports.
+	DA_POWER: Renaming the message "Voltage minimum" to "Voltage minimum design".
+	Allowing of changing the scheduling configuration field in running.
+    !!:FIX:JavaLikeCalc: Fixing permission to the Function node after moving under ACL.
+	Some specific syntax highlight rules added by an old variant for QRegExp.
+    !!:FIX:LogicLev: Improving the parameter reflection mode by a possibility to connect later the missing
+	    at the start sources, also as unlinking-unlocking disabled sources.
+	Adding the parameter's calculation time by time of its branch at debugging.
+    !!:FIX:DAQGate: Fixing messSet() by taking parameter whole ID from the first line
+	    of the argument "prm" and with its normalisation by the prefix "prm_" removing.
+	!!:FIX: Set for writing to remote stations without checking the value at equality,
+	    due to the previous value can be not actual at situative reading.
+	FIX: Fixing in syncing for equal name nodes from different sources.
+	The transferring remote messages are appended by name of the Controller Object in way of
+	    the messSet() function, that is using the "MessName" field of the description.
+    !!:ModBus: Unified in registering values at the ModBus-specific address in other variant
+	    of the function regVal().
+	The Node and Protocol configuration parameters allowed to change during running the controller object.
+	Finishing of switching to the generic outAt().
+    BlockCalc: Some code cleaning.
+
+- Archives-History:
+    !!:FIX:Value: Prevented of crashing at zero period in TVArchEl::getVals().
+	Commenting the field "Forced to set timestampes in the current time"
+	    and moving the active archiving to single timestamp, to prevent holes in the archives.
+	The diagram building function on the configuration page of the value archive switched
+	    to limit the vertical-value space in the specified space.
+
+- Transports:
+    !!:FIX: The generic Control Interface requesting function cntrIfCmd() is prevented from
+	any local-direct-custom authentication at reforwarding to intermediate OpenSCADA nodes,
+	that is especially actual for remote connections of UI.Vision for different users.
+    !!: The traffic logging in the file appended by rotation the files.
+    The extra objects appended for the detailed object name for debugging: TTransportIn, TTransportOut.
+    FIX:SSL: Input: Preventing of appearing hash code of the certificate file in the status at error connections.
+	The function of holding the module connected was disabled to prevent of storring SSL-transports
+	    at switching OpenSCADA-Projects. The function will be restored on systems with crashable SSL_library_init()
+	    and appended of removing all own transports.
+
+- Transport Protocols:
+    HTTP,SelfSystem: Adaptation for using the User option of allowing remote authentication.
+    !:FIX:ModBus: Prevented from cleaning Node links at its enable/disable even with saving.
+    HTTP: The User API output requests appended by an argument "HostHdr" for only placing
+	a different host to the HTTP-header and without changing the transport address.
+
+- UI:
+    !!:FIX:Vision,WebVision: Fixing of compensation debries of the real numbers in position and size
+	    for true aligning the internal content of widgets with different size, when the scale greater of 1.
+	!!:FIX: Preventing of crashing in the VCADiagram::TrendObj::loadTrendsData() function at zero in <wantPer>.
+	Map coordinates of the Media primitive is set to be scaled.
+    QTCfg,WebCfgD: Allowing page refresh at warnings.
+	Appended of the page updating at presence "updTm" also right now when its value greater 2000.
+    !!:QTCfg,Vision: The tab distance of the TextArea set dynamic and calculated from the font metric
+	    for standard eight symbols "00000000".
+	Adding separate images for buttons of forcibly loading and saving.
+    !!!!:WebCfgD: Implemented for syntax highlight in the textareas.
+	The toolbar appended by forcibly variants of loading and saving.
+    !!:FIX:WebVision: Restoring a function of user changing after previous preventing the connection
+	    messages flooding with connection to the same session from other host or other agent,
+	    that is removed spare userOrig() from the session object.
+	!!:FIX: Adding the user of last request for preventing from new sessions opening after changing
+	    the user from original.
+	FIX: The Text view of the primitive FormEl prevented from reseting the context during edition
+	    and updating in the VCAEngine.
+	Adaptation the function getColor() of unified colors parsing to convertion colors
+	    in HEX to RGBA() for transparency, also for transparency named colors by using the color-mix() rule.
+	Text fields of the FormEl primitive:
+	    - buttons were set to "lineHeight = 1.0" for text;
+	    - FireFox: appended by some workaround in preventing of loss the keyboard events during network activity.
+    !!:FIX:VCAEngine: Moving setting the flag Attr::VizerSpec for attributes with the prefix "vs_"
+	    to the attributes inheritance and only for session widgets.
+	!!: Unification the Attribute's self flags by separation to storing and operative ones.
+	!:FIX: Implemented saving the configuration value in heritor attributes after its generic type change,
+	    by single reloading or by change only flags-options to the generic types. For Widget Libraries and Projects.
+	FIX: The events transition algorithm was prevented from the events ping pong by checking
+	    the global path of the event with the target page.
+	FIX: Fixing the syntax highlight rules of HTML in empty attributes of the tags.
+	FIX: Clearing the flag Attr::NoTransl in the sessions at the attribute inheritance,
+	    also as setting its modification for updating on visualizers.
+	FIX: Expanding the loadIO() function by an argument of loading only IO,
+	    that is to allow of parent changing of included widgets.
+	Session indexes more than the first started from 2 not from 0.
+	The service request "info:/links/lnk", "{get,set}:/links/lnk/pr_*", "{get,set}:/links/lnk/el_",
+	    "set:/proc/attr" rewrote optimal in connection to the attributes and spare variable "obj_tp".
+    !!:FIX:QTStarter: lib_qtgen: The syntax highlight algorithm in SnthHgl::rule() cleaned from spare containers
+	    and unified.
+	FIX: Fixed for the font name whole encoding in spaces for the QtGen library code.
+    !!:FIX:Vision: Preventing of crashing in the ShapeFormEl event handler at not finished initialisation,
+	    that is the <addrWdg> variable is missing.
+	!!:FIX: Preventing of the user changing for reforwarding connections.
+	!:FIX: Unifying of different items copying of the development interface
+	    with fixing of copying to Widget-container as a link forcibly and
+	    copying pages to the project with inheritance.
+	FIX: The Font Dialogue is preventing from placing spare options also as fixed
+	    for the font name whole decoding to spaces.
+	FIX: Adding the Media primitive reloading in the Image view and under fitting at changing
+	    the geometry and scale.
+	FIX: Commented the showEvent() function in dialogues to prevent bad window adjusting on Qt6,
+	    with tracking where its still actual.
+	The Color Dialogue is preventing from placing Alpha at its value 255.
+	The "icon" in messages renamed to "pictogram".
+	Switching to use the unified function getColor() in cells of the view Table of the primitive FormEl.
+	In the development mode and in the context menu of the opened Widget added an item of refreshing
+	    the view from the VCAEngine.
+	Adding of refreshing view of Widgets, opened to developing, at changing the user, when the language
+	    also can be changed.
+	Unified of notifying errors of the Control Interface in a new variant the function postMess().
+    FIX:WebUser: Switching links in the index page of the nodes list to static.
+
+
 2026-01-06 Roman 0.9.8.5
-- !!:LibsDB.OscadaLibs.tmplib_DevLib: mbBase: Expanded by an input procedure on JavaLikeCalc for
+- !!:LibsDB.OscadaLibs.tmplib_DevLib: mbBase: Expanded by an input procedure for
 	customizing without changing the template.
     initRemCntr: The key changed to force two symbols in HEX.
 	Allowed of updating the remote logical source objects for new sources.
@@ -121,7 +416,7 @@
     FIX:VCAEngine: Clearing the flag Attr::NoTransl in the sessions at the attribute inheritance,
 	also as setting its modification for updating on visualizers.
     FIX:WebUser: Switching links in the index page of the nodes list to static.
-    WebVision: Adaption the function getColor() of unified colors parsing to convertion colors in HEX to RGBA()
+    WebVision: Adaptation the function getColor() of unified colors parsing to convertion colors in HEX to RGBA()
 	    for transparency, also as named colors by using the color-mix() rule.
 	The workaround in preventing of loss the keyboard events during network activity is set only for FireFox
 	    and the delay time increased up to 5 seconds.
@@ -133,7 +428,7 @@
 	Allowing to specify address of the register in HEX and OCTAL.
     Security_user,Transport_in.{Sockets,SSL}::RemCntr: Appending detailed description of the objects
 	target and using.
-    !:FIX: tmplib_base.tmplib_DevLib.UPS: Fixing of writing to the writeable attributes.
+    !:FIX: tmplib_base.tmplib_DevLib.UPS: Fixing of writing to the writable attributes.
     FIX: tmplib_base.initRemCntr: Fixing of saving the table of the remote OpenSCADA
 	hosts after removing old ones.
 - !!!:FIX:LibsDB.vcaBase: wlb_Main.storeHouse: Moving the Control Panel formation and updating to
@@ -231,7 +526,7 @@
 2025-05-26 Roman 0.9.8
 - FIX:LibsDB.vcaBase: wlb_Main.ImgLab: Fixing in support background colors together images.
     wlb_Main.ElCadr: Expanding height of the name part to whole free space for big names.
-- Model.AGLKS.Model: DAQ_BlockCalc.gen_cnt: Appending the description by the fiels "MessName: {Name}".
+- Model.AGLKS.Model: DAQ_BlockCalc.gen_cnt: Appending the description by the field "MessName: {Name}".
 - FIX:SYS: TCntrNode::save() fixed in transition the maximum error level at the hierarchy.
     FIX: TMess::translDyn() forced to FALSE and the flag set to FALSE with switching to the SINGLE-LANGUAGE mode.
     FIX: Preventing to show the Translation Manager in the SINGLE-LANGUAGE mode.
@@ -274,7 +569,7 @@
 	due to they can hold such objects after the concatenation setting obj.attrSet("a1",v1).attrSet("a2",v2).
 - FIX:UI:
     Vision,WebVision: Appending of updating the geometry attributes for pages included to a container,
-	if its expanding here. For the possibility of its content adaption.
+	if its expanding here. For the possibility of its content adaptation.
     FIX:WebVision: Preventing the connection messages flooding with connection to the same session from other host
 	    or other agent, with is happened at service connection from a user with root permissions.
 	FIX: The Text Primitive adapted to true rotation with width lesser height, by appending an intermediate
@@ -341,7 +636,7 @@
     The function ctrChkNode2() moved into the corresponding definition as a link to ctrChkNode().
 - DB: Renaming the message "The node is not stored." to "The node has no storage.".
 - !!!:DAQ:
-    !!: Adaption to ACL for: DAQ-Templates and their configuration, DAQ-Attributes, DAQ.DAQGate.
+    !!: Adaptation to ACL for: DAQ-Templates and their configuration, DAQ-Attributes, DAQ.DAQGate.
     !!!:JavaLikeCalc: Implementing the "var" statement for true scope processing,
 	    that is defining new variables in functions with the statement and using global ones without.
 	!: Operations of equivalency and not equivalency are expanded for comparing the objects
@@ -460,7 +755,7 @@
 - CONCEPTUAL > Implementing the custom ACLs to the control nodes
     SYS: TCntrNode:
 	    - new functions nodeAccess(), nodeLoadACL(), nodeLoadACLSnthHgl();
-	    - moving from static with some improving and adaption to ACL with compatibility of the direct rules
+	    - moving from static with some improving and adaptation to ACL with compatibility of the direct rules
 		for the functions of the control interface: ctrMkNode(), ctrMkNode2(), _ctrMkNode(), ctrChkNode();
 	    - new functions of the control interface for ACL: ctrMkNode3(), ctrChkNode2();
 	    - _ctrMkNode() switched to no exception at missing container nodes, just don't create and return NULL.
@@ -508,7 +803,7 @@
 	FIX: Templates fixed-adapted to the dynamic translation in using the IO names.
 	FIX:DAQGate: Some fixed in Ukrainian translation.
 	FIX:JavaLikeCalk: Some improved in the translation.
-    FIX:Protocol.OPC_UA: Adaption to the dynamic translation in data requests.
+    FIX:Protocol.OPC_UA: Adaptation to the dynamic translation in data requests.
     FIX:UI.{QTCfg,Vision}: The messages "Load from DB" and "Save to DB" renamed to "Load" and "Save"
 	and with "storage" instead "DB" in full messages.
     FIX:UI.VCAEngine: The session User API function this.attr() fixed in checking the translation
@@ -652,7 +947,7 @@
     FIX:TFunction: Fixing return value of the User API function calc() by replacing TVariant(), what is NULL,
 	to EVAL_REAL, for preventing the spare checking for calculation need.
     FIX:XMLNode: The "a" tag appended to "script" and "div" for preventing the tags wrapping.
-	XMLNodeObj::getElementsBy() and its UserAPI variant expanded by arguments "limit" and "from" of
+	XMLNodeObj::getElementsBy() and its User API variant expanded by arguments "limit" and "from" of
 	    the XML-tree partial processing.
 
 - !!:FIX:DB.SQLite: The error code SQLITE_CORRUPT added for reconnection the DB file,
@@ -996,7 +1291,7 @@
 - FIX:configure.ac: Fixed in checking the libpthread presence.
 - !!!!:FIX:DB: In function TTable::fieldSQLDel() fixed for true checking the function success.
 - !!!!:FIX:DAQ.BFN,UI.VCAEngine: Adapted for checking the TBDS::dataDel() success result to prevent hangs here on RO storages.
-- FIX:UI.Vision: Fixed in QMdiSubWindow mapping to QSignalMapper with adaption to Qt5 at least,
+- FIX:UI.Vision: Fixed in QMdiSubWindow mapping to QSignalMapper with adaptation to Qt5 at least,
     so removed mappedObject() as a completely spare one.
 
 
@@ -1049,7 +1344,7 @@
 	- weather: 1.0
 	- storeHouse: 1.3 => 1.4
 
-- CONCEPTUAL > Unification the building with adaption to Debian 12, Qt6, QtWebEngine, QtMultimediaEngine, OpenSSL3, MIPS
+- CONCEPTUAL > Unification the building with adaptation to Debian 12, Qt6, QtWebEngine, QtMultimediaEngine, OpenSSL3, MIPS
     !!!!:FIX: Finished in true building with the core library only in static:
 	- configure.ac: the configuration option --enable-CoreLibStatic expanded for definition the AM_CONDITIONAL(CoreLibStatic)
 	    and the environment variable LIB_MOD;
@@ -1118,7 +1413,7 @@
 	- the event QEvent::KeyRelease in LineEdit apply replaced by QEvent::KeyPress;
 	- QTStarter: the generic library lib_qtgen appended by the function winFit() of specific windows fitting on mobile systems in common;
 	    appended by the attribute Qt::AA_ShareOpenGLContexts before the Qt application object for QtWebEngine work on Qt6;
-	- Vision: adaption to Qt WebEngineWidgets instead WebKit and to Qt MultimediaWidgets instead Phonon,
+	- Vision: adaptation to Qt WebEngineWidgets instead WebKit and to Qt MultimediaWidgets instead Phonon,
 	    and the primitive Document split for force using QTextBrowser in the development mode.
 
 - CONCEPTUAL > Refactoring and unifying the Transports subsystem in the additional parameters management
@@ -1229,7 +1524,7 @@
 	Transports:
 	    TTransportIn,TTransportOut: Moved to the protected section for logLen(), setLogLen(), pushLogMess().
 		Removed for logItLim(), setLogItLim().
-	    TTransportOut: Merged for conPrm() and setConPrm() to one conPrm(), also for UserAPI ones.
+	    TTransportOut: Merged for conPrm() and setConPrm() to one conPrm(), also for User API ones.
 		clearConPrm() expanded by an argument of specifying identifier prefix of cleaned parameters.
 	    TTransportIn::associateTrO(): expanded by support the different stages ATrStg_Create, ATrStg_Proc.
     Appends:
@@ -1244,7 +1539,7 @@
 	Transports: The new definition STR_A_PRM "prms", STR_A_PRM_CFGP "CFG:".
 	    TTransportS: The new functions prm(), cntrCmdPrm() of common processing transport parameters.
 	    TTransportIn: Appended by the function prm(), conPrm(), clearConPrm().
-		Appended by the UserAPI function conPrm() and setConPrm() (for compatibility) and in accordance with ones in TTransportOut.
+		Appended by the User API function conPrm() and setConPrm() (for compatibility) and in accordance with ones in TTransportOut.
 
 - SYS:
     !!!!:Building: configure.ac: Core library version risen to 3:14:0 and the program version risen to 0.9.7.
@@ -1274,7 +1569,7 @@
     !:TValFunc::calc(): Appended by notification of the calc errors on the Warning Level.
     FIX: Fixed in mark the WorkDB configuration field as modified one at changing and its changes saving in the configuration file.
     data/openscada-proj.in: Appended of copying system libraries to {User}/LibsDB at impossibility creation links here.
-    The UserAPI functions fileSize(), fileRead(), fileWrite() expanded for support big size files.
+    The User API functions fileSize(), fileRead(), fileWrite() expanded for support big size files.
 
 - FIX:DB:SQLite: Prevented in removing the "*-journal" files before the DB enabling, since there can be several
     processes-services who open the file and create journal, especially at reopen.
@@ -1650,7 +1945,7 @@
         that is with control the sample playing stop and restarting only in the case. Appended also by the syntax highlight.
 - !!!!:SYS,Transports,UI.Vision: The function's TSYS::strEncode() TSYS::ShieldSimb encoding renamed to TSYS::ShieldSymb,
         moved to the function TSYS::strDecode() and in TSYS::strEncode() appended by the common one.
-    !!!!: And the UserAPI function SYS.strDecode() appended by the decoding method "ShieldSymb".
+    !!!!: And the User API function SYS.strDecode() appended by the decoding method "ShieldSymb".
 - DAQ.{DAQGate,ModBus}: Counters type switched to uint32_t for allowing the resetting and preventing the frozzing.
 - !:FIX:UI.{VCAEngine,Vision}: For encoding strings of the environment variables of the external notification scripts
     there used the method TSYS::ShieldSymb and only in the symbol '"', for preventing encoding "'".
@@ -1797,11 +2092,11 @@
 	    - the function TTransportIn::assTrO() renamed to TTransportIn::associateTrO() and expanded by creation new transports
 		at the first and next removing for stopped ones, and the just created transports appended by reading the initial
 		connection ID with it registering in the connection parameter "initConID";
-	    - the new function TTransportIn::associateTr() and its UserAPI variant SYS.Transport["Modul"]["in_Transp"].associateTr()
+	    - the new function TTransportIn::associateTr() and its User API variant SYS.Transport["Modul"]["in_Transp"].associateTr()
 		of obtaining the output transport object at its Connection ID;
 	    - the associated output transports from an input one appended by removing at the inactivity at the TTransportIn::keepAliveTm();
-	    - the new UserAPI function SYS.Transport["Modul"]["in_Transp"].associateTrsList() as a correct naming variant to assTrsList();
-	    - the output transport object appended by the UserAPI functions conPrm() and setConPrm() of accessing the connection parameters;
+	    - the new User API function SYS.Transport["Modul"]["in_Transp"].associateTrsList() as a correct naming variant to assTrsList();
+	    - the output transport object appended by the User API functions conPrm() and setConPrm() of accessing the connection parameters;
 	    - changing the name template in "inA_ID_N" of the associated output transports to the input one;
 	    - FIX:Sockets: the input transports prevented at spare socket closing in the initiative mode;
 		the new initiative connection limit checking moved to the main limits checking part.
@@ -1809,7 +2104,7 @@
 	    and associateTrsList().
     !!!!: The generic output transport connection:
 	Transport:
-	    - the new function TTransportS::outAt() and its UserAPI variant SYS.Transport.outAt()
+	    - the new function TTransportS::outAt() and its User API variant SYS.Transport.outAt()
 		of the output transport generic obtaining from the unified address;
 	    - TTransportS::extHost() moved to use TTransportS::outAt().
 	!!!:Transport,UI.{QTCfg,WebCfgD}: The field "Transport" of the external hosts table expanded for specifying the transport address
@@ -1823,7 +2118,7 @@
 	    in the SINGLE translation mode and the base language.
 	!!:FIX: The string EVal value "<EVAL>" appended as not translated one to prevent that translation in VCAEngine for NULL DB values.
 	!!:FIX: The translation manager prevented in the marked base changing to a human readable form at all, since that used as a key.
-	TFunction::operator=() finished in adaption to the IO name translation.
+	TFunction::operator=() finished in adaptation to the IO name translation.
 	Writing to the configuration in XML prevented in doubling the translated field for the configuration contexts.
     !!!:FIX:DB: The translation prevented from propagating the base language column in the SINGLE translation mode
 	    for already translated DBs, by appending for different detection the translated DBs in whole and the translated column presence.
@@ -1929,10 +2224,10 @@
 	    The object TPrmTempl::Impl appended by the new function archAttrs() of updating-archiving attributes of the LogicalLevel.
 	Archives-History: The value archive object TVArchive appended by declaration the enumeration ServReqDtMode
 	    for the Control Interface request "get:/Archive/va_{ARCH}/%2fserv%2fval".
-	Transports: The new function TTransportIn::associateTr() and its UserAPI variant SYS.Transport["Modul"]["in_Transp"].associateTr().
-	    The new function TTransportS::outAt() and its UserAPI variant SYS.Transport.outAt().
-	    The new UserAPI function SYS.Transport["Modul"]["in_Transp"].associateTrsList() as a correct naming variant to assTrsList().
-	    The output transport object appended by the UserAPI functions conPrm() and setConPrm() of accessing the connection parameters.
+	Transports: The new function TTransportIn::associateTr() and its User API variant SYS.Transport["Modul"]["in_Transp"].associateTr().
+	    The new function TTransportS::outAt() and its User API variant SYS.Transport.outAt().
+	    The new User API function SYS.Transport["Modul"]["in_Transp"].associateTrsList() as a correct naming variant to assTrsList().
+	    The output transport object appended by the User API functions conPrm() and setConPrm() of accessing the connection parameters.
 	    The function TTransportS::extHostList() appended by an argument "lang" to receive translated names of remote hosts.
 	    The "in_" and "out_" prefix moved to the definitions STR_IN_PREF and STR_OUT_PREF respectively.
 	    The TTransportS object appended by the enumeration LogType with the items: LTP_BinaryText, LTP_Binary, LTP_Text.
@@ -2494,7 +2789,7 @@
 - !!:SYS,data/ModelsDB/{AGLKS/oscada_AGLKS.xml,Boiler/oscada_Boiler.xml}:
 	The configuration parameter "Lang2CodeBase" renamed to "LangBase" with support "Lang2CodeBase" up to the 1.0 release.
     !!: TMess::lang2Code() and TMess::lang2CodeBase() renamed to TMess::langCode() and TMess::langCodeBase() respectively
-	for starting the adaption to the language code more than 2 symbols, for what TMess::langCodeBase() was adapted already.
+	for starting the adaptation to the language code more than 2 symbols, for what TMess::langCodeBase() was adapted already.
 - UI,SYS,DAQ.JavaLikeCalc: The subsystem configuration appended by the tab "Subsystem" and the configuration field
     "Syntax highlight font for code" in that for configuration of the corresponded font in OpenSCADA parts, which set to "monospace".
 - !:SYS: TConfig::objFunc() adapted to passing the language through the argument "user_lang" renamed from "user".
@@ -2693,7 +2988,7 @@
 	    TArchives,TDAQ,TTypeDAQ,TController,TParamContr,TFunction,TPrmTmpl,TTransports,DAQ.{BlockCalc,JavaLikeCalc};
 	- appended in the dynamic translation for:
 	    - DAQ-attributes name-description postranslation after the system translation and translation in the context help;
-	    - DAQ-attributes translation in the UserAPI functions: get(), set(), descr();
+	    - DAQ-attributes translation in the User API functions: get(), set(), descr();
 	    - DAQ.JavaLikeCalc: names setting part of the execution form moved to itself;
 	    - Protocol.{ModBus,OPC_UA,UserProtocol},UI.{VCAEngine,WebUser}.
 	- adapted commonly to the new changing conception in the MULTILANGUAGE-DYNAMIC mode through "{base}\000{lang}\000{mess}"
@@ -2707,7 +3002,7 @@
 	    translation to the project storage;
 	- the transitive dynamic translation prevented in appending the table "Trs" for messages available in other sources,
 	    so checking the message index before;
-	- FIX: fixed for the new UserAPI messages registering in the MULTILANGUAGE-DYNAMIC mode;
+	- FIX: fixed for the new User API messages registering in the MULTILANGUAGE-DYNAMIC mode;
 	- appended by filtering the messages for they translatability before registering;
 	- appended by the new messages early registering in the translation messages index just after appending to the storage table "Trs";
 	- LibsDB.vcaBase:
@@ -2735,7 +3030,7 @@
 	    the Starter Menu set for dynamic translation and updating.
 
 - CONCEPTUAL > Message Sublevels {Main}[0...9] and Unification for the User Messages Transferring
-    - generic adaption to sublevels {Main}[0...9] of the main message levels [0...7];
+    - generic adaptation to sublevels {Main}[0...9] of the main message levels [0...7];
     - DAQ,DAQ.DAQGate: the function TController::messSet() appended by the messages transferring from the top to the down,
 	so sinking down, making the function virtual one and redefine that in DAQGate,
 	and defining also the new OpenSCADA control service request of the TController object "set:/serv/mess";
@@ -2810,7 +3105,7 @@
 	SYS: The global short functions appended by s2l() and s2u().
 	    Appended by a new function strParseEnd() of parsing the separated string from the end.
 	    The function pathLev() appended by a new argument of position the offset to the next token begin
-		and what also appended in the UserAPI function parsePath() of DAQ.JavaLikeCalc.
+		and what also appended in the User API function parsePath() of DAQ.JavaLikeCalc.
 	    TCntrNode appended by the functions storage() and setStorage() for tracking the availability of node data.
 	    The time limit variable "limCacheIts_TM" appended by the cache limiting.
 	    The common encoding function strEncode() and the User API one appended the variant "ShieldBin"
@@ -3293,7 +3588,7 @@
 	- the main client services processing function protIO() adapted to work in the asynchronous mode (not requesting);
 	    - the function Client::messIO() expanded for the timeout argument with specifying the requesting mode also;
 	    - the channel writing and reading is separated in MSG packages processing;
-	    - adaption the secure messages to work with the mixed input buffer;
+	    - adaptation the secure messages to work with the mixed input buffer;
 	    - moving the main service request "OPN" under the messages processing due to the renewals sending inward the Publish activity.
 	- implemented for the Publish service on the client side:
 	    - the "Client" object appended by the subobject "Subscr" implementation (but stored in Client::SClntSess) with the functions:
@@ -3634,7 +3929,7 @@
 	what is significant for the dynamic attributes archiving.
     !!: The value archive configuration field "Mode of forming ID of the automatic created archives" expanded by the selection item
 	"All controller, parameter and attribute ID", during the process of expanding the limit of the value archive ID to 50 symbols.
-    !!!!:FIX:FSArch: Adaption to the ID size of the value archive more than 20 symbols,
+    !!!!:FIX:FSArch: Adaptation to the ID size of the value archive more than 20 symbols,
 	when its 14 extra symbols are stored in the reserve part (renamed to "archive_add") of the header and extra more in the filename.
 	FIX: File time size of the value archivers limited in the top border at 366 days.
     FIX:DBArch: The parameter "Grouping parameters into single table" was set by default.
@@ -3834,7 +4129,7 @@
 	- UI.{QTCfg,WebCfgD}: Expanded and allowed for the interstation copy.
     !!!!:.,UI.QTStarter: OpenSCADA starting with a module as the GUI in the main thread significantly refactored for:
 	- early registration the GUI module in the main thread directly by that module itself and in postEnable() function;
-	- adaption the function perSYSCall() to use for update the GUI module in the main thread, its splash mostly,
+	- adaptation the function perSYSCall() to use for update the GUI module in the main thread, its splash mostly,
 	    during the program starting and stopping (from the service task) and at the configuration loading (for switch to the starting splash);
 	- enabling the messages dynamic display for the main thread execution mode;
 	- unification of the splash display for the both modes;
@@ -5100,7 +5395,7 @@
 - DAQ.JavaLikeCalc: The function String.toInt() of the user API set to the base "10" by default.
     The user API expanded by functions {Boolean,Integer,Real}.{toReal,toInt}().
 - !!!:UI.{QTStarter,QTCfg,Vision}: Size of icons and sub-fonts made adaptive from the main-system font real size, for:
-    the title font, toolbars' icons, the navigation tree's icons; by the new function icoSize() and in way of the adaption to Android.
+    the title font, toolbars' icons, the navigation tree's icons; by the new function icoSize() and in way of the adaptation to Android.
     !!:Force switching to the style QPlastiqueStyle() (Qt4) or QCommonStyle() (Qt5) was removed by presence of OpenSCADA control of the look and feels.
     Moving dialogs to the centre of the screen was added for Android.
 - !:UI.QTCfg: The images "ok.png" and "identity.png" removed and replaced. The fitting mechanism of the scalable items was made faster.
@@ -5406,7 +5701,7 @@
 
 
 2017-10-11 Roman (stable)
-- SYS,DAQ.{MMS.libMMS,OPC_UA.libOPC_UA}: After adaption to build for OpenWrt and with uCLibC, resourcesAllow true checking some changed but it has yet problems with Automake 1.9.
+- SYS,DAQ.{MMS.libMMS,OPC_UA.libOPC_UA}: After adaptation to build for OpenWrt and with uCLibC, resourcesAllow true checking some changed but it has yet problems with Automake 1.9.
 - FIX:SYS.Mess: {mLang2CodeBase,mLang2Code} moved under the data resource. Strings' encoding disabled for language "C" and the encoding "ASCII".
 - FIX:SYS.Security: Fixed for crash on try login at not initiated empty password with its hashing support.
     Functions crypt_r() and crypt() processing was added.
@@ -5414,7 +5709,7 @@
 
 
 2017-10-06 Roman (stable)
-- SYS: In way of adaption to build for OpenWrt and with uCLibC there was made:
+- SYS: In way of adaptation to build for OpenWrt and with uCLibC there was made:
     - resourcesAllow true checking for build without the resources (folders "data" and "doc"), mostly by problems at "automake" here execution;
     - librt checking changed from the function clock_gettime() to clock_nanosleep();
     - for libcrypt checking there used function "crypt";
@@ -5495,7 +5790,7 @@
 - FIX:DB.Model.AGLKS.vca: Signal objects KM101 name translation was also fixed.
 - !!!!:SYS,DB.*,DAQ.{BFN,BlockCalc,JavaLikeCalc,LogicLev,ModBus},Protocol.{ModBus,OPC_UA,UserProtocol},UI.VCAEngine:
     The flag TCfg::TransltText was moved to TFld::TransltText and used instead TFld::NoStrTransl also which removed.
-- !!!!:FIX:SYS,*: The dynamic messages translation mostly finished and expanded after gettext adaption to the dynamic messages translation:
+- !!!!:FIX:SYS,*: The dynamic messages translation mostly finished and expanded after gettext adaptation to the dynamic messages translation:
     !!: Gettext translation was expanded by language selection different from system one into functions
 	TMess::I18N(), TMess::I18Ns() and their moving to not static ones, TModule::I18N().
     !!:*,UI.VCAEngine: Functions set of the dynamic translation was expanded for complex translation by pointed language and user next; by functions:
@@ -9593,7 +9888,7 @@
     "Timeouted function calculation ..." by the time update lag.
 - !!:SYS: To task create function added control and freeing for finished but the object present and not detached tasks.
     For prevent some errors like to "Task '...' is already present!".
-- !!!:UI.WebVision: Update period time calculation is rewrote for provide more responsibility and adaption to real network
+- !!!:UI.WebVision: Update period time calculation is rewrote for provide more responsibility and adaptation to real network
     channel properties.
 
 
@@ -10187,7 +10482,7 @@
 
 2012-03-15 Roman
 - UI.VCAEngine: "Movie" type variant of primitive "Media" has been renamed to "Animation".
-    Context help to type fiels of primitive "Media" is added.
+    Context help to type fields of primitive "Media" is added.
 
 
 2012-03-14 Roman

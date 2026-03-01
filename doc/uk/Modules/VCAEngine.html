@@ -30,7 +30,7 @@
 <td> <a href="../Modules/VCAEngine.html" title="Special:MyLanguage/Modules/VCAEngine">VCAEngine</a> </td>
 <td> Рушій Середовища Візуалізації та Управління
 </td>
-<td> 7.17 </td>
+<td> 7.19 </td>
 <td> GPL2 </td>
 <td> ui_VCAEngine.so </td>
 <td> en,uk,ru,de </td>
@@ -971,7 +971,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <ul><li> Лінія.</li>
 <li> Дуга.</li>
 <li> Крива Без'є.</li>
-<li> Заливка замкненого простору.<br /></li></ul>
+<li> Заливка замкненого простору.</li></ul>
 <p>Для всіх фігур, що містяться у віджеті, встановлюються єдині властивості товщини, кольору та інше, також, передбачається можливість указання вищеперелічених атрибутів для кожної фігури окремо та їх динамізація.
 </p>
 </td></tr>
@@ -1065,13 +1065,12 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> perm </td>
 <td> Доступ </td>
 <td> - </td>
-<td>
-<p>Права доступу до віджету у вигляді "<b>{користувач}{групи}{інші}</b>" вісімкового числа на кшталт "0664-RWRWR_", плюс ознака наслідування вмикає наслідування власника і його прав від вищестоячого віджету.<br />
-Де "<b>користувач</b>", "<b>групи</b>" та "<b>інші</b>" це:
+<td> Права доступу до віджету у вигляді "<b>{користувач}{групи}{інші}</b>" вісімкового числа на кшталт "0664-RWRWR_", плюс ознака наслідування вмикає наслідування власника і його прав від вищестоячого віджету.
+<p>Де "<b>користувач</b>", "<b>групи</b>" та "<b>інші</b>" це:
 </p>
 <ul><li> "__" (0) — немає доступу;</li>
 <li> "R_" (4) — тільки читання;</li>
-<li> "RW" (6) — читання та запис.<br /></li></ul>
+<li> "RW" (6) — читання та запис.</li></ul>
 <p>По замовченню у 01000 — наслідування.
 </p>
 </td></tr>
@@ -1172,9 +1171,8 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> contextMenu </td>
 <td> Контекстне меню </td>
 <td> 17 </td>
-<td>
-<p>Контекстне меню у вигляді переліку рядків: "<b>{ItName}:{Signal}</b>".<br />
-Де:
+<td> Контекстне меню у вигляді переліку рядків: "<b>{ItName}:{Signal}</b>".
+<p>Де:
 </p>
 <ul><li> "ItName" — ім'я елементу;</li>
 <li> "Signal" — ім'я сигналу, що формується при обрані: "<b>usr_{Signal}</b>". </li></ul>
@@ -1193,7 +1191,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <ul><li> pg_so — пряме ім'я бажаної сторінки, з префіксом;</li>
 <li> 1 — ім'я нової сторінки у загальному шляху, без префіксу;</li>
 <li> * — ім'я сторінки береться з ім'я попередньої сторінки;</li>
-<li> $ — вказує на місце, відносно якого відкривається сторінка.<br /></li></ul></li></ul>
+<li> $ — вказує на місце, відносно якого відкривається сторінка.</li></ul></li></ul>
 <p>Приклади:
 </p>
 <ul><li> ws_BtPress:/prev:prev:/pg_so/*/*/$</li>
@@ -1202,7 +1200,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <li> ws_BtPress:/go_graph:open:/pg_so/*/ggraph </li></ul>
 </td></tr>
 <tr>
-<td> <i>Додаткові атрибути елементів, поміщених до проєкту у ролі сторінки.</i>
+<td colspan="4"> <i>Додаткові атрибути елементів, поміщених до проєкту у ролі сторінки.</i>
 </td></tr>
 <tr>
 <td> pgOpen </td>
@@ -1262,6 +1260,33 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> Віртуальний атрибут прав активного користувача на перегляд та контроль над віджетом.
 </td></tr></table>
 <dl><dd> * — Спеціальна функція атрибуту віджета, виконувана у сеансі проєкту при користувацькій модифікації.</dd></dl>
+<p>Примітиви нижче містять деякі властивості/атрибути в уніфікованих форматах даних OpenSCADA:
+</p>
+<ul><li> <span id="color" title="#color">Ім'я кольору</span> у вигляді "<b>{color}[-{alpha}]</b>", де:</li></ul>
+<dl><dd><ul><li> "color" — стандартне ім'я кольору або його числове представлення з трьох шістнадцяткових чисел окремих кольорів "#RRGGBB";</li>
+<li> "alpha" — рівень альфа-каналу [0...255], де 0 — повністю прозорий.</li></ul></dd>
+<dd>Приклади:
+<ul><li> "red" — суцільний червоний колір;</li>
+<li> "#FF0000" — суцільний червоний колір у цифровому коді;</li>
+<li> "red-127" — напівпрозорий червоний колір.</li></ul></dd></dl>
+<ul><li> <span id="image" title="#image">Ім'я зображення</span> у вигляді "<b>[{src}:]{name}</b>", де:</li></ul>
+<dl><dd><ul><li> "src" — джерело зображення:</li></ul>
+<dl><dd><ul><li> <i>file</i> — прямо з локального файлу за шляхом;</li>
+<li> <i>res</i> — з таблиці ресурсів БД.</li></ul></dd></dl>
+<ul><li> "name" — шлях файлу або ідентифікатор ресурсу.</li></ul></dd>
+<dd>Приклади:
+<ul><li> "res:backLogo" — з таблиці ресурсів БД для ідентифікатору "backLogo";</li>
+<li> "backLogo" — як і попередній;</li>
+<li> "file:/var/tmp/backLogo.png" — з локального файлу за шляхом "/var/tmp/backLogo.png".</li></ul></dd></dl>
+<ul><li> <span id="font" title="#font">Ім'я шрифту</span> у вигляді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", де:</li></ul>
+<dl><dd><ul><li> "family" — сімейство шрифту, для пробілів використовуйте символ '_', на кшталт: "Arial", "Courier", "Times_New_Roman";</li>
+<li> "size" — розмір шрифту у пікселях;</li>
+<li> "bold" — підсилення шрифту (0 або 1);</li>
+<li> "italic" — нахиленість шрифту (0 або 1);</li>
+<li> "underline" — підкреслення шрифту (0 або 1);</li>
+<li> "strike" — перекреслення шрифту (0 або 1).</li></ul></dd>
+<dd>Приклади:
+<ul><li> "Arial 10 1 0 0 0" — Arial шрифт розміром 10 пікселів та підсилений.</li></ul></dd></dl>
 <p>Рушій середовища візуалізації передбачає активацію атрибутів, специфічних до візуалізатору. Процес активації здійснюється при відкритті сеансу візуалізації проєкту та передбачає, у цьому проєкті: створення специфічного атрибуту з вказаними властивостями, якщо він відсутній, та активацію відстеження його модифікації рушієм середовища візуалізації, як для атрибутів формування образів примітивів. Для безпосереднього визначення такого атрибута можна також використовувати префікс ідентифікатору атрибуту "vs_", що швидше і виключає стадію активації. З переліком специфічних до візуалізатора атрибутів можна ознайомитися у документації відповідного візуалізатора.
 </p>
 <h4><span class="mw-headline" id=".D0.95.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82.D0.B0.D1.80.D0.BD.D0.B0_.D0.B3.D1.80.D0.B0.D1.84.D1.96.D1.87.D0.BD.D0.B0_.D1.84.D1.96.D0.B3.D1.83.D1.80.D0.B0_.28ElFigure.29"><span class="mw-headline-number">3.9.1</span> <span id="ElFigure" title="#ElFigure">Елементарна графічна фігура (ElFigure)</span></span></h4>
@@ -1286,16 +1311,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> lineClr </td>
 <td> Лінія: колір </td>
 <td> 21 </td>
-<td>
-<p>Ім'я кольору у вигляді "<b>{color}[-{alpha}]</b>", де:
-</p>
-<ul><li> "color" — стандартне ім'я кольору або його числове представлення з трьох шістнадцяткових чисел окремих кольорів "#RRGGBB";</li>
-<li> "alpha" — рівень альфа-каналу [0...255], де 0 — повністю прозорий.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "red" — суцільний червоний колір;</li>
-<li> "#FF0000" — суцільний червоний колір у цифровому коді;</li>
-<li> "red-127" — напівпрозорий червоний колір.</li></ul>
+<td> Ім'я кольору, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> lineStyle </td>
@@ -1313,30 +1329,19 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> bordClr </td>
 <td> Границя: колір </td>
 <td> 24 </td>
-<td> Колір бордюру (деталі у атрибуті 21).
+<td> Колір бордюру, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> fillColor </td>
 <td> Заповнення: колір </td>
 <td> 25 </td>
-<td> Колір заливки (деталі у атрибуті 21).
+<td> Колір заливки, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> fillImg </td>
 <td> Заповнення: зображення </td>
 <td> 26 </td>
-<td>
-<p>Ім'я зображення у вигляді "<b>[{src}:]{name}</b>", де:
-</p>
-<ul><li> "src" — джерело зображення:
-<ul><li> <i>file</i> — прямо з локального файлу за шляхом;</li>
-<li> <i>res</i> — з таблиці ресурсів БД.</li></ul></li>
-<li> "name" — шлях файлу або ідентифікатор ресурсу.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "res:backLogo" — з таблиці ресурсів БД для ідентифікатору "backLogo";</li>
-<li> "backLogo" — як і попередній;</li>
-<li> "file:/var/tmp/backLogo.png" — з локального файлу за шляхом "/var/tmp/backLogo.png".</li></ul>
+<td> Ім'я зображення, дивіться <a href="#image">деталі</a>.
 </td></tr>
 <tr>
 <td> orient </td>
@@ -1348,7 +1353,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> mirror </td>
 <td> Віддзеркалення </td>
 <td> 29 </td>
-<td> Віддзеркалення вмісту віджету, <span>наразі обмежене</span>.
+<td> Віддзеркалення вмісту віджету.
 </td></tr>
 <tr>
 <td> elLst </td>
@@ -1373,23 +1378,19 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <dd>"<b>bezier:{p1}:{p2}:{p3}:{p4}[:w{n}[:c{n}[:w{n}[:c{n}[:s{n}]]]]]</b>"</dd></dl></dd></dl>
 <ul><li> Заливка. Загальна форма запису у переліку, для статичних та динамічних параметрів (можуть змішуватися):</li></ul>
 <dl><dd><dl><dd>"<b>fill:({x}|{y}):({x}|{y}):...:({x}|{y})[:{fill_clr}[:{fill_img}]]</b>"</dd>
-<dd>"<b>fill:{p1}:{p2}:...:{pN}[:c{n}[:i{n}]]</b>"<br /></dd></dl></dd></dl>
+<dd>"<b>fill:{p1}:{p2}:...:{pN}[:c{n}[:i{n}]]</b>"</dd></dl></dd></dl>
 <p>Де:
 </p>
 <dl><dd><i>x, y</i> — пряма точка (x,y), координати у пікселях з плаваючою точкою;</dd>
 <dd><i>p1 ... pN</i> — динамічна точка 1...N;</dd>
 <dd><i>width, bord_w</i> — пряма ширина лінії та бордюру у пікселях з плаваючою точкою;</dd>
 <dd><i>w{n}</i> — динамічна ширина 'n';</dd>
-<dd><i>color, bord_clr, fill_clr</i> — прямий колір лінії, бордюру та заповнення, у вигляді назви або 32-бітного коду з альфа: {ім'я}[-{AAA}], #RRGGBB-AAA;</dd>
+<dd><i>color, bord_clr, fill_clr</i> — прямий колір лінії, бордюру та заповнення, дивіться <a href="#color">деталі</a>;</dd>
 <dd><i>c{n}</i> — динамічний колір 'n';</dd>
 <dd><i>line_stl</i> — прямий стиль лінії: 0-Суцільна, 1-Пунктирна, 2-Точкова;</dd>
 <dd><i>s{n}</i> — динамічний стиль 'n';</dd>
-<dd><i>fill_img</i> — пряме зображення заповнення у виді "[{src}%3A]{name}", де:
-<dl><dd>"src" — джерело зображення:
-<dl><dd><i>file</i> — безпосередньо з локального файлу за шляхом;</dd>
-<dd><i>res</i> — з таблиці ресурсів БД.</dd></dl></dd>
-<dd>"name" — шлях файлу або ідентифікатор ресурсу.</dd></dl></dd>
-<dd><i>i{n}</i> — динамічне зображення заповнення 'n'.<br /></dd></dl>
+<dd><i>fill_img</i> — пряме зображення заповнення, дивіться <a href="#image">деталі</a>.</dd>
+<dd><i>i{n}</i> — динамічне зображення заповнення 'n'.</dd></dl>
 <p>Наприклад:
 </p>
 <ul><li> line:(50|25):(90.5|25):2:yellow:3:green:2</li>
@@ -1422,13 +1423,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> с{n} </td>
 <td> Колір {n} </td>
 <td> 30+n*6+3 </td>
-<td> Колір <i>n</i> (деталі у атрибуті 21).
+<td> Колір <i>n</i>, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> i{n} </td>
 <td> Зображення {n} </td>
 <td> 30+n*6+4 </td>
-<td> Зображення <i>n</i> (деталі у атрибуті 26).
+<td> Зображення <i>n</i>, дивіться <a href="#image">деталі</a>.
 </td></tr>
 <tr>
 <td> s{n} </td>
@@ -1546,18 +1547,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> font </td>
 <td> Шрифт </td>
 <td> 25 </td>
-<td>
-<p>Ім'я шрифту у вигляді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", де:
-</p>
-<ul><li> "family" — сімейство шрифту, для пробілів використовуйте символ '_', на кшталт: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — розмір шрифту у пікселях;</li>
-<li> "bold" — підсилення шрифту (0 або 1);</li>
-<li> "italic" — нахиленість шрифту (0 або 1);</li>
-<li> "underline" — підкреслення шрифту (0 або 1);</li>
-<li> "strike" — перекреслення шрифту (0 або 1).<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial шрифт розміром 10 пікселів та підсилений. </li></ul>
+<td> Ім'я шрифту, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Редактор тексту:</i>
@@ -1584,7 +1574,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> font </td>
 <td> Шрифт </td>
 <td> 25 </td>
-<td> Ім'я шрифту у вигляді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (деталі вище).
+<td> Ім'я шрифту, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Прапорець:</i>
@@ -1605,7 +1595,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> font </td>
 <td> Шрифт </td>
 <td> 25 </td>
-<td> Ім'я шрифту у вигляді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (деталі вище).
+<td> Ім'я шрифту, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Кнопка:</i>
@@ -1633,39 +1623,19 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> img </td>
 <td> Зображення </td>
 <td> 22 </td>
-<td>
-<p>Зображення на кнопці. Ім'я зображення у вигляді "<b>[{src}:]{name}</b>", де:
-</p>
-<ul><li> "src" — джерело зображення:
-<ul><li> <i>file</i> — прямо з локального файлу за шляхом;</li>
-<li> <i>res</i> — з таблиці ресурсів БД.</li></ul></li>
-<li> "name" — шлях файлу або ідентифікатор ресурсу.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "res:backLogo" — з таблиці ресурсів БД для ідентифікатору "backLogo";</li>
-<li> "backLogo" — як і попередній;</li>
-<li> "file:/var/tmp/backLogo.png" — з локального файлу за шляхом "/var/tmp/backLogo.png".</li></ul>
+<td> Зображення на кнопці, дивіться <a href="#image">деталі</a>.
 </td></tr>
 <tr>
 <td> color </td>
 <td> Колір </td>
 <td> 23 </td>
-<td>
-<p>Колір кнопки. Ім'я кольору у вигляді "<b>{color}[-{alpha}]</b>", де:
-</p>
-<ul><li> "color" — стандартне ім'я кольору або його числове представлення з трьох шістнадцяткових чисел окремих кольорів "#RRGGBB";</li>
-<li> "alpha" — рівень альфа-каналу [0...255], де 0 — повністю прозорий.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "red" — суцільний червоний колір;</li>
-<li> "#FF0000" — суцільний червоний колір у цифровому коді;</li>
-<li> "red-127" — напівпрозорий червоний колір.</li></ul>
+<td> Колір кнопки, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> colorText </td>
 <td> Колір: текст </td>
 <td> 27 </td>
-<td> Колір тексту (деталі вище).
+<td> Колір тексту, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> mode </td>
@@ -1684,7 +1654,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> font </td>
 <td> Шрифт </td>
 <td> 25 </td>
-<td> Ім'я шрифту у вигляді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (деталі вище).
+<td> Ім'я шрифту, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Список:</i>
@@ -1705,7 +1675,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> font </td>
 <td> Шрифт </td>
 <td> 25 </td>
-<td> Ім'я шрифту у вигляді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (деталі вище).
+<td> Ім'я шрифту, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td> mult </td>
@@ -1732,7 +1702,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> font </td>
 <td> Шрифт </td>
 <td> 25 </td>
-<td> Ім'я шрифту у вигляді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (деталі вище).
+<td> Ім'я шрифту, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Таблиця:</i>
@@ -1777,23 +1747,23 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <dd>"h" — Рядок заголовків, можливі атрибути тегів клітинок заголовку, для стовпчика загалом:
 <ul><li> "width" — ширина стовпчика, у пікселях або відсотках (10%); встановити у 0, щоб не показувати взагалі;</li>
 <li> "edit" — можливість редагування (0 або 1) клітинок стовпчика, по замовченню — ні (0);</li>
-<li> "color" — колір стовпчика, загалом, у вигляді ім'я кольору або його коду;</li>
-<li> "colorText" — колір тексту стовпчика, загалом, у вигляді ім'я кольору або його коду;</li>
-<li> "font" — шрифт тексту стовпчика, загалом, у вигляді типового рядка OpenSCADA;</li>
+<li> "color" — колір стовпчика, загалом, у вигляді ім'я кольору або його коду, дивіться <a href="#color">деталі</a>;</li>
+<li> "colorText" — колір тексту стовпчика, загалом, у вигляді ім'я кольору або його коду, дивіться <a href="#color">деталі</a>;</li>
+<li> "font" — шрифт тексту стовпчика, дивіться <a href="#font">деталі</a>;</li>
 <li> "prec" — точність значень клітинок реального типу у стовпчику;</li>
 <li> "sort" — сортування за даним стовпчиком [0 — по зростанню-типово; 1 — по убуванню];</li>
 <li> "align" — вирівнювання стовпчика щодо: "left", "right" та "center".</li></ul></dd>
 <dd>"r" — Рядок значень, можливі атрибути тегів клітинок заголовку, для рядка загалом:
-<ul><li> "color" — колір рядку, загалом, у вигляді ім'я кольору або його коду;</li>
-<li> "colorText" — колір тексту рядка, загалом, у вигляді ім'я кольору або його коду;</li>
-<li> "font" — шрифт тексту рядка, загалом, у вигляді типового рядка OpenSCADA;</li>
+<ul><li> "color" — колір рядку, загалом, у вигляді ім'я кольору або його коду, дивіться <a href="#color">деталі</a>;</li>
+<li> "colorText" — колір тексту рядка, загалом, у вигляді ім'я кольору або його коду, дивіться <a href="#color">деталі</a>;</li>
+<li> "font" — шрифт тексту рядка, дивіться <a href="#font">деталі</a>;</li>
 <li> "prec" — точність значень клітинок реального типу у рядку.</li></ul></dd>
 <dd>"s", "t", "i", "r", "b" — клітинки типів даних: "Рядок", "Текст", "Ціле", "Реальне" та "Логічне". Можливі атрибути:
-<ul><li> "color" — колір клітинки;</li>
-<li> "colorText" — колір тексту клітинки, у вигляді ім'я кольору або його коду;</li>
+<ul><li> "color" — колір клітинки, дивіться <a href="#color">деталі</a>;</li>
+<li> "colorText" — колір тексту клітинки, у вигляді ім'я кольору або його коду, дивіться <a href="#color">деталі</a>;</li>
 <li> "prec" — точність значень клітинки реального типу;</li>
-<li> "font" — шрифт тексту клітинки, у вигляді типового рядка OpenSCADA;</li>
-<li> "img" — зображення клітинки, у вигляді "<b>[{src}:]{name}</b>", деталі вище;</li>
+<li> "font" — шрифт тексту клітинки, дивіться <a href="#font">деталі</a>;</li>
+<li> "img" — зображення клітинки, дивіться <a href="#image">деталі</a>;</li>
 <li> "edit" — можливість редагування (0 або 1) клітинки, по замовченню — немає (0);</li>
 <li> "align" — вирівнювання клітинки щодо: "left", "right" та "center".</li></ul></dd></dl>
 </td></tr>
@@ -1801,7 +1771,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> font </td>
 <td> Шрифт </td>
 <td> 25 </td>
-<td> Ім'я шрифту у вигляді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>" (деталі вище).
+<td> Ім'я шрифту, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td colspan="4"> <i>Слайдер та стрічка гортання:</i>
@@ -1816,9 +1786,8 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> cfg </td>
 <td> Конфігурація </td>
 <td> 22 </td>
-<td>
-<p>Конфігурація слайдеру у форматі: "<b>{ВертОрієнт}:{Мінімум}:{Максимум}:{ОдинКрок}:{СторКрок}</b>".<br />
-Де:
+<td> Конфігурація слайдеру у форматі: "<b>{ВертОрієнт}:{Мінімум}:{Максимум}:{ОдинКрок}:{СторКрок}</b>".
+<p>Де:
 </p>
 <ul><li> "ВертОрієнт" — ознака вертикальної орієнтації (0 або 1), по замовченню орієнтація горизонтальна;</li>
 <li> "Мінімум" — мінімальне значення;</li>
@@ -1842,33 +1811,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> backColor </td>
 <td> Фон: колір </td>
 <td> 20 </td>
-<td>
-<p>Фоновий колір. Ім'я кольору у виді "<b>{color}[-{alpha}]</b>", де:
-</p>
-<ul><li> "color" — стандартне ім'я кольору або його числове представлення з трьох шістнадцяткових чисел окремих кольорів "#RRGGBB";</li>
-<li> "alpha" — рівень альфа-каналу [0...255], де 0 — повністю прозорий.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "red" — суцільний червоний колір;</li>
-<li> "#FF0000" — суцільний червоний колір у цифровому коді;</li>
-<li> "red-127" — напівпрозорий червоний колір.</li></ul>
+<td> Фоновий колір, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Фон: зображення </td>
 <td> 21 </td>
-<td>
-<p>Фонове зображення. Ім'я зображення у виді "<b>[{src}:]{name}</b>", де:
-</p>
-<ul><li> "src" — джерело зображення:
-<ul><li> <i>file</i> — прямо з локального файлу за шляхом;</li>
-<li> <i>res</i> — з таблиці ресурсів БД.</li></ul></li>
-<li> "name" — шлях файлу або ідентифікатор ресурсу.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "res:backLogo" — з таблиці ресурсів БД для ідентифікатору "backLogo";</li>
-<li> "backLogo" — як і попередній;</li>
-<li> "file:/var/tmp/backLogo.png" — з локального файлу за шляхом "/var/tmp/backLogo.png".</li></ul>
+<td> Фонове зображення, дивіться <a href="#image">деталі</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
@@ -1880,7 +1829,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> bordColor </td>
 <td> Границя: колір </td>
 <td> 23 </td>
-<td> Колір бордюру (детальніше у атрибуті 20).
+<td> Колір бордюру, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
@@ -1892,24 +1841,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> font </td>
 <td> Шрифт </td>
 <td> 25 </td>
-<td>
-<p>Ім'я шрифту у виді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", де:
-</p>
-<ul><li> "family" — сімейство шрифту, для пробілів використовуйте символ '_', на кшталт: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — розмір шрифту у пікселях;</li>
-<li> "bold" — підсилення шрифту (0 або 1);</li>
-<li> "italic" — нахиленість шрифту (0 або 1);</li>
-<li> "underline" — підкреслення шрифту (0 або 1);</li>
-<li> "strike" — перекреслення шрифту (0 або 1).<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial шрифт розміром 10 пікселів та підсилений. </li></ul>
+<td> Ім'я шрифту, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td> color </td>
 <td> Колір </td>
 <td> 26 </td>
-<td> Колір тексту (детальніше у атрибуті 20).
+<td> Колір тексту, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> orient </td>
@@ -1989,33 +1927,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> backColor </td>
 <td> Фон: колір </td>
 <td> 20 </td>
-<td>
-<p>Фоновий колір. Ім'я кольору у виді "<b>{color}[-{alpha}]</b>", де:
-</p>
-<ul><li> "color" — стандартне ім'я кольору або його числове представлення з трьох шістнадцяткових чисел окремих кольорів "#RRGGBB";</li>
-<li> "alpha" — рівень альфа-каналу [0...255], де 0 — повністю прозорий.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "red" — суцільний червоний колір;</li>
-<li> "#FF0000" — суцільний червоний колір у цифровому коді;</li>
-<li> "red-127" — напівпрозорий червоний колір.</li></ul>
+<td> Фоновий колір, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Фон: зображення </td>
 <td> 21 </td>
-<td>
-<p>Фонове зображення. Ім'я зображення у виді "<b>[{src}:]{name}</b>", де:
-</p>
-<ul><li> "src" — джерело зображення:
-<ul><li> <i>file</i> — прямо з локального файлу за шляхом;</li>
-<li> <i>res</i> — з таблиці ресурсів БД.</li></ul></li>
-<li> "name" — шлях файлу або ідентифікатор ресурсу.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "res:backLogo" — з таблиці ресурсів БД для ідентифікатору "backLogo";</li>
-<li> "backLogo" — як і попередній;</li>
-<li> "file:/var/tmp/backLogo.png" — з локального файлу за шляхом "/var/tmp/backLogo.png".</li></ul>
+<td> Фонове зображення, дивіться <a href="#image">деталі</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
@@ -2027,7 +1945,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> bordColor </td>
 <td> Границя: колір </td>
 <td> 23 </td>
-<td> Колір бордюру (детальніше у атрибуті 20).
+<td> Колір бордюру, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
@@ -2039,15 +1957,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> src </td>
 <td> Джерело </td>
 <td> 25 </td>
-<td>
-<p>Ім'я джерела медіа у виді "<b>[{src}:]{name}</b>", де:
-</p>
+<td> Ім'я джерела медіа у виді "<b>[{src}:]{name}</b>", де:
 <ul><li> "src" — джерело:
 <ul><li> <i>file</i> — прямо з локального, візуалізатор та рущій, файлу за шляхом;</li>
 <li> <i>res</i> — з таблиці ресурсів БД;</li>
 <li> <i>data</i> — безпосередньо дані у формі "data:{mime}\n{base64}";</li>
 <li> <i>stream</i> — URL потоку програвання відео або аудіо.</li></ul></li>
-<li> "name" — шлях файлу або ідентифікатор ресурсу.<br /></li></ul>
+<li> "name" — шлях файлу або ідентифікатор ресурсу.</li></ul>
 <p>Приклади:
 </p>
 <ul><li> "res:workMedia" — з таблиці ресурсів БД для ідентифікатору "workMedia";</li>
@@ -2190,33 +2106,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> backColor </td>
 <td> Фон: колір </td>
 <td> 20 </td>
-<td>
-<p>Фоновий колір. Ім'я кольору у виді "<b>{color}[-{alpha}]</b>", де:
-</p>
-<ul><li> "color" — стандартне ім'я кольору або його числове представлення з трьох шістнадцяткових чисел окремих кольорів "#RRGGBB";</li>
-<li> "alpha" — рівень альфа-каналу [0...255], де 0 — повністю прозорий.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "red" — суцільний червоний колір;</li>
-<li> "#FF0000" — суцільний червоний колір у цифровому коді;</li>
-<li> "red-127" — напівпрозорий червоний колір.</li></ul>
+<td> Фоновий колір, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Фон: зображення </td>
 <td> 21 </td>
-<td>
-<p>Фонове зображення. Ім'я зображення у виді "<b>[{src}:]{name}</b>", де:
-</p>
-<ul><li> "src" — джерело зображення:
-<ul><li> <i>file</i> — прямо з локального файлу за шляхом;</li>
-<li> <i>res</i> — з таблиці ресурсів БД.</li></ul></li>
-<li> "name" — шлях файлу або ідентифікатор ресурсу.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "res:backLogo" — з таблиці ресурсів БД для ідентифікатору "backLogo";</li>
-<li> "backLogo" — як і попередній;</li>
-<li> "file:/var/tmp/backLogo.png" — з локального файлу за шляхом "/var/tmp/backLogo.png".</li></ul>
+<td> Фонове зображення, дивіться <a href="#image">деталі</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
@@ -2228,7 +2124,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> bordColor </td>
 <td> Границя: колір </td>
 <td> 23 </td>
-<td> Колір бордюру (детальніше у атрибуті 20).
+<td> Колір бордюру, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
@@ -2285,13 +2181,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> curColor </td>
 <td> Курсор: колір </td>
 <td> 32 </td>
-<td> Колір курсору.
+<td> Колір курсору, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> sclColor </td>
 <td> Шкала: колір </td>
 <td> 33 </td>
-<td> Колір шкали-решітки (детальніше у атрибуті 20).
+<td> Колір шкали-решітки, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> sclHor </td>
@@ -2333,24 +2229,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> sclMarkColor </td>
 <td> Шкала: Маркери: колір </td>
 <td> 36 </td>
-<td> Колір маркерів шкали-решітки (детальніше у атрибуті 20).
+<td> Колір маркерів шкали-решітки, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> sclMarkFont </td>
 <td> Шкала: Маркери: шрифт </td>
 <td> 37 </td>
-<td>
-<p>Шрифт маркерів шкали-решітки. Ім'я шрифту у виді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", де:
-</p>
-<ul><li> "family" — сімейство шрифту, для пробілів використовуйте символ '_', на кшталт: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — розмір шрифту у пікселях;</li>
-<li> "bold" — підсилення шрифту (0 або 1);</li>
-<li> "italic" — нахиленість шрифту (0 або 1);</li>
-<li> "underline" — підкреслення шрифту (0 або 1);</li>
-<li> "strike" — перекреслення шрифту (0 або 1).<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial шрифт розміром 10 пікселів та підсилений.</li></ul>
+<td> Шрифт маркерів шкали-решітки, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td> valArch </td>
@@ -2386,12 +2271,11 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> prm{X}addr </td>
 <td> Параметр {X}: адреса </td>
 <td> 50+10*{X} </td>
-<td>
-<p>Повна адреса до атрибуту параметру <i>X</i> DAQ або архіву.<br />
-Підтримується пряме встановлення даних за префіксом:
+<td> Повна адреса до атрибуту параметру <i>X</i> DAQ або архіву.
+<p>Підтримується пряме встановлення даних за префіксом:
 </p>
 <ul><li> "<b>data:{XMLNodeData}</b>" — зображення з прямо встановлених даних;</li>
-<li> "<b>line:{значення}</b>" — зображення горизонтальної лінії за значенням, не має сенсу для типу "XY".<br /></li></ul>
+<li> "<b>line:{значення}</b>" — зображення горизонтальної лінії за значенням, не має сенсу для типу "XY".</li></ul>
 <p>Приклад:
 </p>
 <ul><li> "/DAQ/System/AutoDA/MemInfo/use" — адреса до атрибуту "use" параметру "MemInfo" об'єкту контролера "AutoDA" DAQ модуля "System";</li>
@@ -2418,7 +2302,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> prm{X}color </td>
 <td> Параметр {X}: колір </td>
 <td> 50+10*{X}+3 </td>
-<td> Колір відображення графіку параметру <i>X</i> (детальніше у атрибуті 20).
+<td> Колір відображення графіку параметру <i>X</i>, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> prm{X}width </td>
@@ -2460,50 +2344,19 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> backColor </td>
 <td> Фон: колір </td>
 <td> 20 </td>
-<td>
-<p>Фоновий колір. Ім'я кольору у виді "<b>{color}[-{alpha}]</b>", де:
-</p>
-<ul><li> "color" — стандартне ім'я кольору або його числове представлення з трьох шістнадцяткових чисел окремих кольорів "#RRGGBB";</li>
-<li> "alpha" — рівень альфа-каналу [0...255], де 0 — повністю прозорий.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "red" — суцільний червоний колір;</li>
-<li> "#FF0000" — суцільний червоний колір у цифровому коді;</li>
-<li> "red-127" — напівпрозорий червоний колір.</li></ul>
+<td> Фоновий колір, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Фон: зображення </td>
 <td> 21 </td>
-<td>
-<p>Фонове зображення. Ім'я зображення у виді "<b>[{src}:]{name}</b>", де:
-</p>
-<ul><li> "src" — джерело зображення:
-<ul><li> <i>file</i> — прямо з локального файлу за шляхом;</li>
-<li> <i>res</i> — з таблиці ресурсів БД.</li></ul></li>
-<li> "name" — шлях файлу або ідентифікатор ресурсу.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "res:backLogo" — з таблиці ресурсів БД для ідентифікатору "backLogo";</li>
-<li> "backLogo" — як і попередній;</li>
-<li> "file:/var/tmp/backLogo.png" — з локального файлу за шляхом "/var/tmp/backLogo.png".</li></ul>
+<td> Фонове зображення, дивіться <a href="#image">деталі</a>.
 </td></tr>
 <tr>
 <td> font </td>
 <td> Шрифт </td>
 <td> 22 </td>
-<td>
-<p>Ім'я шрифту у виді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", де:
-</p>
-<ul><li> "family" — сімейство шрифту, для пробілів використовуйте символ '_', на кшталт: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — розмір шрифту у пікселях;</li>
-<li> "bold" — підсилення шрифту (0 або 1);</li>
-<li> "italic" — нахиленість шрифту (0 або 1);</li>
-<li> "underline" — підкреслення шрифту (0 або 1);</li>
-<li> "strike" — перекреслення шрифту (0 або 1).<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial шрифт розміром 10 пікселів та підсилений.</li></ul>
+<td> Ім'я шрифту, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td> headVis </td>
@@ -2597,13 +2450,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> it{X}fnt </td>
 <td> Елемент {X}: шрифт </td>
 <td> 40+5*{X}+2 </td>
-<td> Шрифт елементу <i>X</i> (детальніше у атрибуті 22).
+<td> Шрифт елементу <i>X</i>, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td> it{X}сolor </td>
 <td> Елемент {X}: кольору </td>
 <td> 40+5*{X}+3 </td>
-<td> Колір елементу <i>X</i> (детальніше у атрибуті 20).
+<td> Колір елементу <i>X</i>, дивіться <a href="#color">деталі</a>.
 </td></tr></table>
 <h4><span class="mw-headline" id=".D0.95.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82_.D1.84.D0.BE.D1.80.D0.BC.D1.83.D0.B2.D0.B0.D0.BD.D0.BD.D1.8F_.D0.B7.D0.B2.D1.96.D1.82.D0.BD.D0.BE.D1.97_.D0.B4.D0.BE.D0.BA.D1.83.D0.BC.D0.B5.D0.BD.D1.82.D0.B0.D1.86.D1.96.D1.97_.28Document.29"><span class="mw-headline-number">3.9.7</span> <span id="Document" title="#Document">Елемент формування звітної документації (Document)</span></span></h4>
 <p>Примітив призначено для формування звітної, оперативної та іншої документації на основі шаблонів документів.
@@ -2645,18 +2498,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> font </td>
 <td> Шрифт </td>
 <td> 26 </td>
-<td>
-<p>Базовий шрифт тексту документа. Ім'я шрифту у виді "<b>{family} {size} {bold} {italic} {underline} {strike}</b>", де:
-</p>
-<ul><li> "family" — сімейство шрифту, для пробілів використовуйте символ '_', на кшталт: "Arial", "Courier", "Times_New_Roman";</li>
-<li> "size" — розмір шрифту у пікселях;</li>
-<li> "bold" — підсилення шрифту (0 або 1);</li>
-<li> "italic" — нахиленість шрифту (0 або 1);</li>
-<li> "underline" — підкреслення шрифту (0 або 1);</li>
-<li> "strike" — перекреслення шрифту (0 або 1).<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "Arial 10 1 0 0 0" — Arial шрифт розміром 10 пікселів та підсилений.</li></ul>
+<td> Базовий шрифт тексту документа, дивіться <a href="#font">деталі</a>.
 </td></tr>
 <tr>
 <td> bTime </td>
@@ -2752,11 +2594,11 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 </td></tr>
 <tr>
 <td> rTime </td>
-<td> Містить час перебируваних значень, секунди, визначається всередині тегів з атрибутом "docRept".
+<td> Містить час перебирання значень, секунди, визначається всередині тегів з атрибутом "docRept".
 </td></tr>
 <tr>
 <td> rTimeU </td>
-<td> Містить час перебируваних значень, мікросекунди, визначається всередині тегів з атрибутом "docRept".
+<td> Містить час перебирання значень, мікросекунди, визначається всередині тегів з атрибутом "docRept".
 </td></tr>
 <tr>
 <td> rPer </td>
@@ -2792,8 +2634,8 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> Вказує на необхідність розмноження тегу з атрибутом, повідомленнями з архіву повідомлень за вказаний інтервал часу, згідно рівня "1" та шаблону запиту "PLC*", за категорією повідомлення. У шаблоні запиту можуть вказуватися <a class="extiw" href="https://en.wikipedia.org/wiki/Regular_expression" title="wikipedia:Regular expression">регулярні вирази</a> у вигляді "<b>/{re}/</b>". Для даного тегу, у процесі розмноження, визначаються атрибути: "mTime", "mTimeU", "mLev", "mCat" и "mVal".
 </td></tr>
 <tr>
-<td> *.docAMessArchs="ArchMod0.Archivator0[;ArchModN.ArchivatorN]" </td>
-<td> Доповнює атрибут "*.docAMess" переліком архіваторів для читання повідомлень.
+<td> *.docAMessArchs="AMod.Archiver[;AModN.ArchiverN]" </td>
+<td> Доповнює атрибут "*.docAMessArchs" переліком архіваторів для читання повідомлень звідти.
 </td></tr>
 <tr>
 <td> *.docRevers="1" </td>
@@ -2839,33 +2681,13 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> backColor </td>
 <td> Фон: колір </td>
 <td> 20 </td>
-<td>
-<p>Фоновий колір. Ім'я кольору у виді "<b>{color}[-{alpha}]</b>", де:
-</p>
-<ul><li> "color" — стандартне ім'я кольору або його числове представлення з трьох шістнадцяткових чисел окремих кольорів "#RRGGBB";</li>
-<li> "alpha" — рівень альфа-каналу [0...255], де 0 — повністю прозорий.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "red" — суцільний червоний колір;</li>
-<li> "#FF0000" — суцільний червоний колір у цифровому коді;</li>
-<li> "red-127" — напівпрозорий червоний колір.</li></ul>
+<td> Фоновий колір, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> backImg </td>
 <td> Фон: зображення </td>
 <td> 21 </td>
-<td>
-<p>Фонове зображення. Ім'я зображення у виді "<b>[{src}:]{name}</b>", де:
-</p>
-<ul><li> "src" — джерело зображення:
-<ul><li> <i>file</i> — прямо з локального файлу за шляхом;</li>
-<li> <i>res</i> — з таблиці ресурсів БД.</li></ul></li>
-<li> "name" — шлях файлу або ідентифікатор ресурсу.<br /></li></ul>
-<p>Приклади:
-</p>
-<ul><li> "res:backLogo" — з таблиці ресурсів БД для ідентифікатору "backLogo";</li>
-<li> "backLogo" — як і попередній;</li>
-<li> "file:/var/tmp/backLogo.png" — з локального файлу за шляхом "/var/tmp/backLogo.png".</li></ul>
+<td> Фонове зображення, дивіться <a href="#image">деталі</a>.
 </td></tr>
 <tr>
 <td> bordWidth </td>
@@ -2877,7 +2699,7 @@ ws_BtPress:*:open:/pg_control/pg_terminator
 <td> bordColor </td>
 <td> Границя: колір </td>
 <td> 23 </td>
-<td> Колір бордюру (детальніше у атрибуті 20).
+<td> Колір бордюру, дивіться <a href="#color">деталі</a>.
 </td></tr>
 <tr>
 <td> bordStyle </td>
@@ -3493,7 +3315,8 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <span class="nt">&lt;/set&gt;</span>
 </pre></div>
 <dl><dd><b><u>Активація атрибуту для використання у якості візуального та його створення за відсутності</u></b><br /></dd>
-<dd>ЗАП: <i>&lt;activate path="/UI/VCAEngine/ses_<b>{wAddr}</b>/%2fserv%2fattr%2f<b>{aID}</b>" aNm="<b>{aName}</b>" aTp="<b>{aType}</b>" aFlg="<b>{aFlags}</b>" aVls="<b>{aValues}</b>" aNms="<b>{aNames}</b>"&gt;<b>{aDef}</b>&lt;/activate&gt;</i>
+<dd>ЗАП: <i>&lt;activate path="/UI/VCAEngine/ses_<b>{wAddr}</b>/%2fserv%2fattr%2f<b>{aID}</b>" aNm="<b>{aName}</b>"</i>
+<dl><dd><dl><dd><dl><dd> aTp="<b>{aType}</b>" aFlg="<b>{aFlags}</b>" aVls="<b>{aValues}</b>" aNms="<b>{aNames}</b>"&gt;<b>{aDef}</b>&lt;/activate&gt;</dd></dl></dd></dl></dd></dl>
 <ul><li> <i>wAddr</i> — локальна адреса віджету сеансу, на кшталт "/ses_AGLKS/pg_so/pg_2/pg_mn/pg_CM101/wdg_ElFigure1";</li>
 <li> <i>aID</i> — ідентифікатор атрибуту сеансу;</li>
 <li> <i>aName</i> — ім'я атрибуту при його створені;</li>
@@ -3502,7 +3325,8 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 <li> <i>aDef</i> — типове значення атрибуту при його створені;</li>
 <li> <i>aValues</i> — значення атрибуту для вибіркових типів при його створені;</li>
 <li> <i>aNames</i> — назви значень атрибуту для вибіркових типів при його створені.</li></ul></dd></dl>
-<div class="mw-highlight mw-content-ltr" dir="ltr" style="margin-left: 20pt"><pre><span class="nt">&lt;activate</span> <span class="na">path=</span><span class="s">"/UI/VCAEngine/ses_AGLKS/pg_so/%2fserv%2fattr%2frunWin"</span> <span class="na">aNm=</span><span class="s">"Вікно виконання"</span> <span class="na">aTp=</span><span class="s">"1"</span> <span class="na">aFlg=</span><span class="s">"1"</span> <span class="na">aVls=</span><span class="s">"0;1;2"</span> <span class="na">aNms=</span><span class="s">"Original size;Maximize;Full screen"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/activate&gt;</span>
+<div class="mw-highlight mw-content-ltr" dir="ltr" style="margin-left: 20pt"><pre><span class="nt">&lt;activate</span> <span class="na">path=</span><span class="s">"/UI/VCAEngine/ses_AGLKS/pg_so/%2fserv%2fattr%2frunWin"</span> <span class="na">aNm=</span><span class="s">"Вікно виконання"</span> <span class="na">aTp=</span><span class="s">"1"</span> <span class="na">aFlg=</span><span class="s">"1"</span>
+    <span class="na">aVls=</span><span class="s">"0;1;2"</span> <span class="na">aNms=</span><span class="s">"Original size;Maximize;Full screen"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/activate&gt;</span>
 </pre></div>
 <dl><dd><b><u>Отримання значень візуальних атрибутів гілки віджету сеансу, оптимізовано для мереж</u></b><br /></dd>
 <dd>Перевизначає загальний сервісний запит віджетів "<i>&lt;get path='/UI/VCAEngine/{wAddr}/%2fserv%2fattrBr' /&gt;</i>"  щодо специфіки сеансу.<br /></dd>
@@ -3616,5 +3440,5 @@ T2dnUwACA...Dg6gwAjo+PAQ==
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/uk">Modules/VCAEngine/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/VCAEngine/uk">Modules/VCAEngine/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

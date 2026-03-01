@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tarchives.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -909,7 +909,7 @@ void *TArchiveS::ArhValTask( void *param )
 	int64_t work_tm = SYS->curTime();
 
 	arh.vRes.lock();
-	int64_t stm = arh.valForceCurTm() ? TSYS::curTime() : 0;
+	int64_t stm = TSYS::curTime(); // arh.valForceCurTm() ? TSYS::curTime() : 0;
 	for(unsigned iArh = 0; iArh < arh.actVal.size(); iArh++)
 	    try {
 		if(work_tm/arh.actVal[iArh].at().period() > arh.actVal[iArh].at().end()/arh.actVal[iArh].at().period())
@@ -1076,7 +1076,7 @@ void TArchiveS::cntrCmdProc( XMLNode *opt )
 	if(ctrMkNode("area",opt,2,"/v_arch",_("Values"),R_R_R_,"root",SARH_ID)) {
 	    ctrMkNode("fld",opt,-1,"/v_arch/per",_("Period of the data receiving, milliseconds"),RWRWR_,"root",SARH_ID,1,"tp","dec");
 	    ctrMkNode("fld",opt,-1,"/v_arch/prior",_("Level of priority of the data receiving task"),RWRWR_,"root",SARH_ID,2,"tp","dec","help",TMess::labTaskPrior().c_str());
-	    ctrMkNode("fld",opt,-1,"/v_arch/fCurTm",_("Forced to set timestampes in the current time"),RWRWR_,"root",SARH_ID,1,"tp","bool");
+	    //ctrMkNode("fld",opt,-1,"/v_arch/fCurTm",_("Forced to set timestampes in the current time"),RWRWR_,"root",SARH_ID,1,"tp","bool");
 	    ctrMkNode("fld",opt,-1,"/v_arch/appAttrIdMode",_("Mode of forming ID of the automatic created archives"),RWRWR_,"root",SARH_ID,4,"tp","dec", "dest","select",
 		"sel_id",TSYS::strMess("%d;%d;%d;%d",BothPrmAttrId,OnlyPrmId,OnlyAttrId,AllCntrPrmAttrId).c_str(),
 		"sel_list",_("Both parameter and attribute ID;Only parameter ID;Only attribute ID;All controller, parameter and attribute ID"));
@@ -1200,10 +1200,10 @@ void TArchiveS::cntrCmdProc( XMLNode *opt )
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SARH_ID,SEC_RD))	opt->setText(i2s(valPrior()));
 	if(ctrChkNode(opt,"set",RWRWR_,"root",SARH_ID,SEC_WR))	setValPrior(s2i(opt->text()));
     }
-    else if(a_path == "/v_arch/fCurTm") {
+    /*else if(a_path == "/v_arch/fCurTm") {
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SARH_ID,SEC_RD))	opt->setText(i2s(valForceCurTm()));
 	if(ctrChkNode(opt,"set",RWRWR_,"root",SARH_ID,SEC_WR))	setValForceCurTm(s2i(opt->text()));
-    }
+    }*/
     else if(a_path == "/v_arch/appAttrIdMode") {
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SARH_ID,SEC_RD))	opt->setText(i2s(autoIdMode()));
 	if(ctrChkNode(opt,"set",RWRWR_,"root",SARH_ID,SEC_WR))	setAutoIdMode((AutoIdMode)s2i(opt->text()));
@@ -1280,7 +1280,7 @@ void TArchiveS::cntrCmdProc( XMLNode *opt )
 		for(unsigned iC = 0; iC < cls.size(); iC++) {
 		    arh = at(mls[iM]).at().messAt(cls[iC]);
 		    if(nId)	nId->childAdd("el")->setText(mls[iM]+"."+cls[iC]);
-		    if(nNm)	nNm->childAdd("el")->setText(arh.at().name());
+		    if(nNm)	nNm->childAdd("el")->setText(trD(arh.at().name()));
 		    if(nStart)	nStart->childAdd("el")->setText(arh.at().startStat()?"1":"0");
 		    if(nRdndt)	nRdndt->childAdd("el")->setText(i2s(arh.at().redntMode()));
 		    if(nPrefRun)nPrefRun->childAdd("el")->setText(arh.at().redntRun());

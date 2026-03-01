@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.QTStarter file: lib_qtgen.cpp
 /***************************************************************************
- *   Copyright (C) 2021-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2021-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -329,11 +329,9 @@ bool SnthHgl::checkInSnthHgl( const QString &text, XMLNode &nd )
 void SnthHgl::rule( XMLNode *irl, const QString &text, int off, char lev )
 {
     XMLNode *rl;
-    vector<int> rul_pos(irl->childSize(),-1);
-    vector<int> matchedLength(irl->childSize(), 0);
-    int minPos = -1, minRule, endIndex, startBlk, sizeBlk;
+    int minPos = -1, minRule, minSz, sizeBlk, rulPos, matchedLength;;
     QTextCharFormat kForm;
-    TRegExp expr("", "", TRegExp::MD_WCHAR);	//Richer and faster in 5 times !!!!
+    TRegExp expr("", "", TRegExp::MD_WCHAR);	//!!!! Richer and faster in 5 times
     bool useQT = (expr.mode() == TRegExp::MD_8);
     std::wstring textW = text.toStdWString(), patW;
 #if QT_VERSION < 0x060000
@@ -341,6 +339,7 @@ void SnthHgl::rule( XMLNode *irl, const QString &text, int off, char lev )
     if(useQT) exprQ.setPatternSyntax(QRegExp::RegExp2);
 #else
     QRegularExpression exprQ;
+
 #endif
 
     if(lev > 3) return;
@@ -350,14 +349,10 @@ void SnthHgl::rule( XMLNode *irl, const QString &text, int off, char lev )
 
     //Stream process by rules
     for(int iT = 0; iT < text.length(); ) {
-	if(curBlk && !iT) { minRule = curBlk-1; minPos = 0; }
-	else minRule = -1;
+	minRule = -1, minPos = -1, minSz = 0;
+	if(curBlk && !iT) minRule = curBlk-1, minPos = 0;
 
-	for(int iCh = 0; iT != minPos && iCh < (int)irl->childSize(); iCh++) {
-	    if(!(minPos < iT || rul_pos[iCh] < iT || rul_pos[iCh] < minPos)) continue;
-	    if(rul_pos[iCh] >= iT && rul_pos[iCh] < minPos)	{ minPos = rul_pos[iCh]; minRule = iCh; continue; }
-	    if(rul_pos[iCh] == iT && rul_pos[iCh] == minPos)	{ minRule = iCh; break; }
-
+	for(int iCh = 0; iCh < (int)irl->childSize(); iCh++) {
 	    //Call rule
 	    rl = irl->childGet(iCh);
 	    if(rl->name() == "rule") {
@@ -369,78 +364,75 @@ void SnthHgl::rule( XMLNode *irl, const QString &text, int off, char lev )
 	    else if(rl->name() == "blk") {
 		if(!useQT) {
 		    patW = QString(rl->attr("beg").c_str()).toStdWString();
-		    expr.setPattern(string((const char*)patW.data(),patW.size()*sizeof(wchar_t)), s2i(rl->attr("min"))?"U":"");
+		    expr.setPattern(string((const char*)patW.data(),patW.size()*sizeof(wchar_t)));
 		} else exprQ.setPattern(rl->attr("beg").c_str());
 	    }
 	    else continue;
 
 	    if(!useQT)
-		rul_pos[iCh] = expr.search(string((const char*)textW.data(),textW.size()*sizeof(wchar_t)), iT, &matchedLength[iCh]);
+		rulPos = expr.search(string((const char*)textW.data(),textW.size()*sizeof(wchar_t)), iT, &matchedLength);
 	    else {
 #if QT_VERSION < 0x060000
-		exprQ.setMinimal(s2i(rl->attr("min")));
-		rul_pos[iCh] = exprQ.indexIn(text, iT); matchedLength[iCh] = exprQ.matchedLength();
+		//The "min" and "exprOld" attributes about a problem in control greedy/lazy in old QRegExp,
+		//  and due to missing control of that by default in RegExp of JavaScript at "min",
+		//  so we have to place the old rules only for QRegExp into "exprOld".
+		exprQ.setMinimal(s2i(rl->attr("min")) || rl->attr("exprOld").size());
+		if(rl->attr("exprOld").size()) exprQ.setPattern(rl->attr("exprOld").c_str());
+		rulPos = exprQ.indexIn(text, iT); matchedLength = exprQ.matchedLength();
 #else
+		if(s2i(rl->attr("min"))) exprQ.setPatternOptions(QRegularExpression::InvertedGreedinessOption);
 		QRegularExpressionMatch m = exprQ.match(text, iT);
-		rul_pos[iCh] = m.capturedStart(), matchedLength[iCh] = m.capturedLength();
+		rulPos = m.capturedStart(), matchedLength = m.capturedLength();
 #endif
 	    }
-
-	    if(matchedLength[iCh] <= 0) continue;
-
-	    if(rul_pos[iCh] < 0) rul_pos[iCh] = text.length();
-	    if(minPos < iT || rul_pos[iCh] < minPos) { minPos = rul_pos[iCh]; minRule = iCh; }
+	    if(matchedLength <= 0) continue;
+	    if(minPos < iT || rulPos < minPos) minPos = rulPos, minRule = iCh, minSz = matchedLength;
 	}
 	if(minRule < 0) break;
 
-	//Process minimal rule
+	//Processing the minimal rule
 	rl = irl->childGet(minRule);
 	kForm.setForeground(colorAdjToBack(rl->attr("color").c_str(),qApp->palette().color(QPalette::Base)));
 	kForm.setFontWeight(s2i(rl->attr("font_weight")) ? QFont::Bold : QFont::Normal);
 	kForm.setFontItalic(s2i(rl->attr("font_italic")));
 
 	if(rl->name() == "rule") {
-	    setFormat(rul_pos[minRule]+off, matchedLength[minRule], kForm);
+	    setFormat(minPos+off, minSz, kForm);
 
-	    //Call include rules
-	    if(rl->childSize()) rule(rl, text.mid(rul_pos[minRule],matchedLength[minRule]), rul_pos[minRule]+off, lev+1);
-	    iT = rul_pos[minRule] + matchedLength[minRule];
+	    if(rl->childSize()) rule(rl, text.mid(minPos,minSz), minPos+off, lev+1);	//Call included rules
+	    iT = minPos + minSz;
 	}
 	else if(rl->name() == "blk") {
-	    if(curBlk) rul_pos[minRule] = curBlk = startBlk = 0;
-	    else startBlk = rul_pos[minRule] + matchedLength[minRule];
+	    if(curBlk) minPos = curBlk = 0;
 
 	    if(!useQT) {
 		patW = QString(rl->attr("end").c_str()).toStdWString();
-		expr.setPattern(string((const char*)patW.data(),patW.size()*sizeof(wchar_t)), s2i(rl->attr("min"))?"U":"");
-		endIndex = expr.search(string((const char*)textW.data(),textW.size()*sizeof(wchar_t)), startBlk, &matchedLength[minRule]);
+		expr.setPattern(string((const char*)patW.data(),patW.size()*sizeof(wchar_t)));
+		sizeBlk = expr.search(string((const char*)textW.data(),textW.size()*sizeof(wchar_t)), minPos, &matchedLength);
 	    }
 	    else {
 		exprQ.setPattern(rl->attr("end").c_str());
 #if QT_VERSION < 0x060000
-		exprQ.setMinimal(s2i(rl->attr("min")));
-		endIndex = exprQ.indexIn(text, startBlk); matchedLength[minRule] = exprQ.matchedLength();
+		sizeBlk = exprQ.indexIn(text, minPos), matchedLength = exprQ.matchedLength();
 #else
-		QRegularExpressionMatch m = exprQ.match(text, startBlk);
-		endIndex = m.capturedStart(), matchedLength[minRule] = m.capturedLength();
+		QRegularExpressionMatch m = exprQ.match(text, minPos);
+		sizeBlk = m.capturedStart(), matchedLength = m.capturedLength();
 #endif
 	    }
-
-	    if(endIndex == -1 || matchedLength[minRule] <= 0) {
-		setFormat(rul_pos[minRule]+off, (text.length()-rul_pos[minRule]), kForm);
-		sizeBlk = text.length()-startBlk;
-		iT = text.length();
+	    if(sizeBlk != -1 && matchedLength > 0) {
+		sizeBlk += matchedLength;
+		setCurrentBlockState(currentBlockState()& ~(0xFFFFFFFF<<(lev*8)));
 	    }
 	    else {
-		setFormat(rul_pos[minRule]+off, (endIndex-rul_pos[minRule]+matchedLength[minRule]), kForm);
-		sizeBlk = endIndex-startBlk;
-		iT = endIndex + matchedLength[minRule];
-	    }
-	    //Call include rules
-	    if(rl->childSize()) rule(rl, text.mid(startBlk,sizeBlk), startBlk+off, lev+1);
-	    if(endIndex == -1 || matchedLength[minRule] <= 0)
+		sizeBlk = text.length();
 		setCurrentBlockState(((minRule+1)<<(lev*8))|currentBlockState());
-	    else setCurrentBlockState(currentBlockState()& ~(0xFFFFFFFF<<(lev*8)));
+	    }
+	    iT = sizeBlk;
+	    sizeBlk -= minPos;
+
+	    setFormat(minPos+off, sizeBlk, kForm);
+
+	    if(rl->childSize()) rule(rl, text.mid(minPos,sizeBlk), minPos+off, lev+1);	//Call include rules
 	}
     }
 }

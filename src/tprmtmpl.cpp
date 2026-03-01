@@ -687,7 +687,7 @@ void TPrmTempl::Impl::outputLinks( )
 	if(ioMdf(ls[iL])) lnkOutput(ls[iL], get(ls[iL]));
 }
 
-void TPrmTempl::Impl::archAttrs( TValue *vl )
+void TPrmTempl::Impl::archAttrs( TValue *vl, int64_t tm )
 {
     if(!vl) return;
 
@@ -698,7 +698,7 @@ void TPrmTempl::Impl::archAttrs( TValue *vl )
     vl->vlList(ls);
     for(unsigned iEl = 0; iEl < ls.size(); iEl++)
 	if(!(pVal=vl->vlAt(ls[iEl])).at().isCfg() && !(pVal.at().fld().flg()&TVal::Dynamic) && (idIO=ioId(ls[iEl])) >= 0)
-	    pVal.at().set(((idLnk=lnkId(ls[iEl])) >= 0 && lnkActive(idLnk)) ? lnkInput(idLnk) : get(idIO), 0, true);
+	    pVal.at().set(((idLnk=lnkId(ls[iEl])) >= 0 && lnkActive(idLnk)) ? lnkInput(idLnk) : get(idIO), tm, true);
 }
 
 bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )

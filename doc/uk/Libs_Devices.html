@@ -227,16 +227,22 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 
 <tr>
 <td> <span id="mbBase" title="#mbBase"><h3><span class="mw-headline" id="ModBus_base_.28mbBase.29"><span class="mw-headline-number">1.2</span> ModBus base (<a href="Libs_Devices.html#mbBase" title="Special:MyLanguage/Libs/Devices">mbBase</a>)</span></h3></span> </td>
-<td> 1.3 </td>
+<td> 1.5 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en 
 </td>
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a>
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsMbBaseOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="468" src="../en/files/LibsDevsMbBaseOp.png" width="415" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsMbBaseOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="454" src="../en/files/LibsDevsMbBaseOp.png" width="258" /></a></div>
 <p>ModBus base template of the protocol implementing on the Logical Level. Designed mostly to use in the base of creation specific ModBus-based protocols for the standard-part registers' access (functions 3, 4 for reading and function 16 for writing) and appending the new protocol specific part. The template was designed to work both under control of the controller objects of the module <a href="Modules/ModBus.html" title="Special:MyLanguage/Modules/ModBus">ModBus</a> and <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">LogicLev</a> and can be managed from the template of <a href="Libs_Main.html#initConsAssignTrs" title="Special:MyLanguage/Libs/Main">the initiative connections processing for assigned output transports</a>.
+</p><p>Складна післяобробка і повна генерація-імітація окремих атрибутів на внутрішній мові програмування OpenSCADA у конфігураційному ВВ <b>inProc</b> (із доданням вбудованих правил підсвітлення синтаксису), тобто вам доступна персоналізація без зміни шаблону, де ви можете оперувати наступними сервісними параметрами:
 </p>
+<dl><dd><ul><li> <i>tErr</i> [IN|OUT] — текст помилки (формат атрибуту "err");</li>
+<li> <i>f_frq</i> [IN] — частота обрахунку, ВВ шаблону;</li>
+<li> <i>this</i> [IN] — посилання на об'єкт параметру, який виконує цей шаблон;</li>
+<li> <i>ctx</i> [IN] — об'єкт контексту користувача, який зберігається між циклами виконання;</li>
+<li> <i>args</i> [IN] — об'єкт аргументів процедури.</li></ul></dd></dl>
 <ul><li> <b>Total complexity:</b> 0.5 <span title="human-days, 1 HD — 10 hours">HD<sup style="color: blue">[!]</sup></span></li>
 <li> <b>Sponsored by, for whole complexity:</b> Elyor Turaboev, BLUE STAR GROUP Ltd</li></ul>
 <p><b><u>Template IOs</u></b><br />
@@ -255,7 +261,10 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 </th></tr>
 <tr>
 <td> transport </td>
-<td> Transport </td>
+<td> Transport
+<p>Leave empty at including to a ModBus controller
+</p>
+</td>
 <td> String </td>
 <td> Input </td>
 <td> Not attribute </td>
@@ -299,9 +308,18 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <td> 1
 </td></tr>
 <tr>
+<td> inProc </td>
+<td> Input processing procedure </td>
+<td> Text </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Constant </td>
+<td>
+</td></tr>
+<tr>
 <td> items </td>
 <td> Items set
-<p>Rows in the form "[u|i|u2|i2|u4|i4|r|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".
+<p>Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".
 </p>
 </td>
 <td> Text </td>
@@ -309,7 +327,7 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <td> Full access </td>
 <td> Variable
 </td>
-<td> #&lt;SnthHgl font="monospace"&gt;&lt;rule expr="^#[^\n]*" color="gray" font_italic="1"/&gt;&lt;rule expr=":[rw~i]*:" color="red"/&gt;&lt;rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/&gt;&lt;rule expr="^(u|i|u2|i2|u4|i4|r|s)" color="darkorange"/&gt;&lt;rule expr="\\:" color="blue"/&gt;&lt;/SnthHgl&gt;<br /><br />
+<td> #&lt;SnthHgl font="monospace"&gt;&lt;rule expr="^#[^\n]*" color="gray" font_italic="1"/&gt;&lt;rule expr=":[rw~i]*:" color="red"/&gt;&lt;rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/&gt;&lt;rule expr="^(u|i|u2|i2|u4|i4|i8|r|d|s)" color="darkorange"/&gt;&lt;rule expr="\\:" color="blue"/&gt;&lt;/SnthHgl&gt;<br /><br />
 </td></tr>
 <tr>
 <td> tr </td>
@@ -365,19 +383,20 @@ sqlite3 -init OscadaLibs.sql OscadaLibs.db .exit
 <td> Variable </td>
 <td> 0
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsMbBaseCfg.png" title="Configuration."><img alt="Configuration." height="283" src="../en/files/LibsDevsMbBaseCfg.png" width="379" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsMbBaseCfg.png" title="Configuration."><img alt="Configuration." height="456" src="../en/files/LibsDevsMbBaseCfg.png" width="388" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
-<dl><dd>1. Create an output transport of the type "<a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Serial</a>" or "<a href="Modules/Sockets.html" title="Special:MyLanguage/Modules/Sockets">Sockets</a>", and set its Identifier like to "mbbase", one for each the devices' used serial bus.</dd>
-<dd>2. Set proper address and timeouts of the device.</dd>
+<dl><dd>1. [ <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">NonAutomatic</a> ] Create an output transport of the type "<a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Serial</a>" or "<a href="Modules/Sockets.html" title="Special:MyLanguage/Modules/Sockets">Sockets</a>", and set its Identifier like to "mbbase", one for each the devices' used serial bus.</dd>
+<dd>2. [ <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">NonAutomatic</a> ] Set proper address and timeouts of the device.</dd>
 <dd>3. Create and start <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">a logical controller object</a> or <a href="Modules/ModBus.html" title="Special:MyLanguage/Modules/ModBus">a ModBus controller object</a> or use any present one with need scheduling properties.</dd>
 <dd>4. Create a logical parameter object and select the template for that, one for the devices on one bus — enable the parameter.</dd>
 <dd>5. Into the tab "Template configuration" of the logical parameter object you need to set:
 <ul><li> <i>Transport</i> — to the address of the automatically created transport with its parameters after ":", accordingly to the <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">function SYS.Transport.outAt() address format</a>. Leave the field empty for <a href="Modules/ModBus.html" title="Special:MyLanguage/Modules/ModBus">the ModBus controller object</a>. Tracing for the address changing is supported.</li>
-<li> <i>Device address</i> (for <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">the logical controller object</a>) — to logical address of the device on the bus under the transport in step 1. Tracing for the address changing is supported.</li>
-<li> <i>ModBus type</i> (for <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">the logical controller object</a>) — to the ModBus protocol type/variant from the list: RTU, ASCII, TCP.</li>
-<li> <i>ModBus maximum block size</i> (for <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">the logical controller object</a>) — to the ModBus protocol package data maximum size in the range [10...200].</li>
-<li> <i>ModBus blocks merging</i> (for <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">the logical controller object</a>) — for allowance of merging the ModBus protocol fragmented blocks of the registers.</li></ul></dd>
+<li> <i>Device address</i> [ <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">LogicLevel</a> ] — to logical address of the device on the bus under the transport in step 1. Tracing for the address changing is supported.</li>
+<li> <i>ModBus type</i> [ <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">LogicLevel</a> ] — to the ModBus protocol type/variant from the list: RTU, ASCII, TCP.</li>
+<li> <i>ModBus maximum block size</i> [ <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">LogicLevel</a> ] — to the ModBus protocol package data maximum size in the range [10...200].</li>
+<li> <i>ModBus blocks merging</i> [ <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">LogicLevel</a> ] — for allowance of merging the ModBus protocol fragmented blocks of the registers.</li>
+<li> <i>Input processing procedure</i> — form for the complex preprocessing and complete generation of the separate attributes on the internal programming language of OpenSCADA.</li></ul></dd>
 <dd>6. RESULT: The logical parameter object will: dynamically create needed attributes accordingly to the attribute "Items set" value and perform interaction and placing of gathered data to the parameter attributes. Also you are able to change for writable attributes.</dd></dl>
 <p><br />
 </p>
@@ -924,7 +943,7 @@ The template implements currently for the client, which uses the followed functi
 <tr>
 <td> <span id="IEC62056" title="#IEC62056"><h3><span class="mw-headline" id="IEC-62056_.28IEC62056.29"><span class="mw-headline-number">1.9</span> IEC-62056 (<a href="Libs_Devices.html#IEC62056" title="Special:MyLanguage/Libs/Devices">IEC62056</a>)</span></h3></span>
 </td>
-<td> 1.1 </td>
+<td> 2.0 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk, ru
@@ -932,40 +951,36 @@ The template implements currently for the client, which uses the followed functi
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Роман Савоченко</a>
 </td></tr></table>
 <div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsIEC62056Op.png" title="Результат та оперативна конфігурація."><img alt="Результат та оперативна конфігурація." height="805" src="../en/files/LibsDevsIEC62056Op.png" width="428" /></a></div>
-<p><a class="external text" href="https://en.wikipedia.org/wiki/IEC_60870" rel="nofollow noreferrer noopener" target="_blank">IEC 62056</a> є набором стандартів для вимірювання електрики та обміну даними. IEC 62056 стандарти є міжнародними версіями специфікації DLMS/COSEM.
+<p><a class="external text" href="https://en.wikipedia.org/wiki/IEC_62056" rel="nofollow noreferrer noopener" target="_blank">IEC-62056</a> є набором стандартів для вимірювання електрики та обміну даними. IEC-62056 стандарти є міжнародними версіями специфікації DLMS/COSEM.
+</p><p>Складна післяобробка і повна генерація-імітація окремих атрибутів на внутрішній мові програмування OpenSCADA у конфігураційному ВВ <b>inProc</b> (із доданням вбудованих правил підсвітлення синтаксису), тобто вам доступна персоналізація без зміни шаблону, де ви можете оперувати наступними сервісними параметрами:
 </p>
+<dl><dd><ul><li> <i>tErr</i> [IN|OUT] — текст помилки (формат атрибуту "err");</li>
+<li> <i>f_frq</i> [IN] — частота обрахунку, ВВ шаблону;</li>
+<li> <i>this</i> [IN] — посилання на об'єкт параметру, який виконує цей шаблон;</li>
+<li> <i>ctx</i> [IN] — об'єкт контексту користувача, який зберігається між циклами виконання;</li>
+<li> <i>args</i> [IN] — об'єкт аргументів процедури.</li></ul></dd></dl>
 <ul><li> <b>Стан реалізації протоколу:</b>
 <ul><li> КЛІЄНТ ЧАСТИНИ 46 специфікації;</li>
-<li> читання прямо визначених OBIS.</li></ul></li>
-<li> <b>Загальна працемісткість:</b> 3.3 <span title="людино-днів, 1ЛД — 10 годин">ЛД<sup style="color: blue">[!]</sup></span></li>
-<li> <b>Спонсорування, загальну працемісткість:</b> ТОВ "СВІТоВИР АВТоМАТИК"</li></ul>
+<li> КЛІЄНТ ЧАСТИНИ 21 специфікації;</li>
+<li> читання прямо визначених OBIS;</li>
+<li> післяобробка прочитаних OBIS у обчислювальних полях.</li></ul></li>
+<li> <b>Загальна працемісткість:</b> 4.3 <span title="людино-днів, 1ЛД — 10 годин">ЛД<sup style="color: blue">[!]</sup></span></li>
+<li> <b>Спонсорування, на 3.3ЛД:</b> ТОВ "СВІТоВИР АВТоМАТИК"</li>
+<li> <b>Спонсорування, на 1.0ЛД:</b> Вінницька Птахофабрика</li></ul>
 <p><b><u>Деталі</u></b><br />
-DLMS або Специфікація Мов Повідомлень Пристроїв (початково Специфікація Повідомлень Розподілених Ліній) є набором стандартів розроблених та підтримуваних Асоціацією Користувачів DLMS (DLMS UA) та адаптованих IEC TC13 WG14 у серію стандартів IEC 62056.
+DLMS або Специфікація Мов Повідомлень Пристроїв (початково Специфікація Повідомлень Розподілених Ліній) є набором стандартів розроблених та підтримуваних Асоціацією Користувачів DLMS (DLMS UA) та адаптованих IEC TC13 WG14 у серію стандартів IEC-62056.
 </p><p>COSEM або Супутня Специфікація для Вимірювання Енергії, включає набір специфікацій які визначають транспорт та прикладний шар DLMS протоколу. Асоціація Користувачів DLMS визначає протоколи у наборі чотирьох документів специфікації, а саме Зелена Книга, Жовта Книга, Синя Книга та Біла Книга. Синя Книга описує об'єктну модель вимірювача COSEM та ідентифікаційну систему об'єктів OBIS, Зелена Книга описує архітектуру та протоколи, Жовта Книга опікується всіма питаннями зосередженими на тестуванні сумісності, Біла Книга містить глосарій термінів.
 </p><p>При реалізації шаблону використано наступні стандарти:
 </p>
-<ul><li> "IEC 62056-46:2007" — Шар Комунікації Даними з використанням HDLC протоколу.</li>
+<ul><li> "IEC 62056-21:2002" — Прямий обмін локальними даними.</li>
+<li> "IEC 62056-46:2007" — Шар Комунікації Даними з використанням HDLC протоколу.</li>
 <li> "IEC 13239:2002" — Телекомунікації та обмін інформацією між системами — процедури Високо-Рівневого контролю комунікацій даними (HDLC).</li>
 <li> "IEC 62056-53:2006" — прикладний шар COSEM.</li>
 <li> "IEC 62056-61:2006" — система ідентифікації Об'єктів (OBIS).</li>
 <li> "IEC 62056-62:2006" — Інтерфейсні класи.</li></ul>
 <p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> Цей протокол не визначає шляху запиту-опитування всіх доступних змінних, на кшталт протоколів <a href="#IEC60870">IEC-60870</a> та <a href="#DNP3">DNP3</a>, тож ми маємо вказати їх безпосередньо та попередньо отримати їх для конкретного пристрою.
-</p><p>Шаблон початково було реалізовано для роботи із лічильником електрики <b>Actaris SL7000</b>, для якого отримано наступні корисні OBIS коди запиту:
-</p>
-<dl><dd> <i>Одиночні елементи</i></dd></dl>
-<ul><li> "1-0.0.96.1.255.255-2" — серійний номер;</li>
-<li> "1-0.0.142.1.1.255-2" — версія програми;</li>
-<li> "8-0.0.1.0.0.255-2" — час лічильника;</li>
-<li> "3-1.1.14.7.0.255-0" — Миттєва Частота (основні частоти);</li></ul>
-<dl><dd> <i>Множинні-групові елементи</i></dd></dl>
-<ul><li> "7-255.255.98.133.2.255-2" — Загальні Регістри Енергії;</li>
-<li> "7-1.1.98.128.1.255-2" — кут фази;</li>
-<li> "7-1.1.98.128.2.255-2" — нейтраль;</li>
-<li> "7-1.1.98.128.3.255-2" — Потужність;</li>
-<li> "7-1.1.98.128.4.255-2" — RMS;</li>
-<li> "7-1.1.98.128.5.255-2" — фактор Потужності;</li>
-<li> "7-1.1.98.128.6.255-2" — зсув фази.</li></ul>
-<p><b><u>ВВ шаблону</u></b><br />
+</p><p>Шаблон початково реалізовано для роботи із лічильником електрики <b>Actaris SL7000</b>, а надалі адаптовано до <b>Nik2300</b> нових і старих версій. Загальні OBIS коди включено і які підставляються з обранням відповідного предвстановленого пристрою, також відбувається встановлення специфічних прапорців.
+</p><p><b><u>ВВ шаблону</u></b><br />
 </p>
 <table class="mw-collapsible mw-collapsed wikitable sortable">
 <caption style="white-space:nowrap">
@@ -986,11 +1001,33 @@ DLMS або Специфікація Мов Повідомлень Пристр�
 <td> Вхід </td>
 <td> Не атрибут </td>
 <td> Константа </td>
-<td> Serial.out_IEC62056
+<td> Sockets.IEC62056
+</td></tr>
+<tr>
+<td> isDir </td>
+<td> Прямий обмін локальними даними за частиною 21 </td>
+<td> Логічний </td>
+<td> Вхід </td>
+<td> Не атрибут </td>
+<td> Константа </td>
+<td> 0
+</td></tr>
+<tr>
+<td> isLE </td>
+<td> Представляти цілі дані у LE </td>
+<td> Логічний </td>
+<td> Вхід </td>
+<td> Не атрибут </td>
+<td> Константа </td>
+<td> 0
 </td></tr>
 <tr>
 <td> dest </td>
-<td> Призначення "{UHDLC}[:{LHDLC}]", [0...16383] </td>
+<td> Призначення у "{UHDLC}:{LHDLC}" або одна цифра SN
+<p>{UHDLC} і {LHDLC} — Цифри у діапазоні [0...16383].<br />
+SN у діапазоні [0...268435456].
+</p>
+</td>
 <td> Рядок </td>
 <td> Вхід </td>
 <td> Не атрибут </td>
@@ -1026,7 +1063,10 @@ DLMS або Специфікація Мов Повідомлень Пристр�
 </td></tr>
 <tr>
 <td> tmPollAll </td>
-<td> Час опитування всього, секунд </td>
+<td> Час опитування всього, секунд
+<p>Лише для непрямого режиму частини 46.
+</p>
+</td>
 <td> Реальний </td>
 <td> Вхід </td>
 <td> Не атрибут </td>
@@ -1034,13 +1074,42 @@ DLMS або Специфікація Мов Повідомлень Пристр�
 <td> 10
 </td></tr>
 <tr>
+<td> inProc </td>
+<td> Вхідна процедура </td>
+<td> Текст </td>
+<td> Вхід </td>
+<td> Не атрибут </td>
+<td> Константа </td>
+<td>
+</td></tr>
+<tr>
+<td> presetDev </td>
+<td> Предвстановлений пристрій
+<p>Це відомий пристрій із встановленням <i>isDir</i>, <i>isLE</i>, основних OBIS і деякої специфіки адреси.
+</p>
+</td>
+<td> Вибір рядків </td>
+<td> Вхід </td>
+<td> Повний доступ </td>
+<td> Змінна </td>
+<td> None
+<p>Actaris SL7000;Nik2300;Nik2300 (OLD);None
+</p>
+</td></tr>
+<tr>
 <td> itemsSet </td>
-<td> Набір елементів за: "{OBIS}-{attr}" </td>
+<td> Набір елементів за: "{ClassId}-{OBIS}-{attr}"
+<p>{ClassId} — Число у діапазоні [0...65535].<br />
+{attr} — Число у діапазоні [0...255].<br />
+{OBIS} — Шість чисел у діапазоні [0...255] на кшталт "{d}.{d}.{d}.{d}.{d}.{d}".
+</p>
+</td>
 <td> Текст </td>
 <td> Вхід </td>
 <td> Повний доступ </td>
 <td> Змінна </td>
-<td>
+<td> #&lt;SnthHgl font="monospace"&gt;&lt;rule expr="^#[^\n]*" color="gray" font_italic="1"/&gt;&lt;rule expr="^[0-9]+-[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+-[0-9]+" color="blue"/&gt;&lt;/SnthHgl&gt;
+
 </td></tr>
 <tr>
 <td> items </td>
@@ -1052,24 +1121,6 @@ DLMS або Специфікація Мов Повідомлень Пристр�
 <td>
 </td></tr>
 <tr>
-<td> tr </td>
-<td> Вихідний транспорт </td>
-<td> Об'єкт </td>
-<td> Вхід </td>
-<td> Не атрибут </td>
-<td> Змінна </td>
-<td>
-</td></tr>
-<tr>
-<td> ctx </td>
-<td> Контекст ВВ </td>
-<td> Об'єкт </td>
-<td> Вхід </td>
-<td> Не атрибут </td>
-<td> Змінна </td>
-<td>
-</td></tr>
-<tr>
 <td> this </td>
 <td> Об'єкт </td>
 <td> Об'єкт </td>
@@ -1077,24 +1128,6 @@ DLMS або Специфікація Мов Повідомлень Пристр�
 <td> Не атрибут </td>
 <td> Змінна </td>
 <td>
-</td></tr>
-<tr>
-<td> f_start </td>
-<td> Прапорець запуску функції </td>
-<td> Логічний </td>
-<td> Вхід </td>
-<td> Не атрибут </td>
-<td> Змінна </td>
-<td> 0
-</td></tr>
-<tr>
-<td> f_frq </td>
-<td> Частота обчислення функції (Гц) </td>
-<td> Реальний </td>
-<td> Вхід </td>
-<td> Не атрибут </td>
-<td> Змінна </td>
-<td> 1000
 </td></tr>
 <tr>
 <td> f_stop </td>
@@ -1113,24 +1146,46 @@ DLMS або Специфікація Мов Повідомлень Пристр�
 <td> Не атрибут </td>
 <td> Змінна </td>
 <td> 0
+</td></tr>
+<tr>
+<td> f_start </td>
+<td> Прапорець запуску функції </td>
+<td> Логічний </td>
+<td> Вхід </td>
+<td> Не атрибут </td>
+<td> Змінна </td>
+<td> 0
+</td></tr>
+<tr>
+<td> f_frq </td>
+<td> Частота обчислення функції, Гц </td>
+<td> Реальний </td>
+<td> Вхід </td>
+<td> Не атрибут </td>
+<td> Змінна </td>
+<td> 1000
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsIEC60870Cfg_uk.png" title="Конфігурація."><img alt="Конфігурація." height="373" src="files/LibsDevsIEC60870Cfg_uk.png" width="450" /></a></div>
-<p><b><u>Конфігурація та використання</u></b><br />
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsIEC62056Cfg.png" title="Configuration."><img alt="Configuration." height="322" src="../en/files/LibsDevsIEC62056Cfg.png" width="431" /></a></div>
+<p><b><u>Configuring and using</u></b><br />
 </p>
-<dl><dd>1. Безпосередньо створити вихідний транспорт типу "<a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Послідовний</a>", або за допомогою шлюзу "<a href="Modules/Sockets.html" title="Special:MyLanguage/Modules/Sockets">Сокети</a>", та встановити його Ідентифікатор на кшталт "IEC62056", один на використану послідовну шину пристрою.</dd>
-<dd>2. Встановити відповідну адресу та таймаути <a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Послідовного</a> пристрою.</dd>
-<dd>3. Створити та запустити <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">об'єкт логічного контролеру</a> або використати придатний з потрібними властивостями планування. Період виконання має бути біля <b>0.1 секунда</b>.</dd>
-<dd>4. Створити <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">об'єкт логічного параметру</a> та обрати цей шаблон для нього, один на кожний пристрій-ПЛК — увімкнути параметр.</dd>
-<dd>5. У вкладці "Конфігурація шаблону" об'єкту логічного параметру маєте встановити:
-<ul><li> <i>Транспорт</i> — адреса транспорту на кроці 1. Підтримується стеження за зміною адреси.</li>
-<li> <i>Призначення "{UHDLC}[:{LHDLC}]"</i> — адреса віддаленої станції у форматі двох цифр у діапазоні [0...16383], цю адресу може бути вказано як одна цифра діапазону [0...127].</li>
-<li> <i>Джерело</i> — адреса самої станції (джерела) у діапазоні цілого числа [0...127].</li>
-<li> <i>Пароль пристрою</i> — пароль доступу пристрою.</li>
-<li> <i>Час відновлення підключення</i> — час відновлення підключення у секундах, за відсутності підключення та відповіді.</li>
-<li> <i>Час опитування всього</i> — час запиту всіх даних у секундах, вказаних у "itemsSet".</li></ul></dd>
-<dd>6. РЕЗУЛЬТАТ: Об'єкт логічного параметру буде здійснювати взаємодію та розміщення зібраних даних у об'єкті "items", створення/розміщення зібраних даних у відповідних атрибутах значень.</dd>
-<dd>7. У процесі роботи, через вкладку оперативних даних "Атрибути", окрім отримання результату можна здійснювати оперативне налаштування та контроль щодо:
-<ul><li> <i>Набір елементів за</i> — стосовно доповнення OBIS пристрою для їх читання.</li></ul></dd></dl>
+<dl><dd>1. [ <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">NonAutomatic</a> ] Create an output transport of the type "<a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Serial</a>" or "<a href="Modules/Sockets.html" title="Special:MyLanguage/Modules/Sockets">Sockets</a>", and set its Identifier like to "IEC62056", one for each the devices' used serial bus.</dd>
+<dd>2. [ <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">NonAutomatic</a> ] Set proper address and timeouts of the device.</dd>
+<dd>3. Create and start <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">a logical controller object</a> or use any present one with need scheduling properties. The interaction period for part 46 preferred to be about <b>0.1</b> second!</dd>
+<dd>4. Create a logical parameter object and select the template for that, one for the devices on one bus — enable the parameter.</dd>
+<dd>5. Into the tab "Template configuration" of the logical parameter object you need to set:
+<ul><li> <i>Transport</i> — to the address of the automatically created transport with its parameters after ":", accordingly to the <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">function SYS.Transport.outAt() address format</a>. Tracing for the address changing is supported.</li>
+<li> <i>Direct local data exchange at the 21 part</i> — switch mode of the data obtaining from part 46 to part 21.</li>
+<li> <i>Represent integer data in LE</i> — switch the bytes packing order in integers from BE to LE.</li>
+<li> <i>Destination in "{UHDLC}:{LHDLC}" or one SN digit</i> — remote station address in the two digit format each of which in range [0...16383] or one SN digit in range [0...268435456].</li>
+<li> <i>Source</i> — the same station address (source) in the integer range [0...127].</li>
+<li> <i>Password the device</i> — the device access password.</li>
+<li> <i>Retry connection time</i> — retry connection time in seconds, at the connection missing and no response detection.</li>
+<li> <i>Poll all time</i> — time in seconds of the complete data requesting, pointed in the "itemsSet".</li>
+<li> <i>Input processing procedure</i> — form for the complex preprocessing and complete generation of the separate attributes on the internal programming language of OpenSCADA.</li></ul></dd>
+<dd>6. RESULT: The logical parameter object will perform interaction and placing of the gathered data to the object "items", creation/placing the gathered data to the proper value attributes.</dd>
+<dd>7. In the process of the working, through the tab "Attributes" of operational data, in addition to obtaining the result, it is possible to perform operative setup and control on:
+<ul><li> <i>Preset device</i> — for setting <i>isDir</i>, <i>isLE</i>, main OBISes and some address specific.</li>
+<li> <i>Items set by ...</i> — for appending the device's OBIS to their reading.</li></ul></dd></dl>
 <p><br />
 </p>
 <table class="wikitable">
@@ -9718,5 +9773,5 @@ The field "addr" of the items can be wrote positive, for  the 8 bit address [0..
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Devices/uk">Libs/Devices/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2025</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.8</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Devices/uk">Libs/Devices/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

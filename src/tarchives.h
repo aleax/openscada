@@ -286,7 +286,7 @@ class TArchiveS : public TSubSYS
 	string optDescr( );
 
 	static void *ArhMessTask( void *param );
-	static void *ArhValTask( void *param );
+	static void *ArhValTask( void *param );		//????[v1.0] Remove
 
 	void cntrCmdProc( XMLNode *opt );       //Control interface command process
 	TVariant objFuncCall( const string &id, vector<TVariant> &prms, const string &user_lang );

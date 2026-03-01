@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.WebVision file: web_vision.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"6.14.4"
+#define MOD_VER		"6.15.0"
 #define AUTHORS		trS("Roman Savochenko, Lysenko Maxim (2008-2012), Yashina Kseniya (2007)")
 #define DESCRIPTION	trS("Visual operation user interface, based on the WEB - front-end to the VCA engine.")
 #define LICENSE		"GPL2"
@@ -317,7 +317,7 @@ void TWEB::perSYSCall( unsigned int cnt )
 	vector<string> list;
 	vcaSesList(list);
 	for(unsigned iS = 0; iS < list.size(); iS++)
-	    if(cur_tm > vcaSesAt(list[iS]).at().lstReq()+sessTime()*60)
+	    if(cur_tm > (vcaSesAt(list[iS]).at().lstReq()+sessTime()*60))
 		vcaSesDel(list[iS]);
     } catch(TError &err) { mess_err(err.cat.c_str(),"%s",err.mess.c_str()); }
 }
@@ -356,7 +356,7 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
     try {
 	string zero_lev = TSYS::pathLev(ses.url, 0);
 	//Get the icon and the global image of the module
-	if(zero_lev == "ico" || zero_lev.find("img_") == 0) {
+	if(zero_lev == "ico" || zero_lev.starts_with("img_")) {
 	    string itp = "png";
 	    //Session's and project's icons request processing
 	    map<string,string>::iterator prmEl = ses.prm.find("it");
@@ -462,7 +462,7 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 		page = pgCreator(iprt, page, "200 OK", "", "", "", ses.lang);
 	    }
 	    //New session create
-	    else if(zero_lev.find("prj_") == 0) {
+	    else if(zero_lev.starts_with("prj_")) {
 		string sName;
 		// Find for early created session for the user and the sender
 		XMLNode req("get");
@@ -475,7 +475,7 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 		    if(req.childGet(iCh)->attr("user") == ses.user && req.childGet(iCh)->attr("proj") == zero_lev.substr(4) &&
 			vcaSesPresent(req.childGet(iCh)->text()) &&
 			(vs=vcaSesAt(req.childGet(iCh)->text())).at().sender() == sender &&
-			vs.at().user() == ses.user)
+			(ses.user == vs.at().user() || ses.user == vs.at().userLast()))
 		    { sName = req.childGet(iCh)->text(); break; }
 		vs.free();
 		if(sName.empty()) {
@@ -498,13 +498,13 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 			}
 		    }
 		}
-		if(!sName.empty())
+		if(sName.size())
 		    page = pgCreator(iprt, TSYS::strMess(_("Going to the session '%s' for the project '%s' ..."),sName.c_str(),zero_lev.substr(4).c_str()),
 			"200 OK", "", "<META HTTP-EQUIV='Refresh' CONTENT='0; URL=/" MOD_ID "/ses_"+sName+"/"+ses.gPrms+"'/>", "", ses.lang);
 		else page = pgCreator(iprt, page, "200 OK", "", "", "", ses.lang);
 	    }
 	    //Main session page data prepare
-	    else if(zero_lev.find("ses_") == 0) {
+	    else if(zero_lev.starts_with("ses_")) {
 		ses.url = Mess->codeConvIn("UTF-8", ses.url);	//Internal data in UTF-8
 		string sesnm = zero_lev.substr(4);
 
@@ -526,7 +526,7 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 			    "401 Unauthorized", "", "", "", ses.lang);
 		}
 		// Checking for the internal session presence
-		else if(!vs.freeStat() && (!(ses.user == vs.at().user() || ses.userPrev == vs.at().user()) ||
+		else if(!vs.freeStat() && (!(ses.user == vs.at().user() || ses.userPrev == vs.at().user() || ses.user == vs.at().userLast()) ||
 			    sender != vs.at().sender()) &&
 			!SYS->security().at().access(ses.user,SEC_WR,"root","root",RWRWR_))
 		    page = pgCreator(iprt, _("Going to the different session ..."),
@@ -572,8 +572,7 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 		    // Same request
 		    if(!vs.freeStat()) {
 			ResAlloc sesRes(mSesRes, false);
-			//vs.at().userSet(ses.user, true);	//!!!! Change the initial user of the registered session
-								//     only at the creation for preventing the message flooding
+			vs.at().userLastSet(ses.user);
 			vs.at().getReq(ses);
 			page = ses.page;
 		    } else HTTP_GET("", page, vars, user, iprt);
@@ -601,7 +600,7 @@ void TWEB::HTTP_POST( const string &url, string &page, vector<string> &vars, con
     try {
 	ses.url = Mess->codeConvIn("UTF-8", ses.url);	//Internal data in UTF-8
 	//To control interface request
-	if((cntEl=ses.prm.find("com"))!=ses.prm.end() && cntEl->second == "com") {
+	if((cntEl=ses.prm.find("com")) != ses.prm.end() && cntEl->second == "com") {
 	    XMLNode req(""); req.load(ses.content); req.setAttr("path", ses.url);
 	    cntrIfCmd(req, ses, false);
 	    page = pgCreator(iprt, req.save(XMLNode::BinShield), "200 OK", "Content-Type: text/xml;charset=UTF-8");
@@ -610,7 +609,7 @@ void TWEB::HTTP_POST( const string &url, string &page, vector<string> &vars, con
 
 	//Post command to the session
 	string sesnm = TSYS::pathLev(ses.url, 0);
-	if(sesnm.size() <= 4 || sesnm.find("ses_") != 0)
+	if(sesnm.size() <= 4 || !sesnm.starts_with("ses_"))
 	    throw TError(nodePath(), TSYS::strMess(_("Wrong session '%s'."),sesnm.c_str()));
 	else {
 	    ResAlloc sesRes(mSesRes, false);

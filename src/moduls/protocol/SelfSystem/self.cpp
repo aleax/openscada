@@ -32,7 +32,7 @@
 #define MOD_NAME	trS("Own protocol of OpenSCADA")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"2.0.6"
+#define MOD_VER		"2.0.7"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides own OpenSCADA protocol based at XML and the control interface of OpenSCADA.")
 #define LICENSE		"GPL2"
@@ -100,7 +100,9 @@ string TProt::comprBrdHelp( )	{ return _("Limit in bytes."); }
 int TProt::sesOpen( const string &user, const string &pass, const string &src, int iauthTime, int isingleUserHostLimit )
 {
     string pHash;
-    if(!SYS->security().at().usrPresent(user) || !SYS->security().at().usrAt(user).at().auth(pass,&pHash)) return -1;
+    if(!(SYS->security().at().usrPresent(user) &&
+	    SYS->security().at().usrAt(user).at().alowRemAuth() && SYS->security().at().usrAt(user).at().auth(pass,&pHash)))
+	return -1;
 
     MtxAlloc res(authRes, true);
 
@@ -405,7 +407,7 @@ bool TProtIn::mess( const string &request, string &answer )
 	pass_ = TSYS::strDecode(pass, TSYS::Custom);
 	if(pass_ == EMPTY_PASS) pass_ = "";
 	if((ses_id=mod->sesOpen(user_,pass_,TSYS::strLine(srcAddr(),0),authTime,singleUserHostLimit)) < 0)
-	    answer = "REZ " ERR_AUTH " Error authentication: wrong user or password.\x0A";
+	    answer = "REZ " ERR_AUTH " Error authentication.\x0A";
 	else answer = "REZ " ERR_NO " " + i2s(ses_id) + "\x0A";
     }
     else if(header.find("SES_CLOSE") == 0) {
@@ -434,7 +436,8 @@ bool TProtIn::mess( const string &request, string &answer )
 	    user_ = TSYS::strDecode(user, TSYS::Custom);
 	    pass_ = TSYS::strDecode(pass, TSYS::Custom);
 	    if(pass_ == EMPTY_PASS) pass_ = "";
-	    if(SYS->security().at().usrPresent(user_) && SYS->security().at().usrAt(user_).at().auth(pass_,&auth.pHash))
+	    if(SYS->security().at().usrPresent(user_) &&
+		SYS->security().at().usrAt(user_).at().alowRemAuth() && SYS->security().at().usrAt(user_).at().auth(pass_,&auth.pHash))
 	    { auth.tAuth = 1; auth.name = user_; }
 	}
 	if(!auth.tAuth) { answer = "REZ " ERR_AUTH " Error authentication: invalid session or direct authentication.\x0A"; reqBuf.clear(); return false; }

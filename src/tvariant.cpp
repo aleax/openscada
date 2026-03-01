@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tvariant.cpp
 /***************************************************************************
- *   Copyright (C) 2010-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2010-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -25,10 +25,16 @@
 #include <string.h>
 #include <stdlib.h>
 #include <algorithm>
-#include <pcre.h>
 
 #include "tsys.h"
 #include "tvariant.h"
+
+#if HAVE_PCRE_2
+# define PCRE2_CODE_UNIT_WIDTH 0
+# include <pcre2.h>
+#else
+# include <pcre.h>
+#endif
 
 using namespace OSCADA;
 
@@ -301,7 +307,7 @@ void TVariant::setS( const string &ivl )
 		if(ivl.size() > 30000000)	throw TError("TVariant", _("Very large string for non STL string (> 30 MB)!"));
 		if(mStdString) { delete val.s; mStdString = false; }
 		if(mSize < sizeof(val.sMini))	val.sPtr = (char*)malloc(ivl.size()+1);
-		else if(ivl.size() != mSize)	{
+		else if(ivl.size() != mSize) {
 		    char *sPtrTmp = val.sPtr;
 		    val.sPtr = (char*)realloc(val.sPtr, ivl.size()+1);
 		    if(sPtrTmp && !val.sPtr) free(sPtrTmp);
@@ -793,9 +799,16 @@ bool TArrayObj::compareLess( const TVariant &v1, const TVariant &v2 )	{ return v
 //* TRegExp                                                 *
 //*   Regular expression object                             *
 //***********************************************************
+#define TRegExp_vSz 90
+
 TRegExp::TRegExp( const string &rule, const string &flg, char mode ) :
     lastIndex(0), pattern(rule), global(false), ignoreCase(false), multiline(false), ungreedy(false), isSimplePat(false), UTF8(false),
-    regex(NULL), vSz(90), capv(NULL), md(MD_8)
+    regex(NULL), md(MD_8),
+#if HAVE_PCRE_2
+    mDt(NULL)
+#else
+    capv(NULL)
+#endif
 {
     setPattern(rule, flg, mode);
 
@@ -804,14 +817,26 @@ TRegExp::TRegExp( const string &rule, const string &flg, char mode ) :
 
 TRegExp::~TRegExp( )
 {
+#if HAVE_PCRE_2
+    if(mDt)	pcre2_match_data_free_8((pcre2_match_data_8*)mDt);
+    if(regex) {
+	if(md == MD_8)		pcre2_code_free_8((pcre2_code_8*)regex);
+# if HAVE_PCRE32
+	else if(md == MD_32)	pcre2_code_free_32((pcre2_code_32*)regex);
+# endif
+# if HAVE_PCRE16
+	else if(md == MD_16)	pcre2_code_free_16((pcre2_code_16*)regex);
+# endif
+#else
     if(capv)	delete [] capv;
     if(regex) {
 	if(md == MD_8)		pcre_free((pcre*)regex);
-#if HAVE_PCRE32
+# if HAVE_PCRE32
 	else if(md == MD_32)	pcre32_free((pcre32*)regex);
-#endif
-#if HAVE_PCRE16
+# endif
+# if HAVE_PCRE16
 	else if(md == MD_16)	pcre16_free((pcre16*)regex);
+# endif
 #endif
     }
 
@@ -835,14 +860,26 @@ void TRegExp::setPattern( const string &rule, const string &flg, char mode )
     }
 
     //Check for free
+#if HAVE_PCRE_2
+    if(mDt)	{ pcre2_match_data_free_8((pcre2_match_data_8*)mDt); mDt = NULL; }
+    if(regex) {
+	if(md == MD_8)		pcre2_code_free_8((pcre2_code_8*)regex);
+# if HAVE_PCRE32
+	else if(md == MD_32)	pcre2_code_free_32((pcre2_code_32*)regex);
+# endif
+# if HAVE_PCRE16
+	else if(md == MD_16)	pcre2_code_free_16((pcre2_code_16*)regex);
+# endif
+#else
     if(isSimplePat && capv)	{ delete [] capv; capv = NULL; }
     if(regex) {
 	if(md == MD_8)		pcre_free((pcre*)regex);
-#if HAVE_PCRE32
+# if HAVE_PCRE32
 	else if(md == MD_32)	pcre32_free((pcre32*)regex);
-#endif
-#if HAVE_PCRE16
+# endif
+# if HAVE_PCRE16
 	else if(md == MD_16)	pcre16_free((pcre16*)regex);
+# endif
 #endif
 	regex = NULL;
     }
@@ -860,21 +897,54 @@ void TRegExp::setPattern( const string &rule, const string &flg, char mode )
 
     //Alloc for regexp
     if(!isSimplePat && pattern.size()) {
+#if HAVE_PCRE_2
+	PCRE2_SIZE erroff;
+	int cderr;
+	int options = PCRE2_DOTALL|(ignoreCase?PCRE2_CASELESS:0)|(multiline?PCRE2_MULTILINE:0)|(ungreedy?PCRE2_UNGREEDY:0);
+
+	if(md == MD_8) {
+	    regex = pcre2_compile_8((PCRE2_SPTR8)pattern.c_str(), PCRE2_ZERO_TERMINATED,
+					options|(UTF8?PCRE2_UTF|PCRE2_NO_UTF_CHECK:0), &cderr, &erroff, NULL);
+	    if(regex && !mDt) mDt = pcre2_match_data_create_from_pattern_8((pcre2_code_8*)regex, NULL);
+	}
+# if HAVE_PCRE32
+	else if(md == MD_32) {
+	    regex = pcre2_compile_32((PCRE2_SPTR32)(pattern+string(4,0)).data(), PCRE2_ZERO_TERMINATED,
+					options|(UTF8?PCRE2_UTF|PCRE2_NO_UTF_CHECK:0), &cderr, &erroff, NULL);
+	    if(regex && !mDt) mDt = pcre2_match_data_create_from_pattern_32((pcre2_code_32*)regex, NULL);
+	}
+# endif
+# if HAVE_PCRE16
+	else if(md == MD_16) {
+	    regex = pcre2_compile_16((PCRE2_SPTR16)(pattern+string(2,0)).data(), PCRE2_ZERO_TERMINATED,
+					options|(UTF8?PCRE2_UTF|PCRE2_NO_UTF_CHECK:0), &cderr, &erroff, NULL);
+	    if(regex && !mDt) mDt = pcre2_match_data_create_from_pattern_16((pcre2_code_16*)regex, NULL);
+	}
+
+	if(!regex) {
+	    char tbuf[255];
+	    pcre2_get_error_message_8(cderr, (PCRE2_UCHAR8*)tbuf, sizeof(tbuf));
+	    err = tbuf;
+	}
+# endif
+#else
 	const char *terr;
 	int erroff;
-
 	int options = PCRE_DOTALL|(ignoreCase?PCRE_CASELESS:0)|(multiline?PCRE_MULTILINE:0)|(ungreedy?PCRE_UNGREEDY:0);
 
-	if(md == MD_8) regex = pcre_compile(pattern.c_str(), options|(UTF8?PCRE_UTF8|PCRE_NO_UTF8_CHECK:0), &terr, &erroff, NULL);
-#if HAVE_PCRE32
-	else if(md == MD_32) regex = pcre32_compile((PCRE_SPTR32)(pattern+string(4,0)).data(), options|(UTF8?PCRE_UTF32|PCRE_NO_UTF32_CHECK:0), &terr, &erroff, NULL);
-#endif
-#if HAVE_PCRE16
-	else if(md == MD_16) regex = pcre16_compile((PCRE_SPTR16)(pattern+string(2,0)).data(), options|(UTF8?PCRE_UTF16|PCRE_NO_UTF16_CHECK:0), &terr, &erroff, NULL);
-#endif
-
+	if(md == MD_8) regex = pcre_compile(pattern.c_str(),
+					options|(UTF8?PCRE_UTF8|PCRE_NO_UTF8_CHECK:0), &terr, &erroff, NULL);
+# if HAVE_PCRE32
+	else if(md == MD_32) regex = pcre32_compile((PCRE_SPTR32)(pattern+string(4,0)).data(),
+					options|(UTF8?PCRE_UTF32|PCRE_NO_UTF32_CHECK:0), &terr, &erroff, NULL);
+# endif
+# if HAVE_PCRE16
+	else if(md == MD_16) regex = pcre16_compile((PCRE_SPTR16)(pattern+string(2,0)).data(),
+					options|(UTF8?PCRE_UTF16|PCRE_NO_UTF16_CHECK:0), &terr, &erroff, NULL);
+# endif
 	if(!regex) err = terr;
-	else if(!capv) capv = new int[90];
+	else if(!capv) capv = new int[TRegExp_vSz];
+#endif
     }
 }
 
@@ -883,15 +953,29 @@ TArrayObj *TRegExp::match( const string &vl, bool all )
     TArrayObj *rez = new TArrayObj();
     if(!regex || md != MD_8) return rez;	//?!?! Not implemented still for 16/32 modes
 
+#if HAVE_PCRE_2
+    PCRE2_SIZE *capv = pcre2_get_ovector_pointer_8((pcre2_match_data_8*)mDt);
+#endif
+
     if(all && global)
-	for(int curPos = 0, iN = 0; pcre_exec((pcre*)regex,NULL,vl.data(),vl.size(),curPos,0,capv,vSz) > 0 && capv[1] > capv[0]; curPos = capv[1], iN++)
+	for(int curPos = 0, iN = 0;
+#if HAVE_PCRE_2
+		pcre2_match_8((pcre2_code_8*)regex,(PCRE2_SPTR8)vl.data(),vl.size(),curPos,0,(pcre2_match_data_8*)mDt,NULL) > 0
+#else
+		pcre_exec((pcre*)regex,NULL,vl.data(),vl.size(),curPos,0,capv,TRegExp_vSz) > 0
+#endif
+		    && capv[1] > capv[0]; curPos = capv[1], iN++)
 	    rez->arSet(iN, string(vl.data()+capv[0],capv[1]-capv[0]));
     else {
-	int n = pcre_exec((pcre*)regex, NULL, vl.data(), vl.size(), (global?lastIndex:0), 0, capv, vSz);
+#if HAVE_PCRE_2
+	int n = pcre2_match_8((pcre2_code_8*)regex,(PCRE2_SPTR8)vl.data(),vl.size(),(global?lastIndex:0),0,(pcre2_match_data_8*)mDt,NULL);
+#else
+	int n = pcre_exec((pcre*)regex, NULL, vl.data(), vl.size(), (global?lastIndex:0), 0, capv, TRegExp_vSz);
+#endif
 	for(int iN = 0; iN < n; iN++)
 	    rez->arSet(iN, string(vl.data()+capv[iN*2],capv[iN*2+1]-capv[iN*2]));
 	if(global) lastIndex = (n>0) ? capv[1] : 0;
-	if(n > 0) { rez->propSet("index", capv[0]); rez->propSet("input", vl); }
+	if(n > 0) { rez->propSet("index", (int)capv[0]); rez->propSet("input", vl); }
 	else if(n < 0) { rez->propSet("err", i2s(n)); }
     }
 
@@ -902,7 +986,18 @@ string TRegExp::replace( const string &vl, const string &str )
 {
     string rez = vl, repl;
     if(!regex || md != MD_8) return rez;	//?!?! Not implemented still for 16/32 modes
-    for(int curPos = 0, n; (!curPos || global) && (n=pcre_exec((pcre*)regex,NULL,rez.data(),rez.size(),curPos,0,capv,vSz)) > 0 && capv[1] >= capv[0];
+
+#if HAVE_PCRE_2
+    PCRE2_SIZE *capv = pcre2_get_ovector_pointer_8((pcre2_match_data_8*)mDt);
+#endif
+
+    for(int curPos = 0, n; (!curPos || global) &&
+#if HAVE_PCRE_2
+	    (n=pcre2_match_8((pcre2_code_8*)regex,(PCRE2_SPTR8)rez.data(),rez.size(),curPos,0,(pcre2_match_data_8*)mDt,NULL)) > 0
+#else
+	    (n=pcre_exec((pcre*)regex,NULL,rez.data(),rez.size(),curPos,0,capv,TRegExp_vSz)) > 0
+#endif
+		&& capv[1] >= capv[0];
 	curPos = capv[0]+repl.size())
     {
 	repl = substExprRepl(str, rez, capv, n);
@@ -915,8 +1010,19 @@ TArrayObj *TRegExp::split( const string &vl, int limit )
 {
     TArrayObj *rez = new TArrayObj();
     if(!regex || md != MD_8) return rez;	//?!?! Not implemented still for 16/32 modes
+
+#if HAVE_PCRE_2
+    PCRE2_SIZE *capv = pcre2_get_ovector_pointer_8((pcre2_match_data_8*)mDt);
+#endif
+
     int curPos = 0, iN = 0;
-    for(int se = 0; (se=pcre_exec((pcre*)regex,NULL,vl.data(),vl.size(),curPos,0,capv,vSz)) > 0 && capv[1] > capv[0] && (!limit || iN < limit);
+    for(int se = 0;
+#if HAVE_PCRE_2
+	    (se=pcre2_match_8((pcre2_code_8*)regex,(PCRE2_SPTR8)vl.data(),vl.size(),curPos,0,(pcre2_match_data_8*)mDt,NULL)) > 0
+#else
+	    (se=pcre_exec((pcre*)regex,NULL,vl.data(),vl.size(),curPos,0,capv,TRegExp_vSz)) > 0
+#endif
+		    && capv[1] > capv[0] && (!limit || iN < limit);
 		curPos = capv[1])
     {
 	rez->arSet(iN++, string(vl.data()+curPos,capv[0]-curPos));
@@ -958,7 +1064,16 @@ bool TRegExp::test( const string &vl )
     }
     //Check by regular expression
     if(!regex || md != MD_8) return false;	//?!?! Not implemented still for 16/32 modes
-    int n = pcre_exec((pcre*)regex, NULL, vl.data(), vl.size(), (global?lastIndex:0), 0, capv, vSz);
+
+#if HAVE_PCRE_2
+    PCRE2_SIZE *capv = pcre2_get_ovector_pointer_8((pcre2_match_data_8*)mDt);
+#endif
+
+#if HAVE_PCRE_2
+    int n = pcre2_match_8((pcre2_code_8*)regex, (PCRE2_SPTR8)vl.data(), vl.size(), (global?lastIndex:0), 0, (pcre2_match_data_8*)mDt, NULL);
+#else
+    int n = pcre_exec((pcre*)regex, NULL, vl.data(), vl.size(), (global?lastIndex:0), 0, capv, TRegExp_vSz);
+#endif
     if(global) lastIndex = (n>0) ? capv[1] : 0;
     return (n>0);
 }
@@ -967,21 +1082,41 @@ int TRegExp::search( const string &vl, int off, int *length )
 {
     if(!regex) return -1;
 
-    int n = 0;
-    if(md == MD_8) n = pcre_exec((pcre*)regex, NULL, vl.data(), vl.size(), off, PCRE_NO_UTF8_CHECK, capv, vSz);
-#if HAVE_PCRE32
-    else if(md == MD_32) n = pcre32_exec((pcre32*)regex, NULL, (PCRE_SPTR32)vl.data(), vl.size()/4, off, PCRE_NO_UTF32_CHECK, capv, vSz);
+#if HAVE_PCRE_2
+    PCRE2_SIZE *capv = pcre2_get_ovector_pointer_8((pcre2_match_data_8*)mDt);
 #endif
-#if HAVE_PCRE16
-    else if(md == MD_16) n = pcre16_exec((pcre16*)regex, NULL, (PCRE_SPTR16)vl.data(), vl.size()/2, off, PCRE_NO_UTF16_CHECK, capv, vSz);
+
+    int n = 0;
+#if HAVE_PCRE_2
+    if(md == MD_8) n = pcre2_match_8((pcre2_code_8*)regex, (PCRE2_SPTR8)vl.data(), vl.size(), off, PCRE2_NO_UTF_CHECK, (pcre2_match_data_8*)mDt, NULL);
+# if HAVE_PCRE32
+    else if(md == MD_32) n = pcre2_match_32((pcre2_code_32*)regex, (PCRE2_SPTR32)vl.data(), vl.size()/4, off, PCRE2_NO_UTF_CHECK, (pcre2_match_data_32*)mDt, NULL);
+# endif
+# if HAVE_PCRE16
+    else if(md == MD_16) n = pcre2_match_16((pcre2_code_16*)regex, (PCRE2_SPTR16)vl.data(), vl.size()/2, off, PCRE2_NO_UTF_CHECK, (pcre2_match_data_16*)mDt, NULL);
+# endif
+#else
+    if(md == MD_8) n = pcre_exec((pcre*)regex, NULL, vl.data(), vl.size(), off, PCRE_NO_UTF8_CHECK, capv, TRegExp_vSz);
+# if HAVE_PCRE32
+    else if(md == MD_32) n = pcre32_exec((pcre32*)regex, NULL, (PCRE_SPTR32)vl.data(), vl.size()/4, off, PCRE_NO_UTF32_CHECK, capv, TRegExp_vSz);
+# endif
+# if HAVE_PCRE16
+    else if(md == MD_16) n = pcre16_exec((pcre16*)regex, NULL, (PCRE_SPTR16)vl.data(), vl.size()/2, off, PCRE_NO_UTF16_CHECK, capv, TRegExp_vSz);
+# endif
 #endif
 
     if(length) *length = (n > 0) ? capv[1]-capv[0] : 0;
     return (n > 0) ? capv[0] : -1;
 }
 
-string TRegExp::substExprRepl( const string &str, const string &val, int *icapv, int n )
+string TRegExp::substExprRepl( const string &str, const string &val, void *icapv_, int n )
 {
+#if HAVE_PCRE_2
+    PCRE2_SIZE *icapv = (PCRE2_SIZE *)icapv_;
+#else
+    int *icapv = (int *)icapv_;
+#endif
+
     string rez = str;
     for(size_t cpos = 0; n > 0 && (cpos=rez.find("$",cpos)) != string::npos && cpos < (rez.size()-1); )
 	switch(rez[cpos+1]) {
@@ -1121,6 +1256,19 @@ void XMLNodeObj::childDel( unsigned id )
     dataM.unlock();
 }
 
+void XMLNodeObj::childDel( AutoHD<XMLNodeObj> nd )
+{
+    if(nd.at().parent != this) throw TError("XMLNodeObj", _("Error deleting not child."));
+    dataM.lock();
+    for(unsigned iCh = 0; iCh < mChilds.size(); ++iCh)
+	if(&mChilds[iCh].at() == &nd.at()) {
+	    mChilds[iCh].at().parent = NULL;
+	    mChilds.erase(mChilds.begin()+iCh);
+	    break;
+	}
+    dataM.unlock();
+}
+
 AutoHD<XMLNodeObj> XMLNodeObj::childGet( unsigned id )
 {
     if(/*id < 0 || */id >= mChilds.size()) throw TError("XMLNodeObj", _("Child '%d' is not allowed."), id);
@@ -1194,10 +1342,10 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
     // XMLNodeObj setText(string vl) - set node text
     //  vl - value for node text
     if(id == "setText" && prms.size())	{ setText(prms[0].getS()); return this; }
-    // XMLNodeObj setAttr(string id, string vl) - set attribute to value
+    // XMLNodeObj {setAttr,attrSet}(string id, string vl) - set attribute to value
     //  id - attribute identifier
     //  vl - value for attribute
-    if(id == "setAttr" && prms.size() >= 2)	{ propSet(prms[0].getS(), prms[1].getS()); return this; }
+    if((id == "setAttr" || id == "attrSet") && prms.size() >= 2) { propSet(prms[0].getS(), prms[1].getS()); return this; }
     // XMLNodeObj clear( bool full = false ) - clear the node for the childs remove, text and attributes for <full>.
     //  full - full clear include attributes.
     if(id == "clear") {
@@ -1232,8 +1380,16 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
 	return AutoHD<TVarObj>(no);
     }
     // XMLNodeObj childDel(int id) - remove child node from position <id>
+    // XMLNodeObj childDel(ElTp no) - remove child node <no>
     //  id - child node position
-    if(id == "childDel" && prms.size())	{ childDel(prms[0].getI()); return this; }
+    //  no - node object
+    if(id == "childDel" && prms.size()) {
+	AutoHD<XMLNodeObj> no;
+	if(prms[0].type() == TVariant::Object && !(no=prms[0].getO()).freeStat())
+	    childDel(no);
+	else childDel(prms[0].getI());
+	return this;
+    }
     // XMLNodeObj childGet(int id) - get node from position <id>
     // XMLNodeObj childGet(string name, int num = 0) - get node by name <name> and number <num>
     //  id - child node position;

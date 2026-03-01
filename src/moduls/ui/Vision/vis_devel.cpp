@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_devel.cpp
 /***************************************************************************
- *   Copyright (C) 2006-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2025 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -123,6 +123,7 @@ VisDevelop::VisDevelop( const string &open_user, const string &user_pass, const 
     actDBLoad = new QAction(QPixmap::fromImage(ico_t), "", this);
     actDBLoad->setEnabled(false);
     connect(actDBLoad, SIGNAL(triggered()), this, SLOT(itDBLoad()));
+    if(!ico_t.load(TUIS::icoGet("load_f",NULL,true).c_str())) ico_t.load(":/images/load_f.png");
     actDBLoadF = new QAction(QPixmap::fromImage(ico_t), "", this);
     actDBLoadF->setEnabled(false);
     connect(actDBLoadF, SIGNAL(triggered()), this, SLOT(itDBLoad()));
@@ -132,6 +133,7 @@ VisDevelop::VisDevelop( const string &open_user, const string &user_pass, const 
     actDBSave->setShortcut(QKeySequence("Ctrl+S"));
     actDBSave->setEnabled(false);
     connect(actDBSave, SIGNAL(triggered()), this, SLOT(itDBSave()));
+    if(!ico_t.load(TUIS::icoGet("save_f",NULL,true).c_str())) ico_t.load(":/images/save_f.png");
     actDBSaveF = new QAction(QPixmap::fromImage(ico_t), "", this);
     actDBSaveF->setEnabled(false);
     connect(actDBSaveF, SIGNAL(triggered()), this, SLOT(itDBSave()));
@@ -1005,6 +1007,11 @@ void VisDevelop::userChanged( const QString &oldUser, const QString &oldPass )
     attrInsp->messUpd();
     lnkInsp->messUpd();
     setWdgScale(wdgScale());
+
+    //Refresh all opened widgets
+    QList<QMdiSubWindow *> windows = work_space->subWindowList();
+    for(int iW = 0; iW < windows.size(); ++iW)
+	((DevelWdgView*)((QScrollArea*)windows.at(iW)->widget())->widget())->load("");
 }
 
 bool VisDevelop::exitModifChk( )
@@ -1109,8 +1116,8 @@ void VisDevelop::applyWorkWdg( char inPrj )
     string sel2 = TSYS::pathLev(cur_wdg, 1);
     string sel3 = TSYS::pathLev(cur_wdg, 2);
 
-    bool isProj = (sel1.find("prj_") == 0 && inPrj != 0);
-    bool isLib  = (sel1.find("wlb_") == 0 && inPrj != 1);
+    bool isProj = (sel1.starts_with("prj_") && inPrj != 0);
+    bool isLib  = (sel1.starts_with("wlb_") && inPrj != 1);
 
     //Process main actions
     actPrjRun->setEnabled(isProj);
@@ -1314,7 +1321,8 @@ void VisDevelop::visualItAdd( QAction *cact, const QPointF &pnt, const string &i
     string own_wdg = iOwn.empty() ? TSYS::strSepParse(work_wdg,0,';') : iOwn;
     string par_nm = cact->objectName().toStdString();
     QMdiSubWindow *actSubW = work_space->activeSubWindow();
-
+    if(actSubW && ((DevelWdgView*)((QScrollArea*)actSubW->widget())->widget())->id() != own_wdg)
+	actSubW = NULL;
     if(actSubW && !wdgTree->hasFocus() && !prjTree->hasFocus() && pnt.isNull() &&
 	    !((DevelWdgView*)((QScrollArea*)actSubW->widget())->widget())->edit())
 	return;
@@ -1331,7 +1339,7 @@ void VisDevelop::visualItAdd( QAction *cact, const QPointF &pnt, const string &i
     if(pElCnt > 1 && iWid.empty()) {
 	//  New include item id generator
 	//  Present include widgets list request
-	if(!sid1.compare(0,4,"prj_") && pnt.isNull()) req.setAttr("path", own_wdg+"/%2fpage%2fpage");
+	if(sid1.starts_with("prj_") && !actSubW) req.setAttr("path", own_wdg+"/%2fpage%2fpage");
 	else req.setAttr("path", own_wdg+"/%2finclwdg%2fwdg");
 	if(cntrIfCmd(req)) mod->postMess(req, this);
 	else {
@@ -1352,13 +1360,13 @@ void VisDevelop::visualItAdd( QAction *cact, const QPointF &pnt, const string &i
 	// Check for widget's library
 	req.clear()->setName("add");
 	string new_wdg;
-	if(sid1.find("wlb_") == 0) {
+	if(sid1.starts_with("wlb_")) {
 	    if(pElCnt == 1) req.setAttr("path", own_wdg+"/%2fwdg%2fwdg")->setAttr("id", w_id)->setText(w_nm);
 	    else req.setAttr("path", own_wdg+"/%2finclwdg%2fwdg")->setAttr("id", w_id)->setText(w_nm);
 	    new_wdg = own_wdg + "/wdg_";
 	}
-	else if(sid1.find("prj_") == 0) {
-	    if(pnt.isNull()) {
+	else if(sid1.starts_with("prj_")) {
+	    if(!actSubW) {
 		req.setAttr("path", own_wdg+"/%2fpage%2fpage")->setAttr("id", w_id)->setText(w_nm);
 		new_wdg = own_wdg + "/pg_";
 	    }
@@ -1447,16 +1455,16 @@ void VisDevelop::visualItDel( const string &itms, bool chNoWr )
 	string sid1 = TSYS::pathLev(it_own, 0);
 	//Check for widget's library
 	if(sid1.empty()) {
-	    if(it_id.find("wlb_") == 0) req.setAttr("path", "/%2fprm%2fcfg%2fwlb")->setAttr("id", it_id.substr(4));
-	    else if(it_id.find("prj_") == 0) req.setAttr("path","/%2fprm%2fcfg%2fprj")->setAttr("id",it_id.substr(4));
+	    if(it_id.starts_with("wlb_")) req.setAttr("path", "/%2fprm%2fcfg%2fwlb")->setAttr("id", it_id.substr(4));
+	    else if(it_id.starts_with("prj_")) req.setAttr("path","/%2fprm%2fcfg%2fprj")->setAttr("id",it_id.substr(4));
 	}
-	else if(sid1.find("wlb_") == 0) {
+	else if(sid1.starts_with("wlb_")) {
 	    if(pElCnt <= 2) req.setAttr("path", it_own+"/%2fwdg%2fwdg")->setAttr("id", it_id.substr(4));
 	    else req.setAttr("path", it_own+"/%2finclwdg%2fwdg")->setAttr("id", it_id.substr(4));
 	}
-	else if(sid1.find("prj_") == 0) {
+	else if(sid1.starts_with("prj_")) {
 	    if(pElCnt <= 2) req.setAttr("path", it_own+"/%2fpage%2fpage")->setAttr("id", it_id.substr(3));
-	    else if(it_id.find("pg_") == 0) req.setAttr("path", it_own+"/%2fpage%2fpage")->setAttr("id", it_id.substr(3));
+	    else if(it_id.starts_with("pg_")) req.setAttr("path", it_own+"/%2fpage%2fpage")->setAttr("id", it_id.substr(3));
 	    else req.setAttr("path", it_own+"/%2finclwdg%2fwdg")->setAttr("id", it_id.substr(4));
 	}
 
@@ -1583,7 +1591,7 @@ void VisDevelop::visualItClear( const string &elWa )
 	    if(workAttr.size()) workWdgLoc += "/" + workAttr;
 	    workAttr = work_tmp;
 	}
-	if(workAttr.find("a_") == 0) workAttr = workAttr.substr(2);
+	if(workAttr.starts_with("a_")) workAttr = workAttr.substr(2);
 	else { workWdgLoc += "/"+workAttr; workAttr = ""; }
     }
 
@@ -1615,7 +1623,7 @@ void VisDevelop::visualItDownParent( const string &elWa )
 	    if(workAttr.size()) workWdgLoc += "/" + workAttr;
 	    workAttr = work_tmp;
 	}
-	if(workAttr.find("a_") == 0) workAttr = workAttr.substr(2);
+	if(workAttr.starts_with("a_")) workAttr = workAttr.substr(2);
 	else { workWdgLoc += "/"+workAttr; workAttr = ""; }
     }
 
@@ -1669,7 +1677,7 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 	//Copy visual item
 	XMLNode req("get");
 	// Project copy
-	if(s_el.find("prj_") == 0) {
+	if(s_el.starts_with("prj_")) {
 	    t_el = (QString((copy_buf_w[0] == '1') ? _("Moving the project '%1'.\n") : _("Copying the project '%1'.\n"))+
 		_("Enter the identifier and the name of the new project.")).arg(s_el.substr(4).c_str()).toStdString();
 	    req.setAttr("path","/%2fprm%2fcfg%2fprj");
@@ -1677,7 +1685,7 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 	    t1_el = s_el.substr(4);
 	}
 	// Widget's library copy
-	else if(s_el.find("wlb_") == 0) {
+	else if(s_el.starts_with("wlb_")) {
 	    t_el = (QString((copy_buf_w[0] == '1') ? _("Moving the widgets library '%1'.\n") : _("Copying the widgets library '%1'.\n"))+
 		_("Enter the identifier and the name of the new widgets library.")).arg(s_el.substr(4).c_str()).toStdString();
 	    req.setAttr("path","/%2fprm%2fcfg%2fwlb");
@@ -1685,18 +1693,18 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 	    t1_el = s_el.substr(4);
 	}
 	// Page copy
-	else if(s_el.find("pg_") == 0 && (d_el.find("prj_") == 0 || d_el.find("pg_") == 0 || d_el.find("wlb_") == 0)) {
+	else if(s_el.starts_with("pg_") && (d_el.starts_with("prj_") || d_el.starts_with("pg_") || d_el.starts_with("wlb_"))) {
 	    t_el = (QString((copy_buf_w[0] == '1') ? _("Moving the page '%1' to '%2'.\n") : _("Copying the page '%1' to '%2'.\n"))+
 		_("Enter the identifier and the name of the new widget/page.")).arg(copy_buf_el.c_str()).arg(work_wdg_w.c_str()).toStdString();
-	    if(d_el.find("wlb_") == 0) req.setAttr("path", work_wdg_w+"/%2fwdg%2fwdg");
+	    if(d_el.starts_with("wlb_")) req.setAttr("path", work_wdg_w+"/%2fwdg%2fwdg");
 	    else req.setAttr("path", work_wdg_w+"/%2fpage%2fpage");
 	    d_elp += "/" + d_el;
-	    d_el = (d_el.find("wlb_") == 0) ? "wdg_" : "pg_";
+	    d_el = d_el.starts_with("wlb_") ? "wdg_" : "pg_";
 	    t1_el = s_el.substr(3);
 	}
 	// Widget copy
-	else if(s_el.find("wdg_") == 0 && (d_el.find("prj_") == 0 || d_el.find("pg_") == 0 || d_el.find("wlb_") == 0 ||
-	    (TSYS::pathLev(d_elp,0).find("wlb_") == 0 && n_del == 2)))
+	else if(s_el.starts_with("wdg_") && (d_el.starts_with("prj_") || d_el.starts_with("pg_") || d_el.starts_with("wlb_") ||
+	    (TSYS::pathLev(d_elp,0).starts_with("wlb_") && n_del == 2)))
 	{
 	    t_el = (QString((copy_buf_w[0] == '1') ? _("Moving the widget '%1' to '%2'.\n") : _("Copying the widget '%1' to '%2'.\n"))+
 		_("Enter the identifier and the name of the new widget.")).arg(copy_buf_el.c_str()).arg(work_wdg_w.c_str()).toStdString();
@@ -1704,17 +1712,17 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 	    d_elp += "/" + d_el;
 	    t1_el = s_el.substr(4);
 
-	    if(d_el.find("prj_") == 0) {
+	    if(d_el.starts_with("prj_")) {
 		req.setAttr("path", work_wdg_w+"/%2fpage%2fpage");
 		d_el = "pg_";
 	    }
 	    else {
-		if(d_el.find("wlb_") == 0) req.setAttr("path", work_wdg_w+"/%2fwdg%2fwdg");
+		if(d_el.starts_with("wlb_")) req.setAttr("path", work_wdg_w+"/%2fwdg%2fwdg");
 		else {
 		    req.setAttr("path", work_wdg_w+"/%2finclwdg%2fwdg");
 
 		    //  Requesting about as page
-		    if(d_elp.find("/prj_") == 0) {
+		    if(d_elp.starts_with("/prj_")) {
 			dlg.edLay()->addWidget(new QLabel(_("As a page:"),&dlg), 2, 0);
 			wAsPage = new QCheckBox(&dlg);
 			dlg.edLay()->addWidget(wAsPage, 2, 1);
@@ -1724,7 +1732,7 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 	    }
 	}
 	// Direct widget to widget copy
-	else if(s_el.find("wdg_") == 0 && d_el.find("wdg_") == 0) {
+	else if(s_el.starts_with("wdg_") && d_el.starts_with("wdg_")) {
 	    t_el = (QString((copy_buf_w[0] == '1') ? _("Moving the widget '%1' to '%2'.\n") : _("Copying the widget '%1' to '%2'.\n"))+
 		_("Enter the identifier and the name of the new widget.")).arg(copy_buf_el.c_str()).arg(work_wdg_w.c_str()).toStdString();
 	    req.setAttr("path", work_wdg_w+"/%2finclwdg%2fwdg");
@@ -1747,11 +1755,20 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 		    else iW++;
 	    }
 	}
+
+	// Obtain cursor position at copying to a opened frame
+	QPointF pos;
+	DevelWdgView *actSubW = work_space->activeSubWindow() ? ((DevelWdgView*)((QScrollArea*)work_space->activeSubWindow()->widget())->widget()) : NULL;
+	if(actSubW && actSubW->id() == d_elp) {
+	    pos = actSubW->mapFromGlobal(QCursor::pos());
+	    pos = QPointF(vmax(0,vmin(actSubW->size().width(),pos.x())), vmax(0,vmin(actSubW->size().height(),pos.y())));
+	}
+
 	// Make request dialog
 	dlg.setMess(t_el.c_str());
 	dlg.setId(t1_el.c_str());
 	// Add Link flag for copy operation
-	if(copy_buf_w[0] != '1' && d_el != "prj_" && d_el != "wlb_" && d_el_.find("wdg_") != 0) {
+	if(copy_buf_w[0] != '1' && d_el != "prj_" && d_el != "wlb_" && !d_el_.starts_with("wdg_")) {
 	    dlg.edLay()->addWidget(new QLabel(_("Inherit:"),&dlg), 3, 0);
 	    wInher = new QCheckBox(&dlg);
 	    dlg.edLay()->addWidget(wInher, 3, 1);
@@ -1772,10 +1789,11 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 	    string it_nm = wnm.empty() ? dlg.name().toStdString() : wnm;
 
 	    //  Make link
-	    if(wInher && wInher->isChecked()) {
+	    if(d_el_.starts_with("wdg_") ||		//Forcing copying to widget as a link
+		    (wInher && wInher->isChecked())) {
 		QAction addAct(NULL);
 		addAct.setObjectName((s_elp+"/"+s_el).c_str());
-		visualItAdd(&addAct, QPointF(), dlg.id().toStdString(), it_nm, d_elp);
+		visualItAdd(&addAct, pos, dlg.id().toStdString(), it_nm, d_elp);
 	    }
 	    //  Make copy
 	    else {
@@ -1795,7 +1813,7 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 		if(!err || err == 1) {	//Not errors or warnings
 		    if(it_nm.size()) {
 			req.clear()->setName("set")->setText(it_nm);
-			if(d_el.find("prj_") == 0 || d_el.find("wlb_") == 0)
+			if(d_el.starts_with("prj_") || d_el.starts_with("wlb_"))
 			    req.setAttr("path",d_elp+"/"+d_el+"/%2fobj%2fcfg%2fname");
 			else req.setAttr("path",d_elp+"/"+d_el+"/%2fwdg%2fcfg%2fname");
 			cntrIfCmd(req);
@@ -1844,10 +1862,10 @@ void VisDevelop::editToolUpdate( )
     { s_elp += "/" + s_el; s_el = t_el; }
     for(int off = 0; !(t_el=TSYS::pathLev(work_wdg,0,true,&off)).empty(); n_del++)
     { d_elp += "/" + d_el; d_el = t_el; }
-    if((s_el.find("prj_") == 0 || s_el.find("wlb_") == 0) ||									//Project and library copy
-	    (s_el.find("pg_") == 0 && (d_el.find("prj_") == 0 || d_el.find("pg_") == 0 || d_el.find("wlb_") == 0)) ||		//Page copy
-	    (s_el.find("wdg_") == 0 && (d_el.find("prj_") == 0 || d_el.find("pg_") == 0 || d_el.find("wlb_") == 0 ||
-			(TSYS::pathLev(d_elp,0).find("wlb_") == 0 && n_del == 2))))						//Widget copy
+    if((s_el.starts_with("prj_") || s_el.starts_with("wlb_")) ||								//Project and library copy
+	    (s_el.starts_with("pg_") && (d_el.starts_with("prj_") || d_el.starts_with("pg_") || d_el.starts_with("wlb_"))) ||	//Page copy
+	    (s_el.starts_with("wdg_") && (d_el.starts_with("prj_") || d_el.starts_with("pg_") || d_el.starts_with("wlb_") ||
+			(TSYS::pathLev(d_elp,0).starts_with("wlb_") && n_del == 2))))						//Widget copy
 	actVisItPaste->setEnabled(true);
     else actVisItPaste->setEnabled(false);
 }

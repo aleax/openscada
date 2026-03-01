@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebCfgD 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-06 09:23+0300\n"
+"POT-Creation-Date: 2025-09-10 12:32+0300\n"
 "PO-Revision-Date: 2007-10-29 15:28+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <uk@li.org>\n"
@@ -40,8 +40,14 @@ msgstr "Потягніть для зміни розміру меню"
 msgid "Load"
 msgstr "Завантажити"
 
+msgid "Load forcibly"
+msgstr "Примусово завантажити"
+
 msgid "Save"
 msgstr "Зберегти"
+
+msgid "Save forcibly"
+msgstr "Примусово зберегти"
 
 msgid "Up"
 msgstr "На рівень вище"

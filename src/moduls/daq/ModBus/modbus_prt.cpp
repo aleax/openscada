@@ -1,7 +1,7 @@
 
 //OpenSCADA module Protocol.ModBus file: modbus_prt.cpp
 /***************************************************************************
- *   Copyright (C) 2008-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2008-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -855,8 +855,10 @@ void Node::saveIO( )
 	    cfg.cfg("POS").setI(iIO);
 	    cfg.cfg("VALUE").setNoTransl(f->io(iIO)->type() != IO::String || (f->io(iIO)->flg()&TPrmTempl::CfgLink));
 	    cfg.cfg("VALUE").setView(true);
-	    if(f->io(iIO)->flg()&TPrmTempl::CfgLink)	//f->io(iIO)->rez());
-	    { data ? cfg.cfg("VALUE").setS(data->lnkAddr(iIO)) : cfg.cfg("VALUE").setView(false); }
+	    if(f->io(iIO)->flg()&TPrmTempl::CfgLink) {	//f->io(iIO)->rez());
+		if(!data) cfg.cfg("VALUE").setView(false);
+		else cfg.cfg("VALUE").setS(data->lnkAddr(iIO));
+	    }
 	    else if(data && data->func()) cfg.cfg("VALUE").setS(data->getS(iIO));
 	    else cfg.cfg("VALUE").setS(f->io(iIO)->def());
 	    TBDS::dataSet(fullDB()+"_io", owner().nodePath()+tbl()+"_io", cfg);
@@ -1486,7 +1488,7 @@ void Node::cntrCmdProc( XMLNode *opt )
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SPRT_ID,SEC_RD))	opt->setText(progLang());
 	if(ctrChkNode(opt,"set",RWRWR_,"root",SPRT_ID,SEC_WR))	setProgLang(opt->text());
     }
-    else if(a_path.find("/nd/cfg") == 0) TConfig::cntrCmdProc(this, opt, TSYS::pathLev(a_path,2), "root", SPRT_ID, RWRWR_);
+    else if(a_path.starts_with("/nd/cfg")) TConfig::cntrCmdProc(this, opt, TSYS::pathLev(a_path,2), "root", SPRT_ID, RWRWR_);
     else if(a_path == "/plang/list") {
 	vector<string> lls, ls;
 	//Templates
@@ -1498,7 +1500,7 @@ void Node::cntrCmdProc( XMLNode *opt )
 	}
 	TCntrNode::cntrCmdProc(opt);
     }
-    else if(a_path.find("/dt") == 0 || a_path.find("/cfg") == 0) {
+    else if(a_path.starts_with("/dt") || a_path.starts_with("/cfg")) {
 	ResAlloc res(nRes, false);
 	if(a_path == "/dt/io") {
 	    TFunction *f = data && data->func() ? data->func() : this;

@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tsys.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -2886,13 +2886,13 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 {
     bool alt1 = false;
 
-    // int message(string cat, int level, string mess) - formation of the program message <mess> with the category <cat>, level <level>
+    // int message( string cat, int level, string mess ) - formation of the program message <mess> with the category <cat>, level <level>
     //  cat - message category
     //  level - message level
     //  mess - message text
     if(iid == "message" && prms.size() >= 3)	{ message(prms[0].getS().c_str(), (TMess::Type)prms[1].getI(), "%s", prms[2].getS().c_str()); return 0; }
 
-    // int mess{Debug,Info,Note,Warning,Err,Crit,Alert,Emerg}(string cat, string mess) -
+    // int mess{Debug,Info,Note,Warning,Err,Crit,Alert,Emerg}( string cat, string mess ) -
     //		formation of the program message <mess> with the category <cat> and the appropriate level
     //  cat - message category
     //  mess - message text
@@ -2905,7 +2905,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
     if(iid == "messAlert" && prms.size() >= 2)	{ mess_alert(prms[0].getS().c_str(), "%s", prms[1].getS().c_str()); return 0; }
     if(iid == "messEmerg" && prms.size() >= 2)	{ mess_emerg(prms[0].getS().c_str(), "%s", prms[1].getS().c_str()); return 0; }
 
-    // {string|int} system(string cmd, bool noPipe = false) - calls the console commands <cmd> of OS returning the result by the channel
+    // {string|int} system( string cmd, bool noPipe = false ) - calls the console commands <cmd> of OS returning the result by the channel
     //  cmd - command text
     //  noPipe - pipe result disable for background call
     if(iid == "system" && prms.size() >= 1) {
@@ -2923,7 +2923,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return rez;
     }
 
-    // int fileSize( string file ) - Return the <file> size.
+    // int fileSize( string file ) - returns the <file> size.
     if(iid == "fileSize" && prms.size() >= 1) {
 	int hd = open(prms[0].getS().c_str(), O_RDONLY);
 	int64_t rez = -1;
@@ -2935,7 +2935,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return rez;
     }
 
-    // string fileRead( string file, int off = 0, int sz = -1 ) - Return the <file> content from offset <off> and for the block size <sz>.
+    // string fileRead( string file, int off = 0, int sz = -1 ) - returns the <file> content from offset <off> and for the block size <sz>.
     if(iid == "fileRead" && prms.size() >= 1) {
 	char buf[prmStrBuf_SZ];
 	string rez;
@@ -2955,31 +2955,64 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return rez;
     }
 
-    // int fileWrite( string file, string str, bool append = false ) - Write <str> to <file>, remove presented or <append>.
+    // int fileWrite( string file, string str, bool append = false ) - writes <str> to <file>, removes presented or <append>.
     //	  Return wrote bytes count.
     if(iid == "fileWrite" && prms.size() >= 2) {
-	int wflags = O_WRONLY|O_CREAT|O_TRUNC;
 	int64_t wcnt = 0;
-	string val = prms[1].getS();
-	if(prms.size() >= 3 && prms[2].getB()) wflags = O_WRONLY|O_CREAT|O_APPEND;
-	int hd = open(prms[0].getS().c_str(), wflags, permCrtFiles());
+	int hd = open(prms[0].getS().c_str(), O_WRONLY|O_CREAT|((prms.size()>=3 && prms[2].getB())?O_APPEND:O_TRUNC), permCrtFiles());
 	if(hd >= 0) {
-	    wcnt = write(hd, val.data(), val.size());
+	    wcnt = write(hd, prms[1].getS().data(), prms[1].getS().size());
 	    if(close(hd) != 0)
 		mess_warning(nodePath().c_str(), _("Closing the file %d error '%s (%d)'!"), hd, strerror(errno), errno);
 	}
 	return wcnt;
     }
 
-    // int fileRemove( string file ) - Remove <file>.
+    // int fileRemove( string file ) - removes <file>.
     //	  Return the removing result.
     if(iid == "fileRemove" && prms.size()) return remove(prms[0].getS().c_str());
 
-    // XMLNodeObj XMLNode(string name = "") - creation of the XML node object with the name <name>
+    // bool fileRotate( string file, real size = 1.0, int cnt = 10 ) - rotates <file> at size bigger <size>
+    //      and up to number the rotated files in <cnt>.
+    //  file - whole name of the file
+    //  size - size of rotating the file
+    //  cnt  - maximum files for rotating [1...100]
+    if(iid == "fileRotate" && prms.size()) {
+	string fPath = prms[0].getS();
+	int fOff = fPath.size();
+	string fNm = TSYS::pathLevEnd(fPath, 0, true, &fOff),
+	       fDir = (fOff > 0 && (fOff+2) < fPath.size()) ? fPath.substr(0, fOff+2) : "";
+
+	float fSize = (prms.size() >= 2) ? prms[1].getR() : 1;
+	int fCnt = (prms.size() >= 3) ? vmax(1, vmin(99,prms[2].getI()-1)) : 9;
+	struct stat f_stat;
+	if(stat(fPath.c_str(),&f_stat) != 0 || 1e-6*f_stat.st_size < fSize) return false;
+	fOff = fNm.size();
+	string fExt = TSYS::strParseEnd(fNm, 0, ".", &fOff);
+	if(fOff > 0 && (fOff+1) < prms[0].getS().size()) fNm = fNm.substr(0, fOff+1);
+	else fExt = "";
+
+	// Rotating archives
+	for(int rotLev = fCnt-1; rotLev > 0; rotLev--) {
+	    fPath = TSYS::strMess("%s%s_%d%s.gz", fDir.c_str(), fNm.c_str(), rotLev, fExt.size()?("."+fExt).c_str():"");
+	    if(stat(fPath.c_str(),&f_stat) != 0) continue;
+	    system(TSYS::strMess("mv %s %s%s_%d%s.gz", fPath.c_str(),
+				    fDir.c_str(), fNm.c_str(), rotLev+1, fExt.size()?("."+fExt).c_str():"").c_str());
+	}
+	// Rotating and compressing the main file
+	system(TSYS::strMess("mv %s%s%s %s%s_1%s; gzip %s%s_1%s",
+		    fDir.c_str(), fNm.c_str(), fExt.size()?("."+fExt).c_str():"",
+		    fDir.c_str(), fNm.c_str(), fExt.size()?("."+fExt).c_str():"",
+		    fDir.c_str(), fNm.c_str(), fExt.size()?("."+fExt).c_str():"").c_str());
+
+	return true;
+    }
+
+    // XMLNodeObj XMLNode( string name = "" ) - creation of the XML node object with the name <name>
     //  name - XML node name
     if(iid == "XMLNode") return new XMLNodeObj((prms.size()>=1) ? prms[0].getS() : "");
 
-    // string cntrReq(XMLNodeObj req, string stat = "") - request of the control interface to the program via XML
+    // string cntrReq( XMLNodeObj req, string stat = "" ) - request of the control interface to the program via XML
     //  req - request's XML node
     //  stat - remote OpenSCADA-station for request
     if(iid == "cntrReq" && prms.size() >= 1) {
@@ -3001,20 +3034,20 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return "0";
     }
 
-    // string lang(string full) - returns the system language in two symbols and the full language in <full>
+    // string lang( string full ) - returns the system language in two symbols and the full language in <full>
     //  full - microseconds of time
     if(iid == "lang") {
 	if(prms.size() >= 1) { prms[0].setS(Mess->lang()); prms[0].setModify(); }
 	return Mess->langCode();
     }
 
-    // int sleep(real tm, int ntm = 0) - call for task sleep to <tm> seconds and <ntm> nanoseconds.
+    // int sleep( real tm, int ntm = 0 ) - call for task sleep to <tm> seconds and <ntm> nanoseconds.
     //  tm - wait time in seconds (precised up to nanoseconds), up to prmInterf_TM(7 seconds)
     //  ntm - wait time part in nanoseconds
     if(iid == "sleep" && prms.size() >= 1)
 	return sysSleep(fmin(prms[0].getR()+1e-9*((prms.size()>=2)?prms[1].getI():0),(double)prmInterf_TM));
 
-    // int time(int usec) - returns absolute time in seconds from the epoch of 1/1/1970 and in microseconds, if <usec> is specified
+    // int time( int usec ) - returns absolute time in seconds from the epoch of 1/1/1970 and in microseconds, if <usec> is specified
     //  usec - microseconds of time
     if(iid == "time") {
 	if(prms.empty()) return (int64_t)time(NULL);
@@ -3027,7 +3060,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
     if(iid == "utime") return (int64_t)curTime();
     if(iid == "mtime") return (int64_t)curTime()/1000;
 
-    // int {localtime|gmtime}(int fullsec, int sec, int min, int hour, int mday, int month, int year, int wday, int yday, int isdst)
+    // int {localtime|gmtime}( int fullsec, int sec, int min, int hour, int mday, int month, int year, int wday, int yday, int isdst )
     //      - returns the full date based on the absolute time in seconds <fullsec> from the epoch 1.1.1970
     //  fullsec - source time ins seconds from the epoch 1.1.1970
     //  sec - seconds
@@ -3093,14 +3126,14 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return (int64_t)rez;
     }
 
-    // string {strftime|strftimegm}(int sec, string form = "%Y-%m-%d %H:%M:%S")
+    // string {strftime|strftimegm}( int sec, string form = "%Y-%m-%d %H:%M:%S" )
     //      - converts an absolute time <sec> to the string of the desired format <form>
     //  sec - time ins seconds from the epoch 1.1.1970
     //  form - result string format
     if((iid == "strftime" || (alt1=(iid=="strftimegm"))) && prms.size())
 	return atime2str(prms[0].getI(), (prms.size()>=2) ? prms[1].getS().c_str() : "%Y-%m-%d %H:%M:%S", alt1, user_lang);
 
-    // int {strptime|strptimegm}(string str, string form = "%Y-%m-%d %H:%M:%S") - returns the time in seconds from the epoch of 1/1/1970,
+    // int {strptime|strptimegm}( string str, string form = "%Y-%m-%d %H:%M:%S" ) - returns the time in seconds from the epoch of 1/1/1970,
     //      based on the string record of time <str>, in accordance with the specified template <form>
     //  str - source time in string
     //  form - string's time template in format POSIX-function "strptime"
@@ -3114,7 +3147,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return (int64_t)(alt1 ? timegm(&stm) : mktime(&stm));
     }
 
-    // int cron(string cronreq, int base = 0) - returns the time, planned in the format of the standard Cron <cronreq>,
+    // int cron( string cronreq, int base = 0 ) - returns the time, planned in the format of the standard Cron <cronreq>,
     //      beginning from basic time <base> or from the current, if the basic is not specified
     //  cronreq - shedule in standard Cron format
     //  base - base time
@@ -3149,7 +3182,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return str2time(prms[0].getS(), (prms.size()>=2) ? prms[1].getB() : true);
     }
 
-    // string strFromCharCode(int char1, int char2, int char3, ...) - string creation from symbol's codes
+    // string strFromCharCode( int char1, int char2, int char3, ... ) - string creation from symbol's codes
     //  char1, char2. char3 - symbol's codes
     if(iid == "strFromCharCode") {
 	string rez;
@@ -3158,7 +3191,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return rez;
     }
 
-    // string strFromCharUTF([string type = "UTF-8",] int char1, int char2, int char3, ...) - string creation from UTF codes
+    // string strFromCharUTF( [string type = "UTF-8",] int char1, int char2, int char3, ... ) - string creation from UTF codes
     //  type - symbol type, (UTF-8, UTF-16, UTF-16LE, UTF-16BE, UTF-32, UTF-32LE, UTF-32BE)
     //  char1, char2. char3 - symbol's codes
     if(iid == "strFromCharUTF") {
@@ -3188,7 +3221,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return rez;
     }
 
-    // string strCodeConv( string src, string fromCP, string toCP ) - String text encode from codepage <fromCP> to codepage <toCP>.
+    // string strCodeConv( string src, string fromCP, string toCP ) - string text encode from codepage <fromCP> to codepage <toCP>.
     //  src - source text;
     //  fromCP - from codepage, empty for use internal codepage;
     //  toCP - to codepage, empty for use internal codepage.
@@ -3196,7 +3229,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return Mess->codeConv((prms[1].getS().size() ? prms[1].getS() : Mess->charset()),
 			(prms[2].getS().size() ? prms[2].getS() : Mess->charset()), prms[0].getS());
 
-    // string strEncode( string src, string tp = "Bin", string opt = "" ) - String encode from <src> by <tp> and options <opt>.
+    // string strEncode( string src, string tp = "Bin", string opt = "" ) - string encode from <src> by <tp> and options <opt>.
     //  src - source;
     //  tp  - encode type: "PathEl", "HttpURL", "HTML", "JavaScript", "SQL", "Custom", "Base64", "FormatPrint",
     //			   "OscdID", "Bin", "Reverse", "ToLower", "Limit", "ShieldSymb", "ShieldBin"
@@ -3223,7 +3256,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	return strEncode(prms[0].getS(), tp, (prms.size()>2) ? prms[2].getS() : "");
     }
 
-    // string strDecode( string src, string tp = "Bin", string opt = "" ) - String decode from <src> by <tp> and options <opt>.
+    // string strDecode( string src, string tp = "Bin", string opt = "" ) - string decode from <src> by <tp> and options <opt>.
     //  src - source;
     //  tp  - encode type: "PathEl", "HttpURL", "Custom", "Base64", "Bin", "ShieldSymb"
     //  opt - option, separator for "Bin"
@@ -3451,7 +3484,8 @@ void TSYS::cntrCmdProc( XMLNode *opt )
 		    "help",_("To set up the task invoking phase."));
 	    }
 	if((mess_lev() == TMess::Debug || !cntrEmpty()) && ctrMkNode("area",opt,-1,"/debug",_("Debug"))) {
-	    if(!cntrEmpty() && ctrMkNode("table",opt,-1,"/debug/cntr",_("Counters"),R_R_R_,"root","root")) {
+	    if(!cntrEmpty() && ctrMkNode("table",opt,-1,"/debug/cntr",_("Counters"),RWRW__,"root","root",1,
+		    "s_com",(string("reset:")+_("Reset")).c_str())) {
 		ctrMkNode("list",opt,-1,"/debug/cntr/id","ID",R_R_R_,"root","root",1,"tp","str");
 		ctrMkNode("list",opt,-1,"/debug/cntr/vl",_("Value"),R_R_R_,"root","root",1,"tp","real");
 	    }
@@ -3973,14 +4007,20 @@ void TSYS::cntrCmdProc( XMLNode *opt )
 	    opt->setAttr("noReload", "1");
     }
 #endif
-    else if(!cntrEmpty() && a_path == "/debug/cntr" && ctrChkNode(opt,"get",R_R_R_,"root","root")) {
-	XMLNode *n_id	= ctrMkNode("list",opt,-1,"/debug/cntr/id","",R_R_R_,"root","root");
-	XMLNode *n_vl	= ctrMkNode("list",opt,-1,"/debug/cntr/vl","",R_R_R_,"root","root");
+    else if(!cntrEmpty() && a_path == "/debug/cntr") {
+	if(ctrChkNode(opt,"get",R_R_R_,"root","root")) {
+	    XMLNode *n_id = ctrMkNode("list",opt,-1,"/debug/cntr/id","",R_R_R_,"root","root");
+	    XMLNode *n_vl = ctrMkNode("list",opt,-1,"/debug/cntr/vl","",R_R_R_,"root","root");
 
-	MtxAlloc res(dataRes(), true);
-	for(map<string,double>::iterator icnt = mCntrs.begin(); icnt != mCntrs.end(); icnt++) {
-	    if(n_id)	n_id->childAdd("el")->setText(icnt->first);
-	    if(n_vl)	n_vl->childAdd("el")->setText(r2s(icnt->second));
+	    MtxAlloc res(dataRes(), true);
+	    for(map<string,double>::iterator icnt = mCntrs.begin(); icnt != mCntrs.end(); icnt++) {
+		if(n_id) n_id->childAdd("el")->setText(icnt->first);
+		if(n_vl) n_vl->childAdd("el")->setText(r2s(icnt->second));
+	    }
+	}
+	if(ctrChkNode(opt,"reset",RWRW__,"root","root",SEC_WR)) {
+	    MtxAlloc res(dataRes(), true);
+	    mCntrs.clear();
 	}
     }
     else if(a_path == "/debug/dbgCats") {

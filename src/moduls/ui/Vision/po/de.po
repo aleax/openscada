@@ -1424,6 +1424,12 @@ msgstr "Beenden der Widgetbearbeitung"
 msgid "Press to exit the widget editing."
 msgstr "Betätigen zum Beenden der Widgetbearbeitung."
 
+msgid "Refresh the widget"
+msgstr "Aktualisieren Sie das Widget"
+
+msgid "Press for refreshing the widget from VCAEngine."
+msgstr "Drücken Sie, um das Widget von VCAEngine zu aktualisieren."
+
 msgid "Enter the widget editing"
 msgstr "Starten der Widgetbearbeitung"
 

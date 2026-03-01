@@ -898,12 +898,15 @@ void TTypeTransport::perSYSCall( unsigned int cnt )
 //************************************************
 TTransportIn::TTransportIn( const string &iid, const string &idb, TElem *el ) :
     TConfig(el), runSt(false), associateTrRes(true), mId(cfg("ID")), mStart(cfg("START").getBd()), mDB(idb),
-    mLogLen(0), mLogItLim(1000), mLogTp(TTransportS::LTP_BinaryText), mLogAgrTm(1), mLogLstDt(0), mLogFHD(-1), mLogLstDtTm(0)
+    mLogLen(0), mLogItLim(1000), mLogTp(TTransportS::LTP_BinaryText), mLogAgrTm(1), mLogFSize(10), mLogFCnt(10),
+    mLogLstDt(0), mLogFHD(-1), mLogLstDtTm(0)
 {
     mId = iid;
 }
 
 TTransportIn::~TTransportIn( )	{ }
+
+string TTransportIn::objName( )	{ return TCntrNode::objName() + ":TTransportIn"; }
 
 void TTransportIn::preEnable( int flag )
 {
@@ -1067,7 +1070,7 @@ void TTransportIn::setLogLen( int vl )
 
     if(vl < 0 && mLogFHD < 0) {
 	string fNm;
-	if((mLogFHD=open((fNm=STR_IN_PREF+owner().modId()+"_"+id()+".log").c_str(), O_WRONLY|O_CREAT|O_TRUNC, SYS->permCrtFiles())) < 0)
+	if((mLogFHD=open((fNm=STR_IN_PREF+owner().modId()+"_"+id()+".log").c_str(),O_WRONLY|O_CREAT|O_TRUNC,SYS->permCrtFiles())) < 0)
 	    mess_warning(nodePath().c_str(), _("Opening the file '%s' error '%s (%d)'!"), fNm.c_str(), strerror(errno), errno);
     }
     else if(vl >= 0 && mLogFHD >= 0) {
@@ -1098,6 +1101,21 @@ void TTransportIn::pushLogMess( const string &vl, const string &data, int dataDi
 	    mess_warning(nodePath().c_str(), _("Writing the file %d error '%s (%d)'!"), mLogFHD, strerror(errno), errno);
 	    close(mLogFHD);
 	    mLogFHD = -1;
+	}
+	// Rotating
+	else if(lseek(mLogFHD,0,SEEK_CUR) > mLogFSize*1024*1024) {
+	    if(close(mLogFHD) != 0)
+		mess_warning(nodePath().c_str(), _("Closing the file %d error '%s (%d)'!"), mLogFHD, strerror(errno), errno);
+	    mLogFHD = -1;
+
+	    string fNm = STR_IN_PREF + owner().modId() + "_" +id() + ".log";
+	    vector<TVariant> prms;
+	    prms.push_back(fNm); prms.push_back(mLogFSize); prms.push_back(mLogFCnt);
+	    try { SYS->objFuncCall("fileRotate", prms, "root"); }
+	    catch(TError&) { }
+
+	    if((mLogFHD=open(fNm.c_str(),O_WRONLY|O_CREAT|O_TRUNC,SYS->permCrtFiles())) < 0)
+		mess_warning(nodePath().c_str(), _("Opening the file '%s' error '%s (%d)'!"), fNm.c_str(), strerror(errno), errno);
 	}
 
 	return;
@@ -1250,7 +1268,7 @@ void TTransportIn::cntrCmdProc( XMLNode *opt )
 		TConfig::cntrCmdMake(this,opt,"/prm/cfg",-1,"root",STR_ID,RWRWR_);
 		ctrRemoveNode(opt, "/prm/cfg/MODULE");
 		ctrRemoveNode(opt, "/prm/cfg/A_PRMS");
-		ctrMkNode2("fld",opt,-1,"/prm/cfg/PROT",EVAL_STR,RWRWR_,"root",STR_ID,"dest","select","select","/prm/cfg/p_mod");
+		ctrMkNode2("fld",opt,-1,"/prm/cfg/PROT",EVAL_STR,RWRWR_,"root",STR_ID,"dest","select", "select","/prm/cfg/p_mod");
 	    }
 	}
 	if(ctrMkNode("area",opt,-1,"/aprm",_("Additional"))) {
@@ -1270,6 +1288,11 @@ void TTransportIn::cntrCmdProc( XMLNode *opt )
 		"help",_("Aggregation time in seconds and zero disables its."));
 	    if(logLen() > 0)
 		ctrMkNode("fld",opt,-1,"/log/log",_("Log"),R_R___,"root",STR_ID,4,"tp","str", "rows","20", "cols","100", "SnthHgl","1");
+	    else if(logLen() < 0) {
+		ctrMkNode2("fld",opt,-1,"/log/logFSize",_("Log file size (MiB), files count"),RWRW__,"root",STR_ID,
+		    "tp","dec", "min","1", "max","100");
+		ctrMkNode2("fld",opt,-1,"/log/logFCnt","",RWRW__,"root",STR_ID,"tp","dec", "min","1", "max","100");
+	    }
 	}
 	return;
     }
@@ -1340,6 +1363,14 @@ void TTransportIn::cntrCmdProc( XMLNode *opt )
 	if(ctrChkNode(opt,"get",RWRW__,"root",STR_ID,SEC_RD))	opt->setText(i2s(mLogAgrTm));
 	if(ctrChkNode(opt,"set",RWRW__,"root",STR_ID,SEC_WR))	mLogAgrTm = s2i(opt->text());
     }
+    else if(a_path == "/log/logFSize") {
+	if(ctrChkNode(opt,"get",RWRW__,"root",STR_ID,SEC_RD))	opt->setText(i2s(mLogFSize));
+	if(ctrChkNode(opt,"set",RWRW__,"root",STR_ID,SEC_WR))	mLogFSize = s2i(opt->text());
+    }
+    else if(a_path == "/log/logFCnt") {
+	if(ctrChkNode(opt,"get",RWRW__,"root",STR_ID,SEC_RD))	opt->setText(i2s(mLogFCnt));
+	if(ctrChkNode(opt,"set",RWRW__,"root",STR_ID,SEC_WR))	mLogFCnt = s2i(opt->text());
+    }
     else if(a_path == "/log/log") {
 	if(ctrChkNode(opt,"get",RWRW__,"root",STR_ID,SEC_RD)) {
 	    MtxAlloc res(mLogRes, true);
@@ -1375,12 +1406,15 @@ void TTransportIn::cntrCmdProc( XMLNode *opt )
 //************************************************
 TTransportOut::TTransportOut( const string &iid, const string &idb, TElem *el ) :
     TConfig(el), runSt(false), mDefTimeouts(true), mLstReqTm(0), mId(cfg("ID")), mDB(idb), mStartTm(0), mReqRes(true),
-    mLogLen(0), mLogItLim(1000), mLogTp(TTransportS::LTP_BinaryText), mLogAgrTm(1), mLogLstDt(0), mLogFHD(-1), mLogLstDtTm(0)
+    mLogLen(0), mLogItLim(1000), mLogTp(TTransportS::LTP_BinaryText), mLogAgrTm(1), mLogLstDt(0), mLogFSize(10), mLogFCnt(10),
+    mLogFHD(-1), mLogLstDtTm(0)
 {
     mId = iid;
 }
 
 TTransportOut::~TTransportOut( )	{ }
+
+string TTransportOut::objName( )	{ return TCntrNode::objName() + ":TTransportOut"; }
 
 bool TTransportOut::isNetwork( )	{ return owner().isNetwork(); }
 
@@ -1537,6 +1571,21 @@ void TTransportOut::pushLogMess( const string &vl, const string &data, int dataD
 	    mess_warning(nodePath().c_str(), _("Writing the file %d error '%s (%d)'!"), mLogFHD, strerror(errno), errno);
 	    close(mLogFHD);
 	    mLogFHD = -1;
+	}
+	// Rotating
+	else if(lseek(mLogFHD,0,SEEK_CUR) > mLogFSize*1024*1024) {
+	    if(close(mLogFHD) != 0)
+		mess_warning(nodePath().c_str(), _("Closing the file %d error '%s (%d)'!"), mLogFHD, strerror(errno), errno);
+	    mLogFHD = -1;
+
+	    string fNm = STR_OUT_PREF + owner().modId() + "_" + id() + ".log";
+	    vector<TVariant> prms;
+	    prms.push_back(fNm); prms.push_back(mLogFSize); prms.push_back(mLogFCnt);
+	    try { SYS->objFuncCall("fileRotate", prms, "root"); }
+	    catch(TError&) { }
+
+	    if((mLogFHD=open(fNm.c_str(),O_WRONLY|O_CREAT|O_TRUNC,SYS->permCrtFiles())) < 0)
+		mess_warning(nodePath().c_str(), _("Opening the file '%s' error '%s (%d)'!"), fNm.c_str(), strerror(errno), errno);
 	}
 
 	return;
@@ -1698,6 +1747,11 @@ void TTransportOut::cntrCmdProc( XMLNode *opt )
 		"help",_("Aggregation time in seconds and zero disables its."));
 	    if(logLen() > 0)
 		ctrMkNode("fld",opt,-1,"/log/log",_("Log"),R_R___,"root",STR_ID,4,"tp","str", "rows","20", "cols","100", "SnthHgl","1");
+	    else if(logLen() < 0) {
+		ctrMkNode2("fld",opt,-1,"/log/logFSize",_("Log file size (MiB), files count"),RWRW__,"root",STR_ID,
+		    "tp","dec", "min","1", "max","100");
+		ctrMkNode2("fld",opt,-1,"/log/logFCnt","",RWRW__,"root",STR_ID,"tp","dec", "min","1", "max","100");
+	    }
 	}
 	return;
     }
@@ -1833,6 +1887,14 @@ void TTransportOut::cntrCmdProc( XMLNode *opt )
     else if(a_path == "/log/logAgrTm") {
 	if(ctrChkNode(opt,"get",RWRW__,"root",STR_ID,SEC_RD))	opt->setText(i2s(mLogAgrTm));
 	if(ctrChkNode(opt,"set",RWRW__,"root",STR_ID,SEC_WR))	mLogAgrTm = s2i(opt->text());
+    }
+    else if(a_path == "/log/logFSize") {
+	if(ctrChkNode(opt,"get",RWRW__,"root",STR_ID,SEC_RD))	opt->setText(i2s(mLogFSize));
+	if(ctrChkNode(opt,"set",RWRW__,"root",STR_ID,SEC_WR))	mLogFSize = s2i(opt->text());
+    }
+    else if(a_path == "/log/logFCnt") {
+	if(ctrChkNode(opt,"get",RWRW__,"root",STR_ID,SEC_RD))	opt->setText(i2s(mLogFCnt));
+	if(ctrChkNode(opt,"set",RWRW__,"root",STR_ID,SEC_WR))	mLogFCnt = s2i(opt->text());
     }
     else if(a_path == "/log/log") {
 	if(ctrChkNode(opt,"get",R_R___,"root",STR_ID,SEC_RD)) {
