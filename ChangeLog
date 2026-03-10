@@ -1,3 +1,29 @@
+2026-03-10 Roman 0.9.9
+- LibsDB.OscadaLibs:
+    tmplib_DevLib.Nik2303I: Mark obsolete.
+    tmplib_DevLib.IEC62056: Appending by OBIS for all preset devices.
+	Adding by "Waiting time after the session end".
+- SYS: Limiting result of taskUtilizTm() up to one hour, which mostly need at switching
+    from periodic to the CRON scheduling mode.
+- !:FIX:Archive.Value: Improving for support of archiving at big periods
+	like to one hour (3600 seconds) in writing last value for all data combining modes,
+	also as writing only valid data in the LastValue mode.
+    FIX: Applying result of archiving in setValsProc() as expanding to lesser period of buffer,
+	that is to the correct last value.
+- DAQ:
+    LogicLev,ModBus,OPC_UA,Siemens: Treating of switching the scheduling mode from periodic
+	to the CRON scheduling mode and back with stopping the controller object at need of
+	reseting long waiting.
+    FIX:Siemens: Moving the address parsing to a different function parseAddr()
+	for unified call from regVal(), getVal(), setVal(), that is whole processing
+	the data area prefix "F" and other ones in future.
+    System: Removing some spare methods.
+    ModBus: Preventing of stopping the controller object at changing the protocol type.
+- FIX:UI.WebCfgD: The text items with syntax highlight are set for true scroll at selecting
+    the foreground HTML during searching.
+    The text items are appended by the cursor information at mouse up in the status bar.
+
+
 2026-03-01 Roman 0.9.9
 - Appending new images.
 

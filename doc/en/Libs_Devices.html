@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Libs/Devices</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../ru/Libs_Devices.html" title="Библиотеки/Устройства (4% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../uk/Libs_Devices.html" title="Бібліотеки/Пристрої (15% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../ru/Libs_Devices.html" title="Библиотеки/Устройства (4% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../uk/Libs_Devices.html" title="Бібліотеки/Пристрої (16% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -117,7 +117,7 @@ To place a protocol implementation here you need to do and to follow for the sho
 <li class="toclevel-2"><a href="#Enron.2C_Daniel_.28enronDaniel.29"><span class="tocnumber">3.11</span> <span class="toctext">Enron, Daniel (enronDaniel)</span></a></li>
 <li class="toclevel-2"><a href="#Mercury_200_.28m200.29"><span class="tocnumber">3.12</span> <span class="toctext">Mercury 200 (m200)</span></a></li>
 <li class="toclevel-2"><a href="#Mercury_230_.28m230.29"><span class="tocnumber">3.13</span> <span class="toctext">Mercury 230 (m230)</span></a></li>
-<li class="toclevel-2"><a href="#Nik2303I_.28Nik2303I.29"><span class="tocnumber">3.14</span> <span class="toctext">Nik2303I (Nik2303I)</span></a></li>
+<li class="toclevel-2"><a href="#Nik2303I_.28Nik2303I.29_.5BOBSOLETE.5D"><span class="tocnumber">3.14</span> <span class="toctext">Nik2303I (Nik2303I) [OBSOLETE]</span></a></li>
 <li class="toclevel-2"><a href="#FF_LE-03MB_CT_.28FF_LE.29"><span class="tocnumber">3.15</span> <span class="toctext">FF LE-03MB CT (FF_LE)</span></a></li>
 <li class="toclevel-2"><a href="#Ergomera_625_.28ergomera625.29"><span class="tocnumber">3.16</span> <span class="toctext">Ergomera 625 (ergomera625)</span></a></li>
 </ul>
@@ -950,7 +950,7 @@ Considering the purpose and the application area, the protocol does not provide 
 </td>
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a>
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsIEC62056Op.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="805" src="files/LibsDevsIEC62056Op.png" width="428" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsIEC62056Op.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="752" src="files/LibsDevsIEC62056Op.png" width="360" /></a></div>
 <p><a class="external text" href="https://en.wikipedia.org/wiki/IEC_62056" rel="nofollow noreferrer noopener" target="_blank">IEC-62056</a> is a set of standards for electricity metering data exchange. The IEC-62056 standards are the international standard versions of the DLMS/COSEM specification.
 </p><p>Complex postprocessing and complete generation-imitation of the separate attributes on the internal programming language of OpenSCADA into the configuration IO <b>inProc</b> (with appending the builtin syntax highlight rules), that is you are allowed for customizing without changing the template, where you can operate next service parameters:
 </p>
@@ -979,7 +979,7 @@ DLMS or Device Language Message Specification (originally Distribution Line Mess
 <li> "IEC 62056-61:2006" — Object identification system (OBIS).</li>
 <li> "IEC 62056-62:2006" — Interface classes.</li></ul>
 <p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="files/At.png" width="22" /></a> This protocol doesn't specify a way of requesting-acquisition all available variables of the device, like to the protocols <a href="#IEC60870">IEC-60870</a> and <a href="#DNP3">DNP3</a>, so we need to point their directly and obtain their before that anywhere for the concrete device.
-</p><p>The template was initially implemented to work with the electricity counter <b>Actaris SL7000</b> and next was adapted to <b>Nik2300</b> new and old versions. Common OBIS codes were included and which substitute at selecting correspond preset device, also as there is performed setting specific flags.
+</p><p>The template was initially implemented to work with the electricity counter <b>Actaris SL7000</b> and next was adapted to <b>Nik2300</b> old and new versions. Common OBIS codes were included and which substitute at selecting correspond preset device, also as there is performed setting specific flags.
 </p><p><b><u>Template IOs</u></b><br />
 </p>
 <table class="mw-collapsible mw-collapsed wikitable sortable">
@@ -1002,24 +1002,6 @@ DLMS or Device Language Message Specification (originally Distribution Line Mess
 <td> Not attribute </td>
 <td> Constant </td>
 <td> Sockets.IEC62056
-</td></tr>
-<tr>
-<td> isDir </td>
-<td> Direct local data exchange at the 21 part </td>
-<td> Boolean </td>
-<td> Input </td>
-<td> Not attribute </td>
-<td> Constant </td>
-<td> 0
-</td></tr>
-<tr>
-<td> isLE </td>
-<td> Represent integer data in LE </td>
-<td> Boolean </td>
-<td> Input </td>
-<td> Not attribute </td>
-<td> Constant </td>
-<td> 0
 </td></tr>
 <tr>
 <td> dest </td>
@@ -1053,6 +1035,24 @@ SN is in range [0...268435456].
 <td> ABCDEFGH
 </td></tr>
 <tr>
+<td> isDir </td>
+<td> Direct local data exchange at the 21 part </td>
+<td> Boolean </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Constant </td>
+<td> 0
+</td></tr>
+<tr>
+<td> isLE </td>
+<td> Represent integer data in LE </td>
+<td> Boolean </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Constant </td>
+<td> 0
+</td></tr>
+<tr>
 <td> tmRetr </td>
 <td> Retry connection time, seconds </td>
 <td> Real </td>
@@ -1074,6 +1074,18 @@ SN is in range [0...268435456].
 <td> 10
 </td></tr>
 <tr>
+<td> tmSesEnd </td>
+<td> Waiting time after the session end, in seconds
+<p>Maybe useful in network of such counters when they need some time for switching to other counter.
+</p>
+</td>
+<td> Real </td>
+<td> Input </td>
+<td> Not attribute </td>
+<td> Constant </td>
+<td> 0
+</td></tr>
+<tr>
 <td> inProc </td>
 <td> Input procedure </td>
 <td> Text </td>
@@ -1093,7 +1105,7 @@ SN is in range [0...268435456].
 <td> Full access </td>
 <td> Variable </td>
 <td> None
-<p>Actaris SL7000;Nik2300;Nik2300 (OLD);None
+<p>Actaris SL7000;Nik2300;Nik2300 New;None
 </p>
 </td></tr>
 <tr>
@@ -1165,7 +1177,7 @@ SN is in range [0...268435456].
 <td> Variable </td>
 <td> 0
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsIEC62056Cfg.png" title="Configuration."><img alt="Configuration." height="322" src="files/LibsDevsIEC62056Cfg.png" width="431" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsIEC62056Cfg.png" title="Configuration."><img alt="Configuration." height="529" src="files/LibsDevsIEC62056Cfg.png" width="396" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
 <dl><dd>1. [ <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">NonAutomatic</a> ] Create an output transport of the type "<a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Serial</a>" or "<a href="Modules/Sockets.html" title="Special:MyLanguage/Modules/Sockets">Sockets</a>", and set its Identifier like to "IEC62056", one for each the devices' used serial bus.</dd>
@@ -1174,13 +1186,14 @@ SN is in range [0...268435456].
 <dd>4. Create a logical parameter object and select the template for that, one for the devices on one bus — enable the parameter.</dd>
 <dd>5. Into the tab "Template configuration" of the logical parameter object you need to set:
 <ul><li> <i>Transport</i> — to the address of the automatically created transport with its parameters after ":", accordingly to the <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">function SYS.Transport.outAt() address format</a>. Tracing for the address changing is supported.</li>
-<li> <i>Direct local data exchange at the 21 part</i> — switch mode of the data obtaining from part 46 to part 21.</li>
-<li> <i>Represent integer data in LE</i> — switch the bytes packing order in integers from BE to LE.</li>
 <li> <i>Destination in "{UHDLC}:{LHDLC}" or one SN digit</i> — remote station address in the two digit format each of which in range [0...16383] or one SN digit in range [0...268435456].</li>
 <li> <i>Source</i> — the same station address (source) in the integer range [0...127].</li>
 <li> <i>Password the device</i> — the device access password.</li>
+<li> <i>Direct local data exchange at the 21 part</i> — switch mode of the data obtaining from part 46 to part 21.</li>
+<li> <i>Represent integer data in LE</i> — switch the bytes packing order in integers from BE to LE.</li>
 <li> <i>Retry connection time</i> — retry connection time in seconds, at the connection missing and no response detection.</li>
 <li> <i>Poll all time</i> — time in seconds of the complete data requesting, pointed in the "itemsSet".</li>
+<li> <i>Waiting time after the session end</i> — time in seconds when your countries need some time of switching when pass the requesting to next one.</li>
 <li> <i>Input processing procedure</i> — form for the complex preprocessing and complete generation of the separate attributes on the internal programming language of OpenSCADA.</li></ul></dd>
 <dd>6. RESULT: The logical parameter object will perform interaction and placing of the gathered data to the object "items", creation/placing the gathered data to the proper value attributes.</dd>
 <dd>7. In the process of the working, through the tab "Attributes" of operational data, in addition to obtaining the result, it is possible to perform operative setup and control on:
@@ -8638,7 +8651,7 @@ The field "addr" of the items can be wrote positive, for  the 8 bit address [0..
 <table class="wikitable">
 
 <tr>
-<td> <span id="Nik2303I" title="#Nik2303I"><h3><span class="mw-headline" id="Nik2303I_.28Nik2303I.29"><span class="mw-headline-number">3.14</span> Nik2303I (<a href="Libs_Devices.html#Nik2303I" title="Special:MyLanguage/Libs/Devices">Nik2303I</a>)</span></h3></span> </td>
+<td> <span id="Nik2303I" title="#Nik2303I"><h3><span class="mw-headline" id="Nik2303I_.28Nik2303I.29_.5BOBSOLETE.5D"><span class="mw-headline-number">3.14</span> Nik2303I (<a href="Libs_Devices.html#Nik2303I" title="Special:MyLanguage/Libs/Devices">Nik2303I</a>) [OBSOLETE]</span></h3></span> </td>
 <td> 1.0 </td>
 <td> GPLv2 </td>
 <td> * =&gt; <a href="Modules/UserProtocol.html" title="Special:MyLanguage/Modules/UserProtocol">UserProtocol</a> </td>
@@ -8646,7 +8659,9 @@ The field "addr" of the items can be wrote positive, for  the 8 bit address [0..
 </td>
 <td> <a class="external text" href="mailto:rylio74@gmail.com" rel="nofollow noreferrer noopener" target="_blank">Ruslan Yarmoliuk</a>
 </td></tr></table>
-<p>Three phase counter of electricity NIK 2303 from firm NIK LLC (<a class="external free" href="http://www.nik.net.ua" rel="nofollow noreferrer noopener" target="_blank">http://www.nik.net.ua</a>).
+<p>Obsolete due to replacing by <a href="#IEC62056">IEC-62056</a>.
+</p><p>Three phase counter of electricity NIK 2303 from firm NIK LLC (<a class="external free" href="http://www.nik.net.ua" rel="nofollow noreferrer noopener" target="_blank">http://www.nik.net.ua</a>).
+</p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="files/At.png" width="22" /></a> It is suitable only for old devices and has problems with error processing!
 </p><p><b><u>Output user protocol's XML request structure</u></b><br />
 <b>&lt;req SN="1234567" cntr="0x10"&gt;{resp}&lt;/req&gt;</b>
 </p>

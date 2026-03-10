@@ -2775,7 +2775,11 @@ SYS.Transport["Serial"]["out_"+transport].messIO(req,"UserProtocol");
 if(!req.text())N1= EVAL_STR;
 else N1 =req.text();}
 ','','',1580047532);
-INSERT INTO tmplib_DevLib VALUES('Nik2303I','Nik2303I','','','Three phase counter of electricity NIK 2303 from firm NIK LLC (http://www.nik.net.ua).
+INSERT INTO tmplib_DevLib VALUES('Nik2303I','Nik2303I (obsolete)','','','Obsolete due to replacing by IEC-62056.
+
+Three phase counter of electricity NIK 2303 from firm NIK LLC (http://www.nik.net.ua).
+
+<!!> It is suitable only for old devices and has problems with error processing!
 
 Author: Ruslan Yarmoliuk <rylio74@gmail.com>
 Version: 1.0.0
@@ -3048,7 +3052,7 @@ if(tErr.length) {
 	SYS.messDebug("/NIK2303I/TMPL",tr("Error response")+": "+tErr);
 	f_err = tErr;
 }
-else f_err = "0";','','',1580046416);
+else f_err = "0";','','',1772959112);
 INSERT INTO tmplib_DevLib VALUES('ModBusScan','ModBus scanner','Сканер ModBus','Сканер ModBus','ModBus scanner for Coils (1), Input Coils (2), Registers (3), Input Registers (4); in the range [0...65535]. The template useful to examine unknown ModBus devices, scanning their Coils'' and Registers'' map for detecting the available data addresses. The scanning performs per one item, whether it is a coil or a register, to prevent the data unavailability for strict data accessing devices. The protocol ModBus itself implemented by the OpenSCADA module DAQ.ModBus, together which the template designed to use.
 
 Author: Roman Savochenko <roman@oscada.org>
@@ -4317,7 +4321,7 @@ State of the protocol implementing:
 Total complexity: 4.3 HD
 Sponsored by, for 3.3 HD complexity: SVItoVYR Ltd
 Sponsored by, for 1.0 HD complexity: Vinnica Poultry Farm
-Version: 2.0.0
+Version: 2.0.2
 License: GPLv2','IEC-62056 є набором стандартів для вимірювання електрики та обміну даними. IEC-62056 стандарти є міжнародними версіями специфікації DLMS/COSEM.
 
 Складна післяобробка і повна генерація-імітація окремих атрибутів на внутрішній мові програмування OpenSCADA у конфігураційному ВВ inProc (із доданням вбудованих правил підсвітлення синтаксису), тобто вам доступна персоналізація без зміни шаблону, де ви можете оперувати наступними сервісними параметрами:
@@ -4336,7 +4340,7 @@ License: GPLv2','IEC-62056 є набором стандартів для вим�
 Загальна працемісткість: 4.3 ЛД
 Спонсорування, на 3.3ЛД: ТОВ "СВІТоВИР АВТоМАТИК"
 Спонсорування, на 1.0ЛД: Вінницька Птахофабрика
-Версія: 2.0.0
+Версія: 2.0.2
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 var tr;		//Transport object
 var ctx;	//Object of the IO context
@@ -4615,7 +4619,8 @@ if(presetDev != presetDev_) {
 
 	if(presetDev == "Actaris SL7000") {
 		isDir = isLE = false;
-		itemsSet = itemsSetHdr + "1-0.0.96.1.255.255-2:SN\n"
+		itemsSet = itemsSetHdr +
+			"1-0.0.96.1.255.255-2:SN\n"
 			"1-0.0.142.1.1.255-2:Software version\n"
 			"8-0.0.1.0.0.255-2:Counter time\n"
 			"3-1.1.14.7.0.255-0:Frequency Instantaneous (mains frequency)\n"
@@ -4627,22 +4632,59 @@ if(presetDev != presetDev_) {
 			"7-1.1.98.128.5.255-2:Power factor\n"
 			"7-1.1.98.128.6.255-2:Phase offset";
 	}
-	else if(presetDev == "Nik2300") {
+	else if(presetDev == "Nik2300" || presetDev == "Nik2300 New") {
 		isDir = isLE = true;
 		itemsSet = itemsSetHdr +
-			"3-0.0.96.9.0.1-2:T Counter\n"
-			"3-0.0.96.9.3.1-2:V Bat\n"
-			"1-0.0.96.1.1.0-2:Counter type\n"
-			"3-1.0.32.7.0.0-2:V L1\n"
-			"3-1.0.52.7.0.0-2:V L2\n"
-			"3-1.0.72.7.0.0-2:V L3\n"
-			"3-1.0.31.7.0.0-2:I L1\n"
-			"3-1.0.51.7.0.0-2:I L2";
-	}
-	else if(presetDev == "Nik2300 (OLD)") {
-		isDir = isLE = true;
-		itemsSet = itemsSetHdr +
-			"";
+			"3-1.0.1.8.0.255-2:E Act (T0)\n"
+			"3-1.0.2.8.0.255-2:E Act, generation (T0)\n"
+			"3-1.0.3.8.0.255-2:E React (T0)\n"
+			"3-1.0.4.8.0.255-2:E React, generation (T0)\n"
+			"#3-1.0.1.8.1.255-2:E Act (T1)\n"
+			"#3-1.0.2.8.1.255-2:E Act, generation (T1)\n"
+			"#3-1.0.3.8.1.255-2:E React (T1)\n"
+			"#3-1.0.4.8.1.255-2:E React, generation (T1)\n"
+			"#3-1.0.1.8.2.255-2:E Act (T2)\n"
+			"#3-1.0.2.8.2.255-2:E Act, generation (T2)\n"
+			"#3-1.0.3.8.2.255-2:E React (T2)\n"
+			"#3-1.0.4.8.2.255-2:E React, generation (T2)\n"
+			"#3-1.0.1.8.3.255-2:E Act (T3)\n"
+			"#3-1.0.2.8.3.255-2:E Act, generation (T3)\n"
+			"#3-1.0.3.8.3.255-2:E React (T3)\n"
+			"#3-1.0.4.8.3.255-2:E React, generation (T3)\n";
+
+		if(presetDev == "Nik2300")
+			itemsSet +=
+				"3-1.0.32.7.0.255-2:U L1\n"
+				"3-1.0.52.7.0.255-2:U L2\n"
+				"3-1.0.72.7.0.255-2:U L3\n"
+				"3-1.0.31.7.0.255-2:I L1\n"
+				"3-1.0.51.7.0.255-2:I L2\n"
+				"3-1.0.71.7.0.255-2:I L3\n"
+				"3-1.0.1.7.0.254-2:P sum\n"
+				"#3-1.128.21.7.0.0-2:P L1\n"
+				"#3-1.128.41.7.0.0-2:P L2\n"
+				"#3-1.128.61.7.0.0-2:P L3\n"
+				"#3-1.0.33.7.0.255-2:kP L1\n"
+				"#3-1.0.53.7.0.255-2:kP L2\n"
+				"#3-1.0.73.7.0.255-2:kP L3\n"
+				"3-1.0.3.7.0.254-2:Q sum\n"
+				"#3-1.128.23.7.0.0-2:Q L1\n"
+				"#3-1.128.43.7.0.0-2:Q L2\n"
+				"#3-1.128.63.7.0.0-2:Q L3\n"
+				"#3-1.128.33.7.0.0-2:Angle L1 L2\n"
+				"#3-1.128.73.7.0.0-2:Angle L1 L3\n";
+		else if(presetDev == "Nik2300 New")
+			itemsSet +=
+				"3-1.0.32.7.0.0-2:V L1\n"
+				"3-1.0.52.7.0.0-2:V L2\n"
+				"3-1.0.72.7.0.0-2:V L3\n"
+				"3-1.0.31.7.0.0-2:I L1\n"
+				"3-1.0.51.7.0.0-2:I L2\n"
+				"#3-1.0.81.7.10.0-3:Angle L1 L2\n"
+				"#3-1.0.81.7.20.0-4:Angle L1 L3\n"
+				"3-0.0.96.9.0.1-2:T Counter\n"
+				"3-0.0.96.9.3.1-2:V Bat\n"
+				"1-0.0.96.1.1.0-2:Counter type\n";
 	}
 }
 
@@ -4822,7 +4864,8 @@ if(tErr.toInt()) {
 }
 f_err = tErr;
 
-if(f_stop && !tr.isEVal()) tr.start(false);','','',1771861695);
+if(f_stop && !tr.isEVal()) tr.start(false);
+else if(!f_stop && tmSesEnd > 0.1 && tmSesEnd < 1) SYS.sleep(tmSesEnd);','','',1772967348);
 INSERT INTO tmplib_DevLib VALUES('MTP4D','MTP 4D','','','The connection template of a simple vaccuumeter MTP 4D of the firm "Erstevak Ltd (http://www.erstvak.com/)".
 
 Author: Roman Savochenko <roman@oscada.org>
@@ -17837,22 +17880,22 @@ INSERT INTO tmplib_DevLib_io VALUES('IEC60870','oAVals','Output values',4,0,'',1
 INSERT INTO tmplib_DevLib_io VALUES('IEC62056','transport','Transport',0,64,'Sockets.IEC62056',0,'Транспорт','','Транспорт','','');
 INSERT INTO tmplib_DevLib_io VALUES('IEC62056','dest','Destination in "{UHDLC}:{LHDLC}" or one SN digit
 {UHDLC} and {LHDLC} — Digits in range [0...16383].
-SN is in range [0...268435456].',0,64,'17:6168',3,'','','Призначення у "{UHDLC}:{LHDLC}" або одна цифра SN
+SN is in range [0...268435456].',0,64,'17:6168',1,'','','Призначення у "{UHDLC}:{LHDLC}" або одна цифра SN
 {UHDLC} і {LHDLC} — Цифри у діапазоні [0...16383].
 SN у діапазоні [0...268435456].','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','src','Source [0...127]',1,64,'1',4,'Источник [0...127]','','Джерело [0...127]','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','src','Source [0...127]',1,64,'1',2,'Источник [0...127]','','Джерело [0...127]','','');
 INSERT INTO tmplib_DevLib_io VALUES('IEC62056','tmRetr','Retry connection time, seconds',2,64,'10',6,'Время восстановления подключения, секунд','','Час відновлення підключення, секунд','','');
 INSERT INTO tmplib_DevLib_io VALUES('IEC62056','itemsSet','Items set by: "{ClassId}-{OBIS}-{attr}"
 {ClassId} — Digit in range [0...65535].
 {attr} — Digit in range [0...255].
 {OBIS} — Six digits in range [0...255] like to "{d}.{d}.{d}.{d}.{d}.{d}".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr="^[0-9]+-[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+-[0-9]+" color="blue"/></SnthHgl>
-',10,'','','Набір елементів за: "{ClassId}-{OBIS}-{attr}"
+',11,'','','Набір елементів за: "{ClassId}-{OBIS}-{attr}"
 {ClassId} — Число у діапазоні [0...65535].
 {attr} — Число у діапазоні [0...255].
 {OBIS} — Шість чисел у діапазоні [0...255] на кшталт "{d}.{d}.{d}.{d}.{d}.{d}".','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','items','All items',4,33,'',11,'Все элементы','','Всі елементи','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','this','Object',4,0,'',12,'Объект','','Об''єкт','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','pass','Password the device',0,64,'ABCDEFGH',5,'Пароль устройства','','Пароль пристрою','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','items','All items',4,33,'',12,'Все элементы','','Всі елементи','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','this','Object',4,0,'',13,'Объект','','Об''єкт','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','pass','Password the device',0,64,'ABCDEFGH',3,'Пароль устройства','','Пароль пристрою','','');
 INSERT INTO tmplib_DevLib_io VALUES('IEC62056','tmPollAll','Poll all time, seconds
 Only for non direct mode of part 46.',2,64,'10',7,'','','Час опитування всього, секунд
 Лише для непрямого режиму частини 46.','','');
@@ -18272,14 +18315,17 @@ INSERT INTO tmplib_DevLib_io VALUES('ergomera125','arhLastD','Daily archive last
 INSERT INTO tmplib_DevLib_io VALUES('ergomera125','arhLastH','Hourly archive last item',1,0,'0',67,'','','','','');
 INSERT INTO tmplib_DevLib_io VALUES('ergomera125','this','The object',4,0,'',68,'Объект','','Об''єкт','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','inProc','Input processing procedure',0,68,'',5,'Входная процедура обработки','','Вхідна процедура обробки','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','isDir','Direct local data exchange at the 21 part',3,64,'0',1,'','','Прямий обмін локальними даними за частиною 21','','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','inProc','Input procedure',0,68,'',8,'','','Вхідна процедура','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','isDir','Direct local data exchange at the 21 part',3,64,'0',4,'','','Прямий обмін локальними даними за частиною 21','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','inProc','Input procedure',0,68,'',9,'','','Вхідна процедура','','');
 INSERT INTO tmplib_DevLib_io VALUES('IEC62056','presetDev','Preset device
 That is a known device with setting <isDir>, <isLE>, main OBISes and some address specific.',0,40,'None
-Actaris SL7000;Nik2300;Nik2300 (OLD);None',9,'','','Предвстановлений пристрій
+Actaris SL7000;Nik2300;Nik2300 New;None',10,'','','Предвстановлений пристрій
 Це відомий пристрій із встановленням <isDir>, <isLE>, основних OBIS і деякої специфіки адреси.','None
-Actaris SL7000;Nik2300;Nik2300 (OLD);None','');
-INSERT INTO tmplib_DevLib_io VALUES('IEC62056','isLE','Represent integer data in LE',3,64,'0',2,'','','Представляти цілі дані у LE','','');
+Actaris SL7000;Nik2300;Nik2300 New;None','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','isLE','Represent integer data in LE',3,64,'0',5,'','','Представляти цілі дані у LE','','');
+INSERT INTO tmplib_DevLib_io VALUES('IEC62056','tmSesEnd','Waiting time after the session end, in seconds
+Maybe useful in network of such counters when they need some time for switching to other counter.',2,64,'0',8,'','','Час вичікування після завершення сеансу, у секундах
+Може бути корисним у мережах таких лічильників коли вони потребують певного часу для перемикання на інший лічильник.','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_LowDevLib_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '0' ,"FLAGS" INTEGER DEFAULT '0' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '0' ,"uk#NAME" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_LowDevLib_io VALUES('1602A','transport','Transport of the I2C, Serial (i2c) or
 GPIO address with function put(), mostly it''s BCM2835 (DAQ.BCM2835.pi.pi)',0,64,'i2c',0,'','','','','');

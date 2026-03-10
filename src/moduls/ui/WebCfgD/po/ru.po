@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebCfgD 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-10 12:32+0300\n"
+"POT-Creation-Date: 2026-03-09 11:45+0200\n"
 "PO-Revision-Date: 2008-12-15 15:28+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -84,6 +84,9 @@ msgstr "Останов периодического обновления"
 
 msgid "Ready"
 msgstr "Готов"
+
+msgid "Cursor = (%1:%2)"
+msgstr "Курсор = (%1:%2)"
 
 msgid "Go"
 msgstr "Перейти"

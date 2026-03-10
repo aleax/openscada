@@ -42,7 +42,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"3.0.0"
+#define MOD_VER		"3.0.2"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides the WEB-based configurator of OpenSCADA. The technologies are used: XHTML, CSS and JavaScript.")
 #define LICENSE		"GPL2"
@@ -104,7 +104,7 @@ TWEB::TWEB( string name ) : TUI(MOD_ID)
 	_("Load"), _("Load forcibly"), _("Save"), _("Save forcibly"), _("Up"), _("Back"), _("Forward"), _("Add item"),_("Delete item"),
 	_("Copy item"), _("Cut item"), _("Paste item"),
 	_("Refresh the item and tree"), _("Start the cycled refreshing"), _("Stop the cycled refreshing"),
-	_("Ready"),
+	_("Ready"), _("Cursor = (%1:%2)"),
 	_("Go"), _("Add"), _("Insert"), _("Edit"), _("Delete"), _("Item up"), _("Item down"),
 	_("Adding an element."), _("Inserting an element."), _("Renaming the element."),
 	_("Selecting an image file for download to the picture field."),

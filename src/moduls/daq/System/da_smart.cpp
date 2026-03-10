@@ -47,7 +47,6 @@ HddSmart::~HddSmart( )	{ }
 
 void HddSmart::getVal( TMdPrm *prm )
 {
-    int id;
     char buf[256];
     TRegExp stdRE(stdRE_str), logRE(logRE_str), replRE(",", "g");
 
@@ -138,7 +137,6 @@ void HddSmart::dList( vector<string> &list, TMdPrm *prm )
 	string cmd = TSYS::strMess(smartval_cmd,(string("/dev/")+name+((major==SCSI_MAJOR)?" -d ata":"")).c_str());
 	FILE *fp = popen(cmd.c_str(), "r");
 	if(fp) {
-	    int val;
 	    bool access_true = false;
 	    while(fgets(buf,sizeof(buf),fp) != NULL) {
 		if(!stdRE.test(buf) && !logRE.test(buf)) continue;

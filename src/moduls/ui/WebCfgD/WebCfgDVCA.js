@@ -1588,6 +1588,10 @@ function basicFields( t_s, aPath, cBlk, wr, comm )
 		    this.parentNode.childNodes[0].scrollTop = this.scrollTop;
 		    this.parentNode.childNodes[0].scrollLeft = this.scrollLeft;
 		}
+		TA_Cntr.childNodes[0].onscroll = function() {
+		    this.parentNode.childNodes[1].scrollTop = this.scrollTop;
+		    this.parentNode.childNodes[1].scrollLeft = this.scrollLeft;
+		}
 		edit.applySnthHgl = function(irl, text, lev) {
 		    if(irl == null) {
 			if(this.snthHglRules == null) { this.style.color = ''; return; }	//No highlight
@@ -1732,6 +1736,13 @@ function basicFields( t_s, aPath, cBlk, wr, comm )
 		}
 		edit.StatusTip = selPath + '/' + brPath;
 		edit.onmouseover = function() { setStatus(this.StatusTip,10000); }
+		edit.onmouseup = function() {
+		    var rows = this.value.split('\n');
+		    for(var iRow = 0, iChar = 0; iRow < rows.length; iRow++)
+			if((tVl=iChar+rows[iRow].length+1) > this.selectionStart) break;
+			else iChar = tVl;
+		    setStatus("###Cursor = (%1:%2)###".replace("%1",iRow+1).replace("%2",this.selectionStart-iChar+1),10000);
+		}
 		t_s.addr_lab = lab; t_s.addr_edit = edit;
 	    }
 	    else { lab = t_s.addr_lab; edit = t_s.addr_edit; }
