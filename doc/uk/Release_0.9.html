@@ -370,7 +370,7 @@
 <li> Застосування-вивантаження виправлень релізу до репозиторію та складання цього щодо другої збірки, і для кожного тижня виправлення критичних помилок — перший тиждень без критичних виправлень означатиме завершення випуску LTS, тож, КОРИСТУВАЧІ — тестуйте ретельно LTS реліз щоб потім не скаржитись на його кінцеву збірку!</li>
 <li> Оновлення бінарних копій стандартних бібліотек OpenSCADA: <a class="external" href="http://oscada.org/wiki/File:OscadaLibs.db.gz" title="File:OscadaLibs.db.gz">OscadaLibs.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaBase.db.gz" title="File:VcaBase.db.gz">VcaBase.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaElectroEls.db.gz" title="File:VcaElectroEls.db.gz">VcaElectroEls.db</a>.</li></ul>
 </div>
-<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок і додає деякі удосконалення, які цілком ви можете почитати у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3059" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
+<p>Це оновлення <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релізу 0.9 LTS</a> виправляє біля 70 помилок і додає деякі удосконалення, які цілком ви можете почитати у <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3060" rel="nofollow noreferrer noopener" target="_blank">протоколі змін оновлення</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Linux Дистрибутив Автоматизації проєкту OpenSCADA</a></u></b><br />
 </p>
 <ul><li> адаптація до роботи серверу хостингу під постійною DDoS у ~3 мільйони унікальних IP і за короткого часу від енергомережі шляхом економії батарей, і під контролем OpenSCADA;</li>
@@ -425,8 +425,8 @@
 <dl><dd> (<a href="#Upd9MbBaseInProcAtrUpd">Процедура обробки входу, додаткові типи і гнучке оновлення атрибутів</a>)</dd></dl>
 <ul><li> LowDevLib.IEC62056: 1.1 =&gt; <b style="color: red">2.0</b></li></ul>
 <dl><dd> (<a href="#Upd9IEC62056Part21">Підтримка частини 21 і багато вдосконалень</a>)</dd></dl></dd></dl>
-<ul><li> LibsDB.vcaBase.Main:</li></ul>
-<dl><dd><ul><li> dynFrame: (скоро буде)</li>
+<ul><li> LibsDB.vcaBase.Main: 2.2 =&gt; <b style="color: red">2.3</b></li></ul>
+<dl><dd><ul><li> dynFrame: <b style="color: red">1.0</b></li>
 <li> storeHouse: 2.1 =&gt; <b style="color: red">2.3</b></li></ul>
 <dl><dd> (<a href="#Upd9StoreHouseExt">Значне розширення і виправлення</a>)</dd></dl>
 <ul><li> TextLab: 1.2 =&gt; <b style="color: red">1.3</b></li></ul>
@@ -478,7 +478,7 @@
 <li> атрибути "tr" і "ctx" винесено із ВВ.</li></ul></li>
 <li> <span id="Upd9MbBaseInProcAtrUpd" title="#Upd9MbBaseInProcAtrUpd">mbBase</span>: Розширено вхідною процедурою для кастомізації без зміни шаблону. Розширено підтримкою типів "Int8 (i8)" і "Double (d)", як і повторне створення атрибутів зі зміною типу і видалення атрибутів, які відсутні у переліку елементів. Можливість визначення адрес регістрів у HEX і OCTAL.</li></ul></li></ul></li>
 <li> LibsDB.vcaBase:
-<ul><li> wlb_Main:
+<ul><li> wlb_Main: Бібліотеку доповнено кадром "Динамічний кадр (dynFrame)" із документуванням.
 <ul><li> Бібліотеку доповнено додатковою іконкою 'weath13n' для віджету "Погода (weather)".</li>
 <li> FIX:<span id="Upd9LabExtSt" title="#Upd9LabExtSt">TextLab,ImgLab</span>: Розширення щодо опрацювання конфліктних станів "false &amp;&amp; false" і "true &amp;&amp; true" беручі параметри із елементу [2] і [3].
 <ul><li> Додання генерації порушень із атрибуту "Помилка (err)".</li>

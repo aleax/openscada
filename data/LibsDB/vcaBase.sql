@@ -58,7 +58,7 @@ The element''s names and their parameters are available in languages: English, U
 
 Author: Roman Savochenko <roman@oscada.org>
 Founded: September 2007
-Version: 2.2.2
+Version: 2.3.0
 License: GPLv2
 DOC: Libs_Main_graphical_elements|Libs/Main_graphical_elements','wlb_Main','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAA1hAAANsAGkB5ZwAAAA
 GXRFWHRDb21tZW50AENyZWF0ZWQgd2l0aCBHSU1QV4EOFwAABTxJREFUeJzt2XFo3GcZwPHPZdFO
@@ -91,7 +91,7 @@ a2szNDQ003rWz1l8E6+v4549pu7vO8XPaqeq5K4XUXBF9j0PVV1f6D+L53+M5OTk5OTk5OTk5OTk
 
 Автор: Роман Савоченко <roman@oscada.org>
 Засновано: Вересень 2007
-Версія: 2.2.2
+Версія: 2.3.0
 Ліцензія: GPLv2
 DOC: Libs_Main_graphical_elements|Libs/Main_graphical_elements','Основные элементы','Библиотека создаётся для предоставления основных элементов пользовательского интерфейса и содержит графические элементы, которые часто востребованы при формировании пользовательского интерфейса автоматизации технологических и общих процессом. Строится библиотека на основе примитивов виджетов и языка внутреннего программирования JavaLikeCalc.
 
@@ -99,7 +99,7 @@ DOC: Libs_Main_graphical_elements|Libs/Main_graphical_elements','Основны�
 
 Автор: Роман Савоченко <roman@oscada.org>
 Основано: Сентябрь 2007
-Версия: 2.2.2
+Версия: 2.3.0
 Лицензия: GPLv2
 DOC: Libs_Main_graphical_elements|Libs/Main_graphical_elements');
 INSERT INTO VCALibs VALUES('mnEls','Mnemo elements','Provides the mnemonic elements library of the user interface of the industrial automation.
@@ -12174,7 +12174,7 @@ for(off = 0; true; ) {
 		else view_geomH = geomH-view_geomY-1;
 	}
 	else if((sval == "ws_LnAccept:/viewSet" || sval == "ws_TxtAccept:/viewSet") && (aObj=pObj.nodeAt(view_value))) {
-		aObj.nodePrev().messSet(view_value.slice(2)+" : "+aObj.descr()+" : "+(tVl=this.viewSet.attr("value"))+" : "+aObj.get(), 2, "OP", this.ownerSess().user());
+		aObj.nodePrev().messSet(view_value.slice(2)+" : "+aObj.descr()+" : "+aObj.get()+" : "+(tVl=this.viewSet.attr("value")), 2, "OP", this.ownerSess().user());
 		aObj.set(tVl);
 	}
 	else if(sval == "ws_TableChangeSel:/trendsList")
@@ -14636,8 +14636,10 @@ oMYB1DiAGgdQ4wBqHECNA6hxADUOoMYB1DiAGlZVVZYl9TOWOvZTmt+dzxFiZy2maZplGe2zlhNj
 iCo5n2MMpxA3+0d2G59vr97Pl0/n3D8LqJ5efnonpUi1mb1PkgSHYei6jvphSzVTP0WYvQcQMQRE
 /AXQVVbxbbsSbAAAAABJRU5ErkJggg==','/wlb_originals/wdg_Box',0,'JavaLikeCalc.JavaScript
 /*TODO:
-  - Constants setting into free generic and additional links
-	?> What a sense of separation links
+  - Nonlinking attributes for visual elements as Diagram, Text Labels:
+    - list of nonlinking attributes both for direct values and addresses
+    - special source item "Constant"
+  - Enabling the archiving locally and remotely for DAQGate
   - Automatic layouting:
     - create profiles of source types through extending rules (empty vId) of visual items
     - trace the sources and fill from top-left to bottom by columns
@@ -14648,9 +14650,16 @@ var visualElsO;		//Object of the visual elements
 var showAttrsOfPrms;	//The status of showing attributes for parameters
 var isModified;		//Modification mark for saving into the session
 
-//Applying to the source <isrc> for the visual element <ivEl>
+//Applying the visual element-item <ivEl> to the source <isrc>, the generic parameters <iprms> and the constant <iconst>
+//  ivEl   - can be whether in the form "{lib.wdg}[.{attr}]" or "{vIt}[.{attr}]", where:
+//    lib.wdg - library widget like to "Main.anShow";
+//    attr    - widget attribute;
+//    vIt     - placed visual item;
+//  isrc   - linked source in the form "{mod}.{cntr}.{prm}[.{attr}]" like to "LogicLev.gen.F3.var", empty for no source processing
+//  iprms  - generic parameters in the form "{posX}:{posY}:{geomW}:{geomH}", where all parts are in pixels and can be empty to ignore
+//  iconst - constant value to a link or directly a constant, empty for links restoring
 //---------------------------------------------------------
-function fItApply(ivEl, isrc, iprms)
+function fItApply(ivEl, isrc, iprms, iconst)
 {
 	//Parsing the source address
 	src = isrc, src_attr = "";
@@ -14699,7 +14708,7 @@ function fItApply(ivEl, isrc, iprms)
 					(tVl.parse(1,":").parse(0,"-").toReal()*tVl.parse(1,":").parse(1,"-").toReal()) );
 	}
 	//Applying user settings
-	if(iprms.length) {
+	if(iprms != null && iprms.length) {
 		if((tVl=iprms.parse(0,":")).length) {
 			itO.attrSet("pos", tVl+":"+itO.attr("pos").parse(1,":"));
 			nwlO.attrSet("geomX", tVl);
@@ -14716,6 +14725,28 @@ function fItApply(ivEl, isrc, iprms)
 			itO.attrSet("geom", itO.attr("geom").parse(0,":")+":"+tVl);
 			nwlO.attrSet("geomYsc", tVl.toReal()/visualElO.attr("geom").parse(1,":").parse(0,"-").toReal());
 		}
+		isModified = true;
+	}
+	//Applying user constants
+	if(iconst != null) {
+		if((constO=itO.getElementBy(vEl_attr)) == null) {
+			constO = itO.childAdd("const");
+			constO.setAttr("id", vEl_attr);
+			// Checking for a link
+			for(lnAOff = 0; (lnkAttr=visualElO.attr("lnkAttrsAdd").parse(0,";",lnAOff)).length; )
+				if(lnkAttr.parse(0,"-") == vEl_attr) { constO.attrSet("isLnk", (lnkAttr.indexOf("-")>=0)); break; }
+		}
+		constO.setText(iconst);
+		// Saving link
+		if((tVl=this.link(itO.attr("id")+"."+vEl_attr)).indexOf("prm:/") == 0)
+			constO.attrSet("lnk", tVl);
+		// Restoring link
+		if(!iconst.length && (tVl=constO.attr("lnk")).length) {
+			this.linkSet(itO.attr("id")+"."+vEl_attr, tVl, false);
+			constO.parent().childDel(constO);
+		}
+		else this.linkSet(itO.attr("id")+"."+vEl_attr, (constO.attr("isLnk").toInt()?"val:":"")+iconst, false);
+		delete constO;
 		isModified = true;
 	}
 	delete nwlO;
@@ -14751,9 +14782,7 @@ function fItApply(ivEl, isrc, iprms)
 						src_attr = availAttrs[iEl], vEl_attr = lnkAttr.parse(0,"-");
 		}
 
-		//Linking single attribute
-		//this.messInfo("TEST 01: ''"+itO.attr("id")+"."+vEl_attr+"'' > prm:"+src.sep2path().replace("/prm_","/")+"/"+src_attr.slice(2));
-
+		//Linking complex parameter or single attribute
 		if(isPrm) this.linkSet(itO.attr("id")+"."+vEl_attr, "prm:"+src.sep2path().replace("/prm_","/"), true);
 		else this.linkSet(itO.attr("id")+"."+vEl_attr, "prm:"+src.sep2path().replace("/prm_","/")+"/"+src_attr.slice(2), false);
 
@@ -14761,7 +14790,7 @@ function fItApply(ivEl, isrc, iprms)
 	}
 }
 
-//Removing the source <isrc> from the visual element <ivEl> and itself from the page at no item
+//Removing the source <isrc> from the visual item <ivEl> and itself from the page at no item
 //---------------------------------------------------------------------------------------------
 function fItRemove(isrc, ivEl)
 {
@@ -14795,18 +14824,44 @@ function fItRemove(isrc, ivEl)
 }
 
 if(f_start) {
-	//List of the visualisation elements, with actual ones on the screen as the subtags
-	//  lnkAttrs - list of the generic attributes (through '';'') for linking as data source in the form "{vis}[-{src}]"
-	//    vis - ID of the visual attribute
-	//    src - ID of the source attribute, it is the same as visual one at missing
-	//  lnkAttrsAdd - list of the additional attributes (through '';'') for specifying manually in the form "{vis}[-[{src}]]"
-	//    src - ID of the source attribute, it is the same as visual one at missing and that is a constant at missing even the symbol ''-''
-	/*visualEls = "<vEls>"
-		"<el id=''Main.anShow'' geom=''100-1:40-1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pName-NAME;pPrec-prec;pErr-err;pDscr-DESCR;pModeA-auto;pModeC-casc;spName;redEVAL''/>"
-		"<el id=''Main.anShow1'' geom=''100-1:23-1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />"
-		"<el id=''Main.anShow1s'' geom=''65-1:23-1'' lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />"
-		"<el id=''Main.TextLab'' geom=''60-1:22-1'' lnkAttrs=''st_open;st_close;st_text;com;close;com_text'' lnkAttrsAdd=''digStts-;digComs-;NAME-;err-;DESCR-'' />"
-		"</vEls>";*/
+	/*XML-Tree of the visual elements allowed to place in the root node, placed visual items in the visual elements and sources with constants in the visual items.
+	<vEls>
+	  <el id=''Main.anShow'' wId="aShw" geom="100-1:40-1"
+		lnkAttrs=''pVal-var''
+		lnkAttrsAdd=''pName-NAME;pPrec-prec;pErr-err;pDscr-DESCR;pModeA-auto;pModeC-casc;spName;redEVAL''>
+	    <it id=''aShw_1'' geom="100:40" pos="0:0">
+	      <src id="LogicLev.gen.prm_F3" />
+	      <const id="pName" isLnk="1" lnk="prm:/LogicLev/gen/F3/NAME (+)">Test</const>
+	    </it>
+	  </el>
+	  <el id="Main.TextLab" wId="txtLb" geom="60-1:22-1"
+		lnkAttrs="st_open;st_close;st_text;com;close;com_text"
+		lnkAttrsAdd="digStts-;digComs-;NAME-;err-;DESCR-">
+	    <it id="txtLb_1" geom="100:22" pos="10:10">
+	      <src id="LogicLev.gen.prm_BC6close" sAttr="a_st_open" vAttr="st_open" />
+	      <src id="LogicLev.gen.prm_BC6close" sAttr="a_st_close" vAttr="st_close" />
+	    </it>
+	  </el>
+	</vEls>
+
+	Where:
+	  id    - identifier
+	  wId   - widget identifier base
+	  geom  - typical geometry with scale or for concrete visual item
+	  lnkAttrs - list of the generic attributes through '';'' for linking as data source in the form "{vis}[-{src}]"
+	    vis - ID of the visual attribute
+	    src - ID of the source attribute, it is the same as visual one at missing
+	  lnkAttrsAdd - list of the additional attributes through '';'' for specifying manually in the form "{vis}[-[{src}]]"
+	    src - ID of the source attribute, it is the same as visual one at missing and that is a constant at missing even the symbol ''-''
+	  pos   - position of the visual item
+	  isLnk - the link sign
+	  lnk   - link value for restoring
+	  sAttr, vAttr - source and visual attributes of linking
+	
+	The default XML-Tree stored in the "visualEls" attribute and can be appended by the user for need elements or restricted only needed by removing unnecessary ones.
+
+	After edition during running the "visualEls" attribute appended and stored in the session for using in next start.*/
+
 	visualElsO = SYS.XMLNode();
 	visualElsO.load(this.attr("visualEls",true));
 	if(!visualElsO.childSize()) visualElsO.load(visualEls);
@@ -14834,11 +14889,17 @@ if(f_start) {
 
 	if(titleFIX.length) srcTitle_text = titleFIX;
 
-	//Loading the visual items
+	//Loading the visual items from sources
 	srcs = visualElsO.getElementsBy("src");
 	for(iSrc = 0; iSrc < srcs.length; iSrc++)
 		fItApply(srcs[iSrc].parent().attr("id")+((tVl=srcs[iSrc].attr("vAttr")).length?"."+tVl:""),
 			 srcs[iSrc].attr("id")+((tVl=srcs[iSrc].attr("sAttr")).length?"."+tVl:""));
+	delete srcs;
+	// Loading constants
+	consts = visualElsO.getElementsBy("const");
+	for(iCnst = 0; iCnst < consts.length; iCnst++)
+		fItApply(consts[iCnst].parent().attr("id")+"."+consts[iCnst].attr("id"), "", "", consts[iCnst].text());
+	delete consts;
 
 	btEdit_value = false;
 
@@ -14865,6 +14926,10 @@ if(f_stop) {
 		termPanel.wdgDel("fItGeomW");
 		termPanel.wdgDel("fItGeomH");
 
+		termPanel.wdgDel("fItLabConst");
+		termPanel.wdgDel("fItConstSel");
+		termPanel.wdgDel("fItConstVal");
+
 		delete termPanel; termPanel = null;
 	}
 }
@@ -14876,9 +14941,54 @@ items_geomY = geomH - items_geomH;
 
 for(offEv = 0; (evCur=event.parse(0,"\n",offEv)).length; )
 	if(evCur == "ws_CombChange:/selCntr")	prcCntrs[0] = selCntr_value, showAttrsOfPrms = new Object(), toUpdate = true;
-	else if(evCur == "ws_BtToggleChange:/btEdit") toUpdate = true;
-	else if(evCur == "ws_TableChangeSel:/items") {
-		if(termPanel == null || !termPanel.attr("pgOpen")) {
+	else if(evCur == "ws_BtToggleChange:/btEdit" || evCur == "ws_TableChangeSel:/items") toUpdate = true;
+	else if(evCur.match("ws_ChkChange:/.+/pg_control/pg_terminator/fItShowAttr").length) {
+		showAttrsOfPrms[items_value] = termPanel.fItShowAttr.attr("value");
+		toUpdate = true;
+	}
+	else if(evCur.match("ws_CombChange:/.+/pg_control/pg_terminator/fItAdd").length) {
+		fItApply(termPanel.fItAdd.attr("value"), items_value);
+		termPanel.fItAdd.attrSet("value",tr("<Add>"));
+		toUpdate = true;
+	}
+	else if(evCur.match("ws_CombChange:/.+/pg_control/pg_terminator/(fItSel|fItConstSel)").length)
+		toUpdate = true;
+	else if(evCur.match("ws_BtPress:/.+/pg_control/pg_terminator/fItDel").length && (tVl=termPanel.fItSel.attr("value")).length) {
+		fItRemove(items_value, tVl);
+		toUpdate = true;
+	}
+	else if(evCur.match("ws_LnAccept:/.+/pg_control/pg_terminator/fIt(Pos(X|Y)|Geom(W|H))").length &&
+		(visualElO=visualElsO.getElementBy(termPanel.fItSel.attr("value").parse(0))) != null)
+	{
+		tVl = "";
+		if(evCur.indexOf("fItPosX") >= 0)	tVl = ""+termPanel.fItPosX.attr("value");
+		else if(evCur.indexOf("fItPosY") >= 0)	tVl = ":"+termPanel.fItPosY.attr("value");
+		else if(evCur.indexOf("fItGeomW") >= 0)	tVl = "::"+termPanel.fItGeomW.attr("value");
+		else if(evCur.indexOf("fItGeomH") >= 0)	tVl = ":::"+termPanel.fItGeomH.attr("value");
+		fItApply(visualElO.attr("id"), "", tVl);
+	}
+	else if(evCur.match("ws_LnAccept:/.+/pg_control/pg_terminator/fItConstVal").length &&
+		(visualElO=visualElsO.getElementBy(termPanel.fItSel.attr("value").parse(0))) != null)
+	{
+		fItApply(visualElO.attr("id")+"."+termPanel.fItConstSel.attr("value"), "", "", termPanel.fItConstVal.attr("value"));
+		toUpdate = true;
+	}
+	//else this.messInfo("Event: "+evCur);
+
+if(toUpdate) {
+	toUpdate = false;
+
+	items_en = btEdit_value;
+
+	if(!titleFIX.length && srcTitle_en) srcTitle_text = "";
+
+	//Form the source items table
+	if(items_en) {
+		items_items = "<tbl sel=''row'' colsWdthFit=''1'' hHdrVis=''1'' vHdrVis=''1''>\n"
+			"<h><s width=''0''>ID</s><s width=''"+((prcCntrs.length>1)?"":"0")+"''>"+tr("Container")+"</s><s>"+tr("Source")+"</s>"
+			"<s align=''center''>"+tr("Type")+"</s><s edit=''1''>"+tr("Show in")+"</s></h>\n";
+
+		if(items_value.length && (termPanel == null || !termPanel.attr("pgOpen"))) {
 			this.ownerSess().uiCmd("open", "/pg_control/pg_terminator", this.attr("path"));	//With the page address for receiving events from the panel
 			termPanel = this.ownerSess().pg_control.pg_terminator;
 		}
@@ -14894,13 +15004,9 @@ for(offEv = 0; (evCur=event.parse(0,"\n",offEv)).length; )
 			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
 			    .attrSet("active",1).attrSet("perm",0666).attrSet("elType",4).attrSet("value",tr("<Add>"));
 			itEdPanelOff += itEdPanelH;
-			/*nwlO = termPanel.wdgAdd("fItDel", "", "/wlb_originals/wdg_FormEl");
-			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
-			    .attrSet("active",1).attrSet("perm",0666).attrSet("elType",4).attrSet("value",tr("<Remove>"));
-			itEdPanelOff += itEdPanelH;*/
 			nwlO = termPanel.wdgAdd("fItShowAttr", "", "/wlb_originals/wdg_FormEl");
 			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
-			    .attrSet("active",1).attrSet("perm",0666).attrSet("elType",2).attrSet("name","Show attributes");
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("elType",2).attrSet("name",tr("Show attributes"));
 			itEdPanelOff += 2*itEdPanelH;
 
 			// Item specific
@@ -14935,52 +15041,24 @@ for(offEv = 0; (evCur=event.parse(0,"\n",offEv)).length; )
 			nwlO = termPanel.wdgAdd("fItGeomH", "", "/wlb_originals/wdg_FormEl");
 			nwlO.attrSet("geomX",itEdPanelW/2).attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW/2).attrSet("geomH",itEdPanelH)
 			    .attrSet("active",1).attrSet("perm",0666).attrSet("view",2).attrSet("cfg","0:"+geomH+":1").attrSet("confirm",false);
+			itEdPanelOff += itEdPanelH;
 
-			//????  Additional links
+			//Constants
+			nwlO = termPanel.wdgAdd("fItLabConst", "", "/wlb_originals/wdg_Text");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
+			    .attrSet("text", tr("Constant")).attrSet("alignment", 8);
+			itEdPanelOff += itEdPanelH;
+			nwlO = termPanel.wdgAdd("fItConstSel", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
+			    .attrSet("active",1).attrSet("perm",0666).attrSet("elType",4);
+			itEdPanelOff += itEdPanelH;
+			nwlO = termPanel.wdgAdd("fItConstVal", "", "/wlb_originals/wdg_FormEl");
+			nwlO.attrSet("geomY",itEdPanelOff).attrSet("geomW",itEdPanelW).attrSet("geomH",itEdPanelH)
+			    .attrSet("active",1).attrSet("perm",0666);
 
 			delete nwlO;
 		}
-		toUpdate = true;
-	}
-	else if(evCur.match("ws_ChkChange:/.+/pg_control/pg_terminator/fItShowAttr").length) {
-		showAttrsOfPrms[items_value] = termPanel.fItShowAttr.attr("value");
-		toUpdate = true;
-	}
-	else if(evCur.match("ws_CombChange:/.+/pg_control/pg_terminator/fItAdd").length) {
-		fItApply(termPanel.fItAdd.attr("value"), items_value);
-		termPanel.fItAdd.attrSet("value",tr("<Add>"));
-		toUpdate = true;
-	}
-	else if(evCur.match("ws_CombChange:/.+/pg_control/pg_terminator/fItSel").length)
-		toUpdate = true;
-	else if(evCur.match("ws_BtPress:/.+/pg_control/pg_terminator/fItDel").length && (tVl=termPanel.fItSel.attr("value")).length) {
-		fItRemove(items_value, tVl);
-		toUpdate = true;
-	}
-	else if(evCur.match("ws_LnAccept:/.+/pg_control/pg_terminator/fIt(Pos(X|Y)|Geom(W|H))").length &&
-		(visualElO=visualElsO.getElementBy(termPanel.fItSel.attr("value").parse(0))) != null)
-	{
-		tVl = "";
-		if(evCur.indexOf("fItPosX") >= 0)	tVl = ""+termPanel.fItPosX.attr("value");
-		else if(evCur.indexOf("fItPosY") >= 0)	tVl = ":"+termPanel.fItPosY.attr("value");
-		else if(evCur.indexOf("fItGeomW") >= 0)	tVl = "::"+termPanel.fItGeomW.attr("value");
-		else if(evCur.indexOf("fItGeomH") >= 0)	tVl = ":::"+termPanel.fItGeomH.attr("value");
-		fItApply(visualElO.attr("id"), "", tVl);
-	}
-	//else this.messInfo("Event: "+evCur);
-
-if(toUpdate) {
-	toUpdate = false;
-
-	items_en = btEdit_value;
-
-	if(!titleFIX.length && srcTitle_en) srcTitle_text = "";
-
-	//Form the source items table
-	if(items_en) items_items = "<tbl sel=''row'' colsWdthFit=''1'' hHdrVis=''1'' vHdrVis=''1''>\n"
-			"<h><s width=''0''>ID</s><s width=''"+((prcCntrs.length>1)?"":"0")+"''>"+tr("Container")+"</s><s>"+tr("Source")+"</s>"
-			"<s align=''center''>"+tr("Type")+"</s><s edit=''1''>"+tr("Show in")+"</s></h>\n";
-	else showAttrsOfPrms = new Object();
+	} else showAttrsOfPrms = new Object();
 
 	for(iCntr = 0; iCntr < prcCntrs.length; iCntr++) {
 		if(!(CntrO=SYS.DAQ.nodeAt(prcCntrs[iCntr],"."))) continue;
@@ -15017,7 +15095,8 @@ if(toUpdate) {
 				//   Parameters
 				if(isComplex) {
 					for(vItLS = "", iSrc = 0; iSrc < thatSrcs.length; iSrc++)
-						vItLS += (vItLS.length?", ":"") + thatSrcs[iSrc].parent().attr("id");
+						if(vItLS.indexOf(tVl=thatSrcs[iSrc].parent().attr("id")) < 0)
+							vItLS += (vItLS.length?", ":"") + tVl;
 					items_items += "<r><s>"+prcCntrs[iCntr]+"."+SrcPath+"</s><s>"+prcCntrs[iCntr]+"</s><s>"+SrcPath+"</s><s>PRM</s><t>"+vItLS+"</t></r>\n";
 				}
 				//   Attributes
@@ -15119,6 +15198,9 @@ if(toUpdate) {
 		termPanel.fItLabGeom.attrSet("en", itAccess);
 		termPanel.fItGeomW.attrSet("en", itAccess);
 		termPanel.fItGeomH.attrSet("en", itAccess);
+		termPanel.fItLabConst.attrSet("en", itAccess);
+		termPanel.fItConstSel.attrSet("en", itAccess);
+		termPanel.fItConstVal.attrSet("en", itAccess);
 		if(itAccess) {
 			tVl = visualElO.attr("pos");
 			termPanel.fItPosX.attrSet("value", tVl.parse(0,":"));
@@ -15126,9 +15208,18 @@ if(toUpdate) {
 			tVl = visualElO.attr("geom");
 			termPanel.fItGeomW.attrSet("value", tVl.parse(0,":"));
 			termPanel.fItGeomH.attrSet("value", tVl.parse(1,":"));
+
+			//   Constants
+			for(lnAOff = 0, toSelConsts = ""; (lnkAttr=visualElO.parent().attr("lnkAttrsAdd").parse(0,";",lnAOff)).length; )
+				toSelConsts += (toSelConsts.length?"\n":"") + lnkAttr.parse(0,"-");
+			termPanel.fItConstSel.attrSet("items", toSelConsts);
+			if(!(tVl=termPanel.fItConstSel.attr("value")).length) tVl = "";
+			else if((tVl2=visualElO.getElementBy(tVl)) != null) tVl = tVl2.text();
+			else tVl = this.link(visualElO.attr("id")+"."+tVl);
+			termPanel.fItConstVal.attrSet("value", tVl);
 		}
 	}
-}','','',-1,'owner;perm;name;geomX;geomY;geomW;geomH;geomZ;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1771773845);
+}','','',-1,'owner;perm;name;dscr;geomX;geomY;geomW;geomH;geomZ;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1774187811);
 CREATE TABLE IF NOT EXISTS 'wlb_mnEls' ("ID" TEXT DEFAULT '' ,"ICO" TEXT DEFAULT '' ,"PARENT" TEXT DEFAULT '' ,"PR_TR" INTEGER DEFAULT '1' ,"PROC" TEXT DEFAULT '' ,"uk#PROC" TEXT DEFAULT '' ,"ru#PROC" TEXT DEFAULT '' ,"PROC_PER" INTEGER DEFAULT '-1' ,"ATTRS" TEXT DEFAULT '*' ,"TIMESTAMP" INTEGER DEFAULT '' , PRIMARY KEY ("ID"));
 INSERT INTO wlb_mnEls VALUES('El_round_square1','iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABHNCSVQICAgIfAhkiAAAAAlwSFlz
 AAAOxAAADsQBlSsOGwAABaBJREFUeJztm11MU1cAx/+tZVB0027ysctqN2SYKDoEP8aD05XE6hQB
@@ -18746,6 +18837,13 @@ INSERT INTO Trs VALUES('Load','Завантажити','','');
 INSERT INTO Trs VALUES('Clear','Очистити','','');
 INSERT INTO Trs VALUES('Select file','Обрати файл','','');
 INSERT INTO Trs VALUES('Overview','Перегляд','','');
+INSERT INTO Trs VALUES('<Add>','<Додати>','','');
+INSERT INTO Trs VALUES('Container','Контейнер','','');
+INSERT INTO Trs VALUES('Show in','Відображення у','','');
+INSERT INTO Trs VALUES('Show attributes','Показати атрибути','','');
+INSERT INTO Trs VALUES('Position','Позиція','','');
+INSERT INTO Trs VALUES('Geometry','Геометрія','','');
+INSERT INTO Trs VALUES('Constant','Постійна','','');
 CREATE TABLE IF NOT EXISTS 'wlb_Main_io' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"IO_VAL" TEXT DEFAULT '' ,"SELF_FLG" INTEGER DEFAULT '' ,"CFG_TMPL" TEXT DEFAULT '' ,"CFG_VAL" TEXT DEFAULT '' ,"IDC" TEXT DEFAULT '' ,"uk#IO_VAL" TEXT DEFAULT '' ,"uk#CFG_TMPL" TEXT DEFAULT '' ,"ru#IO_VAL" TEXT DEFAULT '' ,"ru#CFG_TMPL" TEXT DEFAULT '' ,"ru#CFG_VAL" TEXT DEFAULT '' ,"uk#CFG_VAL" TEXT DEFAULT '' ,"sr#IO_VAL" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID","IDC"));
 INSERT INTO wlb_Main_io VALUES('ElCadr','name','Element cadre',32,'','','','Елемент кадр','','Элемент кадр','','','','');
 INSERT INTO wlb_Main_io VALUES('ElCadr','geomW','110',32,'','','','','','','','','','');
@@ -23633,7 +23731,7 @@ This dialogue is currently the main one and has replaced the simple passport dia
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: PAC HARTRON
-Version: 1.3.1
+Version: 1.3.2
 License: GPLv2',32,'','','','Елемент є інформаційно-контрольним діалогом довкола параметру джерела даних — розширений паспорт параметру. На відміну від простого паспорту, розширений, окрім інформації, надає можливість контролю за атрибутами параметру та відображення історії стандартних атрибутів як у вигляді тренду, так і таблиці даних.
 
 Інформація та контроль за атрибутами параметру залишається основною функцію, яка надається у вкладці "Огляд", де формується таблиця атрибутів як вони є, із стовпчиками "Ім''я" та "Значення". Таблиця активна та за обрання доступних до запису атрибутів, та відповідних прав (root:op), знизу надається поле введення нових значень.
@@ -23658,7 +23756,7 @@ License: GPLv2',32,'','','','Елемент є інформаційно-конт
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано: ПАТ ХАРТРОН
-Версія: 1.3.1
+Версія: 1.3.2
 Ліцензія: GPLv2','','Элемент является информационно-контрольным диалогом около параметра источника данных — расширенный паспорт параметра. В отличии от простого паспорта, расширенный, кроме информации, предоставляет возможность контроля атрибутов параметра и отображения истории стандартных атрибутов как в виде тренда, так и таблицы данных.
 
 Информация и контроль атрибутов параметра остаётся основной функцией, которая предоставляется во вкладке "Обзор", где формируется таблица атрибутов как они есть, со столбцами "Имя" и "Значение". Таблица активная и при выборе доступных для записи атрибутов, и соответствующих прав (root:op), внизу предоставляется поле ввода новых значений.
@@ -23683,7 +23781,7 @@ License: GPLv2',32,'','','','Елемент є інформаційно-конт
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсировано: ПАТ ХАРТРОН
-Версия: 1.3.1
+Версия: 1.3.2
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('alarmsAct','owner','root:UI',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('alarmsAct','name','Alarms — active',32,'','','','Порушення — активні','','Нарушения — активные','','','','');
@@ -25838,7 +25936,7 @@ License: GPLv2',32,'','','','Елемент використовується д�
 INSERT INTO wlb_Main_io VALUES('doc_panel','elType','0',32,'','','size','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','owner','root:UI',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','perm','438',32,'','','','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','name','Dynamic frame',32,'','','','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','name','Dynamic frame',32,'','','','Динамічний кадр','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','6',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomY','59',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','900',40,'','','','','','','','','','');
@@ -25866,7 +25964,7 @@ INSERT INTO wlb_Main_io VALUES('dynFrame','perm','950',32,'','','items','','',''
 INSERT INTO wlb_Main_io VALUES('dynFrame','en','1',40,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomX','0',32,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomY','470',40,'','','items','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','450',32,'','','items','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','geomW','275',32,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','100',40,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomZ','3',32,'','','items','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','tipTool','Frame items',32,'','','items','','','','','','','');
@@ -25890,13 +25988,28 @@ INSERT INTO wlb_Main_io VALUES('dynFrame','geomH','20',32,'','','srcTitle','',''
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomZ','5',32,'','','srcTitle','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','font','Arial 18 0 0 1',32,'','','srcTitle','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','alignment','10',32,'','','srcTitle','','','','','','','');
-INSERT INTO wlb_Main_io VALUES('dynFrame','text','Source',40,'','','srcTitle','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','text','Source',40,'','','srcTitle','Джерело','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','en','1',40,'','','selCntr','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','value','',8,'','','selCntr','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','active','1',32,'','','selCntr','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','en','1',41,'','','srcTitle','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomY','550',40,'','','btEdit','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','geomZ','6',32,'','','btEdit','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('dynFrame','dscr','The element-frame serves to form frames in runtime whether by the user or automatically, and it initially created to represent data of the initiative connections.
+
+During the frame implementing there significantly expanded some OpenSCADA parts:
+- VCAEngine, Vision, WebVision: allowing of frame''s geometry tracing and adjusting-expanding the content to its real size;
+- Vision: fixing in processing small scale and unexpected apply events in LineEdit.
+
+The frame provides currently and in future for next features:
+- specifying sources as fixed or selectable; also as relinking changed sources of the same type and tracing their appearance/disappearance with automatic placing;
+- specifying visual items in a XML-Tree with the possibility to configure all interface here or manually from the running interface;
+- providing a hiding table of the sources and the dynamically formed control panel for adding/removing visual items per source with control their parameters: position, geometry, constants;
+- enabling the archiving locally and remotely for DAQGate.
+
+Author: Roman Savochenko <roman@oscada.org>
+Version: 1.0.0
+License: GPLv2',0,'','','','','','','','','','');
 CREATE TABLE IF NOT EXISTS 'wlb_doc_uio' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"IO_TYPE" INTEGER DEFAULT '' ,"IO_VAL" TEXT DEFAULT '' ,"SELF_FLG" INTEGER DEFAULT '' ,"CFG_TMPL" TEXT DEFAULT '' ,"CFG_VAL" TEXT DEFAULT '' ,"IDC" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#IO_VAL" TEXT DEFAULT '' ,"uk#CFG_TMPL" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#IO_VAL" TEXT DEFAULT '' ,"ru#CFG_TMPL" TEXT DEFAULT '' ,"ru#CFG_VAL" TEXT DEFAULT '' ,"uk#CFG_VAL" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID","IDC"));
 INSERT INTO wlb_doc_uio VALUES('docRepDay','lastDay','Last day',131073,'-1|',8,'','','','Останній день','','','Последний день','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepDay','lastHour','Last hour',131073,'-1|',8,'','','','Остання година','','','Последний час','','','','','');
@@ -30126,9 +30239,12 @@ INSERT INTO wlb_Main_uio VALUES('weather','forecast','Weather: Forecast',131078,
 INSERT INTO wlb_Main_uio VALUES('dynFrame','srcDAQ','Source DAQ
 In the format "{type}.{cntr}[;{type}.{cntr}]", where:
 - type: DAQ type, as LogicLev, DAQGate, ...;
-- cntr: controller ID strictly or by RE as "/{RE}/".',131077,'System.AutoDA',9,'','System.AutoDA','','','','','','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('dynFrame','srcFIX','Fixed source(s)',131072,'0',9,'','0','','','','','','','','','','','');
-INSERT INTO wlb_Main_uio VALUES('dynFrame','titleFIX','Fixed title',131077,'',9,'','','','','','','','','','','','','');
+- cntr: controller ID strictly or by RE as "/{RE}/".',131077,'System.AutoDA',9,'','','','Джерело Збору Даних
+У форматі "{type}.{cntr}[;{type}.{cntr}]", де:
+- type: тип Джерела Даних, як то LogicLev, DAQGate, ...;
+- cntr: ІД контролеру прямо або за RE як то "/{RE}/".','','','','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('dynFrame','srcFIX','Fixed source(s)',131072,'0',9,'','','','Фіксоване джерело(а)','','','','','','','','','');
+INSERT INTO wlb_Main_uio VALUES('dynFrame','titleFIX','Fixed title',131077,'',9,'','','','Фіксований заголовок','','','','','','','','','');
 INSERT INTO wlb_Main_uio VALUES('ElCadr','prmNotPID','Parameter: Force disable PID
 Use when you want to disable PID representing for parameters with SP.',131072,'0',10,'<page>|notPID','','','Параметр: Примусово вимкнути ПІД
 Використати за бажання вимкнути представлення ПІД для параметрів із завданням.','','','','','','','','','');
@@ -30137,7 +30253,7 @@ INSERT INTO wlb_Main_uio VALUES('dynFrame','visualEls','Visual elements',131205,
 	<el id=''Main.anShow1'' wId="aShw1" lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />
 	<el id=''Main.anShow1s'' wId="aShw1s" lnkAttrs=''pVal-var'' lnkAttrsAdd=''pNAME-NAME;prec-;pErr-err;pDscr-DESCR;spName;pName;pNameSz'' />
 	<el id=''Main.TextLab'' wId="txtLb" lnkAttrs=''st_open;st_close;st_text;com;close;com_text'' lnkAttrsAdd=''digStts-;digComs-;NAME-;err-;DESCR-'' />
-</vEls>',8,'','','','','','','','','','','','','');
+</vEls>',8,'','','','Візуальні елементи','','','','','','','','','');
 CREATE TABLE IF NOT EXISTS 'wlb_doc_io' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"IO_VAL" TEXT DEFAULT '' ,"SELF_FLG" INTEGER DEFAULT '' ,"CFG_TMPL" TEXT DEFAULT '' ,"CFG_VAL" TEXT DEFAULT '' ,"IDC" TEXT DEFAULT '' ,"uk#IO_VAL" TEXT DEFAULT '' ,"uk#CFG_TMPL" TEXT DEFAULT '' ,"ru#IO_VAL" TEXT DEFAULT '' ,"ru#CFG_TMPL" TEXT DEFAULT '' ,"ru#CFG_VAL" TEXT DEFAULT '' ,"uk#CFG_VAL" TEXT DEFAULT '' ,"sr#IO_VAL" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID","IDC"));
 INSERT INTO wlb_doc_io VALUES('docRepDay','name','Day report of the hour-averaged values',32,'','','','Добовий звіт середніх за годину значень','','Суточный отчёт среднечасовых значений','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepDay','geomZ','1',32,'','','doc','','','','','','','');

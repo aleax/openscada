@@ -1,3 +1,15 @@
+2026-03-22 Roman 0.9.9
+- LibsDB.OscadaLibs.tmplib_DevLib.IEC62056: The OctedString data type decoded to the ASCII string.
+- LibsDB.vcaBase: wlb_Main.dynFrame: The frame "Dynamic frame (dynFrame)" is finished in
+    its form-documenting and translation to Ukrainian.
+- SYS:
+    data/oscada_start.xml: Changing category of the "actions" message archiver to "OP*"
+	to embrace modern messages.
+    XMLNodeObj: The User API function setName() and setText() added by a synonym nameSet() and textSet().
+- FIX:UI.Vision: Fixing in processing small scale at runtime.
+    Preventing unexpected apply events in LineEdit.
+
+
 2026-03-10 Roman 0.9.9
 - LibsDB.OscadaLibs:
     tmplib_DevLib.Nik2303I: Mark obsolete.

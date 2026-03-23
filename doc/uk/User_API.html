@@ -377,8 +377,8 @@
 <ul><li> <i>string name( )</i> — ім'я вузла, XML-тегу.</li>
 <li> <i>string text( bool full = false )</i> — текст вузла, вміст XML-тегу. Встановити <i>full</i> для отримання комбінованого тексту зі всіма включеними вузлами.</li>
 <li> <i>string attr( string id )</i> — значення атрибуту вузла <i>id</i>.</li>
-<li> <i>XMLNodeObj setName( string vl )</i> — встановлює ім'я вузла у <i>vl</i>. Повертає поточний вузол.</li>
-<li> <i>XMLNodeObj setText( string vl )</i> — встановлює текст вузла у <i>vl</i>. Повертає поточний вузол.</li>
+<li> <i>XMLNodeObj {setName,nameSet}( string vl )</i> — встановлює ім'я вузла у <i>vl</i>. Повертає поточний вузол.</li>
+<li> <i>XMLNodeObj {setText,textSet}( string vl )</i> — встановлює текст вузла у <i>vl</i>. Повертає поточний вузол.</li>
 <li> <i>XMLNodeObj {setAttr,attrSet}( string id, string vl )</i> — встановлює атрибут <i>id</i> у значення <i>vl</i>. Повертає поточний вузол.</li>
 <li> <i>XMLNodeObj clear( bool full = false )</i> — очищує вузол видаленням дочірніх вузлів, очищує текст та атрибути для <i>full</i>.</li>
 <li> <i>int childSize( )</i> — кількість вкладених вузлів.</li>
@@ -949,7 +949,7 @@
 <tr>
 <td> <a href="Libs_Main_graphical_elements.html" title="Special:MyLanguage/Libs/Main graphical elements">Бібліотека основних елементів інтерфейсу користувача</a>
 </td>
-<td> 2.2 </td>
+<td> 2.3 </td>
 <td> GPLv2
 </td>
 <td> vcaBase.db (<a class="external text" href="http://oscada.org/svn/trunk/OpenSCADA/data/LibsDB/vcaBase.sql" rel="nofollow noreferrer noopener" target="_blank">SQL</a>, <a class="external" href="http://oscada.org/wiki/File:VcaBase.db.gz" title="File:VcaBase.db.gz">GZip</a>) &gt; VCA.wlb_Main

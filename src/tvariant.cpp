@@ -1338,10 +1338,10 @@ TVariant XMLNodeObj::funcCall( const string &id, vector<TVariant> &prms )
     }
     // XMLNodeObj setName(string vl) - set node name
     //  vl - value for node name
-    if(id == "setName" && prms.size())	{ setName(prms[0].getS()); return this; }
+    if((id == "setName" || id == "nameSet") && prms.size())	{ setName(prms[0].getS()); return this; }
     // XMLNodeObj setText(string vl) - set node text
     //  vl - value for node text
-    if(id == "setText" && prms.size())	{ setText(prms[0].getS()); return this; }
+    if((id == "setText" || id == "textSet") && prms.size())	{ setText(prms[0].getS()); return this; }
     // XMLNodeObj {setAttr,attrSet}(string id, string vl) - set attribute to value
     //  id - attribute identifier
     //  vl - value for attribute

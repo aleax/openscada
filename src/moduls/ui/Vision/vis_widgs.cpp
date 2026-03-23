@@ -554,6 +554,7 @@ LineEdit::LineEdit( QWidget *parent, LType tp, bool prev_dis, bool resApply ) :
 
     if(resApply) {
 	btTm = new QTimer(this);
+	btTm->setSingleShot(true);
 	connect(btTm, SIGNAL(timeout()), this, SLOT(cancelSlot()));
     }
 
@@ -903,6 +904,7 @@ TextEdit::TextEdit( QWidget *parent, bool prev_dis ) :
     stWin = dynamic_cast<QMainWindow *>(w);
 
     btTm = new QTimer(this);
+    btTm->setSingleShot(true);
     connect(btTm, SIGNAL(timeout()), this, SLOT(applySlot()));
 }
 
@@ -1204,27 +1206,11 @@ bool WdgView::attrSet( const string &attr, const string &val, int uiPrmPos, bool
 	    else mWPos = QPointF(posF().x(), ((WdgView*)parentWidget())->yScale(true)*s2r(val));
 	    up = true;
 	    break;
-	case A_GEOM_W:
-	    mWSizeOrig = QSizeF(s2r(val), sizeOrigF().height());
-	    mWSize = QSizeF(xScale(true)*s2r(val), sizeF().height());
-	    up = true;
-	    break;
-	case A_GEOM_H:
-	    mWSizeOrig = QSizeF(sizeOrigF().width(), s2r(val));
-	    mWSize = QSizeF(sizeF().width(), yScale(true)*s2r(val));
-	    up = true;
-	    break;
+	case A_GEOM_W: mWSizeOrig.setWidth(s2r(val));  mWSize.setWidth(xScale(true)*s2r(val));  up = true;	break;
+	case A_GEOM_H: mWSizeOrig.setHeight(s2r(val)); mWSize.setHeight(yScale(true)*s2r(val)); up = true;	break;
 	case A_GEOM_Z: if(wLevel() > 0) z_coord = s2i(val);	break;
-	case A_GEOM_X_SC:
-	    mWSize = QSizeF((s2r(val)/x_scale)*sizeF().width(), sizeF().height());
-	    x_scale = s2r(val);
-	    up = upChlds = true;
-	    break;
-	case A_GEOM_Y_SC:
-	    mWSize = QSizeF(sizeF().width(), (s2r(val)/y_scale)*sizeF().height());
-	    y_scale = s2r(val);
-	    up = upChlds = true;
-	    break;
+	case A_GEOM_X_SC: x_scale = s2r(val); mWSize.setWidth(xScale(true)*sizeOrigF().width());   up = upChlds = true;	break;
+	case A_GEOM_Y_SC: y_scale = s2r(val); mWSize.setHeight(yScale(true)*sizeOrigF().height()); up = upChlds = true;	break;
 	case A_TIP_TOOL: setToolTip(val.c_str());	break;
 	case A_TIP_STATUS: setStatusTip(val.c_str());	break;
     }

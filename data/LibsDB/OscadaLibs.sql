@@ -4378,7 +4378,8 @@ function ASN1_Data( inSeq, offIn ) {
 		itSz = inSeq.charCodeAt(offIn);
 		val = inSeq.slice(offIn+1, offIn+1+itSz);
 		offIn += 1+itSz;
-		if(vTp == 10) val = val.parse(0, "\000");
+		if(vTp == 9) val = SYS.strDecode(val);
+		else val = val.parse(0, "\000");
 	}
 	else if(vTp == 13 || vTp == 15) {		//Integer8
 		val = inSeq.charCodeAt(offIn);
