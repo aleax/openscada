@@ -1,3 +1,7 @@
+2026-03-23 Roman 0.9.9
+- FIX:Fixing the repository entry.
+
+
 2026-03-22 Roman 0.9.9
 - LibsDB.OscadaLibs.tmplib_DevLib.IEC62056: The OctedString data type decoded to the ASCII string.
 - LibsDB.vcaBase: wlb_Main.dynFrame: The frame "Dynamic frame (dynFrame)" is finished in
