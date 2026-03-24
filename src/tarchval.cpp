@@ -2725,8 +2725,11 @@ void TVArchEl::setVals( TValBuf &ibuf, int64_t beg, int64_t end, bool toAccum )
 	    switch(ibuf.valType()) {
 		case TFld::Boolean: {
 		    double c_val = ibuf.getR(&c_tm, true);
-		    if(combM == TVArchive::LastVal) { obuf.setR(c_val, c_tm); c_tm += a_per; break; }
-
+		    if(combM == TVArchive::LastVal) {
+			if(c_val != EVAL_REAL) obuf.setR(c_val, c_tm);
+			c_tm = (c_tm < end) ? vmin(end, c_tm+a_per) : c_tm+a_per;
+			break;
+		    }
 		    int vdif = c_tm/a_per - wPrevTm/a_per;
 		    if(!vdif) {
 			double v_o = wPrevVal;
@@ -2744,20 +2747,27 @@ void TVArchEl::setVals( TValBuf &ibuf, int64_t beg, int64_t end, bool toAccum )
 			    }
 			wPrevVal = c_val; wPrevTm = c_tm;
 		    }
-		    if(vdif == 1 || (c_tm+1) > end) obuf.setR((wPrevVal!=EVAL_REAL) ? wPrevVal > 0.5 : wPrevVal, wPrevTm);
-		    if(vdif) { wPrevVal = c_val; wPrevTm = c_tm; }
+		    if(vdif == 1 || (c_tm+1) > end) {
+			obuf.setR((wPrevVal!=EVAL_REAL) ? wPrevVal > 0.5 : wPrevVal, wPrevTm);
+			if(vdif == 1 && (c_tm+1) > end) obuf.setR(c_val, c_tm);	//Force new cycle to the end for preventing the data loss on big periods
+		    }
+		    if(vdif) wPrevVal = c_val, wPrevTm = c_tm;
 		    c_tm++;
 		    break;
 		}
 		case TFld::String: {
 		    string c_val = ibuf.getS(&c_tm,true);
-		    obuf.setS(c_val,c_tm);
-		    c_tm += a_per;
+		    if(c_val != EVAL_STR) obuf.setS(c_val, c_tm);
+		    c_tm = (c_tm < end) ? vmin(end, c_tm+a_per) : c_tm+a_per;
 		    break;
 		}
 		case TFld::Integer: case TFld::Real: {
 		    double c_val = ibuf.getR(&c_tm, true);
-		    if(combM == TVArchive::LastVal) { obuf.setR(c_val, c_tm); c_tm += a_per; break; }
+		    if(combM == TVArchive::LastVal) {
+			if(c_val != EVAL_REAL) obuf.setR(c_val, c_tm);
+			c_tm = (c_tm < end) ? vmin(end, c_tm+a_per) : c_tm+a_per;
+			break;
+		    }
 
 		    int vdif = c_tm/a_per - wPrevTm/a_per;
 		    if(!vdif) {
@@ -2776,8 +2786,11 @@ void TVArchEl::setVals( TValBuf &ibuf, int64_t beg, int64_t end, bool toAccum )
 			    }
 			wPrevVal = c_val; wPrevTm = c_tm;
 		    }
-		    if(vdif == 1 || (c_tm+1) > end) obuf.setR(wPrevVal, wPrevTm);
-		    if(vdif) { wPrevVal = c_val; wPrevTm = c_tm; }
+		    if(vdif == 1 || (c_tm+1) > end) {
+			obuf.setR(wPrevVal, wPrevTm);
+			if(vdif == 1 && (c_tm+1) > end) obuf.setR(c_val, c_tm);	//Force new cycle to the end for preventing the data loss on big periods
+		    }
+		    if(vdif) wPrevVal = c_val, wPrevTm = c_tm;
 		    c_tm++;
 		    break;
 		}
@@ -2790,11 +2803,12 @@ void TVArchEl::setVals( TValBuf &ibuf, int64_t beg, int64_t end, bool toAccum )
 		limUserIts_N, beg, end);
 
 	setOK = setValsProc(obuf, obuf.begin(), obuf.end()/*end*/, toAccum);	//Or possible vmax(obuf.end(),end)
+	if(setOK && setOK == obuf.end()) setOK = end;	//Buffer's end value
     }
     else setOK = setValsProc(ibuf, beg, end, toAccum);
 
     if(setOK) {
 	if(&archive() == &ibuf && (!mLastGet || setOK > mLastGet)) mLastGet = setOK+1;
-	if(&archive() == &ibuf || setOK > archive().end()) { prevTm = wPrevTm; prevVal = wPrevVal; }
+	if(&archive() == &ibuf || setOK > archive().end()) prevTm = wPrevTm, prevVal = wPrevVal;
     }
 }

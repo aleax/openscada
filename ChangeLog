@@ -1,3 +1,43 @@
+2026-03-24 Roman (stable)
+- LibsDB.OscadaLibs:
+    tmplib_DevLib.Nik2303I: Mark obsolete.
+    tmplib_DevLib.IEC62056: Appending by OBIS for all preset devices.
+	Adding by "Waiting time after the session end".
+	The OctedString data type decoded to the ASCII string.
+- !!!:LibsDB.vcaBase: wlb_Main.dynFrame: The frame "Dynamic frame (dynFrame)" is finished in
+	its form-documenting and translation to Ukrainian.
+    FIX:wlb_Main.cntrPaspExt: Fixing of generation messages of user actions.
+- SYS:
+    data/oscada_start.xml: Changing category of the "actions" message archiver to "OP*"
+	to embrace modern messages.
+    XMLNodeObj: The User API function setName() and setText() added by a synonym nameSet() and textSet().
+    Limiting result of taskUtilizTm() up to one hour, which mostly need at switching
+	from periodic to the CRON scheduling mode.
+- !:FIX:Archive.Value: Improving for support of archiving at big periods
+	like to one hour (3600 seconds) in writing last value for all data combining modes,
+	also as writing only valid data in the LastValue mode.
+    FIX: Applying result of archiving in setValsProc() as expanding to lesser period of buffer,
+	that is to the correct last value.
+- DAQ:
+    LogicLev,ModBus,OPC_UA,Siemens: Treating of switching the scheduling mode from periodic
+	to the CRON scheduling mode and back with stopping the controller object at need of
+	reseting long waiting.
+    FIX:Siemens: Moving the address parsing to a different function parseAddr()
+	for unified call from regVal(), getVal(), setVal(), that is whole processing
+	the data area prefix "F" and other ones in future.
+    System: Removing some spare methods.
+    ModBus: Preventing of stopping the controller object at changing the protocol type.
+- UI:
+    !:FIX:Vision: Unifying of different items copying of the development interface
+	    with fixing of copying to Widget-container as a link forcibly and
+	    copying pages to the project with inheritance.
+	FIX: Fixing in processing small scale at runtime.
+	FIX: Preventing unexpected apply events in LineEdit.
+    FIX:WebCfgD: The text items with syntax highlight are set for true scroll at selecting
+	    the foreground HTML during searching.
+	The text items are appended by the cursor information at mouse up in the status bar.
+
+
 2026-02-24 Roman (stable)
 - !!!!:LibsDB.OscadaLibs: tmplib_DevLib.IEC62056: Expanding by support part 21
     (direct local data exchange) and improvements:
@@ -11,9 +51,9 @@
 	- address field expanded for support single digit like to SN;
 	- the "tr" and "ctx" attributes moved from IO.
     tmplib_base:
-	anUnif: The alarm message of signal exceeding hardware border added by the wrong value.
+	anUnif: The alarm message of signal exceeding hardware border added by this wrong value.
 	UPS: Adding the alarm() function for true control of borders with hysteresis.
-	initRemCntr: Adding of direct deletion data of requests.
+	initRemCntr: Adding of direct freeing data of requests.
 	DiskSMART: Adding by definition the field "Uncorrectable Sector Count (162)".
 - !!!!:LibsDB.vcaBase: wlb_Main.dynFrame: Advancing the frame implementation up to the possibility
     of items real placing, linking, generic control, saving and restoring.
@@ -22,12 +62,12 @@
     Adding of saving just created containers together saving childs.
 - SYS:
     ResString: getVal() set to constant.
-    Some cleaned the UserAPI function SYS::fileWrite() to prevent spare internal copying.
-    XMLNodeObj: Added by the UserAPI and API function childDel( AutoHD<XMLNodeObj> nd ).
-	The UserAPI::setAttr() added by a synonime attrSet().
+    Some cleaned the User API function SYS::fileWrite() to prevent spare internal copying.
+    XMLNodeObj: Added by the User API and API function childDel( AutoHD<XMLNodeObj> nd ).
+	The User API function setAttr() added by a synonym attrSet().
 - DAQ:
     !!:FIX:TFunction: Switching the method <mStor> to ResString since its can be called concurrently and crashed.
-    JavaLikeCalc: The UserAPI functions to string appended by sep2path().
+    JavaLikeCalc: The User API functions to string appended by sep2path().
 	Some specific syntax highlight rules added by an old variant for QRegExp.
     ModBus: The Protocol configuration parameter allowed to change during running the controller object.
 - !!:FIX:Archive.Val: Prevented of crashing at zero period in TVArchEl::getVals().
@@ -47,8 +87,8 @@
 	the widget "Weather (weather)".
     wlb_Main: ElCadr: Adding the attribute "Parameter: Force disable PID (prmNotPID)" for disabling
 		PID show at presence SP.
-	    Hide attributes in EVAL.
-	cntrPaspExt: Generating for user action messages at changing the editable properties.
+	cntrPaspExt: Hide attributes in EVAL.
+	    Generating for user action messages at changing the editable properties.
     FIX:wlb_doc.docRepYear: Fixing of processing the last value in year for data from archives.
 - DAQ.{LogicLev,ModBus,Siemens,OPC_UA}: Stopping the controller object also with finishing the task,
     for finishing the stopping of long tasks.
@@ -78,14 +118,14 @@
 
 
 2025-12-23 Roman (stable)
-- !!:LibsDB.OscadaLibs.tmplib_DevLib: mbBase: Expanded by an input procedure on JavaLikeCalc for
+- !!:LibsDB.OscadaLibs.tmplib_DevLib: mbBase: Expanded by an input procedure for
 	customizing without changing the template.
     initRemCntr: The key changed to force two symbols in HEX.
 	Allowed of updating the remote logical source objects for new sources.
 	The protection time of the execution increased to 60 seconds.
 - LibsDB.vcaBase.wlb_Main.TextLab: Adapted to use the default background at its missing in "st_text".
 - FIX:SYS: XMLNodeObj: The User API function load() switched to store result XML-tree after parsing errors.
-    The global function save() prevented in cleaning the node's modification state at warnings
+    TCntrNode: The global function save() prevented in cleaning the node's modification state at warnings
 	- for the possibility to repeat the saving on complex nodes.
 - FIX:DB: Preventing the warnings "Some messages completely cleaned for the base ..." for items with
     no translation fields.
@@ -99,7 +139,7 @@
     FIX:Siemens: Appending of the flags "F" parsing also in getVal() and setVal() for its accessing
 	in the value direct reading/writing.
     FIX:System: The DA "Process (proc)" fixed in applying RE on content of the "cmdline" file,
-	which is zero terminated.
+	which is zero terminated per argument.
 - Protocol.HTTP: The User API output requests appended by an argument "HostHdr" for only placing
     a different host to the HTTP-header and without changing the transport address.
 - UI:
@@ -160,7 +200,7 @@
 - LibsDB.vcaBase:
     !!:FIX:wlb_Main.{TextLab,ImgLab}: Expanding for processing conflict states "false && false"
 	    and "true && true" taking the parameters from item [2] and [3].
-	!!: Adding the alarms generation from the "Error (err)" attribute.
+	!!: Adding alarms generation from the "Error (err)" attribute.
 	FIX: Renaming the states name "Enable" to "Enabled" and "Disable" to "Disabled".
 	FIX: Unifying the alarms blinking with just changing work color to alarm one
 	    in the second cycle.
@@ -210,8 +250,8 @@
 
 
 2025-09-10 Roman (stable)
-- !!!!:SYS,DAQ.Siemens: Generic adaption for building on Debian 13,
-	adaption for support PCRE2 since missing old PCRE libraries on Debian 13,
+- !!!!:SYS,DAQ.Siemens: Generic adaptation for building on Debian 13,
+	adaptation for support PCRE2 since missing old PCRE libraries on Debian 13
 	with moving the variable "vSz" to a definition TRegExp_vSz for old libraries.
 - SYS.CntrNode,Protocol.HTTP: Adding the service requests "select:/db/list" by an option "nostor"
     for the empty item.
@@ -288,7 +328,7 @@
     and appended of removing all own transports.
 - !:FIX:UI.VCAEngine: Implemented saving the configuration value in heritor attributes after its generic type change,
 	by single reloading. For Widget Libraries and Projects.
-    Unification the Attribute's self flags by separation to storing and operative.
+    Unification the Attribute's self flags by separation to storing and operative ones.
     Finished in switching from "compare(0,...) == 0" and "find() == 0" to tarts_with().
     FIX: Fixing the syntax highlight rules of HTML in empty attributes of the tags.
     Session indexes more than the first started from 2 not from 0.
@@ -311,7 +351,7 @@
 
 
 2025-07-16 Roman (stable)
-- !:FIX:LibsDB.OscadaLibs: tmplib_base.tmplib_DevLib.UPS: Fixing of writing to the writeable attributes.
+- !:FIX:LibsDB.OscadaLibs: {tmplib_base,tmplib_DevLib}.UPS: Fixing of writing to the writable attributes.
 - FIX:LibsDB.vcaBase: wlb_Main.objProps: Appending of tracing the user changing.
 	Appending for support real properties.
     FIX:wlb_Main.ElViewGraph: The attribute "Dimension (ed)" set to the type "String (translate)" to restore
@@ -330,7 +370,7 @@
 - FIX:LibsDB.vcaBase: wlb_Main.storeHouse: Fixing the images overview at selecting in the file combobox.
     The control panel appended by the selection fields.
     Rewrote in preparing the column list for filters with using redefined names of the standard fields
-	"NAME", "DSCR", and with true sorting
+	"NAME", "DSCR", and with true sorting.
     In file sizes used new function SYS.cpct2str().
 - DAQ:
     LogicLev,ModBus,OPC_UA,Siemens: The User API functions attrAdd() and attrDel() of managing user
@@ -358,7 +398,7 @@
 
 2025-06-05 Roman (stable)
 - FIX:LibsDB.vcaBase:
-    FIX:docRepInstVals,docRepDay,docRepMonth,docRepYear: Switching the attribute p{N}min and p{N}max
+    FIX:wlb_doc.{docRepInstVals,docRepDay,docRepMonth,docRepYear}: Switching the attribute p{N}min and p{N}max
 	from the "Address" type to "Real" for correct obtaining the value from DAQ-Sources.
     FIX:wlb_doc.docRepYear: Expanding and fixing of processing counters from direct archive to form true diagrams.
     FIX:wlb_Main.{ElCadr,ImgLab}: The attribute "Parameter: code (prmShifr)", "Parameter: description (prmDescr)"
@@ -386,7 +426,7 @@
 2025-05-25 Roman (stable)
 - DAQ,Model.AGLKS.Model: messSet(),alarmSet() expanded in using the desription field "MessName: {Name}"
 	of the top-level parameters and the Controller Object for taking name of insertion to the text.
-    Model.AGLKS.Model: DAQ_BlockCalc.gen_cnt: Appending the description by the fiels "MessName: {Name}".
+    Model.AGLKS.Model: DAQ_BlockCalc.gen_cnt: Appending the description by the field "MessName: {Name}".
 - SYS: TCntrNode: new function nodeMessSnthHgl().
 - UI.{Vision,WebVision}: Map coordinates of the Media primitive is set to be scaled.
 
@@ -430,7 +470,7 @@
     The "delete" operator expanded by cleaning temporary Object registers from TCntrNode with cleaning the Object variables,
 	due to they can hold such objects after the concatenation setting obj.attrSet("a1",v1).attrSet("a2",v2).
 - UI.{Vision,WebVision}: Appending of updating the geometry attributes for pages included to a container,
-    if its expanding here. For the possibility of its content adaption.
+    if its expanding here. For the possibility of its content adaptation.
 - FIX:UI.WebVision: Preventing the connection messages flooding with connection to the same session from other host
 	or other agent, with is happened at service connection from a user with root permissions.
     Unification the HTTP-parameters loading with obtaining "User-Agent" by moving all those to one whole cycle.
@@ -666,7 +706,7 @@
 2025-01-20 Roman (stable)
 - LibsDB.OscadaLibs: Automatic updating some translation.
 - !!:LibsDB.vcaBase: wlb_Main.{grph_panel,doc_panel}: Moving in the size-depth field to the editable combobox with
-	the digital number and human text multiplier, based on the new UserAPI function
+	the digital number and human text multiplier, based on the new User API function
 	time2str() and str2time(), that is removing the type field here.
     !: wlb_Main.{docRepDay,docRepMonth,docUsersSet,docRepInstVals,docDin,docRep2WorkSh,docAlarmsRep,docMessRep}:
 	Adaptation to opening the document control panel after several seconds of starting-opening,
@@ -981,7 +1021,7 @@
 - LibsDB.vcaBase: wlb_Main.{grpGraph,grpCadr,doc_panel,grph_panel,prescrEdit,prescrRun,prescrRunSimple,accept,treeSelect,calendar,
 	userManager,alarmsStReport,docRepDay,docRepMonth,docRepYear},wlb_prescr.{prescrEdit,prescrRun,prescrRunSimple}:
     The variable <ev_cur> renamed to <evCur>.
-- SYS: XMLNodeObj::getElementsBy() and its UserAPI variant expanded by arguments "limit" and "from" of the XML-tree partial processing.
+- SYS: XMLNodeObj::getElementsBy() and its User API variant expanded by arguments "limit" and "from" of the XML-tree partial processing.
 - FIX:UI.{QTCfg,Vision}: The messages "Load from DB" and "Save to DB" renamed to "Load" and "Save"
     and with "storage" instead "DB" in full messages.
 - FIX:UI.WebUser: Appended of disabling the page node at changing language/template.
@@ -1171,7 +1211,7 @@
 	which replaced by this.alarms.attr("focus").
     FIX: Main.storeHouse: Prevented of <EVAL> for <NULL> cells in the item report.
 - SYS: TSYS::strLabEnum() appended by an argument "onlyDec" (set by default) for enumerating one digit, found the first from the string end.
-    The UserAPI functions fileSize(), fileRead(), fileWrite() expanded for support big size files.
+    The User API functions fileSize(), fileRead(), fileWrite() expanded for support big size files.
 - FIX:UI.WebVision: Appended of setting the CSS property "pointer-events" to "all" also at presence "toolTips" or "tipStatus",
 	for show the tip helps.
     For URLs opening in "vs_goHttpUrl" used the command window.open().
@@ -1803,7 +1843,7 @@
 	that is with control the sample playing stop and restarting only in the case. Appended also by the syntax highlight.
 - !!!!:SYS,Transports,UI.Vision: The function's TSYS::strEncode() TSYS::ShieldSimb encoding renamed to TSYS::ShieldSymb,
 	moved to the function TSYS::strDecode() and in TSYS::strEncode() appended by the common one.
-    !!!!: And the UserAPI function SYS.strDecode() appended by the decoding method "ShieldSymb".
+    !!!!: And the User API function SYS.strDecode() appended by the decoding method "ShieldSymb".
 - DAQ.{DAQGate,ModBus}: Status of the buffer of the asynchronous writing moved into the global context as "To write %d. ",
 	that is for the communication errors also, since the writing buffer is available here and costantly in the Asynchronous Writing.
     Counters type switched to uint32_t for allowing the resetting and preventing the frozzing.
@@ -2316,15 +2356,15 @@
 	- the function TTransportIn::assTrO() renamed to TTransportIn::associateTrO() and expanded by creation new transports at the first
 	    and next removing for stopped ones, and the just created transports appended by reading the initial connection ID
 	    with it registering in the connection parameter "initConID";
-	- new function TTransportIn::associateTr() and its UserAPI variant SYS.Transport["Modul"]["in_Transp"].associateTr()
+	- new function TTransportIn::associateTr() and its User API variant SYS.Transport["Modul"]["in_Transp"].associateTr()
 	    of obtaining the output transport object at its Connection ID;
-	- new function TTransportS::outAt() and its UserAPI variant SYS.Transport.outAt()
+	- new function TTransportS::outAt() and its User API variant SYS.Transport.outAt()
 	    of the output transport generic obtaining from the unified address;
 	- TTransportS::extHost() moved to use TTransportS::outAt();
 	- the field "Transport" of the external hosts table expanded for specifying the transport address in the unified-common form;
 	- the associated output transports from an input one appended by removing at the inactivity at the TTransportIn::keepAliveTm();
-	- the new UserAPI function SYS.Transport["Modul"]["in_Transp"].associateTrsList() as a correct naming variant to assTrsList();
-	- the output transport object appended by the UserAPI functions conPrm() and setConPrm() of accessing the connection parameters.
+	- the new User API function SYS.Transport["Modul"]["in_Transp"].associateTrsList() as a correct naming variant to assTrsList();
+	- the output transport object appended by the User API functions conPrm() and setConPrm() of accessing the connection parameters.
     !!!:FIX: The output transports appended by the force stopping at the object system disable-disconnection,
 	not in destructors what is late then there can be lost the socket handlers.
     The "in_" and "out_" prefix moved to the definitions STR_IN_PREF and STR_OUT_PREF respectively.
@@ -2677,8 +2717,8 @@
 2022-01-26 Roman (stable)
 - data/oscada_start.xml: The FSArch archive renamed from "1second" to "1second (instantaneous)"
 - !:LibsDB.vcaBase: wlb_Main.objProps: First one enabled for the transitive dynamic translation.
-- FIX:SYS: Significant improving and fixing the UserAPI messages translation:
-    - fixed for the new UserAPI messages registering in the MULTILANGUAGE-DYNAMIC mode;
+- FIX:SYS: Significant improving and fixing the User API messages translation:
+    - fixed for the new User API messages registering in the MULTILANGUAGE-DYNAMIC mode;
     - appended by filtering the messages for they translatability before registering;
     - appended by the new messages early registering in the translation messages index just after appending to the storage table "Trs".
 - Security: The system users and groups some renamed and enabled for the prestoring system translation.
@@ -2693,7 +2733,7 @@
 - !:FIX:DB: Fixed in the function TTable::fieldSQLSeek() for anyway processing at empty requesting list.
 - SYS: Appended in the dynamic translation for:
     - DAQ-attributes name-description postranslation after the system translation and translation in the context help;
-    - DAQ-attributes translation in the UserAPI functions: get(), set(), descr();
+    - DAQ-attributes translation in the User API functions: get(), set(), descr();
 - FIX:DAQ.DAQGate: The parameters is set to disabled at they missing on the remote host.
 - UI.QTCfg: Enabled for using the system language in the SINGLETRANSLATION mode for remote connections.
 - UI.VCAEngine: Reverted in setting "DB_TBL" for new libraries and projects, for opening they on old OpenSCADA versions.
@@ -3240,7 +3280,7 @@
     !!: strLine() also adapted to the new parsing concept.
     !: Some source code format updated.
     !: TModSchedul::chkAllowMod() switched in use TSYS::pathLevEnd() for the file name obtain.
-- !!:DAQ.JavaLikeCalc: The UserAPI function parsePath() adapted to the last expansion.
+- !!:DAQ.JavaLikeCalc: The User API function parsePath() adapted to the last expansion.
 - Protocol.HTTP: Switched to use TSYS::pathLev() in the new behaviour.
 - !!:UI.{QTStarter,QTCfg,Vision}: Cleaned from the Qt 5.15 warnings, resolving most of the deprecation messages.
 - !!:FIX:UI.QTStarter: Fixed at last in preventing the program starting by the desktop session resoring,
@@ -11060,7 +11100,7 @@
 
 2012-03-15 Roman
 - UI.VCAEngine: "Movie" type variant of primitive "Media" has been renamed to "Animation".
-    Context help to type fiels of primitive "Media" is added.
+    Context help to type field of primitive "Media" is added.
 
 
 2012-03-14 Roman

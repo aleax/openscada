@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebCfgD 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-10 12:32+0300\n"
+"POT-Creation-Date: 2026-03-09 11:45+0200\n"
 "PO-Revision-Date: 2008-12-15 15:28+0200\n"
 "Last-Translator: Irina Popkova <irischkapopkova@yandex.ru>\n"
 "Language-Team: <de@li.org>\n"
@@ -85,6 +85,9 @@ msgstr "Stoppen Sie die zyklische Aktualisierung"
 
 msgid "Ready"
 msgstr "Fertig"
+
+msgid "Cursor = (%1:%2)"
+msgstr "Cursor = (%1:%2)"
 
 msgid "Go"
 msgstr "Übergehen"
@@ -248,4 +251,3 @@ msgstr "Optionen des Moduls"
 
 msgid "Go to the configuration of the remote stations list"
 msgstr "Wechseln Sie zur Konfiguration der Liste der entfernten Stationen"
-

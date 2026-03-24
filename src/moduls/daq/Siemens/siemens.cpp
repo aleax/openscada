@@ -42,7 +42,7 @@
 #define MOD_NAME	trS("Siemens DAQ and Beckhoff")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"4.8.4"
+#define MOD_VER		"4.8.6"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides for support of data sources of Siemens PLCs by means of Hilscher CIF cards (using the MPI protocol)\
  and LibnoDave library (or the own implementation) for the rest. Also there is supported the data sources of the firm Beckhoff for the\
@@ -559,8 +559,17 @@ bool TMdContr::cfgChange( TCfg &co, const TVariant &pc )
 {
     TController::cfgChange(co, pc);
 
-    if(co.fld().name() == "SCHEDULE")
-	mPer = TSYS::strSepParse(cron(),1,' ').empty() ? vmax(0,(int64_t)(1e9*s2r(cron()))) : 0;
+    if(co.fld().name() == "SCHEDULE") {
+	bool isCRON = TSYS::strParse(cron(),1," ").size();
+
+	//Stopping to reset big time intervals or CRON
+	if((!isCRON && 1e-9*period() > 60 && s2r(cron()) < 1e-9*period()) ||	//Setting lesser time to big
+		(isCRON && 1e-9*period() > 60) ||	//Switching to CRON from big period
+		!period())				//Reseting CRON
+	    try { stop(); } catch(TError&) { }
+
+	mPer = isCRON ? 0 : vmax(0,1e9*s2r(cron()));
+    }
     else if(co.fld().name() == "TYPE" && startStat()) stop();
 
     return true;
@@ -598,13 +607,22 @@ TVariant TMdContr::objFuncCall( const string &id, vector<TVariant> &prms, const 
     return TController::objFuncCall(id, prms, user_lang);
 }
 
+bool TMdContr::parseAddr( const string &addr, int &db, int &off, char *tp )
+{
+    if(sscanf(addr.c_str(),"DB%d.%i.%10s",&db,&off,tp) == 3) ;
+    else if(sscanf(addr.c_str(),"F.%i.%10s",&off,tp) == 2) db = -daveFlags;
+    else return false;
+
+    return true;
+}
+
 void TMdContr::regVal( const string &iaddr, bool wr )
 {
     if(mess_lev() == TMess::Debug) mess_debug(nodePath().c_str(), "Registering the value '%s'", iaddr.c_str());
 
     int db = -1, off = -1;
     char tp[11];
-    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) != 3 || db == -1 || off < 0)	return;
+    if(!parseAddr(iaddr,db,off,tp) || off < 0) return;
 
     int ivSz = valSize(tp);	//Get real value's size
 
@@ -1359,11 +1377,7 @@ TVariant TMdContr::getVal( const string &iaddr, MtxString &err )
 
     int db = -1, off = -1;
     char tp[11];
-    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) == 3) ;
-    else if(sscanf(iaddr.c_str(),"F.%i.%10s",&off,tp) == 2) db = -daveFlags;
-    else return EVAL_REAL;
-    if(off < 0) return EVAL_REAL;
-
+    if(!parseAddr(iaddr,db,off,tp) || off < 0) return EVAL_REAL;
     int ivSz = valSize(tp);	//Get real value's size
 
     ResAlloc res(reqDataRes, false);
@@ -1421,11 +1435,7 @@ bool TMdContr::setVal( const TVariant &ivl, const string &iaddr, MtxString &err 
 
     int db = -1, off = -1;
     char tp[11];
-    if(sscanf(iaddr.c_str(),"DB%d.%i.%10s",&db,&off,tp) == 3) ;
-    else if(sscanf(iaddr.c_str(),"F.%i.%10s",&off,tp) == 2) db = -daveFlags;
-    else return EVAL_REAL;
-    if(off < 0) return EVAL_REAL;
-
+    if(!parseAddr(iaddr,db,off,tp) || off < 0) return EVAL_REAL;
     int ivSz = valSize(tp);	//Get real value's size
 
     string val;

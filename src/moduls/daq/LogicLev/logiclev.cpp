@@ -39,7 +39,7 @@
 #define MOD_NAME	trS("Logical level")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.11.4"
+#define MOD_VER		"2.11.5"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides the pure logical level of the DAQ parameters.")
 #define LICENSE		"GPL2"
@@ -194,8 +194,17 @@ bool TMdContr::cfgChange( TCfg &co, const TVariant &pc )
 {
     TController::cfgChange(co, pc);
 
-    if(co.fld().name() == "SCHEDULE")
-	mPer = TSYS::strSepParse(cron(),1,' ').empty() ? vmax(0,1e9*s2r(cron())) : 0;
+    if(co.fld().name() == "SCHEDULE") {
+	bool isCRON = TSYS::strParse(cron(),1," ").size();
+
+	//Stopping to reset big time intervals or CRON
+	if((!isCRON && 1e-9*period() > 60 && s2r(cron()) < 1e-9*period()) ||	//Setting lesser time to big
+		(isCRON && 1e-9*period() > 60) ||	//Switching to CRON from big period
+		!period())				//Reseting CRON
+	    try { stop(); } catch(TError&) { }
+
+	mPer = isCRON ? 0 : vmax(0,1e9*s2r(cron()));
+    }
 
     return true;
 }
@@ -240,7 +249,7 @@ void *TMdContr::Task( void *icntr )
 
 	if(isStop) break;
 	TSYS::taskSleep((int64_t)cntr.period(), cntr.period() ? "" : cntr.cron());
-	if(cntr.endrunReq)	isStop = true;
+	if(cntr.endrunReq) isStop = true;
     }
 
     cntr.prcSt = cntr.runSt = false;

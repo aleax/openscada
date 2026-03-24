@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.Siemens file: siemens.h
 /***************************************************************************
- *   Copyright (C) 2006-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -204,6 +204,7 @@ class TMdContr: public TController
 	TTpContr &owner( ) const;
 
 	// Values process
+	bool parseAddr( const string &addr, int &db, int &off, char *tp );
 	void regVal( const string &ival, bool wr );	//Register value for acquisition
 	TVariant getVal( const string &iaddr, MtxString &err );
 	bool setVal( const TVariant &ivl, const string &iaddr, MtxString &err );

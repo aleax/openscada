@@ -76,7 +76,7 @@
 		<fld ID="alarms" MODUL="FSArch" NAME="Alarms" NAME_uk="Порушення" NAME_ru="Нарушения" START="0" CATEG="al*" LEVEL="1" ADDR="ARCHIVES/MESS/alarms">
 		    <A_PRMS>&lt;XML="0" MSize="10240" NFiles="30" TmSize="30" PackTm="10" CheckTm="60" PackInfoFiles="1" PrevDbl="1" PrevDblTmCatLev="1" /&gt;</A_PRMS>
 		</fld>
-		<fld ID="actions" MODUL="FSArch" NAME="User actions" NAME_uk="Дії користувача" NAME_ru="Действия пользователя" START="0" CATEG="OP:*" LEVEL="1" ADDR="ARCHIVES/MESS/actions">
+		<fld ID="actions" MODUL="FSArch" NAME="User actions" NAME_uk="Дії користувача" NAME_ru="Действия пользователя" START="0" CATEG="OP*" LEVEL="1" ADDR="ARCHIVES/MESS/actions">
 		    <A_PRMS>&lt;XML="0" MSize="10240" NFiles="30" TmSize="30" PackTm="10" CheckTm="60" PackInfoFiles="1" PrevDbl="0" PrevDblTmCatLev="0" /&gt;</A_PRMS>
 		</fld>
 	    </tbl>

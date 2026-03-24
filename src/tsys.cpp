@@ -2469,7 +2469,8 @@ double TSYS::taskUtilizTm( const string &path, bool max )
 	tm_end = it->second.tm_end;
 	tm_per = it->second.tm_per;
     }
-    if(tm_beg && tm_beg < tm_per) return 1e-9*(tm_end-tm_beg);
+    if(tm_beg && tm_beg < tm_per && (tm_end-tm_beg) < 60*60*1e9)	//No more one hour
+	return 1e-9*(tm_end-tm_beg);
 
     return 0;
 }
