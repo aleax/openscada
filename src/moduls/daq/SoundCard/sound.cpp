@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.SoundCard file: sound.cpp
 /***************************************************************************
- *   Copyright (C) 2008-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2008-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -35,7 +35,7 @@
 #define MOD_NAME	trS("Sound card")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"0.8.15"
+#define MOD_VER		"0.8.16"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides an access to the sound card.")
 #define LICENSE		"GPL2"
@@ -305,7 +305,7 @@ int TMdContr::recordCallback( const void *iBuf, void *oBuf, unsigned long frames
 	int  chn = cntr.pHd[iP].at().iCnl();
 	AutoHD<TVal> val = cntr.pHd[iP].at().vlAt("val");
 	AutoHD<TVArchive> arch = val.at().arch();
-	bool archAllow = (!arch.freeStat() && arch.at().srcMode() == TVArchive::DAQAttr);
+	bool archAllow = (!arch.freeStat() && arch.at().srcMode() == TVArchive::SRC_DAQAttr);
 	switch(cntr.mSmplType) {
 	    case paFloat32:
 		if(archAllow)
@@ -428,11 +428,11 @@ void TMdPrm::vlArchMake( TVal &val )
     TParamContr::vlArchMake(val);
 
     if(val.arch().freeStat()) return;
-    val.arch().at().setSrcMode(TVArchive::DAQAttr);
+    val.arch().at().setSrcMode(TVArchive::SRC_DAQAttr);
     val.arch().at().setPeriod(1000000/owner().mSmplRate);
     val.arch().at().setHardGrid(true);
     val.arch().at().setHighResTm(true);
-    val.arch().at().setCombMode(TVArchive::LastVal);
+    val.arch().at().setCombMode(TVArchive::CMB_LastVal);
 }
 
 void TMdPrm::cntrCmdProc( XMLNode *opt )

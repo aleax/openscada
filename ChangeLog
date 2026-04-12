@@ -1,3 +1,45 @@
+2026-04-12 Roman (stable)
+- !!!!:LibsDB.OscadaLibs: The JavaLike functions added by the library "Json" of support JSON
+	from Arkadii Kysil.
+    tmplib_DevLib.{mbBase,IEC62056}: Appended by a function of saving forcibly the parameter at exit
+	and at a command from the input procedure.
+    !!!:tmplib_DevLib.mbBase: Adding by applying entries of the register syntax of the module DAQ.ModBus.
+	!: Adding the "Rows in the form" field by description the arguments.
+	!: Expanding the syntax highlight rules.
+	Moving the "ModBus type" field to the selection mode.
+	Some reformation the source texts.
+    !:tmplib_LowDevLib.S1BP: Moved in the field "Energy (KWh)" to local absolute counter
+	    with saving at change, due to the limit of the counters in float resolution, that is saturation
+	    the source counter on value more 2000.
+	For setting the local absolute counter added the "Set Energy, KWh" field and the source counter
+	    is reset at the month begin or achieving its value 1000.
+- LibsDB.vcaBase:
+    !:wlb_Main.storeHouse: Allowing of edition on the control panel for all non text and RW fields.
+	Adding of control the control panel height at its content.
+    wlb_doc.docRepYear: Using the library function SYS.DAQ.JavaLikeCalc.lib_doc.getVal() at archive values
+	getting for checking valid values secuentally.
+- !!!!:Archives,DAQ.*: Enumeration items of the source modes added by the "SRC_" prefix and ActiveAttr
+	renamed to DAQAttrAct; items of the combination modes added by the "CMB_" prefix and an item FromArchiver;
+	items of the data mode added by the "DM_" prefix instead "DM".
+- SYS,DAQ.ModBus,Transport.{Sockets,SSL,Serial},UI.{QTStarter,QTCfg,VCAEngine,Vision}:
+    Adding Portuguese translation from Diego Eckhard.
+- SYS: The Translation Manager is appended by an information into the last line about achieving an limit time.
+- DB.MySQL: Adaption to build with headers without definition the my_bool type.
+- DAQ
+    !!:FIX:Templates: Enabling the selectable fields in the "Template configuration" tab for constants.
+	Fixing dynamic translation the select items from the default field in addLinksAttrs().
+    !:LogicLev: Parameters in the reflection mode were appended of recreation attributes with changed type.
+- !!!: Archives: The value archiver object added by a configuration field "Data combining mode (CombMode)",
+	as in the archive object, for specifying the data combination in the archiver,
+	and the field in archive added by an item "From Archiver" by default.
+    !!: The "Active DAQ Attribute (DEPRECATED)" item of the archive source renamed to "DAQ Attribute actively"
+	and unmarked deprecated due to it is the single way of creation multiple archives to single source.
+- UI:
+    QTCfg: The tab's title set available for selection by mouse.
+    Vision: Preventing of modification control elements in non focus by mouse scroll extended on SpinBox.
+    WebVision: The event of session changing added by an information message for tracing the reason on some browsers.
+
+
 2026-03-24 Roman (stable)
 - LibsDB.OscadaLibs:
     tmplib_DevLib.Nik2303I: Mark obsolete.

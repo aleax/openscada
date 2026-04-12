@@ -925,7 +925,7 @@ TCntrNode &TVArchive::operator=( const TCntrNode &node )
     //Configuration copy
     exclCopy(*src_n, "ID;SrcMode;Source;");
     setDB(src_n->DB());
-    if(srcMode() == Passive)
+    if(srcMode() == SRC_Passive)
 	setSrcMode(const_cast<TVArchive*>(src_n)->srcMode(), const_cast<TVArchive*>(src_n)->srcData());
 
     if(src_n->startStat() && toStart() && !startStat())
@@ -961,7 +961,7 @@ bool TVArchive::cfgChange( TCfg &co, const TVariant &pc )
     }
     else if(co.name() == "Source") {
 	if(startStat()) stop();
-	setSrcMode(SaveCur, co.getS(), true);
+	setSrcMode(SRC_SaveCur, co.getS(), true);
     }
     else if(co.name() == "BPER") {
 	if(co.getR() < 1e-6) co.setR(1e-6);
@@ -985,7 +985,7 @@ AutoHD<TVal> TVArchive::srcPAttr( bool force, const string &ipath )
     if(!force && ipath.empty() && !pattrSrc.freeStat()) return pattrSrc;
     string srcPath = ipath.empty() ? srcData() : ipath;
     AutoHD<TVal> attr;
-    if(srcMode() == TVArchive::Passive)	return attr;
+    if(srcMode() == TVArchive::SRC_Passive) return attr;
     try {
 	if(TSYS::strParse(srcPath,0,".") == "sub_DAQ" || TSYS::strParse(srcPath,0,".") == "DAQ")
 	    attr = SYS->nodeAt(srcPath,0,'.');
@@ -1103,20 +1103,20 @@ void TVArchive::stop( bool full_del )
 
 void TVArchive::setSrcMode( SrcMode ivl, const string &isrc, bool noex )
 {
-    SrcMode vl = (ivl == TVArchive::SaveCur) ? srcMode() : ivl;
+    SrcMode vl = (ivl == TVArchive::SRC_SaveCur) ? srcMode() : ivl;
     string  src = (isrc == "<*>") ? mSource : isrc;
 
     bool stOnCh = runSt;
 
     //Disable all links
-    if(!pattrSrc.freeStat() && (!runSt || vl == Passive || vl != srcMode() || src != srcData())) {
+    if(!pattrSrc.freeStat() && (!runSt || vl == SRC_Passive || vl != srcMode() || src != srcData())) {
 	owner().setActVal(this, false);
 	srcPAttr().at().setArch(AutoHD<TVArchive>());
 	pattrSrc.free();
     }
 
     //Set all links
-    if(runSt && vl == ActiveAttr) {
+    if(runSt && vl == SRC_DAQAttrAct) {
 	pattrSrc = srcPAttr(true,src);
 	if(pattrSrc.freeStat()) { if(!noex) throw err_sys(_("Error connecting to source '%s'."),src.c_str()); }
 	else {
@@ -1136,7 +1136,7 @@ void TVArchive::setSrcMode( SrcMode ivl, const string &isrc, bool noex )
 	}
     }
 
-    if(runSt && vl == DAQAttr) {
+    if(runSt && vl == SRC_DAQAttr) {
 	pattrSrc = srcPAttr(true, src);
 	if(pattrSrc.freeStat()) { if(!noex) throw err_sys(_("Error connecting to source '%s'."),src.c_str()); }
 	else {
@@ -1156,7 +1156,7 @@ void TVArchive::setSrcMode( SrcMode ivl, const string &isrc, bool noex )
     if(mSrcMode.getI() != vl)	mSrcMode = (int)vl;
     if(mSource != src)	mSource = src;
     //Restore start status
-    if(stOnCh && !runSt && (srcMode() == Passive || !srcData().empty())) start();
+    if(stOnCh && !runSt && (srcMode() == SRC_Passive || !srcData().empty())) start();
 }
 
 TVariant TVArchive::getVal( int64_t *tm, bool up_ord, const string &arch, bool onlyLocal )
@@ -1909,7 +1909,7 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 	    int64_t ibeg = buf.begin(), iend = buf.end();
 	    period = vmax(period, buf.period());
 	    int mode = s2i(opt->attr("mode"));
-	    if(mode < DMSimple || mode > DMBin) throw err_sys(_("Data mode '%d' is not supported"), mode);
+	    if(mode < DM_Simple || mode > DM_Bin) throw err_sys(_("Data mode '%d' is not supported"), mode);
 	    switch(buf.valType()) {
 		case TFld::Boolean: {
 		    char tval_pr = EVAL_BOOL, tval_pr1 = EVAL_BOOL;
@@ -1918,13 +1918,13 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 			vpos_cur = (ibeg-buf.begin())/period;
 			if(vpos_cur > vpos_end)
 			    bool1: switch(mode) {
-				case DMSimple: text += ((tval_pr==EVAL_BOOL) ? EVAL_STR : i2s(tval_pr)) + "\n"; break;
-				case DMPack:
+				case DM_Simple: text += ((tval_pr==EVAL_BOOL) ? EVAL_STR : i2s(tval_pr)) + "\n"; break;
+				case DM_Pack:
 				    if(!vpos_end || tval_pr != tval_pr1)
 					text += i2s(vpos_end) + " " + ((tval_pr==EVAL_BOOL) ? EVAL_STR : i2s(tval_pr)) + "\n";
 				    tval_pr1 = tval_pr;
 				    break;
-				case DMBin: text += tval_pr; break;
+				case DM_Bin: text += tval_pr; break;
 			    }
 			tval_pr = tval;
 			vpos_end = vpos_cur;
@@ -1949,8 +1949,8 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 			    }
 			}
 			else int1: switch(mode) {
-			    case DMSimple: text += ((tval_pr==EVAL_INT) ? EVAL_STR : ll2s(tval_pr)) + "\n"; break;
-			    case DMPack:
+			    case DM_Simple: text += ((tval_pr==EVAL_INT) ? EVAL_STR : ll2s(tval_pr)) + "\n"; break;
+			    case DM_Pack:
 				if(!(vpos_end && (tval_pr==tval_pr1 || (((tval_pr1 > 0 && tval_pr > 0) || (tval_pr1 < 0 && tval_pr < 0)) &&
 					100.*(double)abs(tval_pr1-tval_pr)/(double)vmax(abs(tval_pr1),abs(tval_pr)) <= round_perc))))
 				{
@@ -1958,7 +1958,7 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 				    tval_pr1 = tval_pr;
 				}
 				break;
-			    case DMBin: text += string((char*)&tval_pr, sizeof(int64_t)); break;
+			    case DM_Bin: text += string((char*)&tval_pr, sizeof(int64_t)); break;
 			}
 			tval_pr = tval;
 			vpos_end = vpos_cur;
@@ -1985,8 +1985,8 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 			    }
 			}
 			else real1: switch(mode) {
-			    case DMSimple: text += ((tval_pr==EVAL_REAL) ? EVAL_STR : r2s(tval_pr,real_prec)) + "\n";	break;
-			    case DMPack:
+			    case DM_Simple: text += ((tval_pr==EVAL_REAL) ? EVAL_STR : r2s(tval_pr,real_prec)) + "\n";	break;
+			    case DM_Pack:
 				if(!(vpos_end && (tval_pr==tval_pr1 || (((tval_pr1 > 0 && tval_pr > 0) || (tval_pr1 < 0 && tval_pr < 0)) &&
 					100.*fabs(tval_pr1-tval_pr)/vmax(fabs(tval_pr1),fabs(tval_pr)) <= round_perc))))
 				{
@@ -1994,7 +1994,7 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 				    tval_pr1 = tval_pr;
 				}
 				break;
-			    case DMBin: text += string((char*)&tval_pr, sizeof(double));	break;
+			    case DM_Bin: text += string((char*)&tval_pr, sizeof(double));	break;
 			}
 			tval_pr = tval;
 			vpos_end = vpos_cur;
@@ -2011,13 +2011,13 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 			vpos_cur = (ibeg-buf.begin())/period;
 			if(vpos_cur > vpos_end)
 			    str1: switch(mode) {
-				case DMSimple: text += TSYS::strEncode(tval_pr,TSYS::Custom,"\n")+"\n"; break;
-				case DMPack:
+				case DM_Simple: text += TSYS::strEncode(tval_pr,TSYS::Custom,"\n")+"\n"; break;
+				case DM_Pack:
 				    if(!vpos_end || tval_pr != tval_pr1)
 					text += i2s(vpos_end)+" "+TSYS::strEncode(tval_pr,TSYS::Custom,"\n")+"\n";
 				    tval_pr1 = tval_pr;
 				    break;
-				case DMBin: throw err_sys(_("Binary mode is not supported for strings data"));
+				case DM_Bin: throw err_sys(_("Binary mode is not supported for strings data"));
 			    }
 			tval_pr = tval;
 			vpos_end = vpos_cur;
@@ -2033,7 +2033,7 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 	    opt->setAttr("tm", ll2s((buf.end()/period)*period));
 	    opt->setAttr("tm_grnd", ll2s((buf.begin()/period)*period + ((buf.begin()%period)?period:0)));
 	    opt->setAttr("per", ll2s(period));
-	    opt->setText((mode==DMBin) ? TSYS::strEncode(text,TSYS::base64) : text);
+	    opt->setText((mode==DM_Bin) ? TSYS::strEncode(text,TSYS::base64) : text);
 	    opt->setAttr("vtp", i2s(TValBuf::valType()));
 	}
 	else if(ctrChkNode(opt,"name",RWRWRW,"root","root",SEC_RD)) {	//Archive name request
@@ -2062,7 +2062,9 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 	    }
 	    if(ctrMkNode("area",opt,-1,"/prm/cfg",_("Configuration"))) {
 		TConfig::cntrCmdMake(this,opt,"/prm/cfg",0,"root",SARH_ID,RWRWR_);
-		if(srcMode() == DAQAttr || srcMode() == ActiveAttr)
+		ctrMkNode("fld",opt,-1,"/prm/cfg/SrcMode",EVAL_STR,RWRWR_,"root",SARH_ID,1,
+		    "help",_("The 'DAQ Attribute actively' mode mostly for cases of multiple archiving one attribute from a task of values active archiving."));
+		if(srcMode() == SRC_DAQAttr || srcMode() == SRC_DAQAttrAct)
 		    ctrMkNode("fld",opt,-1,"/prm/cfg/Source","",RWRWR_,"root",SARH_ID,2,"dest","sel_ed","select","/cfg/prm_atr_ls");
 		else ctrRemoveNode(opt,"/prm/cfg/Source");
 		ctrMkNode("fld",opt,-1,"/prm/cfg/BSIZE",EVAL_STR,RWRWR_,"root",SARH_ID,1,
@@ -2279,7 +2281,8 @@ void TVArchive::cntrCmdProc( XMLNode *opt )
 //* TVArchivator                                  *
 //*************************************************
 TVArchivator::TVArchivator( const string &iid, const string &idb, TElem *cf_el ) : TConfig(cf_el), runSt(false), endrunReq(false),
-    mId(cfg("ID")), mVPer(cfg("V_PER")), mAPer(cfg("A_PER")), mStart(cfg("START").getBd()), mSelPrior(cfg("SEL_PR").getId()), mDB(idb)
+    mId(cfg("ID")), mVPer(cfg("V_PER")), mAPer(cfg("A_PER")), mStart(cfg("START").getBd()), mSelPrior(cfg("SEL_PR").getId()), mDB(idb),
+    mCombMode(cfg("CombMode"))
 {
     mId = iid;
 }
@@ -2560,7 +2563,7 @@ TVariant TVArchEl::getVal( int64_t *tm, bool up_ord, bool onlyLocal )
     TVariant vl = getValProc(tm, up_ord);
 
     if(!onlyLocal && tm && archive().startStat() && vl.isEVal() && SYS->rdActive() &&
-	(archive().srcMode() == TVArchive::ActiveAttr || archive().srcMode() == TVArchive::DAQAttr))
+	(archive().srcMode() == TVArchive::SRC_DAQAttrAct || archive().srcMode() == TVArchive::SRC_DAQAttr))
     {
 	int64_t remTm = 0;
 	AutoHD<TVal> paVl = archive().srcPAttr();
@@ -2608,7 +2611,7 @@ void TVArchEl::getVals( TValBuf &buf, int64_t ibeg, int64_t iend, bool onlyLocal
     //Check for holes fill
     // Check for the redundancy allowing
     if(!onlyLocal && archive().startStat() && buf.evalCnt() > ecnt && SYS->rdActive() &&
-	(archive().srcMode() == TVArchive::ActiveAttr || archive().srcMode() == TVArchive::DAQAttr))
+	(archive().srcMode() == TVArchive::SRC_DAQAttrAct || archive().srcMode() == TVArchive::SRC_DAQAttr))
     {
 	AutoHD<TVal> paVl = archive().srcPAttr();
 	AutoHD<TParamContr> sPrm(dynamic_cast<TParamContr*>(&paVl.at().owner()));
@@ -2717,6 +2720,7 @@ void TVArchEl::setVals( TValBuf &ibuf, int64_t beg, int64_t end, bool toAccum )
 
     //Combining
     TVArchive::CombMode combM = archive().combMode();
+    if(combM == TVArchive::CMB_FromArchiver) combM = archivator().combMode();
     int64_t setOK = 0;
     if(&archive() == &ibuf && a_per > ibuf.period()) {
 	TValBuf obuf(ibuf.valType(true), 0, a_per, true, true);
@@ -2725,7 +2729,7 @@ void TVArchEl::setVals( TValBuf &ibuf, int64_t beg, int64_t end, bool toAccum )
 	    switch(ibuf.valType()) {
 		case TFld::Boolean: {
 		    double c_val = ibuf.getR(&c_tm, true);
-		    if(combM == TVArchive::LastVal) {
+		    if(combM == TVArchive::CMB_LastVal) {
 			if(c_val != EVAL_REAL) obuf.setR(c_val, c_tm);
 			c_tm = (c_tm < end) ? vmin(end, c_tm+a_per) : c_tm+a_per;
 			break;
@@ -2736,13 +2740,13 @@ void TVArchEl::setVals( TValBuf &ibuf, int64_t beg, int64_t end, bool toAccum )
 			if(c_val == EVAL_REAL) c_val = v_o;
 			if(c_val != EVAL_REAL && v_o != EVAL_REAL)
 			    switch(combM) {
-				case TVArchive::MovAver:
+				case TVArchive::CMB_MovAver:
 				    s_k = c_tm-a_per*(c_tm/a_per);
 				    n_k = ibuf.period();
 				    c_val = (v_o*s_k+c_val*n_k)/(s_k+n_k);
 				    break;
-				case TVArchive::MinVal:	c_val = vmin(c_val, v_o); break;
-				case TVArchive::MaxVal:	c_val = vmax(c_val, v_o); break;
+				case TVArchive::CMB_MinVal: c_val = vmin(c_val, v_o); break;
+				case TVArchive::CMB_MaxVal: c_val = vmax(c_val, v_o); break;
 				default: break;
 			    }
 			wPrevVal = c_val; wPrevTm = c_tm;
@@ -2763,7 +2767,7 @@ void TVArchEl::setVals( TValBuf &ibuf, int64_t beg, int64_t end, bool toAccum )
 		}
 		case TFld::Integer: case TFld::Real: {
 		    double c_val = ibuf.getR(&c_tm, true);
-		    if(combM == TVArchive::LastVal) {
+		    if(combM == TVArchive::CMB_LastVal) {
 			if(c_val != EVAL_REAL) obuf.setR(c_val, c_tm);
 			c_tm = (c_tm < end) ? vmin(end, c_tm+a_per) : c_tm+a_per;
 			break;
@@ -2775,13 +2779,13 @@ void TVArchEl::setVals( TValBuf &ibuf, int64_t beg, int64_t end, bool toAccum )
 			if(c_val == EVAL_REAL) c_val = v_o;
 			if(c_val != EVAL_REAL && v_o != EVAL_REAL)
 			    switch(combM) {
-				case TVArchive::MovAver:
+				case TVArchive::CMB_MovAver:
 				    s_k = c_tm-a_per*(c_tm/a_per);
 				    n_k = ibuf.period();
 				    c_val = (v_o*s_k+c_val*n_k)/(s_k+n_k);
 				    break;
-				case TVArchive::MinVal:	c_val = vmin(c_val,v_o); break;
-				case TVArchive::MaxVal:	c_val = vmax(c_val,v_o); break;
+				case TVArchive::CMB_MinVal: c_val = vmin(c_val,v_o); break;
+				case TVArchive::CMB_MaxVal: c_val = vmax(c_val,v_o); break;
 				default: break;
 			    }
 			wPrevVal = c_val; wPrevTm = c_tm;

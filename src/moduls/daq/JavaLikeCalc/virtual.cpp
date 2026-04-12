@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.JavaLikeCalc file: virtual.cpp
 /***************************************************************************
- *   Copyright (C) 2005-2026 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2027 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -36,7 +36,7 @@
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
 #define SUB_TYPE	"LIB"
-#define MOD_VER		"5.8.12"
+#define MOD_VER		"5.8.13"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides a calculator and libraries engine on the Java-like language.\
  The user can create and modify functions and their libraries.")
@@ -989,7 +989,7 @@ void Prm::vlArchMake( TVal &val )
     TParamContr::vlArchMake(val);
 
     if(val.arch().freeStat()) return;
-    val.arch().at().setSrcMode(TVArchive::ActiveAttr);
+    val.arch().at().setSrcMode(TVArchive::SRC_DAQAttrAct);
     val.arch().at().setPeriod(SYS->archive().at().valPeriod()*1000);
     val.arch().at().setHardGrid(true);
     val.arch().at().setHighResTm(true);

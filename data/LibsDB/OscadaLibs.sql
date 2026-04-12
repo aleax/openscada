@@ -280,6 +280,39 @@ License: GPL','flb_web','XHTML-шаблон','Бібліотека функці�
 Автор: Роман Савоченко <roman@oscada.org>
 Версия: 0.2.0
 Лицензия: GPL',0);
+INSERT INTO UserFuncLibs VALUES('Json','','Library of procedures for working with json
+
+About json: https://www.json.org/json-en.html
+
+Main functions is:
+	areBracketsBalanced 
+	decode_unicode_esc (decode /uXXXX   to  UTF8-symbol )
+	encode_unicode_esc  (ecode UTF8-symbol   to  /uXXXX )
+	deserialize (load/import object from string)
+	getOneValue (get Value without recursion)
+	pretty (structured text like tree + decode \uXXXX)
+	searchFirstJson 
+	serialize (save/export object to string)
+	 
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.3
+License: GPLv2','flb_Json','','Library of procedures for working with json
+
+About json: https://www.json.org/json-en.html
+
+Main functions is:
+	areBracketsBalanced 
+	decode_unicode_esc (decode /uXXXX   to  UTF8-symbol )
+	encode_unicode_esc  (ecode UTF8-symbol   to  /uXXXX )
+	deserialize (load/import object from string)
+	getOneValue (get Value without recursion)
+	pretty (structured text like tree + decode \uXXXX)
+	searchFirstJson 
+	serialize (save/export object to string)
+	 
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.3
+License: GPLv2','','','');
 CREATE TABLE IF NOT EXISTS 'flb_servProc_io' ("F_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"MODE" INTEGER DEFAULT '' ,"DEF" TEXT DEFAULT '' ,"HIDE" INTEGER DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#DEF" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#DEF" TEXT DEFAULT '' , PRIMARY KEY ("F_ID","ID"));
 INSERT INTO flb_servProc_io VALUES('procArh','fromarch','From archive',0,0,'Archive.va_ai3_code',0,0,'З архіву','','Из архива','');
 INSERT INTO flb_servProc_io VALUES('procArh','toarch','To archive',0,0,'Archive.va_ai3_dP',0,1,'У архів','','В архив','');
@@ -4309,7 +4342,8 @@ Complex postprocessing and complete generation-imitation of the separate attribu
 - f_frq [IN] — frequency of calculation, the template IO;
 - this [IN] — reference to the parameter object, what executing the template;
 - ctx [IN] — object of the user context, what saved between the execution cycles;
-- args [IN] — object of arguments of the procedure.
+- args [IN] — object of arguments of the procedure;
+- toSave [OUT] — to force save the parameter object at exit.
 
 Author: Roman Savochenko <roman@oscada.org>
 State of the protocol implementing:
@@ -4320,7 +4354,7 @@ State of the protocol implementing:
 Total complexity: 4.3 HD
 Sponsored by, for 3.3 HD complexity: SVItoVYR Ltd
 Sponsored by, for 1.0 HD complexity: Vinnica Poultry Farm
-Version: 2.0.2
+Version: 2.0.3
 License: GPLv2','IEC-62056 є набором стандартів для вимірювання електрики та обміну даними. IEC-62056 стандарти є міжнародними версіями специфікації DLMS/COSEM.
 
 Складна післяобробка і повна генерація-імітація окремих атрибутів на внутрішній мові програмування OpenSCADA у конфігураційному ВВ inProc (із доданням вбудованих правил підсвітлення синтаксису), тобто вам доступна персоналізація без зміни шаблону, де ви можете оперувати наступними сервісними параметрами:
@@ -4328,7 +4362,8 @@ License: GPLv2','IEC-62056 є набором стандартів для вим�
 - f_frq [IN] — частота обрахунку, ВВ шаблону;
 - this [IN] — посилання на об''єкт параметру, який виконує цей шаблон;
 - ctx [IN] — об''єкт контексту користувача, який зберігається між циклами виконання;
-- args [IN] — об''єкт аргументів процедури.
+- args [IN] — об''єкт аргументів процедури;
+- toSave [OUT] — примусово зберігати об''єкт параметру при виході.
 
 Автор: Роман Савоченко <roman@oscada.org>
 Стан реалізації протоколу:
@@ -4339,7 +4374,7 @@ License: GPLv2','IEC-62056 є набором стандартів для вим�
 Загальна працемісткість: 4.3 ЛД
 Спонсорування, на 3.3ЛД: ТОВ "СВІТоВИР АВТоМАТИК"
 Спонсорування, на 1.0ЛД: Вінницька Птахофабрика
-Версія: 2.0.2
+Версія: 2.0.3
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 var tr;		//Transport object
 var ctx;	//Object of the IO context
@@ -4601,13 +4636,19 @@ if(f_start) {
 	inPrcArgs.this = this;
 	inPrcArgs.ctx = new Object();
 	inPrcArgs.args = arguments;
+	inPrcArgs.toSave = false;
 
 	return;
 }
 
 tErr = "0";
 
-if(f_stop)	tErr = mess("DISC");
+if(f_stop) {
+	tErr = mess("DISC");
+
+	if(inProc.length && inPrcArgs.toSave)
+	    SYS.cntrReq(SYS.XMLNode("save").setAttr("path",this.nodePath()+"/%2fobj").setAttr("force","1"));
+}
 
 //Preset device changing
 if(presetDev != presetDev_) {
@@ -4949,18 +4990,19 @@ else f_err = "0";','','',1603038629);
 INSERT INTO tmplib_DevLib VALUES('mbBase','ModBus base','','','ModBus base template of the protocol implementing on the Logical Level. Designed mostly to use in the base of creation specific ModBus-based protocols for the standard-part registers'' access (function 3, 4 for reading and function 16 for writing) and appending the new protocol specific part. The template was designed to work both under control of the controller objects of the module ModBus and LogicLev and can be managed from the template of the initiative connections processing for assigned output transports.
 
 Author: Roman Savochenko <roman@oscada.org>
-Total complexity: 0.5 HD
-Sponsored by, for whole complexity: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 1.5.0
+Total complexity: 1.0 HD
+Sponsored by, for 0.5 HD: Elyor Turaboev, BLUE STAR GROUP Ltd
+Sponsored by, for 0.5 HD: Vinnica Poultry Farm
+Version: 1.6.0
 License: GPLv2','','',30,0,'JavaLikeCalc.JavaScript
 //Same request to the device
 function req(PDU) {
 	// For placing into the module ModBus
-	if(!transport.length)	return this.cntr().messIO(PDU);
+	if(!transport.length) return this.cntr().messIO(PDU);
 
 	// For other logical level
 	reqO = SYS.XMLNode(mbType).setAttr("id","MBBase").setAttr("node",addr).setText(PDU);
-	if((rez=tr.messIO(reqO,"ModBus")).length)	return "10:"+rez;
+	if((rez=tr.messIO(reqO,"ModBus")).length) return "10:"+rez;
 	PDU = reqO.text();
 
 	return reqO.attr("err");
@@ -4981,7 +5023,11 @@ if(f_start) {
 	inPrcArgs.this = this;
 	inPrcArgs.ctx = new Object();
 	inPrcArgs.args = arguments;
+	inPrcArgs.toSave = false;
 }
+
+if(f_stop && inProc.length && inPrcArgs.toSave)
+	SYS.cntrReq(SYS.XMLNode("save").setAttr("path",this.nodePath()+"/%2fobj").setAttr("force","1"));
 
 //Parse the items set and create user attributes
 if(items != items_) {
@@ -4995,7 +5041,7 @@ if(items != items_) {
 	// Append/Update present ones
 	itemsCurO = new Object();
 	for(off = 0; (sIt=items.parseLine(0,off)).length || off < items.length; ) {
-		if(!sIt.length || sIt[0] == "#")	continue;
+		if(!sIt.length || sIt[0] == "#") continue;
 		off1 = 0;
 		itO = new Object();
 		itO.tp = sIt.parse(0, ":", off1);
@@ -5003,24 +5049,28 @@ if(items != items_) {
 		itO.md = sIt.parse(0, ":", off1);
 		itO.id = sIt.parse(0, ":", off1);
 		itO.nm = sIt.slice(off1);
+
+		if(itO.tp.slice(0,2) == "R_") itO.tp = itO.tp.slice(2);
+		else if(itO.tp.slice(0,3) == "RI_") itO.tp = itO.tp.slice(3), itO.md += "i";
+		else if(itO.tp == "R") itO.tp = "u";
+		else if(itO.tp == "RI") itO.tp = "u", itO.md += "i";
 		if(!itO.nm.length) itO.nm = itO.id;
-		if(itO.md.indexOf("i") >= 0)
-			dtI[itO.addr.toString(16,5)] = itO;
-		else dt[itO.addr.toString(16,5)] = itO;
-		if(itO.tp == "u" || itO.tp == "i" || itO.tp == "u2" || itO.tp == "i2")	{ wTp = "integer"; itO.sz = 2; }
-		else if(itO.tp == "u4" || itO.tp == "i4")	{ wTp = "integer"; itO.sz = 4; }
+		if(itO.md.indexOf("i") >= 0) dtI[itO.addr.toString(16,5)+itO.id] = itO;
+		else dt[itO.addr.toString(16,5)+itO.id] = itO;
+		if(itO.tp == "u" || itO.tp == "i" || itO.tp == "u2" || itO.tp == "i2") { wTp = "integer"; itO.sz = 2; }
+		else if(itO.tp == "u4" || itO.tp == "i4") { wTp = "integer"; itO.sz = 4; }
 		else if(itO.tp == "i8")	{ wTp = "integer"; itO.sz = 8; }
 		else if(itO.tp == "s")	{ wTp = "string"; itO.sz = 16; }
-		else if(itO.tp == "d") { wTp = "real"; itO.sz = 8; }
+		else if(itO.tp == "d")	{ wTp = "real"; itO.sz = 8; }
 		else { wTp = "real"; itO.sz = 4; }
 		itO.rd = (itO.md.indexOf("r") >= 0);
 		itO.wr = (itO.md.indexOf("w") >= 0);
 		itO.rev = (itO.md.indexOf("~") >= 0);
-		if(!itO.wr)	wTp += "|ro";
+		if(!itO.wr) wTp += "|ro";
 		if(itemsO[itO.id] != null && itemsO[itO.id] != wTp) { this.attrDel(itO.id); delete itemsO[itO.id]; }
 		if(itO.rd || itO.wr) {
 			this.attrAdd(itO.id, itO.nm, wTp);
-			if(itO.wr)	itO.val = this[itO.id].get();
+			if(itO.wr) itO.val = this[itO.id].get();
 			itO.mark = true;
 			itemsO[itO.id] = itemsCurO[itO.id] = wTp;
 		}
@@ -5031,7 +5081,7 @@ if(items != items_) {
 	for(iSp = 0; iSp < 2; iSp++) {
 		dtW = (iSp == 1) ? dtI : dt;
 		for(var iDt in dtW) {
-			if(iDt == "10000" || dtW[iDt].mark)	continue;
+			if(iDt == "10000" || dtW[iDt].mark) continue;
 			this[dtW[iDt].id].set(EVAL, 0, 0, true);
 			delete dtW[iDt];
 		}
@@ -5080,28 +5130,28 @@ else {
 		isEOL = (iDt == "10000");
 		itO = dt[iDt];
 		tVl = this[itO.id].get();
-		if(isEOL || !itO.wr || tVl.isEVal() || itO.val == tVl)	continue;
+		if(isEOL || !itO.wr || tVl.isEVal() || itO.val == tVl) continue;
 		PDU = Special.FLibSYS.IO("", "", "b");
 		PDU.wr(16,"uint8").wr(itO.addr,"uint16").wr(floor(itO.sz/2),"uint16").wr(itO.sz,"uint8");
-		if(itO.tp == "u" || itO.tp == "u2")			PDU.wr(tVl,"uint16");
-		else if(itO.tp == "i" || itO.tp == "i2")	PDU.wr(tVl,"int16");
+		if(itO.tp == "u" || itO.tp == "u2")	PDU.wr(tVl,"uint16");
+		else if(itO.tp == "i" || itO.tp == "i2")PDU.wr(tVl,"int16");
 		else if(itO.tp == "u4")	{
-			if(itO.rev)	PDU.wr(tVl>>16, "uint16").wr(tVl&0xFFFF, "uint16");
-			else	PDU.wr(tVl&0xFFFF, "uint16").wr(tVl>>16, "uint16");
+			if(itO.rev) PDU.wr(tVl>>16, "uint16").wr(tVl&0xFFFF, "uint16");
+			else PDU.wr(tVl&0xFFFF, "uint16").wr(tVl>>16, "uint16");
 		}
 		else if(itO.tp == "i4") {
-			if(itO.rev)	PDU.wr(tVl>>16, "int16").wr(tVl&0xFFFF, "uint16");
-			else	PDU.wr(tVl&0xFFFF, "uint16").wr(tVl>>16, "int16");
+			if(itO.rev) PDU.wr(tVl>>16, "int16").wr(tVl&0xFFFF, "uint16");
+			else PDU.wr(tVl&0xFFFF, "uint16").wr(tVl>>16, "int16");
 		}
-		else if(itO.tp == "s")		PDU.wr(tVl.slice(0,16),"char").wr(" ","char",16-min(16,tVl.length));
+		else if(itO.tp == "s") PDU.wr(tVl.slice(0,16),"char").wr(" ","char",16-min(16,tVl.length));
 		else {
 			w1 = w2 = 0;
-			if(itO.rev)	Special.FLibSYS.floatSplitWord(tVl, w2, w1);
-			else	Special.FLibSYS.floatSplitWord(tVl, w1, w2);
+			if(itO.rev) Special.FLibSYS.floatSplitWord(tVl, w2, w1);
+			else Special.FLibSYS.floatSplitWord(tVl, w1, w2);
 			PDU.wr(w1, "uint16").wr(w2, "uint16");
 		}
 		//SYS.messInfo("/MB/"+this.cfg("SHIFR"),"reqPDU="+SYS.strDecode(PDU.string,"Bin"," "));
-		if(!req(PDU.string).toInt())	itO.val = tVl;
+		if(!req(PDU.string).toInt()) itO.val = tVl;
 		//SYS.messInfo("/MB/"+this.cfg("SHIFR"),"respPDU="+SYS.strDecode(PDU.string,"Bin"," "));
 	}
 
@@ -5115,7 +5165,9 @@ else {
 			itO = dtW[iDt];
 			//SYS.messInfo("/MB/"+this.cfg("SHIFR"),"iDt="+iDt+"; isEOL="+isEOL);
 			if(!isEOL && (!blk.length || (
-					(itO.addr-blk[0].addr+1+floor((itO.sz-2)/2)) <= floor(maxBlkSz/2) && (fragMerge || (itO.addr-blk[blk.length-1].addr-floor((blk[blk.length-1].sz-2)/2)) <= 1) ))) {
+					(itO.addr-blk[0].addr+1+floor((itO.sz-2)/2)) <= floor(maxBlkSz/2) &&
+					(fragMerge || (itO.addr-blk[blk.length-1].addr-floor((blk[blk.length-1].sz-2)/2)) <= 1) )))
+			{
 				if(itO.rd) blk.push(itO);
 				continue;
 			}
@@ -5132,26 +5184,30 @@ else {
 				for(iB = 0; iB < blk.length; iB++) {
 					itO1 = blk[iB];
 					io.pos = 2 + (itO1.addr-blk[0].addr)*2;
-					if(itO1.tp == "u" || itO1.tp == "u2")			tVl = io.read("uint16", 1);
-					else if(itO1.tp == "i" || itO1.tp == "i2")	tVl = io.read("int16", 1);
+					if(itO1.tp == "u" || itO1.tp == "u2")
+						tVl = io.read("uint16", 1);
+					else if(itO1.tp == "i" || itO1.tp == "i2")
+						tVl = io.read("int16", 1);
 					else if(itO1.tp == "u4")
-						tVl = itO1.rev ? io.read("uint16", 1)*65536 + io.read("uint16", 1) :
-												io.read("uint16", 1) + io.read("uint16", 1)*65536;
+						tVl = itO1.rev	? io.read("uint16", 1)*65536 + io.read("uint16", 1)
+								: io.read("uint16", 1) + io.read("uint16", 1)*65536;
 					else if(itO1.tp == "i4")
-						tVl = itO1.rev ? io.read("int16", 1)*65536 + io.read("uint16", 1) :
-											io.read("uint16", 1) + io.read("int16", 1)*65536;
+						tVl = itO1.rev	? io.read("int16", 1)*65536 + io.read("uint16", 1)
+								: io.read("uint16", 1) + io.read("int16", 1)*65536;
 					else if(itO1.tp == "i8")
-						tVl = itO1.rev ? io.read("int16",1)*pow(2,6*8) + io.read("uint16",1)*pow(2,4*8) + io.read("int16",1)*pow(2,2*8) + io.read("uint16",1) :
-											io.read("uint16",1) + io.read("int16",1)*pow(2,2*8) + io.read("int16",1)*pow(2,4*8) + io.read("int16",1)*pow(2,6*8);
-					else if(itO1.tp == "s")	tVl = io.read("char", blk[0].sz);
-					else if(itO1.tp == "d")	tVl = io.read("double", 1);
+						tVl = itO1.rev	? io.read("int16",1)*pow(2,6*8) + io.read("uint16",1)*pow(2,4*8) + io.read("int16",1)*pow(2,2*8) + io.read("uint16",1)
+								: io.read("uint16",1) + io.read("int16",1)*pow(2,2*8) + io.read("int16",1)*pow(2,4*8) + io.read("int16",1)*pow(2,6*8);
+					else if(itO1.tp == "s")
+						tVl = io.read("char", blk[0].sz);
+					else if(itO1.tp == "d")
+						tVl = io.read("double", 1);
 					else {
 						w1 = io.read("uint16", 1); w2 = io.read("uint16", 1);
-						tVl = itO1.rev ? Special.FLibSYS.floatMergeWord(w2, w1) :
-												Special.FLibSYS.floatMergeWord(w1, w2);
+						tVl = itO1.rev	? Special.FLibSYS.floatMergeWord(w2, w1)
+								: Special.FLibSYS.floatMergeWord(w1, w2);
 						//tVl = io.read("float", 1, "l");
 					}
-					if(itO1.wr && itO1.val != this[itO1.id].get())	{ itO1.val = tVl; continue; }
+					if(itO1.wr && itO1.val != this[itO1.id].get()) { itO1.val = tVl; continue; }
 					this[itO1.id].set(tVl, 0, 0, true);
 					itO1.val = tVl;
 				}
@@ -5177,7 +5233,7 @@ else {
 	}
 }
 
-if(!tErr.length)	tErr = "0";
+if(!tErr.length) tErr = "0";
 if(tErr.toInt()) {
 	if(!tr.isEVal() && tr.start()) tr.start(false);
 	if(f_err != tErr)
@@ -5185,12 +5241,12 @@ if(tErr.toInt()) {
 			dtW = (iSp == 1) ? dtI : dt;
 			for(var iDt in dtW) {
 				itO = dtW[iDt];
-				if(iDt == "10000")	continue;
+				if(iDt == "10000") continue;
 				this[itO.id].set(EVAL, 0, 0, true);
 			}
 		}
 }
-f_err = tErr;','','',1765701929);
+f_err = tErr;','','',1775583757);
 INSERT INTO tmplib_DevLib VALUES('SLOT','Slot LTD devices','','','The template implements support for counters and correctors of the "SLOT" LTD production. The devices protocol is flexible and uniform for implementation of reading all available archives also as setting the configuration fields, but currently there was need only for reading the hourly archives, so the template reads the daily and hourly archives and some set of the instantaneous parameters.
 
 The template includes also code for connect the counters through modems using the AT-commands.
@@ -17909,13 +17965,41 @@ INSERT INTO tmplib_DevLib_io VALUES('mbBase','transport','Transport
 Leave empty at including to a ModBus controller',0,64,'Sockets.mbbase',0,'','','Транспорт
 Залишити порожнім за включення до ModBus контролеру','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','addr','Device address [0...247]',1,64,'1',1,'Адрес устройства [0...247]','','Адреса пристрою [0...247]','','');
-INSERT INTO tmplib_DevLib_io VALUES('mbBase','mbType','ModBus type [RTU|ASCII|TCP]',0,64,'RTU',2,'Тип ModBus [RTU|ASCII|TCP]','','Тип ModBus [RTU|ASCII|TCP]','','');
+INSERT INTO tmplib_DevLib_io VALUES('mbBase','mbType','ModBus type',0,72,'RTU
+RTU;ASCII;TCP',2,'Тип ModBus','','Тип ModBus','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','maxBlkSz','ModBus maximum block size [10...200]',1,64,'200',3,'Максимальный размер блока ModBus [10...200]','','Максимальний розмір блоку ModBus [10...200]','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','fragMerge','ModBus blocks merging',3,64,'1',4,'Объединение блоков ModBus','','Поєднання блоків ModBus','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','items','Items set
-Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr=":[rw~i]*:" color="red"/><rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="^(u2|i2|u4|i4|i8|u|i|r|d|s)" color="darkorange"/><rule expr="\\:" color="blue"/></SnthHgl>',6,'Набор элементов
-Строки в формате "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','Набір елементів
-Рядки у форматі "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".','','');
+Rows in the form "[u|i|u2|i2|u4|i4|i8|r|f|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".
+Where data types:
+  u,u2 - UInt16;
+  i,i2 - Int16;
+  u4   - UInt32;
+  i4   - Int32;
+  i8   - Int64;
+  r,f  - Real-Float (4 bytes);
+  d    - Real-Double (8 bytes);
+  s    - String (16 bytes).
+... flags:
+  w - writing;
+  r - reading;
+  ~ - inversion order of the words-registers in complex types.',0,36,'#<SnthHgl font="monospace"><rule expr="^#[^\n]*" color="gray" font_italic="1"/><rule expr="^(u2|i2|u4|i4|i8|u|i|r|f|d|s)" color="darkorange"/><rule expr="(?<=:).*"><rule expr="^(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/><rule expr="(?<=:).*"><rule expr="[rw~i]*(?<!:)" color="red"/><rule expr="(?<=:).*"><rule expr="[^:]*" font_weight="1"/><rule expr="(?<=:).*" font_italic="1"/></rule></rule></rule></SnthHgl>
+
+',6,'','','Набір елементів
+Рядки у форматі "[u|i|u2|i2|u4|i4|i8|r|f|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".
+Де типи даних:
+  u,u2 - UInt16;
+  i,i2 - Int16;
+  u4   - UInt32;
+  i4   - Int32;
+  i8   - Int64;
+  r,f  - Real-Float (4 байти);
+  d    - Real-Double (8 байтів);
+  s    - String (16 байтів).
+... прапорці:
+  w - запис;
+  r - читання;
+  ~ - інверсія порядку слів-регістрів у складних типах.','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','tr','Output transport',4,0,'',7,'Выходной транспорт','','Вихідний транспорт','','');
 INSERT INTO tmplib_DevLib_io VALUES('mbBase','this','Object',4,0,'',8,'Объект','','Об''єкт','','');
 INSERT INTO tmplib_DevLib_io VALUES('MTP4D','zeroP','Set zero',3,32,'',4,'Установить ноль','','Встановити нуль','','');
@@ -18460,24 +18544,24 @@ INSERT INTO tmplib_LowDevLib_io VALUES('UC96','Tm','Time, seconds',1,16,'',12,'�
 INSERT INTO tmplib_LowDevLib_io VALUES('UC96','clear','Clear',3,32,'',15,'Очистити','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('UC96','this','Object',4,0,'',16,'Об''єкт','Объект','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('UC96','W','Watts',2,16,'',7,'Вати','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('UC96','noDataTm','No data detection time, seconds',1,64,'60',2,'Час виявлення відсутності даних, секунд','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('UC96','noDataTm','No data detection time, seconds',1,64,'10',2,'Час виявлення відсутності даних, секунд','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('UC96','R','Resistance, Om',2,16,'',8,'Опір, Ом','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','transport','Transport',0,64,'Serial.S1BP:/dev/rfcomm2:9600||1000:40-20',0,'Транспорт','Транспорт','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','dev','Device to bind
 Like to "40:2B:6D:EF:48:A7" for binding by "rfcomm bind {N} 40:2B:6D:EF:48:A7".',0,64,'',1,'Пристрій для зв''язування
 На кшталт "40:2B:6D:EF:48:A7" для зв''язування за допомогою "rfcomm bind {N} 40:2B:6D:EF:48:A7".','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','noDataTm','No data detection time, seconds',1,64,'60',2,'Час виявлення відсутності даних, секунд','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','noDataTm','No data detection time, seconds',1,64,'10',2,'Час виявлення відсутності даних, секунд','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','V','Volts',2,16,'',3,'Вольти','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','A','Amperes',2,16,'',4,'Ампери','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','W','Watts',2,16,'',5,'Вати','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','T','Temperature, °С',1,16,'',9,'Температура, °С','Температура, °С','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','Tm','Time, seconds',1,16,'',10,'Час, секунди','Время, секунд','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','clear','Clear',3,32,'',11,'Очистити','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','this','Object',4,0,'',13,'Об''єкт','Объект','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','T','Temperature, °С',1,16,'',10,'Температура, °С','Температура, °С','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','Tm','Time, seconds',1,16,'',11,'Час, секунди','Время, секунд','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','clear','Clear',3,32,'',12,'Очистити','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','this','Object',4,0,'',14,'Об''єкт','Объект','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','KWh','Energy, KWh',2,16,'',6,'Енергія, кВт*годин','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','Hz','Frequency, Hz',2,16,'',7,'Частота, Гц','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','Pf','Power factor, Pf',2,16,'',8,'Фактор потужності, Pf','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','power','Power mode switch Off/Auto/On',3,32,'',12,'Перемкнути режим живлення Вимкн/Авто/Увімкн','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','Hz','Frequency, Hz',2,16,'',8,'Частота, Гц','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','Pf','Power factor, Pf',2,16,'',9,'Фактор потужності, Pf','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','power','Power mode switch Off/Auto/On',3,32,'',13,'Перемкнути режим живлення Вимкн/Авто/Увімкн','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','transport','Transport',0,64,'1Wire:/dev/ttyS0',0,'Транспорт','Транспорт','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','tmResc','Rescan period, seconds',2,64,'60',2,'Період сканування, секунд','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','tryEVAL','Tries after which set value to EVAL',1,64,'3',4,'Спроб, після яких встановлювати значення у EVAL','','','','');
@@ -18495,6 +18579,7 @@ INSERT INTO tmplib_LowDevLib_io VALUES('1W','addr','Address of the I2C driver
 [24...27] - для DS2482-100','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','adapterS','Type of the detected adaptor',0,16,'No detected',5,'Тип виявленого адаптеру','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','tr','Вихідний транспорт',4,1,'',9,'Вихідний транспорт','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','setKWh','Set Energy, KWh',2,32,'',7,'Встановити Енергію, кВтГодин','','','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_tests_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"FLAGS" INTEGER DEFAULT '' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_tests_io VALUES('ai_simple','val_cod','Value''s source code',1,128,'',0,'Вихідний код значення','','Исходный код значения','','');
 INSERT INTO tmplib_tests_io VALUES('ai_simple','val','Value',2,16,'0',1,'Значення','','Значение','','Вредност');
@@ -21013,25 +21098,29 @@ The ATORCH S1BP is low-cost AC energy measurement device with supporting a decen
 
 The device sends data packages not at a request and just after establishing the connection, that is broadcasting with one second period.
 
+!! The "Energy (KWh)" field is the local absolute counter with saving at change, due to the limit of the counters in float resolution, that is saturation the source counter on value more 2000. For setting the local absolute counter added the "Set Energy, KWh" field and the source counter is reset at the month begin or achieving its value 1000.
+
 Author: Roman Savochenko <roman@oscada.org>
-Total complexity: 0.1 HD
-Version: 1.0.0
+Total complexity: 0.2 HD
+Version: 1.1.0
 License: GPLv2','Шаблон BlueTooth інтерфейсу ATORCH S1BP
 
 ATORCH S1BP є недорогим пристроєм вимірювання енергії змінного струму (AC) із підтримкою достатньої колекції властивостей, як і контролем через Bluetooth. Цей шаблон реалізує команду очищення даних і перемикання режиму живлення, як і збір даних через Bluetooth інтерфейс пристрою.
 
 Пристрій надсилає пакети даних не за запитом, а просто розсилає із періодом у одну секунду після встановлення підключення.
 
+!! Поле "Енергія (KWh)" є локальним абсолютним лічильником зі збереженням при зміні, через обмеження цих лічильників у роздільній здатності реального (float), тобто насичення первинного лічильника на значенні більше 2000. Для встановлення локального абсолютного лічильника додано поле "Встановити Енергію, кВтГодин" і первинний лічильник скидається на початку місяця або за досягненням значення у 1000.
+
 Автор: Роман Савоченко <roman@oscada.org>
-Загальна працемісткість: 0.1 ЛД
-Версія: 1.0.0
+Загальна працемісткість: 0.2 ЛД
+Версія: 1.1.0
 Ліцензія: GPLv2',10,0,'JavaLikeCalc.JavaScript
 if(f_start) {
 	isBound = -1;
 	tr = false;
-	dataTm = SYS.time();
-	V = A = W = R = T = Ah = Wh = Tm = EVAL;
-	clear = power = false;
+	dataTm = schedResTm = SYS.time();
+	V = A = W = R = T = Ah = Tm = KWh_ = setKWh = EVAL;
+	clear = power = toSave = false;
 	conCntr = 0;
 }
 
@@ -21041,10 +21130,12 @@ if(f_stop || (tr && (SYS.time()-dataTm) > noDataTm)) {
 	conCntr++;
 	dataTm = SYS.time();
 	if(tr) tr.start(false);
-	if(isBound >= 0)	{ SYS.system("rfcomm release "+isBound, true); isBound = -1; }
+	if(isBound >= 0) { SYS.system("rfcomm release "+isBound, true); isBound = -1; }
 
 	tErr = "2:"+tr("No data, reconnection. Switch to the first screen of the device for the data receive!");
-	V = A = W = KWh = Hz = Pf = T = Tm = EVAL;
+	V = A = W = Hz = Pf = T = Tm = EVAL;
+
+	if(f_stop && toSave) SYS.cntrReq(SYS.XMLNode("save").setAttr("path",this.nodePath()+"/%2fobj").setAttr("force","1"));
 }
 else {
 	if(isBound < 0 && dev.match("^[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}$").length &&
@@ -21073,7 +21164,7 @@ else {
 				A = (io.read("uint32",1)&0xFFFFFF)/1000;
 				io.pos -= 1;
 				W = (io.read("uint32",1)&0xFFFFFF)/10;
-				KWh = io.read("uint32",1)/100;
+				tVl = io.read("uint32",1)/100;
 				io.pos += 3;
 				Hz = io.read("uint16",1)/10;
 				Pf = io.read("uint16",1)/1000;
@@ -21081,18 +21172,26 @@ else {
 				Tm = io.read("uint16",1)*3600 + io.read("uint8",1)*60 + io.read("uint8",1);
 
 				ibuf = ibuf.slice(36);
+
+				// Processing the local energy counter
+				if(KWh_ != EVAL && tVl > KWh_) { KWh += (tVl-KWh_); toSave = true; }
+				KWh_ = tVl;
+
 			} else ibuf = "";
 
 		if(clear) { clear = false; tr.messIO("\xff\x55\x11\x03\x01\x00\x00\x00\x00\x51", 0, 0); }
 		if(power) { power = false; tr.messIO("\xff\x55\x11\x03\x02\x00\x00\x00\x00\x52", 0, 0); }
+		if(setKWh != EVAL) KWh = setKWh, setKWh = EVAL, toSave = true;
+		if(SYS.time() >= SYS.cron("0 0 1 * *",schedResTm) || (KWh_ != EVAL && KWh_ > 1000))
+			clear = true, schedResTm = SYS.time(), KWh_ = EVAL;
 	}
 }
 
 if(tErr.length) {
 	f_err = tErr + " ";
-	V = A = W = KWh = Hz = Pf = T = Tm = EVAL;
+	V = A = W = Hz = Pf = T = Tm = EVAL;
 } else f_err = "0:";
-f_err += tr("Reconnects %1, left %2s.").replace("%1",conCntr.toString()).replace("%2",(noDataTm-(SYS.time()-dataTm)).toString());','',1740069928);
+f_err += tr("Reconnects %1, left %2s.").replace("%1",conCntr.toString()).replace("%2",(noDataTm-(SYS.time()-dataTm)).toString());','',1775572294);
 INSERT INTO tmplib_LowDevLib VALUES('1W','1-Wire','1-Дріт','One Wire sensors bus implementing by 1Wire adaptors DS9097, DS9097U (DS2480B) on the bus RS232 and by the chip DS2482-100 on the bus I2C. Supported direct and parasite powering for the temperature sensors.
 
 Supported 1Wire devices: DS1820, DS1820/DS18S20/DS1920 (not tested), DS1822 (not tested), DS2413, DS2408, DS2450, DS2438.
@@ -21791,4 +21890,892 @@ oscada.org і він підключається до вашого хоста л�
 
 !!!! Для роботи цієї функції із Сервером OpenSCADA, ця станція мусить бути підключена до Інтернет !!!','oscada.org:3145:2','SelfSystem',0,'<prms MaxClients="20" MaxClientsPerHost="0" InBufLen="0" MSS="0" KeepAliveReqs="0" KeepAliveTm="60" TaskPrior="0" />
 ');
+CREATE TABLE IF NOT EXISTS 'flb_Json' ("ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"START" INTEGER DEFAULT '1' ,"MAXCALCTM" INTEGER DEFAULT '10' ,"PR_TR" INTEGER DEFAULT '0' ,"FORMULA" TEXT DEFAULT '' ,"TIMESTAMP" INTEGER DEFAULT '0' , PRIMARY KEY ("ID"));
+INSERT INTO flb_Json VALUES('areBracketsBalanced','areBracketsBalanced','Function for checking that brackets is balansed. 
+
+tests thats return true: "[{}]", "{[]}", "[]{}", "{}[]", "" 
+tests thats return false: "{", "[][", "[}",  
+
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.2
+License: GPLv2
+',1,10,0,'var Stack = new Array(); //LIFO
+
+for(i = 0; i < input.length; i++){
+	curChar = input.charAt(i);
+	if (curChar=="{" || curChar=="[" ){
+		Stack.push(curChar);
+		continue;
+	}
+	if (curChar=="}" || curChar=="]" ) {
+		if (!Stack.length) return false;// Stack is empty, unpaired closing braket  
+		openBracket = Stack.pop();
+		if (openBracket == "{" && curChar == "]") return false;
+		if (openBracket == "[" && curChar == "}") return false;
+	}
+}
+return !Stack.length; // test on unpaired opening brakets',1774624573);
+INSERT INTO flb_Json VALUES('decode_unicode_esc','','auxiliary function
+decode ''unicode_escape'' in any text. replace every /uXXXX to  UTF8-symbol
+
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.1
+License: GPLv2',1,10,0,'output = input;
+
+// find first "\uXXXX in t", where XXXX is 4-digit hex integer
+// int search( RegExp pat ); — searches into the string by the "RegExp"
+// pattern pat. Returns found substring position or "-1" for else.
+
+while((pos = output.search(new RegExp("[\\\\]+[u]+[\\da-fA-F]{4}"))) != -1){
+
+//string substring( int beg, int end ); — returns the string extracted from the 
+//original one starting from the beg position and ending before the end (not included)
+
+//int toInt( int base = 0 ); — converts this string to an integer number
+// in accordanc with base
+
+	CharUTF=output.substring(pos+2,pos+6).toInt(16);
+
+//string replace( int pos, int n, string str ); — replaces substring 
+//into the position pos and length n to the string str.
+//string strFromCharUTF([string type = "UTF-8",] int char1, int char2, int char3, ...);
+// — creates a string from UTF symbols char1, char2 ... charN.
+
+	output = output.replace( pos, 6, SYS.strFromCharUTF(CharUTF));
+}
+
+',1774624573);
+INSERT INTO flb_Json VALUES('deserialize','deserialize','Function for deserialization (load/import) openscada object(array) from json string. 
+The function can process objects or arrays. but it can’t process single values: 
+"Hello, world!" (str)
+42 (number)
+true (boolean value)
+
+
+
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.2
+License: GPLv2',1,10,0,'delete output;
+err=""; Debug="";
+///////////////Begin of Clearning part
+str="";
+inside_string = false;
+for(i = 0; i < input.length; i++){
+	curChar = input.charAt(i);
+	if (curChar=="\"") 
+		if  ((input.charAt(i-1)!="\\")|| //  ..." "... ...\\" - good end or start of strings
+				((input.charAt(i-1)=="\\")&& //  ...\"... shielded " in string - not end or start 
+				(input.charAt(i-2)=="\\"))){ // 
+			inside_string = !inside_string;
+		}
+	if(!inside_string){
+		//skip whitespases: 
+		if (curChar=="\n" || curChar=="\r" || curChar=="\t" || curChar==" ") continue; 
+		if (curChar=="/" || curChar=="*") {err="i="+i+" :illegal character"; break;}
+		if (curChar=="''" || curChar=="`") {err="i="+i+" :illegal quote"; break;} // 
+	}
+ 	str+=curChar;
+}
+///////////////End of Clearning part
+
+i=0;
+
+//this function should be call, when i points to the next character after the srart ''"''
+//and after correct execution i points on the character are the next character after finish ''"''
+//int i and string str must be global variable
+function readString(){
+ 	rez="";
+	while((curChar = str.charAt(i++)) != "\"") {
+		if (i>str.length) {err="i="+i+": \" is absent"; return null;}
+		if(curChar=="\\"){
+			nextChar = str.charAt(i++);
+			if (nextChar=="\"") rez+="\"";
+			if (nextChar=="\\") rez+="\\";
+			if (nextChar=="/")  rez+="/";
+			if (nextChar=="b")	rez+="\b";
+			if (nextChar=="f")	rez+="\f";
+			if (nextChar=="n")	rez+="\n";
+			if (nextChar=="r")	rez+="\r";
+			if (nextChar=="t")	rez+="\t";
+			if (nextChar=="u") { 
+				buf = str.substring(i,i+4);
+				if (buf.search(new RegExp("^[\\da-fA-F]{4}")) == -1){
+					err= "i="+i+",buf=''"+buf+"'' wrong XXXX after \u"; return null;}
+				CharUTF = buf.toInt(16);
+				i+=4;
+				rez+=SYS.strFromCharUTF(CharUTF);
+			}
+		}
+		else rez+=curChar;
+	}
+	return rez;
+}
+
+function readValue(){
+	curChar = str.charAt(i);
+	if (curChar=="{") { 
+	var dict = new Object();
+		if (str.charAt(i+1) != "}") //check for empty {}
+			while((curChar = str.charAt(i)) != "}") {
+				i+=2; //skip ''{"''
+				key=readString();
+				if (str.charAt(i) != ":") {
+					err="i="+i+"  '':'' is absent"; return null;}
+				else {
+					i++;dict[key]=readValue();
+					if (i>str.length) {err="i="+i+": ''}'' is absent"; return null;}
+				}
+			}
+		else i++;  //for empty {} need pass }
+		i++;
+		return dict;
+	}
+	if	 (curChar=="[") { //Array
+		var list = new Array();
+		if (str.charAt(i+1) != "]") //check for empty []
+			while((curChar = str.charAt(i)) != "]") {
+				i++;
+				list.push(readValue());
+				if (i>str.length) {err="i="+i+": '']'' is absent"; return null;}
+			}
+		else i++;  //for empty [] need pass ]
+		i++;
+		return list;
+	}
+	if	 (curChar=="\"") { //readString
+		i++; // skip begin ''"''
+		return readString();
+		if (i>str.length) {err="i="+i+">str.length"; return null;}
+	}
+	if	(curChar.search(new RegExp("[\\-\\dtfn]")) != -1) { //NumberOrLiteral
+		buf="";
+		while((curChar.search(new RegExp("[\\,\\}\\]]")) == -1)){
+			if (i>str.length) {err="i="+i+": '','' ''}'' '']'' is absent"; return null;}
+			buf+=curChar; i++; curChar = str.charAt(i);
+	
+		}	
+		buf=buf.trim(); curChar = str.charAt(i);
+		if (buf=="null") { return null;}
+		if (buf=="true")  { return true;}
+		if (buf=="false") { return false;}
+		if (buf.isNaN()) {err="i="+i+"buf=''"+buf+"'', isNaN and is not literal"; return null;}
+		if (buf.search(new RegExp("[Ee.]"))!=-1){	 return buf.toReal();	}
+		else {	 return buf.toInt();}
+	}
+	err ="Something wrong near i="+i;
+}
+
+if (err == "") // check problem from clearing 
+	output = readValue();
+if (err != "") // check problem deserialization 
+	output = null;',1774624573);
+INSERT INTO flb_Json VALUES('encode_unicode_esc','','auxiliary function
+ecode UTF8-symbol   to ''unicode_escape'' in text. 
+replace every symbol with code > 127 to  /uXXXX 
+
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.3
+License: GPLv2',1,10,0,'// Аркадий
+// \u0410\u0440\u043a\u0430\u0434\u0438\u0439
+/*
+ string charAt( int symb, string type = "" ); — extracts from the string the symbol
+ symb for the type. These types of the symbol are supported: ""-ASCII and raw one 
+byte code, UTF-8, UTF-16, UTF-32. In the case of UTF-8, the symbol position symb is 
+changed to the next symbol position due to length of this symbols type is variable one.
+
+int charCodeAt( int symb, string type = "" ); — extracts from the string the symbol
+ code symb for the type. These types of the symbol are supported: ""-ASCII and raw 
+one byte code, UTF-8, UTF-16, UTF-16LE, UTF-16BE, UTF-32, UTF-32LE, UTF-32BE. In the
+ case of UTF-8, the symbol position symb is changed to the next symbol position due 
+to length of this symbols type is variable one.
+*/
+output = "";
+
+for(i = 0; i < input.length; ){ // increment i in input.charAt(i,"UTF-8")
+	curChar = input.charAt(i,"UTF-8");
+	charCode = curChar.charCodeAt(0,"UTF-8"); 
+	if (charCode > 127){ 
+		output += "\\u" + charCode.toString(16, 4) ; // hex , len = 4 
+	}
+	else {
+		output +=  curChar;
+	}
+}
+
+return output;
+',1774624573);
+INSERT INTO flb_Json VALUES('getOneValue','','Function for getting one value without recursion. You can define expected type
+
+path is array like:
+var path = new Array("sensors",2,"value");
+where string is object key, integer is array element. array starts at 0
+
+expectedType: {"string","number","int","real","boolean"}
+
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.2
+License: GPLv2',1,10,0,'delete output;
+err=""; Debug="";
+///////////////Begin of Clearning part
+str="";
+inside_string = false;
+for(i = 0; i < input.length; i++){
+	curChar = input.charAt(i);
+	if (curChar=="\"") 
+		if  ((input.charAt(i-1)!="\\")|| //  ..." "... ...\\" - good end or start of strings
+				((input.charAt(i-1)=="\\")&& //  ...\"... shielded " in string - not end or start 
+				(input.charAt(i-2)=="\\"))){ // 
+			inside_string = !inside_string;
+		}
+	if(!inside_string){
+		//skip whitespases: 
+		if (curChar=="\n" || curChar=="\r" || curChar=="\t" || curChar==" ") continue; 
+		if (curChar=="/" || curChar=="*") {err="i="+i+" :illegal character"; break;}
+		if (curChar=="''" || curChar=="`") {err="i="+i+" :illegal quote"; break;} // 
+	}
+ 	str+=curChar;
+}
+///////////////End of Clearning part
+ 
+//this function should be call, when i points to the next character after the srart ''"''
+//and after correct execution i points on the character are the next character after finish ''"''
+//int i and string str must be global variable
+function readString(){
+ 	rez="";
+	while((curChar = str.charAt(i++)) != "\"") {
+		if (i>str.length) {err="i="+i+": \" is absent"; return null;}
+		if(curChar=="\\"){
+			nextChar = str.charAt(i++);
+			if (nextChar=="\"") rez+="\"";
+			if (nextChar=="\\") rez+="\\";
+			if (nextChar=="/")  rez+="/";
+			if (nextChar=="b")	rez+="\b";
+			if (nextChar=="f")	rez+="\f";
+			if (nextChar=="n")	rez+="\n";
+			if (nextChar=="r")	rez+="\r";
+			if (nextChar=="t")	rez+="\t";
+			if (nextChar=="u") { 
+				buf = str.substring(i,i+4);
+				if (buf.search(new RegExp("^[\\da-fA-F]{4}")) == -1){
+					err= "i="+i+",buf=''"+buf+"'' wrong XXXX after \u"; return null;}
+				CharUTF = buf.toInt(16);
+				i+=4;
+				rez+=SYS.strFromCharUTF(CharUTF);
+			}
+		}
+		else rez+=curChar;
+	}
+	return rez;
+}
+
+i=0;nesting=0;
+
+
+while ((i<str.length) && (nesting<path.length)){
+	if (typeof(path[nesting])=="string"){ //find object
+		if ((curChar = str.charAt(i)) != "{"){
+			err="i="+i+"  ''{'' is absent"; return null;
+		}
+		f="\""+path[nesting]+"\":";
+		indexOf = str.indexOf(f,i);
+		if (indexOf == -1) {
+			err="i="+i+" key "+f+" is absent"; return null;
+		}
+
+		i = indexOf+f.length; //i points on { or [ or value for next step
+		curChar = str.charAt(i);
+		nesting++;
+	}
+
+	if (typeof(path[nesting])=="int"){ //find array
+		if ((curChar = str.charAt(i)) != "["){
+			err="i="+i+"  ''['' is absent"; return null;
+		}
+		f=path[nesting]; nestingObjInArray=0;
+		if (f) 
+			while(f) {
+				curChar = str.charAt(i);
+				if (curChar=="{") nestingObjInArray++;
+				if (curChar=="}") nestingObjInArray--;
+				if (curChar=="," && !nestingObjInArray) f--;
+				i++;
+			}
+		else i++; // for value #0
+		curChar = str.charAt(i);
+		nesting++; //i points on { or [ for next step
+	}
+}
+
+if	 (curChar=="\"") { //readString
+	i++; // skip begin ''"''
+	if ((expectedType=="string")||(expectedType==""))
+		return readString();
+	else {err ="Find string, but expected another"; return null;}
+}
+if	(curChar.search(new RegExp("[\\-\\dtfn]")) != -1) { //NumberOrLiteral
+	buf="";
+	while((curChar.search(new RegExp("[\\,\\}\\]]")) == -1)){
+		if (i>str.length) {err="i="+i+": '','' ''}'' '']'' is absent"; return null;}
+
+		buf+=curChar; i++; curChar = str.charAt(i);	
+	}	
+	buf=buf.trim(); curChar = str.charAt(i); output = buf;
+	if (buf=="null") 
+		if (expectedType=="")
+			 return null;
+		else {err ="Find null, but expected another"; return null;}	
+	
+	if (buf=="true")
+		if ((expectedType=="boolean")||(expectedType==""))
+			return true;
+		else {err ="Find boolean, but expected another"; return null;}	
+	if (buf=="false") 
+		if ((expectedType=="boolean")||(expectedType==""))
+	 		return false;
+		else {err ="Find boolean, but expected another"; return null;}	
+	if (buf.isNaN()) {err="i="+i+"buf=''"+buf+"'', isNaN"; return null;}
+	if (buf.search(new RegExp("[Ee.]"))!=-1){	 
+		if ((expectedType=="real")||(expectedType=="number")||(expectedType=="")){
+			return buf.toReal();
+		}	
+		else {err ="Find real, but expected another"; return null;}
+	}
+	else {
+		if ((expectedType=="int")||(expectedType=="number")||(expectedType=="")){
+			return buf.toInt();
+		}
+		else {err ="Find int, but expected another"; return null;}
+	}
+}
+err ="Something wrong near i="+i;
+return null;
+',1774624573);
+INSERT INTO flb_Json VALUES('getOneValue_test','','',1,10,0,'err="";
+
+//Test1. strange object 
+/* past this to input
+{"10^18":1000000000000000000,"EVals":[null,null,null,null,null,null],"empty":{"array":[],"object":{}},"html":["&gt;","&lt;","&quot;","&amp;","&apos;"],"tost2":[true,"ardiy","&>","\\t",300000000,4e+80,"string\"with@dog","reverse solidus \\",false,["Grave accent `",6,7,"123\n567"]],"tost4":{"3":"http://oscada.org","@":"x","false":"\u0410\u0440\u043a\u0430\u0434\u0438\u0439","true":"Аркадий ","two":3.14159265358979,"twonytwo":["reverse solidus \\","solidus /","backspace \b o_0","formfeed \f"]},"whitespases":{"carriage Return":"\r","horizontal tab":"\t","linefeed":"\n","spase":" "}}
+*/
+//var path = new Array("tost4","twonytwo",0); //must return "reverse solidus \\"
+//var path = new Array("tost10","twonytwo",0); //wrong path / value is not exist
+//output = DAQ.JavaLikeCalc.lib_Json.getOneValue(input,path,err,"string"); 
+
+output = DAQ.JavaLikeCalc.lib_Json.getOneValue(input,new Array("tost4","twonytwo",0),err,"string"); 
+//output = DAQ.JavaLikeCalc.lib_Json.getOneValue(input,path); 
+
+
+//Test2. something from narodmon
+/* past this to input
+{"sensors":[{"id":125,"value":21.38,"time":1373440618,"changed":false,"trend":"potato"},
+{"id":1168,"value":24.6,"time":1373440795,"changed":true,"trend":"rise"},
+{"id":1169,"value":23.2,"time":1373440795,"changed":false,"trend":"up"}]}
+*/
+//var path = new Array("sensors",0,"value"); // must return 23.2 
+//output = DAQ.JavaLikeCalc.lib_Json.getOneValue(input,path,err,"real"); 
+
+
+
+
+
+',1774624573);
+INSERT INTO flb_Json VALUES('pretty','pretty','Function for represents json in hierarchical form. If necessary choose tabulation and decoding to utf-8.
+
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.1
+License: GPLv2
+',1,10,0,'function multiply(str, n) {a=""/*+n*/; for(i=0;i<n;i++) a+=str; return a; }
+
+if (decode_unicode)
+	input = DAQ.JavaLikeCalc.lib_Json.decode_unicode_esc(input); 
+
+nesting = 0; 
+inside_string = false;
+output="";
+for(i = 0; i < input.length; i++){
+	curChar = input.charAt(i);
+	
+	if (curChar=="\"") 
+		if  ((input.charAt(i-1)!="\\")|| //  ..." "... ...\\" - good end or start of strings
+				((input.charAt(i-1)=="\\")&& //  ...\"... shielded " in string - not end or start 
+				(input.charAt(i-2)=="\\"))){ // 
+			inside_string = !inside_string;
+		}
+	if(!inside_string){
+		//skip old whitespases: 
+		if (curChar=="\n" || curChar=="\r" || curChar=="\t" || curChar==" ") continue; 
+
+
+		// object or array
+		if (curChar=="{" || curChar=="[") {
+			nextChar=input.charAt(i+1);
+			if ((curChar=="{" && nextChar=="}")|| //empty object
+				  (curChar=="[" && nextChar=="]")){ //empty array
+				output+=curChar+nextChar;
+				i++;
+				continue;
+			}
+			else{
+				nesting++; 
+				output+=curChar+"\n";
+				output+=multiply(tab,nesting);
+				continue;
+			}
+		}
+		if ((curChar==":") && !inside_string) {
+			output+= curChar+" ";
+			continue;
+		}
+		if ((curChar==",") && !inside_string) {
+			output+= curChar+"\n";
+			output+=multiply(tab,nesting);  
+			continue;
+		}	
+		if (curChar=="}" || curChar=="]") {
+			nesting--; 
+			output+= "\n";
+			output+=multiply(tab,nesting); 		
+			output+=curChar; 
+			continue;
+		}
+	}
+	output+= curChar;
+}
+
+',1774624573);
+INSERT INTO flb_Json VALUES('searchFirstJson','searchFirstJson','Function for searchig first json object. ignores the line after the end of the first json. This way it searches for json and ignores subsequent binary data. [{}][ returns true.
+	You can use this to create a protocol with a header in the form of json and arrays of binary data. when the function finds a header, then the end of the packet is expected by the size of the data in the header
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.3
+License: GPLv2
+',1,10,0,'var Stack = new Array(); //LIFO
+
+for(i = 0; i < input.length; i++){
+	curChar = input.charAt(i);
+	if (curChar=="{" || curChar=="[" ){
+		if (!Stack.length) begin = i; //first opening braket
+		Stack.push(curChar);
+		continue;
+	}
+	if (curChar=="}" || curChar=="]" ) {
+		if (!Stack.length) return false;// Stack is empty, unpaired closing braket  
+		openBracket = Stack.pop();
+		if (openBracket == "{" && curChar == "]") return false;
+		if (openBracket == "[" && curChar == "}") return false;
+		if (!Stack.length) {
+			end = i; // closing braket paired to first opening braket
+			return true; // 
+		}
+	}
+}
+return false; // nothing found',1774624573);
+INSERT INTO flb_Json VALUES('selfTest','','The function converts a json string to an openscada object, then back to a json string. Formatting characters are added for hierarchical presentation. After that, an external python script compares the initial JSON with the received one.
+
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.3
+License: GPLv2',1,10,0,'encodedString = DAQ.JavaLikeCalc.lib_Json.encode_unicode_esc(input);
+outputObject = DAQ.JavaLikeCalc.lib_Json.deserialize(input,deser_err);
+outputString = DAQ.JavaLikeCalc.lib_Json.serialize(outputObject);
+outputString = DAQ.JavaLikeCalc.lib_Json.pretty(outputString,true); // true == decode_unicode_esc
+
+
+SYS.system("mkdir tmp");
+SYS.fileWrite("tmp/A.json",input);
+SYS.fileWrite("tmp/B.json",outputString);
+
+python_answer=SYS.system("python3 ~/.openscada/json/is-json-equal.py tmp/A.json tmp/B.json");
+SYS.system("rm tmp/A.json; rm tmp/B.json;"); 
+SYS.system("rmdir tmp"); //rmdit can''t del not empty dir  
+
+
+',1774624573);
+INSERT INTO flb_Json VALUES('serialize','','Function for serialization (save/export) openscada object(array) to json string. 
+without converting unicode to  "\uXXXX"
+
+Author: Arkadii Kysil <arcsin@online.ua>
+Version: 0.3
+License: GPLv2',1,10,0,'
+function strEncode4JSON(str){ 
+	strJSON="";
+	// ??????
+	// maybe here need convert UTF8 chars to \uXXXX
+	// but test pasted with/without this
+	for(i = 0; i < str.length; i++){
+		curChar = str.charAt(i);
+		if (curChar=="\"") {strJSON+="\\\""; continue;}
+		if	 (curChar=="\\") {strJSON+="\\\\"; continue;}
+		//if (curChar=="\/") {strJSON+="\\\/"; continue;}  //?? test pasted with/without this
+		if (curChar=="\b") {strJSON+="\\b";  continue;}
+		if (curChar=="\f") {strJSON+="\\f";  continue;}
+		if (curChar=="\n") {strJSON+="\\n";  continue;}
+		if (curChar=="\r") {strJSON+="\\r";  continue;}
+		if (curChar=="\t") {strJSON+="\\t";  continue;}
+		// \u in JLC.Object stored without reverse solidus \  
+		// and before adding RegExp it was founding each "u"
+		if ((curChar=="\u") && (str.substring(i+1,i+5).search(new RegExp("[\\da-fA-F]{4}",""))!=-1))
+			{strJSON+="\\u";  continue;} 
+		strJSON+=curChar;
+	}
+	return strJSON; 
+}
+
+function writeValue(value, isArrayItem, index){
+	type = typeof(value); //object array int real boolean string
+	if (!isArrayItem) output+="\""+index+"\""+":";
+	if (type == "object"){
+	 	output+="{";
+		for(var i in value){
+			writeValue(value[i], false, i);
+			output+=",";
+		}
+		if (output.slice(-1) ==",") //check if object is not empty 
+			output = output.replace(output.length-1,1,""); //del last comma 
+		output+="}";//close object 
+	}
+	if (type == "array"){
+		output+="[";
+		for(i = 0;i<value.length;i++){
+			writeValue(value[i], true, i);
+			output+=",";
+		}
+		if (output.slice(-1) ==",") //check if array is not empty 
+			output = output.replace(output.length-1,1,""); //del last comma 
+		output+="]";//close array 
+	} 
+	if (type == "int") output+=(value.isEVal())?"null":value.toString();
+	if (type == "real") { //typeof(null)==real
+		if (value.isEVal()) output+="null"; //null
+		else output+=value; //real
+	}
+	if (type == "boolean") output+=(value.isEVal())?"null":value.toString(); //"EVal_BOOL".toString()==true 0_o 
+	if (type == "string") output+=(value.isEVal())?"null":"\""+strEncode4JSON(value)+"\"";
+}
+
+output=""; 
+writeValue(input, true, null);
+',1774624573);
+INSERT INTO flb_Json VALUES('serialize_test','','',1,10,0,'// test for Array
+//input=new Array(); input[0]=123;
+
+// test for Object
+input["10^18"]=1000000000000000000;
+input["tost2"] = new Array(true,"ardiy","&>","\\t",3e8,4e80,"string\"with@dog","reverse solidus \\");
+input["tost2"].unshift(100);
+//so input["tost2"][7] is empty, but storage as ''<bool>0</bool>''
+input["tost2"][8] = false; 
+input["tost2"][9] = new Array("Grave accent `",6,7); 
+input["tost2"][9].push("123\n567");
+input["tost4"] = new Object();
+input["tost4"]["@"] = "x";
+input["tost4"]["two"] = pi;
+input["tost4"]["twonytwo"] = new Array("reverse solidus \\","solidus \/","backspace \b o_0","formfeed \f");
+input["tost4"]["3"] = "http://oscada.org";
+input["tost4"]["true"] = "Аркадий "; //utf8? but it good
+input["tost4"]["false"] = "\u0410\u0440\u043a\u0430\u0434\u0438\u0439";
+input["whitespases"]=new Object();
+input["whitespases"]["spase"]=" ";
+input["whitespases"]["linefeed"]="\n";
+input["whitespases"]["carriage Return"]="\r";
+input["whitespases"]["horizontal tab"]="\t";
+input["html"] = new Array("&gt;","&lt;","&quot;","&amp;","&apos;");
+input["EVals"] = new Array(EVAL_BOOL,EVAL_INT,EVAL_REAL,EVAL_STR,EVAL,null);
+input["empty"] = new Object();
+input["empty"]["object"] = new Object();
+input["empty"]["array"] = new Array();
+
+
+
+output=DAQ.JavaLikeCalc.lib_Json.serialize(input);
+
+if (pretty)
+output = DAQ.JavaLikeCalc.lib_Json.pretty(output,decode_unicode); 
+
+//SYS.messDebug("test","Props test");
+
+
+
+
+',1774624573);
+INSERT INTO flb_Json VALUES('test','','',1,10,0,'//rez = "value = \"123\"".replace(new RegExp("\"([^\"]*)\"","g"),"``$1''''"));
+//ArStr = input.replace(0,2,"").split("\u"); //remove first "\u"
+//ArInt = new Array(); ArInt[0]=42;
+//output=input.slice(-1);
+//for(i = 0; i < ArStr.length; i++){
+//ArInt[i] = ArStr[i].toInt(16);
+//output += SYS.strFromCharUTF(ArStr[i].toInt(16));
+//}
+output1 = "";
+
+for(i = 0; i < input.length; i++){
+	t = i;
+	curChar = input.charAt(i);
+	charCode = input.charCodeAt(t,"UTF-8"); 
+	if (charCode > 127){ 
+		output1 += "\\u" + charCode.toString(16, 4) ; // hex , len = 4 
+		flo = charCode.toString(16, 4);  
+	}
+	else 
+		output1 +=  "!";
+}
+return output1;
+//output = ((curChar=="-") || ((curChar>= "0") && (curChar<="9")));
+//return true;
+/*
+function frac1(i) {
+counter(1);
+if (i<=1) return 1;
+else return i*(i-1);
+}
+
+function counter(i){
+output+=i.toString();
+}
+*/
+//output = SYS.strFromCharUTF(ArInt[0],ArInt[2],ArInt[2],ArInt[3],ArInt[4],ArInt[5],ArInt[6]);
+//flo = input.toReal();
+
+//output = DAQ.JavaLikeCalc.lib_Json.serialize(ArInt);
+
+/*
+for validate	
+	if((curChar =="\\")&&(i+1<str.length)) {
+			strJSON+="A";
+			nextChar = str.charAt(i+1);	
+			if ((nextChar=="\"") || (nextChar=="\\") || (nextChar=="\/") ||
+					(nextChar=="\b") || (nextChar=="\f") || (nextChar=="\n") ||
+					(nextChar=="\r") || (nextChar=="\t") || (nextChar=="\u") ){
+				strJSON+="!"+"!"+nextChar; 
+				i++; continue;
+			}*/
+
+//SYS.messDebug("test","Props test");',1774624573);
+INSERT INTO flb_Json VALUES('test1','','',1,10,0,'
+/*
+
+auxiliary old decoder
+decode ''unicode escape''. work only with clear string such 
+"\u0410\u0440\u043a\u0430\u0434\u0438\u0439"
+
+ArStr = input.substring(2).split("\u"); //remove first "\u" and split to array
+output="";
+for(i = 0; i < ArStr.length; i++){
+	output += SYS.strFromCharUTF(ArStr[i].toInt(16));
+}
+*/
+
+
+output1 = "";
+output2 = "input.length=" + input.length + "\n";
+//	charCode = input.charCodeAt(nesting,"UTF-8"); 
+//output1 = charCode.toString(16, 4);
+
+for(i = 0; i < input.length; ){
+	output2 += "i=" + i + "\n";
+	t = i;
+	curChar = input.charAt(i,"UTF-8");
+	
+	charCode = curChar.charCodeAt(0,"UTF-8"); 
+	output2 += "curChar=" + curChar + "\t" + "charCode=" + charCode + "\n";
+	if (charCode > 127){ 
+	 	output2 += "ich bin if, i =  " + i + "\n";
+		output1 += "\\u" + charCode.toString(16, 4) ; // hex , len = 4 
+		flo = charCode.toString(16, 4);  
+	}
+	else {
+		output2 += "ich bin else, i =  " + i + "\n";
+		output1 +=  curChar;
+	}
+}
+
+return output1;
+',1774624573);
+CREATE TABLE IF NOT EXISTS 'flb_Json_io' ("F_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '0' ,"MODE" INTEGER DEFAULT '0' ,"DEF" TEXT DEFAULT '' ,"HIDE" INTEGER DEFAULT '0' ,"POS" INTEGER DEFAULT '0' , PRIMARY KEY ("F_ID","ID"));
+INSERT INTO flb_Json_io VALUES('areBracketsBalanced','input','input',0,0,'["true"]',0,0);
+INSERT INTO flb_Json_io VALUES('areBracketsBalanced','output','output',3,2,'',0,1);
+INSERT INTO flb_Json_io VALUES('decode_unicode_esc','input','input',0,0,'{"ok":"\u1000"}',0,0);
+INSERT INTO flb_Json_io VALUES('decode_unicode_esc','output','output',0,6,'',0,1);
+INSERT INTO flb_Json_io VALUES('deserialize','input','input',0,0,'',0,0);
+INSERT INTO flb_Json_io VALUES('deserialize','err','err',0,1,'',0,1);
+INSERT INTO flb_Json_io VALUES('deserialize','str','str',0,0,'',0,2);
+INSERT INTO flb_Json_io VALUES('deserialize','i','i',1,0,'0',1,3);
+INSERT INTO flb_Json_io VALUES('deserialize','output','output',4,2,'',0,4);
+INSERT INTO flb_Json_io VALUES('encode_unicode_esc','input','input',0,0,'',0,0);
+INSERT INTO flb_Json_io VALUES('encode_unicode_esc','output','output',0,2,'',0,1);
+INSERT INTO flb_Json_io VALUES('getOneValue','input','input',0,0,'',0,0);
+INSERT INTO flb_Json_io VALUES('getOneValue','path','path',4,0,'',0,1);
+INSERT INTO flb_Json_io VALUES('getOneValue','err','err',0,1,'',0,2);
+INSERT INTO flb_Json_io VALUES('getOneValue','expectedType','expectedType',0,0,'',0,3);
+INSERT INTO flb_Json_io VALUES('getOneValue','str','str',0,1,'',1,4);
+INSERT INTO flb_Json_io VALUES('getOneValue','i','i',1,1,'0',1,5);
+INSERT INTO flb_Json_io VALUES('getOneValue','output','output',0,6,'',0,6);
+INSERT INTO flb_Json_io VALUES('getOneValue','nesting','nesting',1,2,'',0,7);
+INSERT INTO flb_Json_io VALUES('getOneValue','curChar','curChar',0,2,'',0,8);
+INSERT INTO flb_Json_io VALUES('getOneValue_test','input','input',0,4,'{"10^18":1000000000000000000,"EVals":[null,null,null,null,null,null],"empty":{"array":[],"object":{}},"html":["&gt;","&lt;","&quot;","&amp;","&apos;"],"tost2":[true,"ardiy","&>","\\t",300000000,4e+80,"string\"with@dog","reverse solidus \\",false,["Grave accent `",6,7,"123\n567"]],"tost4":{"3":"http://oscada.org","@":"x","false":"\u0410\u0440\u043a\u0430\u0434\u0438\u0439","true":"Аркадий ","two":3.14159265358979,"twonytwo":["reverse solidus \\","solidus /","backspace \b o_0","formfeed \f"]},"whitespases":{"carriage Return":"\r","horizontal tab":"\t","linefeed":"\n","spase":" "}}
+',0,0);
+INSERT INTO flb_Json_io VALUES('getOneValue_test','err','err',0,1,'',0,1);
+INSERT INTO flb_Json_io VALUES('getOneValue_test','output','output',0,6,'',0,2);
+INSERT INTO flb_Json_io VALUES('pretty','input','input',0,0,'["true"]',0,0);
+INSERT INTO flb_Json_io VALUES('pretty','decode_unicode','decode_unicode',3,0,'false',0,1);
+INSERT INTO flb_Json_io VALUES('pretty','tab','tab',0,0,'	',0,2);
+INSERT INTO flb_Json_io VALUES('pretty','output','output',0,6,'',0,3);
+INSERT INTO flb_Json_io VALUES('searchFirstJson','input','input',0,0,'["true"]',0,0);
+INSERT INTO flb_Json_io VALUES('searchFirstJson','begin','begin',1,1,'EVal',0,1);
+INSERT INTO flb_Json_io VALUES('searchFirstJson','end','end',1,1,'EVal',0,2);
+INSERT INTO flb_Json_io VALUES('searchFirstJson','output','output',3,2,'',0,3);
+INSERT INTO flb_Json_io VALUES('selfTest','input','input',0,4,'{
+    "errors": [
+        {"error": "invalid", "field": "email"},
+        {"error": "required", "field": "name"}
+    ],
+    "success": false
+}
+',0,0);
+INSERT INTO flb_Json_io VALUES('selfTest','deser_err','deser_err',0,1,'',0,1);
+INSERT INTO flb_Json_io VALUES('selfTest','outputObject','outputObject',4,2,'',0,2);
+INSERT INTO flb_Json_io VALUES('selfTest','outputString','outputString',0,6,'',0,3);
+INSERT INTO flb_Json_io VALUES('selfTest','python_answer','python_answer',0,2,'',0,4);
+INSERT INTO flb_Json_io VALUES('serialize','input','input',4,0,'<TVarObj>
+<TArrayObj p=''EVals''>
+<real>&lt;EVAL&gt;</real>
+<real>&lt;EVAL&gt;</real>
+<real>&lt;EVAL&gt;</real>
+<real>&lt;EVAL&gt;</real>
+<real>&lt;EVAL&gt;</real>
+<real>&lt;EVAL&gt;</real>
+</TArrayObj>
+<TVarObj p=''empty''>
+<TArrayObj p=''array''>
+</TArrayObj>
+<TVarObj p=''object''>
+</TVarObj>
+</TVarObj>
+<TArrayObj p=''html''>
+<str>&amp;gt;</str>
+<str>&amp;lt;</str>
+<str>&amp;quot;</str>
+<str>&amp;amp;</str>
+<str>&amp;apos;</str>
+</TArrayObj>
+<int p=''test1''>1000000000000000000</int>
+<TArrayObj p=''tost2''>
+<bool>1</bool>
+<str>ardiy</str>
+<str>&amp;&gt;</str>
+<str>\t</str>
+<real>3.8</real>
+<str>c</str>
+<str>string&quot;with@dog</str>
+<str>reverse solidus \</str>
+<bool>0</bool>
+<TArrayObj>
+<str>Grave accent `</str>
+<int>6</int>
+<int>7</int>
+<str>123
+567</str>
+</TArrayObj>
+</TArrayObj>
+<TVarObj p=''tost4''>
+<str p=''1''>x</str>
+<str p=''3''>http://oscada.org</str>
+<str p=''false''>Аркадий</str>
+<str p=''true''>Аркадий </str>
+<real p=''two''>3.14159265358979</real>
+<TArrayObj p=''twonytwo''>
+<str>reverse solidus \</str>
+<str>solidus /</str>
+<str>backspace \010 o_0</str>
+<str>formfeed \014</str>
+</TArrayObj>
+</TVarObj>
+<TVarObj p=''whitespases''>
+<str p=''carriage Return''>
+</str>
+<str p=''horizontal tab''>	</str>
+<str p=''linefeed''>
+</str>
+<str p=''spase''> </str>
+</TVarObj>
+</TVarObj>
+',0,0);
+INSERT INTO flb_Json_io VALUES('serialize','output','output',0,6,'',0,1);
+INSERT INTO flb_Json_io VALUES('serialize_test','input','input',4,0,'<TVarObj>
+<TArrayObj p=''EVals''>
+<real>&lt;EVAL&gt;</real>
+<real>&lt;EVAL&gt;</real>
+<real>&lt;EVAL&gt;</real>
+<real>&lt;EVAL&gt;</real>
+<real>&lt;EVAL&gt;</real>
+<real>&lt;EVAL&gt;</real>
+</TArrayObj>
+<TVarObj p=''empty''>
+<TArrayObj p=''array''>
+</TArrayObj>
+<TVarObj p=''object''>
+</TVarObj>
+</TVarObj>
+<TArrayObj p=''html''>
+<str>&amp;gt;</str>
+<str>&amp;lt;</str>
+<str>&amp;quot;</str>
+<str>&amp;amp;</str>
+<str>&amp;apos;</str>
+</TArrayObj>
+<int p=''test1''>1000000000000000000</int>
+<TArrayObj p=''tost2''>
+<bool>1</bool>
+<str>ardiy</str>
+<str>&amp;&gt;</str>
+<str>\t</str>
+<real>3.8</real>
+<str>c</str>
+<str>string&quot;with@dog</str>
+<str>reverse solidus \</str>
+<bool>0</bool>
+<TArrayObj>
+<str>Grave accent `</str>
+<int>6</int>
+<int>7</int>
+<str>123
+567</str>
+</TArrayObj>
+</TArrayObj>
+<TVarObj p=''tost4''>
+<str p=''1''>x</str>
+<str p=''3''>http://oscada.org</str>
+<str p=''false''>Аркадий</str>
+<str p=''true''>Аркадий </str>
+<real p=''two''>3.14159265358979</real>
+<TArrayObj p=''twonytwo''>
+<str>reverse solidus \</str>
+<str>solidus /</str>
+<str>backspace \010 o_0</str>
+<str>formfeed \014</str>
+</TArrayObj>
+</TVarObj>
+<TVarObj p=''whitespases''>
+<str p=''carriage Return''>
+</str>
+<str p=''horizontal tab''>	</str>
+<str p=''linefeed''>
+</str>
+<str p=''spase''> </str>
+</TVarObj>
+</TVarObj>
+',0,0);
+INSERT INTO flb_Json_io VALUES('serialize_test','pretty','pretty',3,0,'true',0,1);
+INSERT INTO flb_Json_io VALUES('serialize_test','decode_unicode','decode_unicode',3,0,'true',0,2);
+INSERT INTO flb_Json_io VALUES('serialize_test','output','output',0,6,'',0,3);
+INSERT INTO flb_Json_io VALUES('test','input','input',0,0,'Аркадий',0,0);
+INSERT INTO flb_Json_io VALUES('test','nesting','nesting',1,0,'',0,1);
+INSERT INTO flb_Json_io VALUES('test','flo','flo',0,1,'\u0410\u0440\u043a\u0430\u0434\u0438\u0439',0,2);
+INSERT INTO flb_Json_io VALUES('test','output','output',1,1,'',0,3);
+INSERT INTO flb_Json_io VALUES('test','output1','output1',0,1,'',0,4);
+INSERT INTO flb_Json_io VALUES('test1','input','input',0,0,'Аркадий',0,0);
+INSERT INTO flb_Json_io VALUES('test1','nesting','nesting',1,0,'',0,1);
+INSERT INTO flb_Json_io VALUES('test1','flo','flo',0,1,'\u0410\u0440\u043a\u0430\u0434\u0438\u0439',0,2);
+INSERT INTO flb_Json_io VALUES('test1','output','output',1,1,'',0,3);
+INSERT INTO flb_Json_io VALUES('test1','output2','output1',0,5,'',0,4);
+INSERT INTO flb_Json_io VALUES('test1','output1','output1',0,1,'',0,5);
+INSERT INTO flb_Json_io VALUES('test1','charCode','charCode',1,1,'',0,6);
+INSERT INTO flb_Json_io VALUES('test1','curChar','curChar',0,1,'',0,7);
 COMMIT;

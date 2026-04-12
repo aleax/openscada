@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Libs/LowLevelDevices</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../ru/Libs_LowLevelDevices.html" title="Библиотеки/НизкоУровневыеУстройства (11% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--med" href="../uk/Libs_LowLevelDevices.html" title="Бібліотеки/НизькоРівневіПристрої (50% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../ru/Libs_LowLevelDevices.html" title="Библиотеки/НизкоУровневыеУстройства (11% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--med" href="../uk/Libs_LowLevelDevices.html" title="Бібліотеки/НизькоРівневіПристрої (51% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -457,7 +457,7 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <td> Input </td>
 <td> Not attribute </td>
 <td> Constant </td>
-<td> 60
+<td> 10
 </td></tr>
 <tr>
 <td> V </td>
@@ -640,20 +640,21 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <tr>
 <td> <span id="S1BP" title="#S1BP"><h3><span class="mw-headline" id="BT:_ATORCH_S1BP_.28S1BP.29"><span class="mw-headline-number">3</span> BT: ATORCH S1BP (<a href="Libs_LowLevelDevices.html#S1BP" title="Special:MyLanguage/Libs/LowLevelDevices">S1BP</a>)</span></h3></span>
 </td>
-<td> 1.0 </td>
+<td> 1.1 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en,uk
 </td>
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a>
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevsS1BP.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="500" src="files/LibsLowLevDevsS1BP.png" width="256" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevsS1BP.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="520" src="files/LibsLowLevDevsS1BP.png" width="369" /></a></div>
 <p>ATORCH S1BP BlueTooth interface template.
 </p><p>The ATORCH S1BP is low-cost AC energy measurement device with supporting a decent number of collection features, as well as control via Bluetooth. This template implements the command of the data clearing and switching the power mode, also as collection the data by the device's Bluetooth interface.<br />
 <a class="image" href="http://oscada.org/wiki/File:ATORCH_S1BP.jpg"><img alt="ATORCH S1BP.jpg" height="400" src="files/ATORCH_S1BP.jpg" width="301" /></a>
 </p><p>The device sends data packages not at a request and just after establishing the connection, that is broadcasting with one second period.
+</p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="files/At.png" width="22" /></a> The "Energy (KWh)" field is the local absolute counter with saving at change, due to the limit of the counters in float resolution, that is saturation the source counter on value more 2000. For setting the local absolute counter added the "Set Energy, KWh" field and the source counter is reset at the month begin or achieving its value 1000.
 </p>
-<ul><li> <b>Total complexity:</b> 0.1 <span title="human-days, 1 HD — 10 hours">HD<sup style="color: blue">[!]</sup></span></li></ul>
+<ul><li> <b>Total complexity:</b> 0.2 <span title="human-days, 1 HD — 10 hours">HD<sup style="color: blue">[!]</sup></span></li></ul>
 <p><b><u>Template IOs</u></b><br />
 </p>
 <table class="mw-collapsible mw-collapsed wikitable sortable">
@@ -696,7 +697,7 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <td> Input </td>
 <td> Not attribute </td>
 <td> Constant </td>
-<td> 60
+<td> 10
 </td></tr>
 <tr>
 <td> V </td>
@@ -731,6 +732,15 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <td> Real </td>
 <td> Input </td>
 <td> Read only </td>
+<td> Variable </td>
+<td>
+</td></tr>
+<tr>
+<td> setKWh </td>
+<td> Set Energy, KWh </td>
+<td> Real </td>
+<td> Input </td>
+<td> Full access </td>
 <td> Variable </td>
 <td>
 </td></tr>
@@ -833,7 +843,7 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <td> Variable </td>
 <td> 0
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevsCfgS1BP.png" title="Configuration."><img alt="Configuration." height="244" src="files/LibsLowLevDevsCfgS1BP.png" width="389" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevsCfgS1BP.png" title="Configuration."><img alt="Configuration." height="238" src="files/LibsLowLevDevsCfgS1BP.png" width="413" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
 <dl><dd>1. Connection the BlueTooth device: performed in the standard way of pairing and trusting without PIN and to S1BP_SPP</dd>
@@ -2636,5 +2646,5 @@ DS3231;DS1307
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/LowLevelDevices/en">Libs/LowLevelDevices/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3062</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/LowLevelDevices/en">Libs/LowLevelDevices/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3064</td></tr></table></body>
 </html>

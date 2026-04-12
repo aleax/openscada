@@ -342,34 +342,6 @@
 <li> Адаптацию к работе в окружении операционных систем QNX и MS Windows.</li></ul>
 <h2><span class="mw-headline" id=".D0.9E.D0.B1.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.B8.D1.8F"><span class="mw-headline-number">7</span> Обновления</span></h2>
 <h3><span class="mw-headline" id=".5B01.01.7534.2F01.03.2026.5D_.D0.94.D0.95.D0.92.D0.AF.D0.A2.D0.9E.D0.95_.D0.BE.D0.B1.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.B8.D0.B5"><span class="mw-headline-number">7.1</span> [01.01.7534/01.03.2026] ДЕВЯТОЕ обновление</span></h3>
-<div style="float:right; border:1px solid gray; width:300px; padding:2px; margin-left: 10pt; margin-bottom: 10pt;">
-<ul><li> <b>Состояние:</b> <span style="color: red">тестирование и после-сборки ...</span></li></ul>
-<p>Общий процесс выпуска, пользователям для оценки ваших ожиданий и разработчикам для напоминания задач:<br />
-<b><u>1. Неделя подготовки и сборки:</u></b><br />
-</p>
-<ul><li> Сборка последней Рабочей (Work) SVN-ревизии для всех окружений нерегулярной сборки чтобы обеспечить раннее и широкое тестирование предшествующего LTS релиза.</li>
-<li> Анонсирование начала процесса выпуска:
-<ul><li> создание новой <a href="index.html" title="Special:MyLanguage/Documents">страницы релиза</a> или <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">страницы обновления</a> на Wiki;</li>
-<li> создание новой новости-страницы на <a class="external text" href="http://oscada.org/ru/glavnoe/%7Cофициальном" rel="nofollow noreferrer noopener" target="_blank">сайте OpenSCADA</a>.</li></ul></li>
-<li> Объединение изменений Рабочей (Work) версии, или копирование целиком дерева Рабочей ветви, в LTS ветвь-дерево.</li>
-<li> Внесение некоторых изменений, специфических для LTS, на предмет поднятия версий:
-<ul><li> обновление <b>configure.ac</b> на предмет версии выпуска-обновления и библиотеки ядра;</li>
-<li> обновление <b>data/*.spec</b> и <b>data/{debian,debian_mod}/changelog</b> на предмет нового номера версии и дополнения протокола изменений файлов новыми записями выпуска-обновления.</li></ul></li>
-<li> Формирование-дополнение ПротоколаИзменений LTS изменениями из ПротоколаИзменений Work, группируя изменения по размещению и сортируя их по состоянию исправления и уровню, с комбинированием новых возможностей в одном элементе и без удаления любых отличных изменений.</li>
-<li> Копирование значительных изменений из сформированного ПротоколаИзменений LTS на соответствующую страницу релиза-обновления, беря изменения с уровнем более или равные "!!".</li>
-<li> Перевод страницы(ц) релиза-обновления, обновление "<a href="../en/To_do.html" title="Special:MyLanguage/Works/To do">Сделать (ToDo)</a>" и "<a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Works/Road_map" title="Special:MyLanguage/Works/Road map">Дорожная карта (RoadMap)</a>".</li>
-<li> Генерация актуальной внесетевой документации используя сервисную процедуру "<a href="Libs_Service_procedures.html#docOffLine" title="Special:MyLanguage/Libs/Service procedures">EXT: Off-line documentation</a>".</li>
-<li> Применение-выгрузка изменений LTS дерева в репозиторий и сборка этого.</li></ul>
-<p><b><u>2. The testing and post-building week(s):</u></b><br />
-</p>
-<ul><li> Updating the <a class="external text" href="http://oscada.org/en/main/download/" rel="nofollow noreferrer noopener" target="_blank">Download page</a>.</li>
-<li> Announcing the release-update, also on <a class="external text" href="https://www.facebook.com/Roman.Savochenko" rel="nofollow noreferrer noopener" target="_blank">FaceBook</a> and <a class="external text" href="https://www.linkedin.com/in/roman-savochenko-71b50272/" rel="nofollow noreferrer noopener" target="_blank">LinkedIn</a>.</li>
-<li> Hot testing the release build.</li>
-<li> Finishing and fixing the ChangeLog translating and the documentation.</li>
-<li> Generating the actual offline documentation using the service procedure "<a href="Libs_Service_procedures.html#docOffLine" title="Special:MyLanguage/Libs/Service procedures">EXT: Off-line documentation</a>".</li>
-<li> Committing the release fixes to the repository and building that for the second build, and for each week of appearing critical fixes — the first week without the critical fixes means the final of the LTS releasing, so, USERS — test closely the LTS release for do not complain to its final build!</li>
-<li> Updating binary copies of standard OpenSCADA libraries: <a class="external" href="http://oscada.org/wiki/File:OscadaLibs.db.gz" title="File:OscadaLibs.db.gz">OscadaLibs.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaBase.db.gz" title="File:VcaBase.db.gz">VcaBase.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaElectroEls.db.gz" title="File:VcaElectroEls.db.gz">VcaElectroEls.db</a>.</li></ul>
-</div>
 <p>Это обновление <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релиза 0.9 LTS</a> исправляет около 70 ошибок и добавляет некоторые улучшения, которые целиком вы можете почитать в <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3060" rel="nofollow noreferrer noopener" target="_blank">протоколе изменений обновления</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Automation Linux distributive of the project OpenSCADA</a></u></b><br />
 </p>
@@ -2598,5 +2570,5 @@ FIX: The "Translations" tab expansion and fixing for:
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/ru">Documents/Release_0.9/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3062</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/ru">Documents/Release_0.9/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3064</td></tr></table></body>
 </html>

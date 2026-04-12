@@ -227,14 +227,14 @@ Coils (1);Input Coils (2);Registers (3);Input Registers (4)
 
 <tr>
 <td> <span id="mbBase" title="#mbBase"><h3><span class="mw-headline" id="ModBus_base_.28mbBase.29"><span class="mw-headline-number">1.2</span> ModBus base (<a href="Libs_Devices.html#mbBase" title="Special:MyLanguage/Libs/Devices">mbBase</a>)</span></h3></span> </td>
-<td> 1.5 </td>
+<td> 1.6 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en 
 </td>
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a>
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsMbBaseOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="454" src="files/LibsDevsMbBaseOp.png" width="258" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsMbBaseOp.png" title="Result and the operative setup."><img alt="Result and the operative setup." height="447" src="files/LibsDevsMbBaseOp.png" width="240" /></a></div>
 <p>ModBus base template of the protocol implementing on the Logical Level. Designed mostly to use in the base of creation specific ModBus-based protocols for the standard-part registers' access (functions 3, 4 for reading and function 16 for writing) and appending the new protocol specific part. The template was designed to work both under control of the controller objects of the module <a href="Modules/ModBus.html" title="Special:MyLanguage/Modules/ModBus">ModBus</a> and <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">LogicLev</a> and can be managed from the template of <a href="Libs_Main.html#initConsAssignTrs" title="Special:MyLanguage/Libs/Main">the initiative connections processing for assigned output transports</a>.
 </p><p>Complex postprocessing and complete generation-imitation of the separate attributes on the internal programming language of OpenSCADA into the configuration IO <b>inProc</b> (with appending the builtin syntax highlight rules), that is you are allowed for customizing without changing the template, where you can operate next service parameters:
 </p>
@@ -242,9 +242,11 @@ Coils (1);Input Coils (2);Registers (3);Input Registers (4)
 <li> <i>f_frq</i> [IN] — frequency of calculation, the template IO;</li>
 <li> <i>this</i> [IN] — reference to the parameter object, what executing the template;</li>
 <li> <i>ctx</i> [IN] — object of the user context, what saved between the execution cycles;</li>
-<li> <i>args</i> [IN] — object of arguments of the procedure.</li></ul></dd></dl>
-<ul><li> <b>Total complexity:</b> 0.5 <span title="human-days, 1 HD — 10 hours">HD<sup style="color: blue">[!]</sup></span></li>
-<li> <b>Sponsored by, for whole complexity:</b> Elyor Turaboev, BLUE STAR GROUP Ltd</li></ul>
+<li> <i>args</i> [IN] — object of arguments of the procedure;</li>
+<li> <i>toSave</i> [OUT] — to force save the parameter object at exit.</li></ul></dd></dl>
+<ul><li> <b>Total complexity:</b> 1.0 <span title="human-days, 1 HD — 10 hours">HD<sup style="color: blue">[!]</sup></span></li>
+<li> <b>Sponsored by, for 0.5 HD complexity:</b> Elyor Turaboev, BLUE STAR GROUP Ltd</li>
+<li> <b>Sponsored by, for 0.5 HD complexity:</b> Vinnica Poultry Farm</li></ul>
 <p><b><u>Template IOs</u></b><br />
 </p>
 <table class="mw-collapsible mw-collapsed wikitable sortable">
@@ -282,12 +284,14 @@ Coils (1);Input Coils (2);Registers (3);Input Registers (4)
 </td></tr>
 <tr>
 <td> mbType </td>
-<td>ASCII|TCP] </td>
-<td> String </td>
+<td> ModBus type </td>
+<td> Strings selection </td>
 <td> Input </td>
 <td> Not attribute </td>
 <td> Constant </td>
 <td> RTU
+<p>RTU;ASCII;TCP
+</p>
 </td></tr>
 <tr>
 <td> maxBlkSz </td>
@@ -319,15 +323,26 @@ Coils (1);Input Coils (2);Registers (3);Input Registers (4)
 <tr>
 <td> items </td>
 <td> Items set
-<p>Rows in the form "[u|i|u2|i2|u4|i4|i8|r|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".
-</p>
+<pre>Rows in the form "[u|i|u2|i2|u4|i4|i8|r|f|d|s]:{addr}:{w|r|~|i}:{id}[:{nm}]".
+Where data types:
+  u,u2 - UInt16;
+  i,i2 - Int16;
+  u4   - UInt32;
+  i4   - Int32;
+  i8   - Int64;
+  r,f  - Real-Float (4 bytes);
+  d    - Real-Double (8 bytes);
+  s    - String (16 bytes).
+... flags:
+  w - writing;
+  r - reading;
+  ~ - inversion order of the words-registers in complex types.</pre>
 </td>
 <td> Text </td>
 <td> Input </td>
 <td> Full access </td>
-<td> Variable
-</td>
-<td> #&lt;SnthHgl font="monospace"&gt;&lt;rule expr="^#[^\n]*" color="gray" font_italic="1"/&gt;&lt;rule expr=":[rw~i]*:" color="red"/&gt;&lt;rule expr=":(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/&gt;&lt;rule expr="^(u|i|u2|i2|u4|i4|i8|r|d|s)" color="darkorange"/&gt;&lt;rule expr="\\:" color="blue"/&gt;&lt;/SnthHgl&gt;<br /><br />
+<td> Variable </td>
+<td> #&lt;SnthHgl font="monospace"&gt;&lt;rule expr="^#[^\n]*" color="gray" font_italic="1"/&gt;&lt;rule expr="^(u2|i2|u4|i4|i8|u|i|r|f|d|s)" color="darkorange"/&gt;&lt;rule expr="(?&lt;=:).*"&gt;&lt;rule expr="^(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*),?(0[xX][0-9a-fA-F]*|[0-9]*)" color="blue"/&gt;&lt;rule expr="(?&lt;=:).*"&gt;&lt;rule expr="[rw~i]*(?&lt;!:)" color="red"/&gt;&lt;rule expr="(?&lt;=:).*"&gt;&lt;rule expr="[^:]*" font_weight="1"/&gt;&lt;rule expr="(?&lt;=:).*" font_italic="1"/&gt;&lt;/rule&gt;&lt;/rule&gt;&lt;/rule&gt;&lt;/SnthHgl&gt;<br /><br />
 </td></tr>
 <tr>
 <td> tr </td>
@@ -383,7 +398,7 @@ Coils (1);Input Coils (2);Registers (3);Input Registers (4)
 <td> Variable </td>
 <td> 0
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsMbBaseCfg.png" title="Configuration."><img alt="Configuration." height="456" src="files/LibsDevsMbBaseCfg.png" width="388" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsDevsMbBaseCfg.png" title="Configuration."><img alt="Configuration." height="452" src="files/LibsDevsMbBaseCfg.png" width="416" /></a></div>
 <p><b><u>Configuring and using</u></b><br />
 </p>
 <dl><dd>1. [ <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">NonAutomatic</a> ] Create an output transport of the type "<a href="Modules/Serial.html" title="Special:MyLanguage/Modules/Serial">Serial</a>" or "<a href="Modules/Sockets.html" title="Special:MyLanguage/Modules/Sockets">Sockets</a>", and set its Identifier like to "mbbase", one for each the devices' used serial bus.</dd>
@@ -958,7 +973,8 @@ Considering the purpose and the application area, the protocol does not provide 
 <li> <i>f_frq</i> [IN] — frequency of calculation, the template IO;</li>
 <li> <i>this</i> [IN] — reference to the parameter object, what executing the template;</li>
 <li> <i>ctx</i> [IN] — object of the user context, what saved between the execution cycles;</li>
-<li> <i>args</i> [IN] — object of arguments of the procedure.</li></ul></dd></dl>
+<li> <i>args</i> [IN] — object of arguments of the procedure;</li>
+<li> <i>toSave</i> [OUT] — to force save the parameter object at exit.</li></ul></dd></dl>
 <ul><li> <b>State of the protocol implementing:</b>
 <ul><li> CLIENT of the specification PART 46;</li>
 <li> CLIENT of the specification PART 21;</li>
@@ -9788,5 +9804,5 @@ The field "addr" of the items can be wrote positive, for  the 8 bit address [0..
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Devices/en">Libs/Devices/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3062</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Devices/en">Libs/Devices/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3064</td></tr></table></body>
 </html>

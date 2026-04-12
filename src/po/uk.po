@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-23 19:27+0200\n"
+"POT-Creation-Date: 2026-04-07 21:22+0300\n"
 "PO-Revision-Date: 2020-10-25 10:52+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team:  <uk@li.org>\n"
@@ -71,17 +71,20 @@ msgstr "Період архівування, секунд"
 msgid "Selection priority"
 msgstr "Пріоритет обрання"
 
-msgid "Source"
-msgstr "Джерело"
-
-msgid "Passive;DAQ Attribute;Active DAQ Attribute (DEPRECATED)"
-msgstr "Пасивний;DAQ Атрибут;Активний DAQ Атрибут (ЗАСТАРІЛЕ)"
-
 msgid "Data combining mode"
 msgstr "Режим поєднання даних"
 
 msgid "Moving average;Single;Minimum;Maximum"
 msgstr "Ковзне середне;Один;Мінімум;Максимум"
+
+msgid "Source"
+msgstr "Джерело"
+
+msgid "Passive;DAQ Attribute;DAQ Attribute actively"
+msgstr "Пасивний;DAQ Атрибут;DAQ Атрибут активно"
+
+msgid "Moving average;Single;Minimum;Maximum;From Archiver"
+msgstr "Ковзне середне;Один;Мінімум;Максимум;Із Архіватору"
 
 msgid "Value type"
 msgstr "Тип значення"
@@ -185,8 +188,7 @@ msgid "Redundancy"
 msgstr "Резервування"
 
 msgid "Overtime of the reserve history reload at start, days"
-msgstr ""
-"Глибина примусового перевантаження історії резерву при запуску, в добах."
+msgstr "Глибина примусового перевантаження історії резерву при запуску, в добах."
 
 msgid "Message archivers"
 msgstr "Архіватори повідомлень"
@@ -287,6 +289,9 @@ msgstr "Значення"
 
 msgid "Period of the data receiving, milliseconds"
 msgstr "Період отримання даних, мілісекунд"
+
+msgid "Mostly for cases of multiple archiving one attribute from the task"
+msgstr "Переважно для випадків багаторазового архівування одного атрибуту цим завданням"
 
 msgid "Level of priority of the data receiving task"
 msgstr "Рівень пріоритету задачі отримання даних"
@@ -443,6 +448,13 @@ msgid "Buffer begin"
 msgstr "Початок буферу"
 
 msgid ""
+"The 'DAQ Attribute actively' mode mostly for cases of multiple archiving one "
+"attribute from a task of values active archiving."
+msgstr ""
+"Режим \"DAQ Атрибут активно\" переважно для випадків багаторазового "
+"архівування одного атрибуту із завдання активного архівування значень."
+
+msgid ""
 "The size of the buffer of values should be large enough for the periodicity "
 "of the archivers.\n"
 "By default, this value is automatically configured for periodicity of the "
@@ -551,8 +563,7 @@ msgid "Last read buffer"
 msgstr "Останнє читання буферу"
 
 #, c-format
-msgid ""
-"Number of the setting items achieved the limit %d for time range [%lld:%lld]!"
+msgid "Number of the setting items achieved the limit %d for time range [%lld:%lld]!"
 msgstr ""
 "Кількість встановлюваних елементів досягнула обмеження %d для діапазону "
 "[%lld:%lld]!"
@@ -653,8 +664,7 @@ msgstr "Таблиці у БД, але не відкриті на цей час.
 msgid "Load the program from this DB"
 msgstr "Завантажити програму з цієї БД"
 
-msgid ""
-"Codepage of data in the DB. For example it is: UTF-8, KOI8-R, KOI8-U ... ."
+msgid "Codepage of data in the DB. For example it is: UTF-8, KOI8-R, KOI8-U ... ."
 msgstr "Кодування даних у БД. Наприклад: UTF-8, KOI8-R, KOI8-U ... ."
 
 msgid ""
@@ -1269,8 +1279,7 @@ msgstr "Загальне Сховище"
 msgid "Configuration File"
 msgstr "Конфігураційний Файл"
 
-msgid ""
-"Storage address in the format \"{DB module}.{DB name}\" or the common ones."
+msgid "Storage address in the format \"{DB module}.{DB name}\" or the common ones."
 msgstr "Адреса сховища у форматі \"{Модуль БД}.{Ім'я БД}\" або загальне."
 
 #, c-format
@@ -1568,8 +1577,7 @@ msgstr "2:Збір зупинено."
 msgid "Parameter: "
 msgstr "Параметр: "
 
-msgid ""
-"The type changing leads to lose some data of the specific configurations."
+msgid "The type changing leads to lose some data of the specific configurations."
 msgstr "Зміна типу потягне за собою втрату даних специфічних конфігурацій."
 
 msgid "Inclusion"
@@ -2182,8 +2190,7 @@ msgid "Error writing the configuration file '%s': %s"
 msgstr "Помилка запису до конфігураційного файлу '%s': %s"
 
 #, c-format
-msgid ""
-"Impossible to hold the project lock! Seems the project '%s' already running."
+msgid "Impossible to hold the project lock! Seems the project '%s' already running."
 msgstr "Неможливо захопити замок проєкту! Схоже проєкт '%s' вже виконується."
 
 msgid "Loading."
@@ -2676,6 +2683,14 @@ msgstr "Повідомлень індексовано %d, кешовано %d."
 msgid "Translation contexts %d."
 msgstr "Контекстів перекладу %d."
 
+#, c-format
+msgid "<<<Stop of proc. row %d(%d)>>>"
+msgstr "<<<Зупинка опрац. рядка %d(%d)>>>"
+
+#, c-format
+msgid "Set pass %d for continue..."
+msgstr "Встановіть пропуск %d для продовження..."
+
 msgid "<<<SEVERAL VARIANTS>>>\n"
 msgstr "<<<КІЛЬКА ВАРІАНТІВ>>>\n"
 
@@ -2789,8 +2804,7 @@ msgid "User;System;User and System"
 msgstr "Корист.;Системн.;Корист. та Системн."
 
 msgid "Initial connection identifier to what bind for control."
-msgstr ""
-"Ідентифікатор ініціативного підключення до якого зв'язуватися для керування."
+msgstr "Ідентифікатор ініціативного підключення до якого зв'язуватися для керування."
 
 msgid "New external host"
 msgstr "Новий зовнішній хост"
@@ -3077,6 +3091,9 @@ msgstr "Спроба подвійного від'єднання!"
 msgid "Error deleting the child '%d'."
 msgstr "Помилка видалення нащадку '%d'."
 
+msgid "Error deleting not child."
+msgstr "Помилка видалення не нащадку."
+
 #, c-format
 msgid "Child '%d' is not allowed."
 msgstr "Нащадок '%d' не доступний."
@@ -3130,8 +3147,7 @@ msgstr "Незавершений початок коментарю або нев
 
 #, c-format
 msgid "Unexpected or error end tag '%s' in not closed '%s'. Pos: %d"
-msgstr ""
-"Неочікуване або помилкове завершення тегу '%s' у незакритому '%s'. Поз: %d"
+msgstr "Неочікуване або помилкове завершення тегу '%s' у незакритому '%s'. Поз: %d"
 
 #, c-format
 msgid "Start tag error. Pos: %d"
@@ -3225,3 +3241,4 @@ msgstr "Встановлено назву проєкту у:"
 
 msgid "already started."
 msgstr "вже запущено."
+

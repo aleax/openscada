@@ -13685,6 +13685,8 @@ function cleanFIt( ctx )
 		itEdPanelOff = null;
 		termPanel.wdg_Text1.attrSet("en", 1);
 
+		if(termPanel.saveGeomH != null) { termPanel.attrSet("geomH", termPanel.saveGeomH); termPanel.saveGeomH = null; }
+
 		//Removing all dynamic from the terminator panel
 		var wLs = termPanel.nodeList("wdg_");
 		//!!!! Due to the following deleting can be problematic at locking in the temporary registers
@@ -14017,7 +14019,8 @@ if(f_start || toUpdate) {
 						celO = null;
 						if((itVlId.indexOf("SP_") == 0 && !(celO=clsLsO[itVlId.slice(3)]).isEVal()) || ((itVlId == "NAME" || itVlId == "DSCR") && !(celO=clsLsO["*"+itVlId]).isEVal()))
 							itVlNm = celO.name;
-						if(celO == null || !(celO.tp.parse(0,":") == "file" || celO.fltr == "index" || celO.fltr.indexOf("list") == 0))	continue;
+						if(celO == null || celO.prc.length || celO.tp.search("text","i") >= 0
+								/*!(celO.tp.parse(0,":") == "file" || celO.fltr == "index" || celO.fltr.indexOf("list") == 0)*/) continue;
 						if((itVl=dataTbl[iR][iC]) == "<NULL>") itVl = "";
 						if(celO != null && celO.tp.parse(0,":") == "file" && !celO.tp.parse(2,":").length) {
 							for(iF = 0, off = 0, itVlRez = ""; (itVlEl=itVl.parseLine(0,off)).length; iF++)
@@ -14031,7 +14034,7 @@ if(f_start || toUpdate) {
 							nwlO = termPanel.wdgAdd("fItLab"+itVlId, "", "/wlb_originals/wdg_Text");
 							nwlO.attrSet("en",1).attrSet("geomX",0).attrSet("geomW",itEdPanelW)
 								.attrSet("geomY",itEdPanelOff).attrSet("geomH",itEdFormLineHigh)
-								.attrSet("text",itVlNm+":").attrSet("alignment",8).attrSet("font","Arial 13 0 0 1");
+								.attrSet("text",itVlNm+":").attrSet("alignment",8).attrSet("wordWrap",false).attrSet("font","Arial 13 0 0 1");
 							itEdPanelOff += itEdFormLineHigh;
 							// Value
 							nwO = termPanel.wdgAdd("fItVal"+itVlId, "", "/wlb_originals/wdg_FormEl");
@@ -14097,6 +14100,11 @@ if(f_start || toUpdate) {
 						else nwO.attrSet((celO.prc.length||itVlId == "ID")?"text":"value", itVl);
 
 						delete nwlO; delete nwO;
+					}
+
+					if(toCreatPanelIt && itEdPanelOff > (tVl=termPanel.attr("geomH"))) {
+						termPanel.saveGeomH = tVl;
+						termPanel.attrSet("geomH", itEdPanelOff);
 					}
 				}
 			}
@@ -17323,12 +17331,13 @@ if(toBuild) {
 			}
 		}
 		else {
-			aO = SYS.nodeAt(pO.var).arch();
+			//aO = SYS.nodeAt(pO.var).arch();
 			bTime = SYS.timegm(0, 0, 0, 1, 0, year_value.toInt());
 			tTime = tTimeLast = SYS.timegm(0, 0, 0, 1, (pO.isCntr?-1:0), year_value.toInt());
 			eTime = SYS.timegm(0, 0, 0, 1, 0, year_value.toInt()+1)-1;
 			for(iMonth = (pO.isCntr?-1:0); !(tTime >= SYS.time() || iMonth > 12); ) {
-				pO.manData[tTime] = finVl = vVl = aO.getVal(1e6*tTime, false, this.doc.attr("arch").parse(0,";"));
+				pO.manData[tTime] = finVl = vVl = SYS.DAQ.JavaLikeCalc.lib_doc.getVal(pO.var, tTime, 0, -1, this.doc.attr("arch").parse(0,";"), false, 1e6*(tTime-10*60*60));
+					//aO.getVal(1e6*tTime, false, this.doc.attr("arch").parse(0,";"));
 				if(pO.isCntr) { if(lastV != EVAL)	pO.cntrData[tTime] = finVl = vVl - lastV; else finVl = EVAL; }
 				if(firstV == EVAL)	firstV = vVl;
 				if(tTime < eTime && vVl != EVAL)	lastV = vVl;
@@ -25288,7 +25297,7 @@ The frame provides currently and in future for next features:
   - fast control and accessing data of the complex fields through the dynamic Control Panel based on the Terminator frame.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.3.5
+Version: 2.3.7
 License: GPLv2',32,'','','','Елемент-кадр слугує для контролю складу зі зберігання-керування речами різних класів-категорій. Початково його розроблено та перевірено на класі "Бібліотека". Кадр передбачає прямий доступ до БД за SQL та наразі підтримує лише MySQL/MariaDB.
 
 Кадр надає наразі, та надасть у майбутньому, наступні властивості:
@@ -25303,7 +25312,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для кон�
   - швидкий контроль і доступ до даних складних полів через динамічну Панель Керування, засновану на Термінальному кадрі.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.3.5
+Версія: 2.3.7
 Лицензия: GPLv2','','','','','','');
 INSERT INTO wlb_Main_io VALUES('storeHouse','geomX','6',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('storeHouse','geomY','62',32,'','','','','','','','','','');
@@ -30968,7 +30977,7 @@ Manually entered data is stored or traditionally in an archive of values, with o
 The message archiver of the module FSArch must be set for the next attributes to correct work perform together this document: set "Prevent duplicates", "Consider duplicates and prevent, for equal time, category, level" and set "Time size of the archive files" to 3660 days. The module DBArch must work without such kind specific.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.3.6
+Version: 1.3.7
 License: GPLv2',32,'','','','Документ слугує для генерації добового звіту місячних значень у вигляді діаграми трендів та таблиці даних. Документ динамічного типу. Документ загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал". У якості джерела даних документу виступають переважно архіви значень DAQ-параметрів.
 
 Документом вперше запроваджено ручне введення архівних значень великого інтервалу часу вимірювання, яким у цьому випадку є місяць, як недетермінований інтервал. Найбільшу актуальність ця функція становить для лічильників, які з тієї або іншої причини неможливо підключити до системи прямо, із безперервним вимірюванням або періодичним вивантаженням ділянок архіву. Визначення параметру до ручного вводу здійснюється встановленням постійної isMan відповідного параметру, що вмикає елементи форми нагорі документу, за відповідних прав ("root" або у групі "ITW"), та доступ до даних для таблиці та тренду суворо за інтервалом документу — місяць, як і їх введення.
@@ -30982,7 +30991,7 @@ License: GPLv2',32,'','','','Документ слугує для генерац
 Архіватор повідомлень модуля FSArch має бути встановлено у наступних атрибутах для здійснення коректної роботи разом із цим документом: встановити "Запобігати дублікатам", "Вважати дублікатами та запобігати, для рівного часу, категорії, рівня" та встановити "Розмір файлів за часом" у 3660 діб. Модуль DBArch має працювати без такого роду специфіки.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.3.6
+Версія: 1.3.7
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepYear','evProc','',32,'','','','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepYear','owner','root:ITW',32,'','','lab_set','','','','','','','');

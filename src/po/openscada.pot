@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-23 19:27+0200\n"
+"POT-Creation-Date: 2026-04-11 20:12+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68,16 +68,19 @@ msgstr ""
 msgid "Selection priority"
 msgstr ""
 
-msgid "Source"
-msgstr ""
-
-msgid "Passive;DAQ Attribute;Active DAQ Attribute (DEPRECATED)"
-msgstr ""
-
 msgid "Data combining mode"
 msgstr ""
 
 msgid "Moving average;Single;Minimum;Maximum"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Passive;DAQ Attribute;DAQ Attribute actively"
+msgstr ""
+
+msgid "Moving average;Single;Minimum;Maximum;From Archiver"
 msgstr ""
 
 msgid "Value type"
@@ -253,6 +256,9 @@ msgstr ""
 msgid "Period of the data receiving, milliseconds"
 msgstr ""
 
+msgid "Mostly for cases of multiple archiving one attribute from the task"
+msgstr ""
+
 msgid "Level of priority of the data receiving task"
 msgstr ""
 
@@ -389,6 +395,9 @@ msgid "Buffer end"
 msgstr ""
 
 msgid "Buffer begin"
+msgstr ""
+
+msgid "The 'DAQ Attribute actively' mode mostly for cases of multiple archiving one attribute from a task of values active archiving."
 msgstr ""
 
 msgid ""
@@ -2195,6 +2204,14 @@ msgstr ""
 msgid "Translation contexts %d."
 msgstr ""
 
+#, c-format
+msgid "<<<Stop of proc. row %d(%d)>>>"
+msgstr ""
+
+#, c-format
+msgid "Set pass %d for continue..."
+msgstr ""
+
 msgid "<<<SEVERAL VARIANTS>>>\n"
 msgstr ""
 
@@ -2547,6 +2564,9 @@ msgstr ""
 
 #, c-format
 msgid "Error deleting the child '%d'."
+msgstr ""
+
+msgid "Error deleting not child."
 msgstr ""
 
 #, c-format

@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.QTCfg file: qtcfg.cpp
 /***************************************************************************
- *   Copyright (C) 2004-2025 by Roman Savochenko, <roman@oscada.org>      *
+ *   Copyright (C) 2004-2026 by Roman Savochenko, <roman@oscada.org>      *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -147,6 +147,7 @@ ConfApp::ConfApp( string open_user ) : winClose(false), reqPrgrs(NULL),
     gFrameLayout->addWidget(titleIco, 0, 0);
 
     titleLab = new QLabel(gFrame);
+    titleLab->setTextInteractionFlags(Qt::TextSelectableByMouse);
     //titleLab->setSizePolicy(QSizePolicy(QSizePolicy::Preferred,QSizePolicy::Preferred));
     QFont tFnt(titleLab->font());
     if(tFnt.pointSizeF() > 0)	tFnt.setPointSizeF(tFnt.pointSizeF()*1.4);

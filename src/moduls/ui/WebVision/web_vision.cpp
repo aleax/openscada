@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"6.15.0"
+#define MOD_VER		"6.15.1"
 #define AUTHORS		trS("Roman Savochenko, Lysenko Maxim (2008-2012), Yashina Kseniya (2007)")
 #define DESCRIPTION	trS("Visual operation user interface, based on the WEB - front-end to the VCA engine.")
 #define LICENSE		"GPL2"
@@ -528,9 +528,13 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 		// Checking for the internal session presence
 		else if(!vs.freeStat() && (!(ses.user == vs.at().user() || ses.userPrev == vs.at().user() || ses.user == vs.at().userLast()) ||
 			    sender != vs.at().sender()) &&
-			!SYS->security().at().access(ses.user,SEC_WR,"root","root",RWRWR_))
-		    page = pgCreator(iprt, _("Going to the different session ..."),
+			!SYS->security().at().access(ses.user,SEC_WR,"root","root",RWRWR_)) {
+		    page = pgCreator(iprt, _("Going to different session ..."),
 			"200 OK", "", "<META HTTP-EQUIV='Refresh' CONTENT='0; URL=/" MOD_ID "/prj_"+vs.at().proj()+"'/>", "", ses.lang);
+		    mess_info(nodePath().c_str(), _("Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', vcaUser='%s', vcaUserLast='%s', vcaSender='%s'."),
+				sesnm.c_str(), ses.user.c_str(), ses.userPrev.c_str(), sender.c_str(),
+				vs.at().user().c_str(), vs.at().userLast().c_str(), vs.at().sender().c_str());
+		}
 		// The main requesting code
 		else {
 		    // Reconnection to change the user in the VCA session

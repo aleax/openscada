@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="uk">Бібліотеки/НизькоРівневіПристрої</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="uk"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Libs%2FLowLevelDevices&amp;action=page&amp;filter=&amp;language=uk" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Libs/LowLevelDevices" title="Libs/LowLevelDevices">Libs/LowLevelDevices</a> and the translation is 50% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/Libs_LowLevelDevices.html" title="Libs/LowLevelDevices (100% translated)">English</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../ru/Libs_LowLevelDevices.html" title="Библиотеки/НизкоУровневыеУстройства (11% translated)">mRussian</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--med">Українська</span></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="uk"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Libs%2FLowLevelDevices&amp;action=page&amp;filter=&amp;language=uk" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Libs/LowLevelDevices" title="Libs/LowLevelDevices">Libs/LowLevelDevices</a> and the translation is 51% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/Libs_LowLevelDevices.html" title="Libs/LowLevelDevices (100% translated)">English</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--stub" href="../ru/Libs_LowLevelDevices.html" title="Библиотеки/НизкоУровневыеУстройства (11% translated)">mRussian</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--med">Українська</span></div></div>
 <table class="wikitable">
 
 <tr>
@@ -457,7 +457,7 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <td> Вхід </td>
 <td> Не атрибут </td>
 <td> Константа </td>
-<td> 60
+<td> 10
 </td></tr>
 <tr>
 <td> V </td>
@@ -640,20 +640,21 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <tr>
 <td> <span id="S1BP" title="#S1BP"><h3><span class="mw-headline" id="BT:_ATORCH_S1BP_.28S1BP.29"><span class="mw-headline-number">3</span> BT: ATORCH S1BP (<a href="Libs_LowLevelDevices.html#S1BP" title="Special:MyLanguage/Libs/LowLevelDevices">S1BP</a>)</span></h3></span>
 </td>
-<td> 1.0 </td>
+<td> 1.1 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en,uk
 </td>
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Роман Савоченко</a>
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevsS1BP_uk.png" title="Результат оперативного встановлення."><img alt="Результат оперативного встановлення." height="503" src="files/LibsLowLevDevsS1BP_uk.png" width="372" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevsS1BP.png" title="Результат оперативного встановлення."><img alt="Результат оперативного встановлення." height="520" src="../en/files/LibsLowLevDevsS1BP.png" width="369" /></a></div>
 <p>Шаблон BlueTooth інтерфейсу ATORCH S1BP
 </p><p>ATORCH S1BP є недорогим пристроєм вимірювання енергії змінного струму (AC) із підтримкою достатньої колекції властивостей, як і контролем через Bluetooth. Цей шаблон реалізує команду очищення даних і перемикання режиму живлення, як і збір даних через Bluetooth інтерфейс пристрою.<br />
 <a class="image" href="http://oscada.org/wiki/File:ATORCH_S1BP.jpg"><img alt="ATORCH S1BP.jpg" height="400" src="../en/files/ATORCH_S1BP.jpg" width="301" /></a>
 </p><p>Пристрій надсилає пакети даних не за запитом, а просто розсилає із періодом у одну секунду після встановлення підключення.
+</p><p><a class="image" href="http://oscada.org/wiki/File:At.png"><img alt="At.png" height="22" src="../en/files/At.png" width="22" /></a> Поле "Енергія (KWh)" є локальним абсолютним лічильником зі збереженням при зміні, через обмеження цих лічильників у роздільній здатності реального (float), тобто насичення первинного лічильника на значенні більше 2000. Для встановлення локального абсолютного лічильника додано поле "Встановити Енергію, кВтГодин" і первинний лічильник скидається на початку місяця або за досягненням значення у 1000.
 </p>
-<ul><li> <b>Загальна працемісткість:</b> 0.1 <span title="людиноднів, 1 ЛД — 10 годин">ЛД<sup style="color: blue">[!]</sup></span></li></ul>
+<ul><li> <b>Загальна працемісткість:</b> 0.2 <span title="людиноднів, 1 ЛД — 10 годин">ЛД<sup style="color: blue">[!]</sup></span></li></ul>
 <p><b><u>ВВ шаблону</u></b><br />
 </p>
 <table class="mw-collapsible mw-collapsed wikitable sortable">
@@ -696,7 +697,7 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <td> Вхід </td>
 <td> Не атрибут </td>
 <td> Константа </td>
-<td> 60
+<td> 10
 </td></tr>
 <tr>
 <td> V </td>
@@ -731,6 +732,15 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <td> Реальний </td>
 <td> Вхід </td>
 <td> Тільки читання </td>
+<td> Змінна </td>
+<td>
+</td></tr>
+<tr>
+<td> setKWh </td>
+<td> Встановити Енергію, кВтГодин </td>
+<td> Реальний </td>
+<td> Вхід </td>
+<td> Повний доступ </td>
 <td> Змінна </td>
 <td>
 </td></tr>
@@ -833,7 +843,7 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <td> Змінна </td>
 <td> 0
 </td></tr></table>
-<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevsCfgS1BP_uk.png" title="Конфігурація."><img alt="Конфігурація." height="253" src="files/LibsLowLevDevsCfgS1BP_uk.png" width="371" /></a></div>
+<div class="floatright"><a class="image" href="http://oscada.org/wiki/File:LibsLowLevDevsCfgS1BP.png" title="Конфігурація."><img alt="Конфігурація." height="238" src="../en/files/LibsLowLevDevsCfgS1BP.png" width="413" /></a></div>
 <p><b><u>Конфігурація та використання</u></b><br />
 </p>
 <dl><dd>1. Підключення BlueTooth пристрою: здійснюється стандартним чином через парування і довіри без PIN та до S1BP_SPP</dd>
@@ -2636,5 +2646,5 @@ DS3231;DS1307
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/LowLevelDevices/uk">Libs/LowLevelDevices/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3062</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/LowLevelDevices/uk">Libs/LowLevelDevices/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3064</td></tr></table></body>
 </html>

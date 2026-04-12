@@ -39,7 +39,7 @@
 #define MOD_NAME	trS("Logical level")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.11.5"
+#define MOD_VER		"2.11.7"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides the pure logical level of the DAQ parameters.")
 #define LICENSE		"GPL2"
@@ -399,9 +399,18 @@ void TMdPrm::enable( )
 		vector<string> list;
 		prmRefl->at().vlList(list);
 		for(unsigned iL = 0; iL < list.size(); iL++) {
+		    AutoHD<TVal> pVal = prmRefl->at().vlAt(list[iL]);
+
+		    // Removing changed ones
+		    unsigned fId = pEl.fldId(list[iL], true);
+		    if(fId < pEl.fldSize() && pEl.fldAt(fId).type() != pVal.at().fld().type())
+			try{ pEl.fldDel(fId); }
+			catch(TError &err) { mess_warning(err.cat.c_str(), "%s", err.mess.c_str()); }
+
+		    // Adding missed
 		    if(!vlPresent(list[iL])) {
-			pEl.fldAdd(new TFld(prmRefl->at().vlAt(list[iL]).at().fld()));
-			AutoHD<TVal> pVal = vlAt(list[iL]);
+			pEl.fldAdd(new TFld(pVal.at().fld()));
+			pVal = vlAt(list[iL]);
 			pVal.at().fld().setFlg(pVal.at().fld().flg()|TVal::DirWrite|TVal::DirRead);
 		    }
 		    als.push_back(list[iL]);
@@ -614,7 +623,7 @@ void TMdPrm::vlArchMake( TVal &val )
     TParamContr::vlArchMake(val);
 
     if(val.arch().freeStat()) return;
-    val.arch().at().setSrcMode(TVArchive::DAQAttr);
+    val.arch().at().setSrcMode(TVArchive::SRC_DAQAttr);
     val.arch().at().setPeriod(owner().period() ? owner().period()/1000 : 1000000);
     val.arch().at().setHardGrid(true);
     val.arch().at().setHighResTm(true);

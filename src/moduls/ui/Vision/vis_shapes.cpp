@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_shapes.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -316,7 +316,7 @@ bool ShapeFormEl::attrSet( WdgView *w, int uiPrmPos, const string &val, const st
 		    case FL_DATE_TM:	tp = LineEdit::DateTime;break;
 		}
 		if(wdg->type() != tp) { wdg->setType(tp); mk_new = true; }
-		if(shD->view == FL_COMBO) wdg->workWdg()->setFocusPolicy(Qt::StrongFocus);
+		if(shD->view != FL_TEXT && shD->view != FL_PASS) wdg->workWdg()->setFocusPolicy(Qt::StrongFocus);
 		wdg->setCfg(shD->cfg.c_str());	//Cfg
 		wdg->setFont(elFnt);		//Font
 		setValue(w, shD->value, true);	//Value
@@ -1137,7 +1137,7 @@ bool ShapeFormEl::eventFilter( WdgView *w, QObject *object, QEvent *event )
 	    case QEvent::MouseButtonPress:
 	    case QEvent::MouseButtonRelease: QApplication::sendEvent(w, event);	break;
 	    case QEvent::Wheel:
-		if(qobject_cast<QComboBox*>(object) && !((QComboBox*)object)->hasFocus()) {
+		if((qobject_cast<QComboBox*>(object) || qobject_cast<QAbstractSpinBox*>(object)) && !((QWidget*)object)->hasFocus()) {
 		    event->ignore();
 		    return true;
 		}
