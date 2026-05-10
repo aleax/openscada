@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VCAEngine file: session.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -1448,22 +1448,34 @@ bool SessPage::attrChange( Attr &cfg, TVariant prev )
 
 		    //Set interwidget's links for the new page
 		    bool emptyPresnt = false;
-		    string atrId, prmLnk, sCfgVal;
-		    vector<string> cAtrLs;
+		    string attrId, prmLnk, sCfgVal;
+		    vector<string> cAtrLs, sAtrLs;
 		    attrList(cAtrLs);
 		    for(unsigned iAl = 0; iAl < cAtrLs.size(); iAl++) {
 			AutoHD<Attr> attr = attrAt(cAtrLs[iAl]);
 			if(!(attr.at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut) &&
 			      TSYS::strParse(attr.at().cfgTempl(),0,"|") == "<page>")) continue;
-			atrId = TSYS::strParse(attr.at().cfgTempl(),1,"|");
-			if(src.at().attrPresent(atrId)) {
-			    if((sCfgVal=src.at().attrAt(atrId).at().cfgVal()).starts_with("prm:") &&
+			attrId = TSYS::strParse(attr.at().cfgTempl(),1,"|");
+
+			AutoHD<Attr> attrSrc;
+			if(src.at().attrPresent(attrId)) attrSrc = src.at().attrAt(attrId);
+			else {	//Searching for presence the linking attribute in source template
+			    if(sAtrLs.empty()) src.at().attrList(sAtrLs);
+			    for(unsigned isAl = 0; isAl < sAtrLs.size() && attrSrc.freeStat(); ++isAl)
+				if((attrSrc=src.at().attrAt(sAtrLs[isAl])).at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut) &&
+					TSYS::strParse(attrSrc.at().cfgTempl(),1,"|") == attrId)
+				     attrId = sAtrLs[isAl];
+				else attrSrc.free();
+			}
+
+			if(!attrSrc.freeStat()) {
+			    if((sCfgVal=attrSrc.at().cfgVal()).starts_with("prm:") &&
 				!SYS->daq().at().attrAt(sCfgVal.substr(4),0,true).freeStat())
 			    {
 				if(prmLnk.empty()) prmLnk = sCfgVal.substr(4);
 				attr.at().setCfgVal(sCfgVal);
 			    }
-			    else attr.at().setCfgVal("wdg:"+cfg.getS()+"/a_"+atrId);
+			    else attr.at().setCfgVal("wdg:"+cfg.getS()+"/a_"+attrId);
 			}
 			else {
 			    attr.at().setCfgVal("");
@@ -1491,14 +1503,14 @@ bool SessPage::attrChange( Attr &cfg, TVariant prev )
 		    if(emptyPresnt && !prmLnk.empty()) {
 			size_t aPos = prmLnk.rfind("/");
 			if(aPos != string::npos) prmLnk.erase(aPos);
-			AutoHD<TValue> prml = SYS->daq().at().prmAt(prmLnk,0,true);
+			AutoHD<TValue> prml = SYS->daq().at().prmAt(prmLnk, 0, true);
 			for(unsigned iAl = 0; !prml.freeStat() && iAl < cAtrLs.size(); iAl++) {
 			    AutoHD<Attr> attr = attrAt(cAtrLs[iAl]);
 			    if(!(attr.at().flgSelf()&(Attr::CfgLnkIn|Attr::CfgLnkOut) &&
 				  TSYS::strSepParse(attr.at().cfgTempl(),0,'|') == "<page>" &&
-				  (attr.at().cfgVal().empty() || attr.at().flgGlob()&Attr::Address)))	continue;
-			    atrId = TSYS::strSepParse(attr.at().cfgTempl(),1,'|');
-			    if(prml.at().vlPresent(atrId))	attr.at().setCfgVal("prm:"+prmLnk+"/"+atrId);
+				  (attr.at().cfgVal().empty() || attr.at().flgGlob()&Attr::Address))) continue;
+			    attrId = TSYS::strSepParse(attr.at().cfgTempl(),1,'|');
+			    if(prml.at().vlPresent(attrId))	attr.at().setCfgVal("prm:"+prmLnk+"/"+attrId);
 			}
 		    }
 		} catch(TError &err) { }

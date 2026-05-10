@@ -357,7 +357,7 @@ bool LineEdit::event( QEvent * e )
 //* TextEdit: Text edit widget.                   *
 //*************************************************
 TextEdit::TextEdit( QWidget *parent, const char *name, bool prev_dis ) :
-    QWidget(parent), isInit(false), isCh(false), sntHgl(NULL), butBox(NULL)
+    QWidget(parent), isInit(false), isCh(false), sntHgl(NULL), butBox(NULL), vScrollInitPos(0), prevHeight(0)
 {
     setObjectName(name);
 
@@ -433,6 +433,10 @@ void TextEdit::setText( const QString &text )
     edFld->blockSignals(false);
     edFld->document()->setModified(false);
     isInit = false;
+
+    if(edFld->verticalScrollBar())
+	vScrollInitPos = edFld->verticalScrollBar()->maximum();
+
     changed();
 
     int tabW = QFontMetrics(edFld->document()->defaultFont()).size(Qt::TextSingleLine,"00000000").width();
@@ -472,6 +476,14 @@ void TextEdit::changed( )
 	}
     }
     if(edFld->document()->isModified()) emit textChanged(text());
+
+    //Increasing height the widget with entering more text
+    if(edFld->verticalScrollBar() && !vScrollInitPos && edFld->verticalScrollBar()->maximum() &&
+	(!prevHeight || height() > prevHeight))
+    {
+	prevHeight = height();
+	emit toFit();
+    }
 }
 
 void TextEdit::btApply( )
@@ -510,6 +522,10 @@ void TextEdit::btCancel( )
     edFld->document()->setModified(isCh);
     edFld->resize(size());
     emit cancel();
+
+    //if(edFld->verticalScrollBar() && !vScrollInitPos && edFld->verticalScrollBar()->maximum())
+    //	emit toFit();
+    prevHeight = 0;
 }
 
 void TextEdit::curPosChange( )

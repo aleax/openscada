@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"6.15.1"
+#define MOD_VER		"6.16.0"
 #define AUTHORS		trS("Roman Savochenko, Lysenko Maxim (2008-2012), Yashina Kseniya (2007)")
 #define DESCRIPTION	trS("Visual operation user interface, based on the WEB - front-end to the VCA engine.")
 #define LICENSE		"GPL2"
@@ -242,8 +242,8 @@ TWEB::TWEB( string name ) : TUI(MOD_ID),
 
 #if 0
     //Text items for translation in the file WebVisionVCA.js
-    char mess[][100] = { _("Apply"), _("Cancel"), _("Date and time"), _("View access is not permitted."),
-	_("Level"), _("Category"), _("Message"), _("mcsec"), _("Ready"), _("Page"),
+    char mess[][100] = { _("No connection or network!!!"), _("reconnection try"), _("View access is not permitted."),
+	_("Apply"), _("Cancel"), _("Date and time"), _("Level"), _("Category"), _("Message"), _("mcsec"), _("Ready"), _("Page"),
 	_("Today"), _("Mon"), _("Tue"), _("Wed"), _("Thr"), _("Fri"), _("Sat"), _("Sun"),
 	_("January"), _("February"), _("March"), _("April"), _("May"), _("June"), _("July"),
 	_("August"), _("September"), _("October"), _("November"), _("December")

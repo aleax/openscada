@@ -1,3 +1,39 @@
+2026-05-09 Roman (stable)
+- data/{openscada.service,{debian,debian_mod}/{openscada-plc.service,openscada-server.service}}:
+    Adding by an equivalent of --retry=TERM/30/KILL/5 in SysV script.
+- ModelsDB/AGLKS/vca: Some cleaning for translation.
+- LibsDB.OscadaLibs:
+    Some cleaning for translation.
+    !!:tmplib_base.initRemCntr: Checking and removing logical parameters with missing sources.
+	Setting the field "Allow the automatic removal of parameters and attributes"
+	    and "Synchronization time with the remote station, seconds" of the DAQGate module.
+	Don't re-create present the logical controller objects and don't set the description field for them.
+	Cleaning the source code from spare tabulations.
+    tmplib_LowDevLib.S1BP: CRON of reseting the energy counter is set to 10:00 per month day 1.
+- LibsDB.vcaBase:
+    !!:FIX:wlb_Main.dynFrame: Adding of setting attributes directly and creation visual items at them as constants.
+	!:FIX: Adding of re-loading the configuration with changing the source controller object,
+	    and removing visual items with no source here.
+	FIX: Fixing of processing the sources with the symbol '-' in the value.
+	FIX: Adding of cleaning the constant selection field at adding, removing the visual item and its selection.
+	FIX: Permission of all editable fields, besides selection the source controller object,
+	    is set to "root:ITW=RWRW__" from the widget btEdit.
+	Renaming the field "lnkAttrsAdd" to "constAttrs".
+	Type of the "Show in" field of the table changed from "text" to "string".
+	Adding of processing the updating cycles for big processing periods of that page.
+	Width of the table raised to half of the page.
+    FIX:wlb_Main.storeHouse: Fixing the option "index" for prepairing the selection list.
+	FIX: Translation message of the acception dialog.
+	Cleaning the source code from spare tabulations.
+    wlb_Main.TextLab: Removing the field "transTr". Cleaning the source code from spare tabulations.
+- DAQ.System: DA CPU added forcibly by the governons "powersave" and "ondemand",
+    due to their often missing in "scaling_available_governors", but their are acceptable still.
+- !:UI.{QTCfg,WebCfgD}: The text fields are added for tracing their height during entry more text.
+- !:UI.VCAEngine: The dynamic linking at "<page>" is added for checking the source's configuration of links
+    for presence want attributes here and linking to this one.
+- !:UI.WebVision: Adding of checking the network loss with locking the screen, the message dialog and reconnection tries.
+
+
 2026-04-12 Roman (stable)
 - !!!!:LibsDB.OscadaLibs: The JavaLike functions added by the library "Json" of support JSON
 	from Arkadii Kysil.

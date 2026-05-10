@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebVision 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-11 20:36+0300\n"
+"POT-Creation-Date: 2026-05-08 10:22+0300\n"
 "PO-Revision-Date: 2009-08-26 08:21+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: de <>\n"
@@ -107,6 +107,15 @@ msgstr ""
 "Visuelle Bedienung Benutzeroberfläche, basierend auf dem WEB - Front-End der "
 "VCA-Engine."
 
+msgid "No connection or network!!!"
+msgstr "Keine Verbindung oder Netzwerk!!!"
+
+msgid "reconnection try"
+msgstr "Wiederverbindungsversuch"
+
+msgid "View access is not permitted."
+msgstr "Der Zugriff auf Ansichten ist nicht zulässig."
+
 msgid "Apply"
 msgstr "Anwenden"
 
@@ -115,9 +124,6 @@ msgstr "Abbrechen"
 
 msgid "Date and time"
 msgstr "Datum und Uhrzeit"
-
-msgid "View access is not permitted."
-msgstr "Der Zugriff auf Ansichten ist nicht zulässig."
 
 msgid "Level"
 msgstr "Stufe"

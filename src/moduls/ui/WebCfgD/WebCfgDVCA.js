@@ -691,23 +691,7 @@ function selectChildRecArea( node, aPath, cBlk )
 		}
 		else selectChildRecArea(node.childNodes[iCf],aPath+node.childNodes[iCf].getAttribute('id')+'/',null);
 
-		// Elements of scalable by vertical get and their grow up to the scroll appear in the container
-		scrlArea = document.getElementById('gen-pnl-right');
-		sclIts = document.querySelectorAll(".elem textarea, .elem div.table, .elem select.list");
-		sclFitSz = scrlArea.clientHeight-scrlArea.children[0].offsetHeight;
-		for(fitStp = Math.max(5,sclFitSz/(10*Math.max(1,sclIts.length))), iScN = 0; sclFitSz > fitStp; ) {
-		    sclIt = null;
-		    sclFromBeg = (iScN == 0);
-		    for( ; iScN < sclIts.length && !sclIt; iScN++) {
-			if(sclIts[iScN].scrollHeight <= sclIts[iScN].clientHeight) continue;
-			sclIt = sclIts[iScN];
-			sclIt.style.height = (sclIt.offsetHeight-((sclIt.nodeName=="SELECT")?0:getSpareHeight(sclIt))+fitStp)+'px';
-			if(sclIt.applySize) sclIt.applySize();
-			sclFitSz -= fitStp;
-		    }
-		    if(!sclIt && sclFromBeg) break;
-		    if(iScN && iScN >= sclIts.length) iScN = 0;
-		}
+		toFitPgEls();
 	    }
 	return;
     }
@@ -1583,6 +1567,14 @@ function basicFields( t_s, aPath, cBlk, wr, comm )
 			if(snthHglTmID) clearTimeout(snthHglTmID);
 			snthHglTmID = setTimeout(snthHglUpd, 3000);
 		    } else this.applySnthHgl();
+
+		    //Increasing height the widget with entering more text
+		    if(this.isVScroll == false && this.scrollHeight > this.clientHeight &&
+			    (!this.prevHeight || this.clientHeight > this.prevHeight))
+		    {
+			this.prevHeight = this.clientHeight;
+			toFitPgEls();
+		    }
 		}
 		edit.onscroll = function() {
 		    this.parentNode.childNodes[0].scrollTop = this.scrollTop;
@@ -1672,6 +1664,8 @@ function basicFields( t_s, aPath, cBlk, wr, comm )
 
 		    this.applySnthHgl();
 		    this.applySize();
+
+		    this.isVScroll = (this.scrollHeight > this.clientHeight);
 		}
 
 		// Preparing common part
@@ -1725,6 +1719,10 @@ function basicFields( t_s, aPath, cBlk, wr, comm )
 			    edit.setVal(edit.defaultValue);
 			    wEl.removeChild(this.parentNode);
 			    edit.isChanged = false;
+
+			    edit.prevHeight = null;
+			    toFitPgEls();
+
 			    return false;
 			}
 			btBlk.appendChild(btApply); btBlk.appendChild(btCancel); this.parentNode.parentNode.appendChild(btBlk);
@@ -2017,6 +2015,39 @@ function basicFields( t_s, aPath, cBlk, wr, comm )
 	}
     }
 }
+
+/***************************************************
+ * toFitPgEls - To fit page elements vertically.   *
+ ***************************************************/
+function toFitPgEls( )
+{
+    scrlArea = document.getElementById('gen-pnl-right');
+    sclIts = document.querySelectorAll(".elem textarea, .elem div.table, .elem select.list");
+
+    //Resetting the fitting parameters
+    for(iScN = 0; iScN < sclIts.length; iScN++) {
+	sclIt = sclIts[iScN];
+	sclIt.style.height = "";
+	if(sclIt.applySize) sclIt.applySize();
+    }
+
+    //Setting the fitting parameters
+    sclFitSz = scrlArea.clientHeight-scrlArea.children[0].offsetHeight;
+    for(fitStp = Math.max(5,sclFitSz/(10*Math.max(1,sclIts.length))), iScN = 0; sclFitSz > fitStp; ) {
+	sclIt = null;
+	sclFromBeg = (iScN == 0);
+	for( ; iScN < sclIts.length && !sclIt; iScN++) {
+	    if(sclIts[iScN].scrollHeight <= sclIts[iScN].clientHeight) continue;
+	    sclIt = sclIts[iScN];
+	    sclIt.style.height = (sclIt.offsetHeight-((sclIt.nodeName=="SELECT")?0:getSpareHeight(sclIt))+fitStp)+'px';
+	    if(sclIt.applySize) sclIt.applySize();
+	    sclFitSz -= fitStp;
+	}
+	if(!sclIt && sclFromBeg) break;
+	if(iScN && iScN >= sclIts.length) iScN = 0;
+    }
+}
+
 /***************************************************
  * actEnable - Actions enable.                     *
  ***************************************************/
@@ -2033,6 +2064,7 @@ function actEnable( act, vl )
 
     return !actEl.disabled;
 }
+
 /***************************************************
  * chkStruct - Info page tree check structure.     *
  ***************************************************/

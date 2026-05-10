@@ -296,23 +296,7 @@ Main functions is:
 	 
 Author: Arkadii Kysil <arcsin@online.ua>
 Version: 0.3
-License: GPLv2','flb_Json','','Library of procedures for working with json
-
-About json: https://www.json.org/json-en.html
-
-Main functions is:
-	areBracketsBalanced 
-	decode_unicode_esc (decode /uXXXX   to  UTF8-symbol )
-	encode_unicode_esc  (ecode UTF8-symbol   to  /uXXXX )
-	deserialize (load/import object from string)
-	getOneValue (get Value without recursion)
-	pretty (structured text like tree + decode \uXXXX)
-	searchFirstJson 
-	serialize (save/export object to string)
-	 
-Author: Arkadii Kysil <arcsin@online.ua>
-Version: 0.3
-License: GPLv2','','','');
+License: GPLv2','flb_Json','','','','','');
 CREATE TABLE IF NOT EXISTS 'flb_servProc_io' ("F_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"MODE" INTEGER DEFAULT '' ,"DEF" TEXT DEFAULT '' ,"HIDE" INTEGER DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#DEF" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#DEF" TEXT DEFAULT '' , PRIMARY KEY ("F_ID","ID"));
 INSERT INTO flb_servProc_io VALUES('procArh','fromarch','From archive',0,0,'Archive.va_ai3_code',0,0,'З архіву','','Из архива','');
 INSERT INTO flb_servProc_io VALUES('procArh','toarch','To archive',0,0,'Archive.va_ai3_dP',0,1,'У архів','','В архив','');
@@ -11429,14 +11413,14 @@ The template does in whole:
 - creating a record in the OpenSCADA hosts table for the connection and sending all followed requests already through the host;
 - creating on the remote host a representative Logical Controller;
 - creating on the remote host a representative DAQ.System Controller Object in the automatic mode, at missing any other there;
-- processing the present DAQ.System Controller Objects to link the Logical Level parameters to them and creating some processing logical parameters;
-- writing the generated key by a line "SrcKey: {KEY}" to description of the Logical Controller as a sign of finalising the initialisation;
-- creating a Controller Object in DAQ.DAQGate with connection to the remote Logical Controller.
+- processing the present DAQ.System Controller Objects to link the Logical Level parameters to them and creating some processing logical parameters, with updating for all sources at any reconnection and checking for removing ones without sources already;
+- writing the generated key by a line "SrcKey: {KEY}" to description of the Logical Controller as a sign of finalizing the initialization;
+- creating a Controller Object in DAQ.DAQGate with connection to the remote Logical Controller and syncing its per 10 minutes for appending new sources and removing missing ones.
 
 ID of the remote host is formed in the view "{HostDomain}{StatName}{RandKey}" and with limiting to 20 symbols, where:
-- {HostDomain} — network host name-domain;
-- {StatName} — station name of the OpenSCADA project;
-- {RandKey} — random key in sixth digits.
+- HostDomain — network host name-domain;
+- StatName — station name of the OpenSCADA project;
+- RandKey — random key in two HEX-digits.
 
 Data model of the representative Logical Controller can contain both the generated links with processing parameters, and custom parameters, when the user is decided to publish some extra data. The generated items from DAQ.System are represents sources currently:
 - "CPU", "MEM", "sensors", "Power", "uptime" => links in the "System (SYS)" container parameter;
@@ -11447,7 +11431,7 @@ Data model of the representative Logical Controller can contain both the generat
 The aggregated data in DAQ.GAQGate can be lifted to up, or used in derivative DAQ objects, or whether directly on custom frames, or in future on a Dynamic Frame, which scheduled to implement; and without any additional action you will get notification about violations on the hosts.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.1.6
+Version: 1.2.3
 License: GPLv2','Шаблон опрацювання вхідних ініціативних підключень розширює попередній шаблон опрацювання ініціативних підключень щодо асоційованих вихідних транспортів повним представлення даних віддалених хостів OpenSCADA на деякому агрегувальному сервері, чим завершуючи концепцію збору даних у пасивному режимі та ініціативного підключення.
 
 Шаблон загалом здійснює:
@@ -11457,14 +11441,14 @@ License: GPLv2','Шаблон опрацювання вхідних ініціа
 - створення запису у таблиці хостів OpenSCADA для підключення і надсилання подальших запитів вже через хост;
 - створення на віддаленому хості представницького Логічного Контролеру;
 - створення на віддаленому хості представницького Об''єкту Контролеру DAQ.System у автоматичному режимі, за відсутності інших там;
-- опрацювання наявних Об''єктів Контролеру DAQ.System щодо посилань параметрів Логічного Рівня на них і створення деяких логічних параметрів обробки;
+- опрацювання наявних Об''єктів Контролеру DAQ.System щодо посилань параметрів Логічного Рівня на них і створення деяких логічних параметрів обробки, із оновленням усіх джерел за кожного перепідключення і перевірки щодо їх видалення вже без джерел;
 - запис згенерованого ключа рядком "SrcKey: {ID}" до опису Логічного Контролеру у якості ознаки завершення ініціалізації;
-- створення Об''єкту Контролеру у DAQ.DAQGate із підключенням до віддаленого Логічного Контролеру.
+- створення Об''єкту Контролеру у DAQ.DAQGate із підключенням до віддаленого Логічного Контролеру і його синхронізації кожні 10ть хвилин щодо додання нових джерел і видалення відсутніх.
 
-ІД віддаленого хосту формується у вигляді "{HostDomain}{StatName}{RandKey}" і з обмеженням у 20ть символів, де:
-- {HostDomain} — мережеве ім''я-домен хосту;
-- {StatName} — ім''я станції проєкту OpenSCADA;
-- {RandKey} — випадковий ключ у шість цифр.
+ІД віддаленого хосту формується у вигляді "{HostDomain}{StatName}{RandKey}" із обмеженням у 20ть символів, де:
+- HostDomain — мережеве ім''я-домен хосту;
+- StatName — ім''я станції проєкту OpenSCADA;
+- RandKey — випадковий ключ у дві шістнадцяткові цифри.
 
 Модель даних представницького Логічного Контролеру може містити як згенеровані посилання із параметрами обробки, так і користувацькі параметри, якщо користувач вирішить опублікцівати додаткові дані. Згенеровані із DAQ.System елементи наразі представляють джерела:
 - "CPU", "MEM", "sensors", "Power", "uptime" => посилання у контейнері параметрів "Система (SYS)";
@@ -11475,7 +11459,7 @@ License: GPLv2','Шаблон опрацювання вхідних ініціа
 Агреговані дані у DAQ.GAQGate можуть бути підняті на гору, або використані у похідних DAQ об''єктах, або прямо на користувацьких кадрах, або у майбутньому на Динамічному Кадрі, який заплановано до реалізації; та без жодних додаткових дій ви отримаєте сповіщення про порушення на хостах.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.1.6
+Версія: 1.2.3
 Ліцензія: GPLv2','',60,0,'JavaLikeCalc.JavaScript
 function prmAdd(req, path, pId, pNm, pTp, pSrc, pLogLnk) {
 	req.childAdd("add").setAttr("path",path+"/%2fbr%2fprm_").setAttr("id",pId).setText(pNm);
@@ -11505,7 +11489,7 @@ if(inTr == null || inTransport != inTransport_) {
 	inTr = SYS.Transport[inTransport.parse(0)]["in_"+inTransport.parse(1)];
 }
 
-if(inTr == null)	tErr = "1:"+tr("Input transport ''%1'' error.").replace("%1",inTransport);
+if(inTr == null) tErr = "1:"+tr("Input transport ''%1'' error.").replace("%1",inTransport);
 else {
 	//Processing the input connections
 	outTrs = inTr.associateTrsList();
@@ -11519,13 +11503,13 @@ else {
 		
 		//Getting the station name and the DataSource key
 		req = SYS.XMLNode("CntrReqs").setAttr("rqDir","1").setAttr("rqUser",cntrUser).setAttr("rqPass",cntrPass).setAttr("conTm",conTm)
-				.setAttr("path","/");
+					     .setAttr("path","/");
 		req.childAdd("get").setAttr("path","/%2fgen%2fstat");
 		req.childAdd("get").setAttr("path","/DAQ/LogicLev/"+cntrObj+"/%2fcntr%2fcfg%2fDESCR");
 		req.childAdd("get").setAttr("path","/%2fgen%2fenv%2fhost");
 		if((rez=oTrO.messIO(req,"SelfSystem")).toInt()) {
 			SYS.messNote("/InitRem/"+this.cfg("SHIFR"), (tVl=tr("Error requesting the remote host ''%1'': %2")
-									.replace("%1",hostAddr).replace("%2",rez)));
+								.replace("%1",hostAddr).replace("%2",rez)));
 			//tErr += (tErr.length?"":"10:") + tVl;
 		}
 		else {
@@ -11578,32 +11562,34 @@ else {
 		}
 
 		//Initialisation and updating
-		if(!rez.toInt() /*&& !isSrcInited*/) {
+		if(!rez.toInt()) {
 			// Creating the main control object of the Data Sources
-			req = SYS.XMLNode("CntrReqs").setAttr("path","/DAQ/LogicLev");
-			req.childAdd("add").setAttr("path","/%2fbr%2fcntr_").setAttr("id",cntrObj).setText("To Remote");
-			req.childAdd("set").setAttr("path","/"+cntrObj+"/%2fcntr%2fst%2frunSt").setText(1);
-			req.childAdd("set").setAttr("path","/"+cntrObj+"/%2fcntr%2fcfg%2fSTART").setText(1);
-			req.childAdd("save").setAttr("path","/"+cntrObj+"/%2fobj");
-			rez = SYS.cntrReq(req, stSrcId);
+			if(!isSrcInited) {
+				req = SYS.XMLNode("CntrReqs").setAttr("path","/DAQ/LogicLev");
+				req.childAdd("add").setAttr("path","/%2fbr%2fcntr_").setAttr("id",cntrObj).setText("To Remote");
+				req.childAdd("set").setAttr("path","/"+cntrObj+"/%2fcntr%2fst%2frunSt").setText(1);
+				req.childAdd("set").setAttr("path","/"+cntrObj+"/%2fcntr%2fcfg%2fSTART").setText(1);
+				req.childAdd("save").setAttr("path","/"+cntrObj+"/%2fobj");
+				rez = SYS.cntrReq(req, stSrcId);
 
-			//No access
-			if(!rez.toInt() && req.childGet(0).attr("rez").toInt()) {
-				req = SYS.XMLNode("CntrReqs").setAttr("path","/Transport");
-				req.childAdd("del").setAttr("path","/%2fsub%2fehost").setAttr("key_id",stSrcId);
-				req.childAdd("save").setAttr("path","/%2fobj");
-				SYS.cntrReq(req);
+				//No access
+				if(!rez.toInt() && req.childGet(0).attr("rez").toInt()) {
+					req = SYS.XMLNode("CntrReqs").setAttr("path","/Transport");
+					req.childAdd("del").setAttr("path","/%2fsub%2fehost").setAttr("key_id",stSrcId);
+					req.childAdd("save").setAttr("path","/%2fobj");
+					SYS.cntrReq(req);
 
-				noAccess[stNm] = SYS.time();
-				delete prcCon[stSrcId];
-				prcCon[stNm] = stSrcId+": "+oTrNm+", "+hostAddr+", "+SYS.strftime(SYS.time())+" - NO ACCESS";
+					noAccess[stNm] = SYS.time();
+					delete prcCon[stSrcId];
+					prcCon[stNm] = stSrcId+": "+oTrNm+", "+hostAddr+", "+SYS.strftime(SYS.time())+" - NO ACCESS";
 
-				SYS.messNote("/InitRem/"+this.cfg("SHIFR"), (tVl=tr("Error accessing the remote station ''%1'': %2. ")
-											.replace("%1",stNm).replace("%2",req.childGet(0).text())));
+					SYS.messNote("/InitRem/"+this.cfg("SHIFR"), (tVl=tr("Error accessing the remote station ''%1'': %2. ")
+									.replace("%1",stNm).replace("%2",req.childGet(0).text())));
 
-				oTrO.start(false);
-				delete req;
-				continue;
+					oTrO.start(false);
+					delete req;
+					continue;
+				}
 			}
 
 			//Primary sources in DAQ.System
@@ -11659,12 +11645,51 @@ else {
 			}
 
 			//Mark the Logical Level controller as finished in the initialisation and save
-			reqLogic.childAdd("set").setAttr("path","/%2fcntr%2fcfg%2fDESCR").setText("Sources for remote aggregator\n\nSrcKey: "+stSrcKey+"\n");
+			if(!isSrcInited)
+				reqLogic.childAdd("set").setAttr("path","/%2fcntr%2fcfg%2fDESCR").setText("Sources for remote aggregator\n\nSrcKey: "+stSrcKey+"\n");
 			reqLogic.childAdd("save").setAttr("path","/%2fobj");
 			rez = SYS.cntrReq(reqLogic, stSrcId);
 			delete reqLogic;
 			delete reqSysPrms;
 			delete reqSys;
+
+			//Checking and removing logical parameters with missing sources
+			// Requesting error statuses of parameters of the sensor containers
+			reqLogicPrmsSt = SYS.XMLNode("CntrReqs").setAttr("path","/DAQ/LogicLev/"+cntrObj);
+			if(isSrcInited && !rez.toInt()) {
+				reqLogicPrms = SYS.XMLNode("CntrReqs").setAttr("path","/DAQ/LogicLev/"+cntrObj);
+				reqLogicPrms.childAdd("get").setAttr("path","/prm_SYS/%2fbr%2fprm_");
+				reqLogicPrms.childAdd("get").setAttr("path","/prm_DISK/%2fbr%2fprm_");
+				reqLogicPrms.childAdd("get").setAttr("path","/prm_NET/%2fbr%2fprm_");
+				rez = SYS.cntrReq(reqLogicPrms, stSrcId);
+				for(iCnt = 0; !rez.toInt() && iCnt < reqLogicPrms.childSize(); iCnt++)
+					for(iEl = 0; iEl < (tO=reqLogicPrms.childGet(iCnt)).childSize(); iEl++)
+						reqLogicPrmsSt.childAdd("get").setAttr("path","/"+tO.attr("path").parsePath(0)+
+											      "/prm_"+tO.childGet(iEl).attr("id")+
+											      "/%2fval%2ferr");
+				delete reqLogicPrms;
+				if(reqLogicPrmsSt.childSize())
+					rez = SYS.cntrReq(reqLogicPrmsSt, stSrcId);
+			}
+			// Removing parameters with error status 3
+			if(reqLogicPrmsSt.childSize() && !rez.toInt()) {
+				reqLogicPrms = SYS.XMLNode("CntrReqs").setAttr("path","/DAQ/LogicLev/"+cntrObj);
+				reqLogicPrmsLs = "";
+				for(iEl = 0; iEl < reqLogicPrmsSt.childSize(); iEl++)					
+					if((tO=reqLogicPrmsSt.childGet(iEl)).text().toInt() == 3) {
+						reqLogicPrms.childAdd("del").setAttr("path","/"+(tVl=tO.attr("path")).parsePath(0)+"/%2fbr%2fprm_")
+									    .setAttr("id",tVl.parsePath(1).slice(4));
+						reqLogicPrmsLs += (reqLogicPrmsLs.length?", ":"") + tVl.parsePath(0).slice(4)+"."+tVl.parsePath(1).slice(4);
+					}
+				delete tO;
+				delete reqLogicPrmsSt;
+				if(reqLogicPrms.childSize()) {
+					SYS.messNote("/InitRem/"+this.cfg("SHIFR"), tr("%1: removing parameters: %2")
+								.replace("%1",stNm).replace("%2",reqLogicPrmsLs));
+					rez = SYS.cntrReq(reqLogicPrms, stSrcId);
+				}
+				delete reqLogicPrms;
+			}
 		}
 
 		//Creation the DAQGate object
@@ -11674,6 +11699,8 @@ else {
 			req.childAdd("add").setAttr("path","/%2fbr%2fcntr_").setAttr("id",stSrcId).setText(stNm+" ("+stSrcKey+")");
 			req.childAdd("set").setAttr("path","/"+stSrcId+"/%2fcntr%2fcfg%2fSTATIONS").setText(stSrcId);
 			req.childAdd("set").setAttr("path","/"+stSrcId+"/%2fcntr%2fcfg%2fCNTRPRM").setText("LogicLev."+cntrObj);
+			req.childAdd("set").setAttr("path","/"+stSrcId+"/%2fcntr%2fcfg%2fALLOW_DEL_PA").setText(1);
+			req.childAdd("set").setAttr("path","/"+stSrcId+"/%2fcntr%2fcfg%2fSYNCPER").setText(600);
 			req.childAdd("set").setAttr("path","/"+stSrcId+"/%2fcntr%2fcfg%2fSTART").setText(1);
 			req.childAdd("set").setAttr("path","/"+stSrcId+"/%2fcntr%2fst%2frunSt").setText(1);
 			req.childAdd("save").setAttr("path","/"+stSrcId+"/%2fobj");
@@ -11715,7 +11742,7 @@ for(var iEl in prcCon)
 
 //Error set
 if(tErr.length)	f_err = tErr;
-else f_err = "0";','','',1768489977);
+else f_err = "0";','','',1777214624);
 CREATE TABLE IF NOT EXISTS 'flb_Controller' ("ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"ru#DESCR" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"START" INTEGER DEFAULT '1' ,"MAXCALCTM" INTEGER DEFAULT '10' ,"PR_TR" INTEGER DEFAULT '1' ,"FORMULA" TEXT DEFAULT '' ,"ru#FORMULA" TEXT DEFAULT '' ,"uk#FORMULA" TEXT DEFAULT '' ,"TIMESTAMP" INTEGER DEFAULT '' , PRIMARY KEY ("ID"));
 INSERT INTO flb_Controller VALUES('prescr','Prescriptions manager (moved)','','','!!!!: Moved and replaced by the template PrescrTempl.manager. Will be removed soon
 Prescriptions manager and controller. Used in addition with user interface''s cadre "Prescription: editing" and "Prescription: runtime" for which into a parameter of the controller you must pass that parameters: "mode", "prog", "startTm", "curCom", "comLs", "work".
@@ -17405,7 +17432,7 @@ Zero or negative value for disabling the control!',1,64,'24',2,'Час дост�
 Використовується для повтору створення представницьких об''єктів недоступних хостів
 і для видалення старих підключень.
 Нуль або негативне для вимкнення контролю!','','','','');
-INSERT INTO tmplib_base_io VALUES('initRemCntr','this','Object',4,0,'0',7,'Об''єкт','','','','');
+INSERT INTO tmplib_base_io VALUES('initRemCntr','this','Object',4,0,'0',7,'Об''єкт','','Объект','','');
 INSERT INTO tmplib_base_io VALUES('UPS','defs','Elements definition
 In form of lines - "{id}:{toAttr}:{descr}"',0,37,'',4,'Визначення елементів
 У формі рядків - "{id}:{toAttr}:{descr}"','','','','');
@@ -18404,8 +18431,7 @@ INSERT INTO tmplib_DevLib_io VALUES('IEC62056','inProc','Input procedure',0,68,'
 INSERT INTO tmplib_DevLib_io VALUES('IEC62056','presetDev','Preset device
 That is a known device with setting <isDir>, <isLE>, main OBISes and some address specific.',0,40,'None
 Actaris SL7000;Nik2300;Nik2300 New;None',10,'','','Предвстановлений пристрій
-Це відомий пристрій із встановленням <isDir>, <isLE>, основних OBIS і деякої специфіки адреси.','None
-Actaris SL7000;Nik2300;Nik2300 New;None','');
+Це відомий пристрій із встановленням <isDir>, <isLE>, основних OBIS і деякої специфіки адреси.','','');
 INSERT INTO tmplib_DevLib_io VALUES('IEC62056','isLE','Represent integer data in LE',3,64,'0',5,'','','Представляти цілі дані у LE','','');
 INSERT INTO tmplib_DevLib_io VALUES('IEC62056','tmSesEnd','Waiting time after the session end, in seconds
 Maybe useful in network of such counters when they need some time for switching to other counter.',2,64,'0',8,'','','Час вичікування після завершення сеансу, у секундах
@@ -18578,7 +18604,7 @@ INSERT INTO tmplib_LowDevLib_io VALUES('1W','addr','Address of the I2C driver
 [24...27] - for DS2482-100',1,64,'24',1,'Адреса I2C драйверу
 [24...27] - для DS2482-100','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','adapterS','Type of the detected adaptor',0,16,'No detected',5,'Тип виявленого адаптеру','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('1W','tr','Вихідний транспорт',4,1,'',9,'Вихідний транспорт','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('1W','tr','Вихідний транспорт',4,1,'',9,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','setKWh','Set Energy, KWh',2,32,'',7,'Встановити Енергію, кВтГодин','','','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_tests_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"FLAGS" INTEGER DEFAULT '' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_tests_io VALUES('ai_simple','val_cod','Value''s source code',1,128,'',0,'Вихідний код значення','','Исходный код значения','','');
@@ -21102,7 +21128,7 @@ The device sends data packages not at a request and just after establishing the 
 
 Author: Roman Savochenko <roman@oscada.org>
 Total complexity: 0.2 HD
-Version: 1.1.0
+Version: 1.1.1
 License: GPLv2','Шаблон BlueTooth інтерфейсу ATORCH S1BP
 
 ATORCH S1BP є недорогим пристроєм вимірювання енергії змінного струму (AC) із підтримкою достатньої колекції властивостей, як і контролем через Bluetooth. Цей шаблон реалізує команду очищення даних і перемикання режиму живлення, як і збір даних через Bluetooth інтерфейс пристрою.
@@ -21113,7 +21139,7 @@ ATORCH S1BP є недорогим пристроєм вимірювання ен
 
 Автор: Роман Савоченко <roman@oscada.org>
 Загальна працемісткість: 0.2 ЛД
-Версія: 1.1.0
+Версія: 1.1.1
 Ліцензія: GPLv2',10,0,'JavaLikeCalc.JavaScript
 if(f_start) {
 	isBound = -1;
@@ -21182,7 +21208,7 @@ else {
 		if(clear) { clear = false; tr.messIO("\xff\x55\x11\x03\x01\x00\x00\x00\x00\x51", 0, 0); }
 		if(power) { power = false; tr.messIO("\xff\x55\x11\x03\x02\x00\x00\x00\x00\x52", 0, 0); }
 		if(setKWh != EVAL) KWh = setKWh, setKWh = EVAL, toSave = true;
-		if(SYS.time() >= SYS.cron("0 0 1 * *",schedResTm) || (KWh_ != EVAL && KWh_ > 1000))
+		if(SYS.time() >= SYS.cron("0 10 1 * *",schedResTm) || (KWh_ != EVAL && KWh_ > 1000))
 			clear = true, schedResTm = SYS.time(), KWh_ = EVAL;
 	}
 }
@@ -22588,39 +22614,39 @@ for(i = 0; i < input.length; ){
 
 return output1;
 ',1774624573);
-CREATE TABLE IF NOT EXISTS 'flb_Json_io' ("F_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '0' ,"MODE" INTEGER DEFAULT '0' ,"DEF" TEXT DEFAULT '' ,"HIDE" INTEGER DEFAULT '0' ,"POS" INTEGER DEFAULT '0' , PRIMARY KEY ("F_ID","ID"));
-INSERT INTO flb_Json_io VALUES('areBracketsBalanced','input','input',0,0,'["true"]',0,0);
-INSERT INTO flb_Json_io VALUES('areBracketsBalanced','output','output',3,2,'',0,1);
-INSERT INTO flb_Json_io VALUES('decode_unicode_esc','input','input',0,0,'{"ok":"\u1000"}',0,0);
-INSERT INTO flb_Json_io VALUES('decode_unicode_esc','output','output',0,6,'',0,1);
-INSERT INTO flb_Json_io VALUES('deserialize','input','input',0,0,'',0,0);
-INSERT INTO flb_Json_io VALUES('deserialize','err','err',0,1,'',0,1);
-INSERT INTO flb_Json_io VALUES('deserialize','str','str',0,0,'',0,2);
-INSERT INTO flb_Json_io VALUES('deserialize','i','i',1,0,'0',1,3);
-INSERT INTO flb_Json_io VALUES('deserialize','output','output',4,2,'',0,4);
-INSERT INTO flb_Json_io VALUES('encode_unicode_esc','input','input',0,0,'',0,0);
-INSERT INTO flb_Json_io VALUES('encode_unicode_esc','output','output',0,2,'',0,1);
-INSERT INTO flb_Json_io VALUES('getOneValue','input','input',0,0,'',0,0);
-INSERT INTO flb_Json_io VALUES('getOneValue','path','path',4,0,'',0,1);
-INSERT INTO flb_Json_io VALUES('getOneValue','err','err',0,1,'',0,2);
-INSERT INTO flb_Json_io VALUES('getOneValue','expectedType','expectedType',0,0,'',0,3);
-INSERT INTO flb_Json_io VALUES('getOneValue','str','str',0,1,'',1,4);
-INSERT INTO flb_Json_io VALUES('getOneValue','i','i',1,1,'0',1,5);
-INSERT INTO flb_Json_io VALUES('getOneValue','output','output',0,6,'',0,6);
-INSERT INTO flb_Json_io VALUES('getOneValue','nesting','nesting',1,2,'',0,7);
-INSERT INTO flb_Json_io VALUES('getOneValue','curChar','curChar',0,2,'',0,8);
+CREATE TABLE IF NOT EXISTS 'flb_Json_io' ("F_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '0' ,"MODE" INTEGER DEFAULT '0' ,"DEF" TEXT DEFAULT '' ,"HIDE" INTEGER DEFAULT '0' ,"POS" INTEGER DEFAULT '0' ,"ru#NAME" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' , PRIMARY KEY ("F_ID","ID"));
+INSERT INTO flb_Json_io VALUES('areBracketsBalanced','input','input',0,0,'["true"]',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('areBracketsBalanced','output','output',3,2,'',0,1,'','');
+INSERT INTO flb_Json_io VALUES('decode_unicode_esc','input','input',0,0,'{"ok":"\u1000"}',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('decode_unicode_esc','output','output',0,6,'',0,1,'','');
+INSERT INTO flb_Json_io VALUES('deserialize','input','input',0,0,'',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('deserialize','err','err',0,1,'',0,1,'','');
+INSERT INTO flb_Json_io VALUES('deserialize','str','str',0,0,'',0,2,'','');
+INSERT INTO flb_Json_io VALUES('deserialize','i','i',1,0,'0',1,3,'','');
+INSERT INTO flb_Json_io VALUES('deserialize','output','output',4,2,'',0,4,'','');
+INSERT INTO flb_Json_io VALUES('encode_unicode_esc','input','input',0,0,'',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('encode_unicode_esc','output','output',0,2,'',0,1,'','');
+INSERT INTO flb_Json_io VALUES('getOneValue','input','input',0,0,'',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('getOneValue','path','path',4,0,'',0,1,'','');
+INSERT INTO flb_Json_io VALUES('getOneValue','err','err',0,1,'',0,2,'','');
+INSERT INTO flb_Json_io VALUES('getOneValue','expectedType','expectedType',0,0,'',0,3,'','');
+INSERT INTO flb_Json_io VALUES('getOneValue','str','str',0,1,'',1,4,'','');
+INSERT INTO flb_Json_io VALUES('getOneValue','i','i',1,1,'0',1,5,'','');
+INSERT INTO flb_Json_io VALUES('getOneValue','output','output',0,6,'',0,6,'','');
+INSERT INTO flb_Json_io VALUES('getOneValue','nesting','nesting',1,2,'',0,7,'','');
+INSERT INTO flb_Json_io VALUES('getOneValue','curChar','curChar',0,2,'',0,8,'','');
 INSERT INTO flb_Json_io VALUES('getOneValue_test','input','input',0,4,'{"10^18":1000000000000000000,"EVals":[null,null,null,null,null,null],"empty":{"array":[],"object":{}},"html":["&gt;","&lt;","&quot;","&amp;","&apos;"],"tost2":[true,"ardiy","&>","\\t",300000000,4e+80,"string\"with@dog","reverse solidus \\",false,["Grave accent `",6,7,"123\n567"]],"tost4":{"3":"http://oscada.org","@":"x","false":"\u0410\u0440\u043a\u0430\u0434\u0438\u0439","true":"Аркадий ","two":3.14159265358979,"twonytwo":["reverse solidus \\","solidus /","backspace \b o_0","formfeed \f"]},"whitespases":{"carriage Return":"\r","horizontal tab":"\t","linefeed":"\n","spase":" "}}
-',0,0);
-INSERT INTO flb_Json_io VALUES('getOneValue_test','err','err',0,1,'',0,1);
-INSERT INTO flb_Json_io VALUES('getOneValue_test','output','output',0,6,'',0,2);
-INSERT INTO flb_Json_io VALUES('pretty','input','input',0,0,'["true"]',0,0);
-INSERT INTO flb_Json_io VALUES('pretty','decode_unicode','decode_unicode',3,0,'false',0,1);
-INSERT INTO flb_Json_io VALUES('pretty','tab','tab',0,0,'	',0,2);
-INSERT INTO flb_Json_io VALUES('pretty','output','output',0,6,'',0,3);
-INSERT INTO flb_Json_io VALUES('searchFirstJson','input','input',0,0,'["true"]',0,0);
-INSERT INTO flb_Json_io VALUES('searchFirstJson','begin','begin',1,1,'EVal',0,1);
-INSERT INTO flb_Json_io VALUES('searchFirstJson','end','end',1,1,'EVal',0,2);
-INSERT INTO flb_Json_io VALUES('searchFirstJson','output','output',3,2,'',0,3);
+',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('getOneValue_test','err','err',0,1,'',0,1,'','');
+INSERT INTO flb_Json_io VALUES('getOneValue_test','output','output',0,6,'',0,2,'','');
+INSERT INTO flb_Json_io VALUES('pretty','input','input',0,0,'["true"]',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('pretty','decode_unicode','decode_unicode',3,0,'false',0,1,'','');
+INSERT INTO flb_Json_io VALUES('pretty','tab','tab',0,0,'	',0,2,'','');
+INSERT INTO flb_Json_io VALUES('pretty','output','output',0,6,'',0,3,'','');
+INSERT INTO flb_Json_io VALUES('searchFirstJson','input','input',0,0,'["true"]',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('searchFirstJson','begin','begin',1,1,'EVal',0,1,'начало','початок');
+INSERT INTO flb_Json_io VALUES('searchFirstJson','end','end',1,1,'EVal',0,2,'конец','кінець');
+INSERT INTO flb_Json_io VALUES('searchFirstJson','output','output',3,2,'',0,3,'','');
 INSERT INTO flb_Json_io VALUES('selfTest','input','input',0,4,'{
     "errors": [
         {"error": "invalid", "field": "email"},
@@ -22628,11 +22654,11 @@ INSERT INTO flb_Json_io VALUES('selfTest','input','input',0,4,'{
     ],
     "success": false
 }
-',0,0);
-INSERT INTO flb_Json_io VALUES('selfTest','deser_err','deser_err',0,1,'',0,1);
-INSERT INTO flb_Json_io VALUES('selfTest','outputObject','outputObject',4,2,'',0,2);
-INSERT INTO flb_Json_io VALUES('selfTest','outputString','outputString',0,6,'',0,3);
-INSERT INTO flb_Json_io VALUES('selfTest','python_answer','python_answer',0,2,'',0,4);
+',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('selfTest','deser_err','deser_err',0,1,'',0,1,'','');
+INSERT INTO flb_Json_io VALUES('selfTest','outputObject','outputObject',4,2,'',0,2,'','');
+INSERT INTO flb_Json_io VALUES('selfTest','outputString','outputString',0,6,'',0,3,'','');
+INSERT INTO flb_Json_io VALUES('selfTest','python_answer','python_answer',0,2,'',0,4,'','');
 INSERT INTO flb_Json_io VALUES('serialize','input','input',4,0,'<TVarObj>
 <TArrayObj p=''EVals''>
 <real>&lt;EVAL&gt;</real>
@@ -22696,8 +22722,8 @@ INSERT INTO flb_Json_io VALUES('serialize','input','input',4,0,'<TVarObj>
 <str p=''spase''> </str>
 </TVarObj>
 </TVarObj>
-',0,0);
-INSERT INTO flb_Json_io VALUES('serialize','output','output',0,6,'',0,1);
+',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('serialize','output','output',0,6,'',0,1,'','');
 INSERT INTO flb_Json_io VALUES('serialize_test','input','input',4,0,'<TVarObj>
 <TArrayObj p=''EVals''>
 <real>&lt;EVAL&gt;</real>
@@ -22761,21 +22787,21 @@ INSERT INTO flb_Json_io VALUES('serialize_test','input','input',4,0,'<TVarObj>
 <str p=''spase''> </str>
 </TVarObj>
 </TVarObj>
-',0,0);
-INSERT INTO flb_Json_io VALUES('serialize_test','pretty','pretty',3,0,'true',0,1);
-INSERT INTO flb_Json_io VALUES('serialize_test','decode_unicode','decode_unicode',3,0,'true',0,2);
-INSERT INTO flb_Json_io VALUES('serialize_test','output','output',0,6,'',0,3);
-INSERT INTO flb_Json_io VALUES('test','input','input',0,0,'Аркадий',0,0);
-INSERT INTO flb_Json_io VALUES('test','nesting','nesting',1,0,'',0,1);
-INSERT INTO flb_Json_io VALUES('test','flo','flo',0,1,'\u0410\u0440\u043a\u0430\u0434\u0438\u0439',0,2);
-INSERT INTO flb_Json_io VALUES('test','output','output',1,1,'',0,3);
-INSERT INTO flb_Json_io VALUES('test','output1','output1',0,1,'',0,4);
-INSERT INTO flb_Json_io VALUES('test1','input','input',0,0,'Аркадий',0,0);
-INSERT INTO flb_Json_io VALUES('test1','nesting','nesting',1,0,'',0,1);
-INSERT INTO flb_Json_io VALUES('test1','flo','flo',0,1,'\u0410\u0440\u043a\u0430\u0434\u0438\u0439',0,2);
-INSERT INTO flb_Json_io VALUES('test1','output','output',1,1,'',0,3);
-INSERT INTO flb_Json_io VALUES('test1','output2','output1',0,5,'',0,4);
-INSERT INTO flb_Json_io VALUES('test1','output1','output1',0,1,'',0,5);
-INSERT INTO flb_Json_io VALUES('test1','charCode','charCode',1,1,'',0,6);
-INSERT INTO flb_Json_io VALUES('test1','curChar','curChar',0,1,'',0,7);
+',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('serialize_test','pretty','pretty',3,0,'true',0,1,'','');
+INSERT INTO flb_Json_io VALUES('serialize_test','decode_unicode','decode_unicode',3,0,'true',0,2,'','');
+INSERT INTO flb_Json_io VALUES('serialize_test','output','output',0,6,'',0,3,'','');
+INSERT INTO flb_Json_io VALUES('test','input','input',0,0,'Аркадий',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('test','nesting','nesting',1,0,'',0,1,'','');
+INSERT INTO flb_Json_io VALUES('test','flo','flo',0,1,'\u0410\u0440\u043a\u0430\u0434\u0438\u0439',0,2,'','');
+INSERT INTO flb_Json_io VALUES('test','output','output',1,1,'',0,3,'','');
+INSERT INTO flb_Json_io VALUES('test','output1','output1',0,1,'',0,4,'','');
+INSERT INTO flb_Json_io VALUES('test1','input','input',0,0,'Аркадий',0,0,'Вход','Вхід');
+INSERT INTO flb_Json_io VALUES('test1','nesting','nesting',1,0,'',0,1,'','');
+INSERT INTO flb_Json_io VALUES('test1','flo','flo',0,1,'\u0410\u0440\u043a\u0430\u0434\u0438\u0439',0,2,'','');
+INSERT INTO flb_Json_io VALUES('test1','output','output',1,1,'',0,3,'','');
+INSERT INTO flb_Json_io VALUES('test1','output2','output1',0,5,'',0,4,'','');
+INSERT INTO flb_Json_io VALUES('test1','output1','output1',0,1,'',0,5,'','');
+INSERT INTO flb_Json_io VALUES('test1','charCode','charCode',1,1,'',0,6,'','');
+INSERT INTO flb_Json_io VALUES('test1','curChar','curChar',0,1,'',0,7,'','');
 COMMIT;

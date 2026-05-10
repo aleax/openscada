@@ -2443,7 +2443,7 @@ In the runtime mode you will see a single big table for class (Fig.3.8b) and dat
 <tr>
 <td> <span id="dynFrame" title="#dynFrame"><h3><span class="mw-headline" id="Dynamic_frame_.28dynFrame.29"><span class="mw-headline-number">3.9</span> Dynamic frame (<a href="Libs_Main_graphical_elements.html#dynFrame" title="Special:MyLanguage/Libs/Main graphical elements">dynFrame</a>)</span></h3></span>
 </td>
-<td> 1.0 </td>
+<td> 1.2 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk
@@ -2451,7 +2451,7 @@ In the runtime mode you will see a single big table for class (Fig.3.8b) and dat
 <td> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Roman Savochenko</a> </td>
 <td> -1 ms (parent)
 </td></tr></table>
-<p>The element-frame, shown in Figure 3.9, serves to form frames in runtime whether by the user or automatically, and it initially created to represent data of the <a href="DAQ.html#PassiveAndInitiative" title="Special:MyLanguage/Documents/DAQ">initiative connections</a>.
+<p>The element-frame, shown in Figure 3.9, serves to form frames in runtime whether by the user or automatically, and it is initially created to represent data of the <a href="DAQ.html#PassiveAndInitiative" title="Special:MyLanguage/Documents/DAQ">initiative connections</a>.
 </p><p>During the frame implementing there significantly expanded some OpenSCADA parts:
 </p>
 <ul><li> VCAEngine, Vision, WebVision: allowing of frame's geometry tracing and adjusting-expanding the content to its real size;</li>
@@ -2461,13 +2461,14 @@ In the runtime mode you will see a single big table for class (Fig.3.8b) and dat
 <ul><li> specifying sources as fixed or selectable; also as relinking changed sources of the same type and tracing their appearance/disappearance with automatic placing;</li>
 <li> specifying visual items in a XML-Tree with the possibility to configure all interface here or manually from the running interface;</li>
 <li> providing a hiding table of the sources and the dynamically formed control panel for adding/removing visual items per source with control their parameters: position, geometry, constants;</li>
+<li> providing visual items without sources, as constants-static, and setting attributes directly;</li>
 <li> enabling the archiving locally and remotely for DAQGate.</li></ul>
 <p>XML-Tree of the visual elements allowed to place in the root node, placed visual items in the visual elements and sources with constants in the visual items.
 </p>
 <div class="mw-highlight mw-content-ltr" dir="ltr"><pre><span class="nt">&lt;vEls&gt;</span>
   <span class="nt">&lt;el</span> <span class="na">id=</span><span class="s">'Main.anShow'</span> <span class="na">wId=</span><span class="s">"aShw"</span> <span class="na">geom=</span><span class="s">"100-1:40-1"</span>
       <span class="na">lnkAttrs=</span><span class="s">'pVal-var'</span>
-      <span class="na">lnkAttrsAdd=</span><span class="s">'pName-NAME;pPrec-prec;pErr-err;pDscr-DESCR;pModeA-auto;pModeC-casc;spName;redEVAL'</span><span class="nt">&gt;</span>
+      <span class="na">constAttrs=</span><span class="s">'pName-;pPrec-;pErr-;pDscr-;pModeA-;pModeC-;spName;redEVAL'</span><span class="nt">&gt;</span>
     <span class="nt">&lt;it</span> <span class="na">id=</span><span class="s">'aShw_1'</span> <span class="na">geom=</span><span class="s">"100:40"</span> <span class="na">pos=</span><span class="s">"0:0"</span><span class="nt">&gt;</span>
       <span class="nt">&lt;src</span> <span class="na">id=</span><span class="s">"LogicLev.gen.prm_F3"</span> <span class="nt">/&gt;</span>
       <span class="nt">&lt;const</span> <span class="na">id=</span><span class="s">"pName"</span> <span class="na">isLnk=</span><span class="s">"1"</span> <span class="na">lnk=</span><span class="s">"prm:/LogicLev/gen/F3/NAME (+)"</span><span class="nt">&gt;</span>Test<span class="nt">&lt;/const&gt;</span>
@@ -2475,10 +2476,17 @@ In the runtime mode you will see a single big table for class (Fig.3.8b) and dat
   <span class="nt">&lt;/el&gt;</span>
   <span class="nt">&lt;el</span> <span class="na">id=</span><span class="s">"Main.TextLab"</span> <span class="na">wId=</span><span class="s">"txtLb"</span> <span class="na">geom=</span><span class="s">"60-1:22-1"</span>
       <span class="na">lnkAttrs=</span><span class="s">"st_open;st_close;st_text;com;close;com_text"</span>
-      <span class="na">lnkAttrsAdd=</span><span class="s">"digStts-;digComs-;NAME-;err-;DESCR-"</span><span class="nt">&gt;</span>
+      <span class="na">constAttrs=</span><span class="s">"digStts-;digComs-;NAME-;err-;DESCR-"</span><span class="nt">&gt;</span>
     <span class="nt">&lt;it</span> <span class="na">id=</span><span class="s">"txtLb_1"</span> <span class="na">geom=</span><span class="s">"100:22"</span> <span class="na">pos=</span><span class="s">"10:10"</span><span class="nt">&gt;</span>
       <span class="nt">&lt;src</span> <span class="na">id=</span><span class="s">"LogicLev.gen.prm_BC6close"</span> <span class="na">sAttr=</span><span class="s">"a_st_open"</span> <span class="na">vAttr=</span><span class="s">"st_open"</span> <span class="nt">/&gt;</span>
       <span class="nt">&lt;src</span> <span class="na">id=</span><span class="s">"LogicLev.gen.prm_BC6close"</span> <span class="na">sAttr=</span><span class="s">"a_st_close"</span> <span class="na">vAttr=</span><span class="s">"st_close"</span> <span class="nt">/&gt;</span>
+    <span class="nt">&lt;/it&gt;</span>
+  <span class="nt">&lt;/el&gt;</span>
+  <span class="nt">&lt;el</span> <span class="na">id=</span><span class="s">"originals.Text"</span> <span class="na">wId=</span><span class="s">"txt"</span> <span class="na">geom=</span><span class="s">"100:20"</span> <span class="na">preset=</span><span class="s">"color=red;"</span> <span class="na">resize=</span><span class="s">"1"</span>
+      <span class="na">constAttrs=</span><span class="s">"*text;*alignment;*font;*color;*orient"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;it</span> <span class="na">id=</span><span class="s">"txt_2"</span> <span class="na">geom=</span><span class="s">"100:20"</span> <span class="na">pos=</span><span class="s">"0:50"</span><span class="nt">&gt;</span>
+      <span class="nt">&lt;const</span> <span class="na">id=</span><span class="s">"*text"</span> <span class="na">isLnk=</span><span class="s">"0"</span><span class="nt">&gt;</span>Text label<span class="nt">&lt;/const&gt;</span>
+      <span class="nt">&lt;const</span> <span class="na">id=</span><span class="s">"*color"</span> <span class="na">isLnk=</span><span class="s">"0"</span><span class="nt">&gt;</span>blue<span class="nt">&lt;/const&gt;</span>
     <span class="nt">&lt;/it&gt;</span>
   <span class="nt">&lt;/el&gt;</span>
 <span class="nt">&lt;/vEls&gt;</span>
@@ -2491,8 +2499,8 @@ In the runtime mode you will see a single big table for class (Fig.3.8b) and dat
 <li> <i>lnkAttrs</i> — list of the generic attributes through ';' for linking as data source in the form "{vis}[-{src}]":
 <ul><li> <i>vis</i> — ID of the visual attribute;</li>
 <li> <i>src</i> — ID of the source attribute, it is the same as visual one at missing;</li></ul></li>
-<li> <i>lnkAttrsAdd</i> — list of the additional attributes through ';' for specifying manually in the form "{vis}[-[{src}]]";
-<ul><li> <i>src</i> — ID of the source attribute, it is the same as visual one at missing and that is a constant at missing even the symbol '-';</li></ul></li>
+<li> <i>constAttrs</i> — list of the additional attributes through ';' for specifying manually in the form "{vis}[-[{src}]]";
+<ul><li> <i>src</i> — ID of the source attribute, it is the same as visual one at missing and that is a constant at missing even the symbol <i>-</i>, it is spare here and pointed only for its storing for <i>lnkAttrs</i>.</li></ul></li>
 <li> <i>pos</i> — position of the visual item;</li>
 <li> <i>isLnk</i> — the link sign;</li>
 <li> <i>lnk</i> — link value for restoring;</li>
@@ -2509,6 +2517,7 @@ In the runtime mode you will see content dependent from the mode:
 <ul><li> at default "Visual elements (visualEls)" and first start you'll see nothing except title, combobox of selection the source and the button of call the sources table;</li>
 <li> at "Visual elements (visualEls)" with preset items and correct sources you'll see those items.</li></ul>
 <p>And both of the modes can be configured to show title, combobox of selection the source, the source table and the correspond control panel (Fig.3.9b), where you can add/remove items linked to a source and set parameters for them.
+</p><p>For user access limitation there provided now only a mechanism of including the allowed for edition users to the group "ITW".
 </p>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:1017px;"><a class="image" href="http://oscada.org/wiki/File:LibMainEls_dynFrameR.png"><img class="thumbimage" height="580" src="../en/files/LibMainEls_dynFrameR.png" width="1015" /></a>  <div class="thumbcaption">Fig.3.9b. The "Dynamic frame" in the runtime mode.</div></div></div></div>
 <p><b><u>Linking and configuring the attributes</u></b><br />
@@ -3382,5 +3391,5 @@ The panel allows the user to:
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main_graphical_elements/ru">Libs/Main_graphical_elements/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">April 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3064</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main_graphical_elements/ru">Libs/Main_graphical_elements/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3065</td></tr></table></body>
 </html>

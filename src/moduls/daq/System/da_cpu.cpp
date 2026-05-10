@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.System file: da_cpu.cpp
 /***************************************************************************
- *   Copyright (C) 2005-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -88,16 +88,22 @@ void CPU::updGen( bool cntr )
 
     //CPU Frequency
     if(devChkAccess(0,"scaling_driver")) {
-	bool isWr;
 	unsigned cpuCnt = SYS->nCPU();
 	int frqDrv = -1, frqGov = -1, frqCur = -1, frqMin = -1, frqMinCur = -1, frqMax = -1, frqMaxCur = -1;
 
 	// Initialisation
 	if(!fldPresent("frqDrv")) {
+	    bool isWr;
+
 	    frqDrv = fldAdd(new TFld("frqDrv",trS("Frequency: driver"),TFld::String,TFld::NoWrite|TVal::DirRead));
 
 	    if((isWr=devChkAccess(0,"scaling_governor","w")) && (tVl=devRead(0,"scaling_available_governors")) != EVAL_STR)
 		tVl = TRegExp("\\s","g").replace(tVl, ";");
+	    //  Forcing some governors due to their can be availability, but missing in the list
+	    if(tVl.size()) {
+		if(tVl.find("powersave") == string::npos) tVl += "powersave;";
+		if(tVl.find("ondemand") == string::npos) tVl += "ondemand;";
+	    }
 	    frqGov = fldAdd(new TFld("frqGov",trS("Frequency: governor"),TFld::String,
 				isWr?TVal::DirWrite|TVal::NoSave|TFld::Selectable:TFld::NoWrite,"","","",tVl.c_str()));
 

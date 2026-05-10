@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.QTCfg file: qtcfg.h
 /***************************************************************************
- *   Copyright (C) 2004-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2004-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -150,6 +150,7 @@ class ConfApp: public QMainWindow
     void quitSt( );
     bool exitModifChk( );
     void hostStSet( const QString &hid, int lnkOK, const QImage &image, const QStringList &brs, const QString &toolTip );
+    void toFit( );
 
     void pageUp( );
     void pagePrev( );

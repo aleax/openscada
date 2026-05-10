@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.QTCfg file: selfwidg.h
 /***************************************************************************
- *   Copyright (C) 2004-2022 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2004-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -132,6 +132,7 @@ class TextEdit : public QWidget
 	void apply( );
 	void cancel( );
 	void textChanged( const QString& );
+	void toFit( );
 
     public slots:
 	void btApply( );
@@ -157,6 +158,7 @@ class TextEdit : public QWidget
 	QDialogButtonBox *butBox;
 	QPoint		holdPnt;
 	QSize		mRowCol;
+	unsigned	vScrollInitPos, prevHeight;
 };
 
 //************************************************
