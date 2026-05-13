@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebVision 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-04-08 22:31+0300\n"
+"POT-Creation-Date: 2026-05-08 10:22+0300\n"
 "PO-Revision-Date: 2007-11-06 20:42+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <uk@li.org>\n"
@@ -102,6 +102,15 @@ msgstr ""
 "Робочий інтерфейс користувача, заснований на WEB - зовнішній інтерфейс до "
 "рушія СВУ."
 
+msgid "No connection or network!!!"
+msgstr "Відсутнє підключення або мережа!!!"
+
+msgid "reconnection try"
+msgstr "спроба перепідключення"
+
+msgid "View access is not permitted."
+msgstr "Відсутній доступ до перегляду."
+
 msgid "Apply"
 msgstr "Застосувати"
 
@@ -110,9 +119,6 @@ msgstr "Скасувати"
 
 msgid "Date and time"
 msgstr "Дата та час"
-
-msgid "View access is not permitted."
-msgstr "Відсутній доступ до перегляду."
 
 msgid "Level"
 msgstr "Рівень"
@@ -287,8 +293,16 @@ msgstr "Закрито сеанс '%s'."
 msgid "You '%s' have no access to close sessions!"
 msgstr "Ви '%s' не маєте доступу до закриття сеансів!"
 
-msgid "Going to the different session ..."
+msgid "Going to different session ..."
 msgstr "Перехід до іншого сеансу ..."
+
+#, c-format
+msgid ""
+"Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', "
+"vcaUser='%s', vcaUserLast='%s', vcaSender='%s'."
+msgstr ""
+"Зміна сеансу '%s' для: user='%s', userPrev='%s', sender='%s', vcaUser='%s', "
+"vcaUserLast='%s', vcaSender='%s'."
 
 #, c-format
 msgid "The specified project/session '%s' is false!"
@@ -380,4 +394,3 @@ msgstr ""
 
 msgid "FrontEnd: "
 msgstr "ПереднійПлан: "
-

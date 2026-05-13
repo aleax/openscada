@@ -1,7 +1,7 @@
 
 //OpenSCADA module BD.MySQL file: my_sql.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -34,7 +34,7 @@
 #define MOD_NAME	trS("DB MySQL")
 #define MOD_TYPE	SDB_ID
 #define VER_TYPE	SDB_VER
-#define MOD_VER		"4.0.11"
+#define MOD_VER		"4.0.12"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("DB module. Provides support of the DBMS MySQL.")
 #define MOD_LICENSE	"GPL2"
@@ -109,7 +109,7 @@ void MBD::postDisable( int flag )
 
 	    MtxAlloc resource(connRes, true);
 	    if(!mysql_init(&tcon)) throw err_sys(_("Error initializing."));
-	    my_bool reconnect = MYSQL_RECONNECT;
+	    char reconnect = MYSQL_RECONNECT;
 	    mysql_options(&tcon, MYSQL_OPT_RECONNECT, &reconnect);
 	    if(!mysql_real_connect(&tcon,host.c_str(),user.c_str(),pass.c_str(),"",port,(u_sock.size()?u_sock.c_str():NULL),CLIENT_MULTI_STATEMENTS))
 		throw err_sys(_("Error connecting to the DB: %s"), mysql_error(&tcon));
@@ -160,7 +160,7 @@ void MBD::enable( )
     if(!(tTm=s2i(TSYS::strParse(tms,0,",",&off))))	tTm = 5;
     mysql_options(&connect, MYSQL_OPT_WRITE_TIMEOUT, &tTm);
 
-    my_bool reconnect = MYSQL_RECONNECT;
+    char reconnect = MYSQL_RECONNECT;
     mysql_options(&connect, MYSQL_OPT_RECONNECT, &reconnect);
     if(!mysql_real_connect(&connect,host.c_str(),user.c_str(),pass.c_str(),"",port,(u_sock.size()?u_sock.c_str():NULL),CLIENT_MULTI_STATEMENTS))
 	throw err_sys(_("Error connecting to the DB: %s"), mysql_error(&connect));

@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tprmtmpl.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -618,8 +618,8 @@ void TPrmTempl::Impl::addLinksAttrs( TElem *attrsCntr )
 	    string selVals, selNms;
 	    if(func()->io(iIO)->flg()&IO::Selectable) {
 		flg |= TFld::Selectable;
-		selVals = TSYS::strLine(func()->io(iIO)->def(), 1);
-		selNms = TSYS::strLine(func()->io(iIO)->def(), 2);
+		selVals = TSYS::strLine((selNms=trD(func()->io(iIO)->def())), 1);
+		selNms = TSYS::strLine(selNms, 2);
 	    }
 	    if(func()->io(iIO)->flg()&TPrmTempl::AttrRead)	flg |= TFld::NoWrite;
 	    TFld::Type tp = TFld::type(ioType(iIO));
@@ -717,7 +717,8 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 		if(func()->io(iIO)->flg()&IO::Selectable && Mess->translDyn() &&
 		    (selA=ctrId(opt->childGet(0),"/val/"+func()->io(iIO)->id(),true)))
 		{
-		    string def = trD(func()->io(iIO)->def()), selVals = TSYS::strLine(def, 1), selNms = TSYS::strLine(def, 2);
+		    string selVals, selNms = trD(func()->io(iIO)->def());
+		    selVals = TSYS::strLine(selNms, 1), selNms = TSYS::strLine(selNms, 2);
 		    if(selNms.empty())	selA->setAttr("sel_list", selVals);
 		    else selA->setAttr("sel_id", selVals)->setAttr("sel_list", selNms);
 		}
@@ -759,10 +760,18 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 			    case IO::Object:	fullTxt = true;	break;
 			}
 		    XMLNode *wn = obj->ctrMkNode3("fld",opt,-1,(pref+"/prm/el_"+i2s(iIO)).c_str(),nprm1,SEC_RD|SEC_WR, "tp",tip);
-		    if(nOff < (int)nprm.size()) wn->setAttr("help",nprm.substr(nOff));
-		    if(wn && is_lnk) wn->setAttr("dest","sel_ed")->setAttr("select",pref+"/prm/ls_"+i2s(iIO))->
-					 setAttr("help",(wn->attr("help").size()?wn->attr("help")+"\n\n":"")+lnkHelp());
-		    if(wn && fullTxt)wn/*->setAttr("cols","100")*/->setAttr("rows","4");
+		    if(wn) {
+			if(nOff < (int)nprm.size()) wn->setAttr("help",nprm.substr(nOff));
+			if(is_lnk) wn->setAttr("dest","sel_ed")->setAttr("select",pref+"/prm/ls_"+i2s(iIO))->
+				       setAttr("help",(wn->attr("help").size()?wn->attr("help")+"\n\n":"")+lnkHelp());
+			else if(func()->io(iIO)->flg()&IO::Selectable) {
+			    string selVals, selNms = trD(func()->io(iIO)->def());
+			    selVals = TSYS::strLine(selNms, 1), selNms = TSYS::strLine(selNms, 2);
+			    if(selNms.empty()) wn->setAttr("dest","select")->setAttr("sel_list", selVals);
+			    else wn->setAttr("dest","select")->setAttr("sel_id", selVals)->setAttr("sel_list", selNms);
+			}
+			if(fullTxt) wn/*->setAttr("cols","100")*/->setAttr("rows","4");
+		    }
 		}
 	    }
 	return true;

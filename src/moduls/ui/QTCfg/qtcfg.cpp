@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.QTCfg file: qtcfg.cpp
 /***************************************************************************
- *   Copyright (C) 2004-2025 by Roman Savochenko, <roman@oscada.org>      *
+ *   Copyright (C) 2004-2026 by Roman Savochenko, <roman@oscada.org>      *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -147,6 +147,7 @@ ConfApp::ConfApp( string open_user ) : winClose(false), reqPrgrs(NULL),
     gFrameLayout->addWidget(titleIco, 0, 0);
 
     titleLab = new QLabel(gFrame);
+    titleLab->setTextInteractionFlags(Qt::TextSelectableByMouse);
     //titleLab->setSizePolicy(QSizePolicy(QSizePolicy::Preferred,QSizePolicy::Preferred));
     QFont tFnt(titleLab->font());
     if(tFnt.pointSizeF() > 0)	tFnt.setPointSizeF(tFnt.pointSizeF()*1.4);
@@ -666,6 +667,58 @@ void ConfApp::hostStSet( const QString &hid, int lnkOK, const QImage &img, const
 	    nit->setData(0, Qt::UserRole, (bool)lnkOK);
 	}
 	break;
+    }
+}
+
+void ConfApp::toFit( )
+{
+    QScrollArea *scrl = (QScrollArea*)tabs->widget(tabs->currentIndex());
+    QWidget *lastW = qobject_cast<QWidget*>(scrl->widget()->children().last());
+
+    QList<TextEdit*> texts = scrl->findChildren<TextEdit*>();
+    QList<QTableWidget*> tbls = scrl->findChildren<QTableWidget*>();
+    QList<ListView*> lsts = scrl->findChildren<ListView*>();
+
+    //Fit reset
+    for(int iL = 0; iL < texts.size(); iL++)	texts[iL]->setMinimumHeight(0);
+    for(int iL = 0; iL < tbls.size(); iL++)	tbls[iL]->setMinimumHeight(0);
+    for(int iL = 0; iL < lsts.size(); iL++)	lsts[iL]->setMinimumHeight(0);
+
+    for(int iTr = 0; iTr < 5; iTr++) qApp->processEvents();	//Call all cascade events
+
+    int sclFitSz = lastW ? (scrl->maximumViewportSize().height() - (lastW->y()+lastW->height()) - 10): 0;
+
+    //Same fitting
+    for(int fitStp = vmax(5, sclFitSz/(8*vmax(1,texts.length()+tbls.length()+lsts.length()))), iScN = 0; sclFitSz > fitStp; ) {
+	QAbstractScrollArea *sclIt = NULL, *tEl = NULL;
+	bool sclFromBeg = (iScN == 0);
+	int fitStpMult = 1;
+	for( ; iScN < (texts.length()+tbls.length()+lsts.length()) && !sclIt; iScN++) {
+	    if(iScN < texts.length()) {
+		if(!(tEl=dynamic_cast<QAbstractScrollArea*>(texts[iScN]->edit()))) continue;
+		if(!tEl->verticalScrollBar() || !tEl->verticalScrollBar()->maximum())	continue;
+		if(texts[iScN]->text().size() > 1e6) fitStpMult = 3;	//To speed up texts with big content
+		texts[iScN]->setMinimumHeight(fmax(texts[iScN]->height(),texts[iScN]->minimumHeight())+fitStpMult*fitStp);
+	    }
+	    else if(iScN < (texts.length()+tbls.length())) {
+		int iScN_ = iScN - texts.length();
+		if(!(tEl=dynamic_cast<QAbstractScrollArea*>(tbls[iScN_]))) continue;
+		if(!tEl->verticalScrollBar() || !tEl->verticalScrollBar()->maximum())	continue;
+		tbls[iScN_]->setMinimumHeight(fmax(tbls[iScN_]->height(),tbls[iScN_]->minimumHeight())+fitStpMult*fitStp);
+	    }
+	    else if(iScN < (texts.length()+tbls.length()+lsts.length())) {
+		int iScN_ = iScN - texts.length() - tbls.length();
+		if(!(tEl=dynamic_cast<QAbstractScrollArea*>(lsts[iScN_]))) continue;
+		if(!tEl->verticalScrollBar() || !tEl->verticalScrollBar()->maximum())	continue;
+		lsts[iScN_]->setMinimumHeight(fmax(lsts[iScN_]->height(),lsts[iScN_]->minimumHeight())+fitStpMult*fitStp);
+	    }
+
+	    sclIt = tEl;
+	    qApp->processEvents();
+	    sclFitSz -= fitStpMult*fitStp;
+	}
+	if((!sclIt && sclFromBeg) || (scrl->verticalScrollBar() && scrl->verticalScrollBar()->maximum())) break;
+	if(iScN && iScN >= (texts.length()+tbls.length()+lsts.length())) iScN = 0;
     }
 }
 
@@ -1432,57 +1485,8 @@ void ConfApp::selectChildRecArea( const XMLNode &node, const string &a_path, QWi
 		}
 		else selectChildRecArea(t_s, a_path+t_s.attr("id")+"/");
 
-		// Elements of scalable by vertical get and their grow up to the scroll appear in the container
-		if(!s2i(genReqs.attr("fillMode"))) {
-		    QScrollArea *scrl = (QScrollArea*)tabs->widget(iArea);
-		    QWidget *lastW = qobject_cast<QWidget*>(scrl->widget()->children().last());
-
-		    QList<TextEdit*> texts = scrl->findChildren<TextEdit*>();
-		    QList<QTableWidget*> tbls = scrl->findChildren<QTableWidget*>();
-		    QList<ListView*> lsts = scrl->findChildren<ListView*>();
-
-		    //Fit reset
-		    for(int iL = 0; iL < texts.size(); iL++)	texts[iL]->setMinimumHeight(0);
-		    for(int iL = 0; iL < tbls.size(); iL++)	tbls[iL]->setMinimumHeight(0);
-		    for(int iL = 0; iL < lsts.size(); iL++)	lsts[iL]->setMinimumHeight(0);
-
-		    for(int iTr = 0; iTr < 5; iTr++) qApp->processEvents();	//Call all cascade events
-
-		    int sclFitSz = lastW ? (scrl->maximumViewportSize().height() - (lastW->y()+lastW->height()) - 10): 0;
-
-		    //Same fitting
-		    for(int fitStp = vmax(5, sclFitSz/(8*vmax(1,texts.length()+tbls.length()+lsts.length()))), iScN = 0; sclFitSz > fitStp; ) {
-			QAbstractScrollArea *sclIt = NULL, *tEl = NULL;
-			bool sclFromBeg = (iScN == 0);
-			int fitStpMult = 1;
-			for( ; iScN < (texts.length()+tbls.length()+lsts.length()) && !sclIt; iScN++) {
-			    if(iScN < texts.length()) {
-				if(!(tEl=dynamic_cast<QAbstractScrollArea*>(texts[iScN]->edit()))) continue;
-				if(!tEl->verticalScrollBar() || !tEl->verticalScrollBar()->maximum())	continue;
-				if(texts[iScN]->text().size() > 1e6) fitStpMult = 3;	//To speed up texts with big content
-				texts[iScN]->setMinimumHeight(fmax(texts[iScN]->height(),texts[iScN]->minimumHeight())+fitStpMult*fitStp);
-			    }
-			    else if(iScN < (texts.length()+tbls.length())) {
-				int iScN_ = iScN - texts.length();
-				if(!(tEl=dynamic_cast<QAbstractScrollArea*>(tbls[iScN_]))) continue;
-				if(!tEl->verticalScrollBar() || !tEl->verticalScrollBar()->maximum())	continue;
-				tbls[iScN_]->setMinimumHeight(fmax(tbls[iScN_]->height(),tbls[iScN_]->minimumHeight())+fitStpMult*fitStp);
-			    }
-			    else if(iScN < (texts.length()+tbls.length()+lsts.length())) {
-				int iScN_ = iScN - texts.length() - tbls.length();
-				if(!(tEl=dynamic_cast<QAbstractScrollArea*>(lsts[iScN_]))) continue;
-				if(!tEl->verticalScrollBar() || !tEl->verticalScrollBar()->maximum())	continue;
-				lsts[iScN_]->setMinimumHeight(fmax(lsts[iScN_]->height(),lsts[iScN_]->minimumHeight())+fitStpMult*fitStp);
-			    }
-
-			    sclIt = tEl;
-			    qApp->processEvents();
-			    sclFitSz -= fitStpMult*fitStp;
-			}
-			if((!sclIt && sclFromBeg) || (scrl->verticalScrollBar() && scrl->verticalScrollBar()->maximum())) break;
-			if(iScN && iScN >= (texts.length()+tbls.length()+lsts.length())) iScN = 0;
-		    }
-		}
+		// Elements of scalable by vertical get and their grow up to the scroll disappear in the container
+		if(!s2i(genReqs.attr("fillMode"))) toFit();
 	    }
 	    iArea++;
 	}
@@ -2074,6 +2078,7 @@ void ConfApp::basicFields( XMLNode &t_s, const string &a_path, QWidget *widget, 
 		    connect(edit, SIGNAL(textChanged(const QString&)), this, SLOT(editChange(const QString&)));
 		    connect(edit, SIGNAL(apply()), this, SLOT(applyButton()));
 		    connect(edit, SIGNAL(cancel()), this, SLOT(cancelButton()));
+		    connect(edit, SIGNAL(toFit()), this, SLOT(toFit()));
 		}
 
 		t_s.setAttr("addr_lab", TSYS::addr2str(lab));

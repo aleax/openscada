@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tarchval.h
 /***************************************************************************
- *   Copyright (C) 2006-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -173,13 +173,13 @@ class TVArchive : public TCntrNode, public TValBuf, public TConfig
     public:
 	//Public data
 	enum SrcMode {
-	    SaveCur = -1,
-	    Passive = 0,
-	    DAQAttr,
-	    ActiveAttr	//????[v1.0] Deprecated - move remaining ActiveAttr sources to DAQAttr like to the Logical Level
+	    SRC_SaveCur = -1,
+	    SRC_Passive = 0,
+	    SRC_DAQAttr,
+	    SRC_DAQAttrAct	//Mostly for cases of multiple archiving one attribute from a task of values active archiving
 	};
-	enum CombMode { MovAver = 0, LastVal, MinVal, MaxVal };
-	enum ServReqDtMode { DMSimple = 0, DMPack, DMBin };
+	enum CombMode { CMB_MovAver = 0, CMB_LastVal, CMB_MinVal, CMB_MaxVal, CMB_FromArchiver };
+	enum ServReqDtMode { DM_Simple = 0, DM_Pack, DM_Bin };
 
 	//Public methods
 	TVArchive( const string &id, const string &db, TElem *cf_el );
@@ -195,7 +195,7 @@ class TVArchive : public TCntrNode, public TValBuf, public TConfig
 	string	dscr( )			{ return cfg("DESCR").getS(); }
 	SrcMode	srcMode( )		{ return (TVArchive::SrcMode)mSrcMode.getI(); }
 	string	srcData( )		{ return mSource; }
-	CombMode combMode( )		{ return (TVArchive::CombMode)mCombMode.getI(); }
+	TVArchive::CombMode combMode( )	{ return (TVArchive::CombMode)mCombMode.getI(); }
 	AutoHD<TVal> srcPAttr( bool force = false, const string &ipath = "" );
 	bool	toStart( )  		{ return mStart; }
 	bool	startStat( ) const	{ return runSt; }
@@ -215,8 +215,8 @@ class TVArchive : public TCntrNode, public TValBuf, public TConfig
 
 	void setName( const string &inm )	{ cfg("NAME").setS(inm); }
 	void setDscr( const string &idscr )	{ cfg("DESCR").setS(idscr); }
-	void setSrcMode( SrcMode vl = SaveCur, const string &isrc = "<*>", bool noex = false );
-	void setCombMode( CombMode vl )		{ mCombMode = (int)vl; }
+	void setSrcMode( SrcMode vl = SRC_SaveCur, const string &isrc = "<*>", bool noex = false );
+	void setCombMode( TVArchive::CombMode vl )		{ mCombMode = (int)vl; }
 	void setToStart( bool vl )		{ mStart = vl; modif(); }
 
 	void setDB( const string &vl, bool qTop = false )	{ setStorage(mDB, vl, qTop); if(!qTop) modifG(); }
@@ -280,7 +280,7 @@ class TVArchive : public TCntrNode, public TValBuf, public TConfig
 		&mVType,	//Value type (int, real, bool, string)
 		&mSrcMode,	//Source mode
 		&mSource,	//Source
-		&mCombMode,	//Data combining mode (Moving average, Single, Minimum, Maximum)
+		&mCombMode,	//Data combining mode (Moving average, Single, Minimum, Maximum, From Archiver)
 		&mBPer,		//Buffer period
 		&mBSize;	//Buffer size
 	char	&mStart,	//Starting flag
@@ -314,12 +314,13 @@ class TVArchivator : public TCntrNode, public TConfig
 	string	workId( );
 	string	name( );
 	string	dscr( )		{ return cfg("DESCR").getS(); }
+	bool toStart( )		{ return mStart; }
 	string	addr( ) const	{ return cfg("ADDR").getS(); }
 	double	valPeriod( )	{ return mVPer; }
 	int	archPeriod( )	{ return mAPer; }
 	int	selPrior( )	{ return mSelPrior; }
+	TVArchive::CombMode combMode( )	{ return (TVArchive::CombMode)mCombMode.getI(); }
 
-	bool toStart( )		{ return mStart; }
 	bool startStat( ) const	{ return runSt; }
 
 	string DB( bool qTop = false ) const	{ return storage(mDB, qTop); }
@@ -328,11 +329,12 @@ class TVArchivator : public TCntrNode, public TConfig
 
 	void setName( const string &inm )	{ cfg("NAME").setS(inm); }
 	void setDscr( const string &idscr )	{ cfg("DESCR").setS(idscr); }
+	void setToStart( bool vl )		{ mStart = vl; modif(); }
 	void setAddr( const string &vl )	{ cfg("ADDR").setS(vl); }
 	void setValPeriod( double per )		{ mVPer = per; }
 	void setArchPeriod( int per )		{ mAPer = per; }
 	void setSelPrior( int vl )		{ mSelPrior = std::max(0,std::min(1000,vl)); modif(); }
-	void setToStart( bool vl )		{ mStart = vl; modif(); }
+	void setCombMode( TVArchive::CombMode vl ) { mCombMode = (int)vl; }
 
 	void setDB( const string &vl, bool qTop = false )	{ setStorage(mDB, vl, qTop); if(!qTop) modif(); }
 
@@ -380,7 +382,8 @@ class TVArchivator : public TCntrNode, public TConfig
 	//Private attributes
 	TCfg	&mId,		//Var arch id
 		&mVPer,		//Value period (sec)
-		&mAPer;		//Archivation period
+		&mAPer,		//Archivation period
+		&mCombMode;	//Data combining mode (Moving average, Single, Minimum, Maximum)
 	char	&mStart;	//Var arch starting flag
 	int64_t	&mSelPrior;	//Selection priority
 	string	mDB;

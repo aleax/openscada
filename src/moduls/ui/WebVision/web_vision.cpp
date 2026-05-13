@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"6.15.0"
+#define MOD_VER		"6.16.0"
 #define AUTHORS		trS("Roman Savochenko, Lysenko Maxim (2008-2012), Yashina Kseniya (2007)")
 #define DESCRIPTION	trS("Visual operation user interface, based on the WEB - front-end to the VCA engine.")
 #define LICENSE		"GPL2"
@@ -242,8 +242,8 @@ TWEB::TWEB( string name ) : TUI(MOD_ID),
 
 #if 0
     //Text items for translation in the file WebVisionVCA.js
-    char mess[][100] = { _("Apply"), _("Cancel"), _("Date and time"), _("View access is not permitted."),
-	_("Level"), _("Category"), _("Message"), _("mcsec"), _("Ready"), _("Page"),
+    char mess[][100] = { _("No connection or network!!!"), _("reconnection try"), _("View access is not permitted."),
+	_("Apply"), _("Cancel"), _("Date and time"), _("Level"), _("Category"), _("Message"), _("mcsec"), _("Ready"), _("Page"),
 	_("Today"), _("Mon"), _("Tue"), _("Wed"), _("Thr"), _("Fri"), _("Sat"), _("Sun"),
 	_("January"), _("February"), _("March"), _("April"), _("May"), _("June"), _("July"),
 	_("August"), _("September"), _("October"), _("November"), _("December")
@@ -528,9 +528,13 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 		// Checking for the internal session presence
 		else if(!vs.freeStat() && (!(ses.user == vs.at().user() || ses.userPrev == vs.at().user() || ses.user == vs.at().userLast()) ||
 			    sender != vs.at().sender()) &&
-			!SYS->security().at().access(ses.user,SEC_WR,"root","root",RWRWR_))
-		    page = pgCreator(iprt, _("Going to the different session ..."),
+			!SYS->security().at().access(ses.user,SEC_WR,"root","root",RWRWR_)) {
+		    page = pgCreator(iprt, _("Going to different session ..."),
 			"200 OK", "", "<META HTTP-EQUIV='Refresh' CONTENT='0; URL=/" MOD_ID "/prj_"+vs.at().proj()+"'/>", "", ses.lang);
+		    mess_info(nodePath().c_str(), _("Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', vcaUser='%s', vcaUserLast='%s', vcaSender='%s'."),
+				sesnm.c_str(), ses.user.c_str(), ses.userPrev.c_str(), sender.c_str(),
+				vs.at().user().c_str(), vs.at().userLast().c_str(), vs.at().sender().c_str());
+		}
 		// The main requesting code
 		else {
 		    // Reconnection to change the user in the VCA session

@@ -1,7 +1,7 @@
 
 //OpenSCADA system module UI.WebVision file: VCA.js
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -232,6 +232,25 @@ function servGet( adr, prm, callBack, callBackPrm )
 	req.responseXML = null;
 	req.onreadystatechange = function( ) {
 	    if(this.readyState != 4) return;
+
+	    //Checking the network loss
+	    if(this.status == 0) {
+		if(!document.body.alW) {
+		    document.body.alW = document.createElement('div');
+		    document.body.alW.className = 'AlarmMess';
+		    document.body.alW.innerHTML = "<div class='vertalign' "+
+			"style='left:"+((document.body.clientWidth-300)/2)+"px; top:"+((document.body.clientHeight-75)/2)+"px; width: 300px; height: 75px;' />";
+		    document.body.appendChild(document.body.alW);
+		    document.body.tryAlW = 1;
+		    document.body.alW.children[0].innerHTML = "###No connection or network!!!###";
+		}
+		else document.body.alW.children[0].innerHTML = "###No connection or network!!!###<br/><small>(###reconnection try### "+(document.body.tryAlW++)+")</small>";
+		setTimeout(makeUI, 10000);
+		return null;
+	    }
+	    else if(document.body.alW) { document.body.removeChild(document.body.alW); document.body.alW = null; }
+
+	    //Reloading at any not 200 OK result
 	    if(this.status != 200) window.location.reload();
 	    else if(this.responseXML && this.responseXML.childNodes && this.responseXML.childNodes.length) {
 		this.responseXML.childNodes[0].callBackPrm = this.callBackPrm;
@@ -806,7 +825,6 @@ function makeEl( pgBr, inclPg, full, FullTree )
 	var isPrim = true;
 	if(!(parseInt(this.attrs['perm'])&SEC_RD)) {
 	    if(this.pg) {
-
 		elStyle += 'background-color: #B0B0B0; border: 1px solid black; color: red; overflow: auto; ';
 		this.place.innerHTML = "<div class='vertalign' style='width: "+(geomW-2)+"px; height: "+(geomH-2)+"px;'>###Page###: '"+this.addr+"'.<br/>###View access is not permitted.###</div>";
 	    }

@@ -12,5 +12,10 @@ RestartSec=5
 StandardOutput=append:/var/log/openscada.log
 StandardError=append:/var/log/openscada.log
 
+# As --retry=TERM/30/KILL/5 in the init script
+KillSignal=SIGTERM
+TimeoutStopSec=30s
+KillMode=mixed
+
 [Install]
 WantedBy=multi-user.target

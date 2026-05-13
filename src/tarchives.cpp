@@ -81,6 +81,9 @@ TArchiveS::TArchiveS( ) :
     elVal.fldAdd(new TFld("V_PER",trS("Period of the values, seconds"),TFld::Real,0,"12.6","1","0;100000"));
     elVal.fldAdd(new TFld("A_PER",trS("Period of the archiving, seconds"),TFld::Integer,0,"4","60","0;1000"));
     elVal.fldAdd(new TFld("SEL_PR",trS("Selection priority"),TFld::Integer,0,"4","10","0;1000"));
+    elVal.fldAdd(new TFld("CombMode",trS("Data combining mode"),TFld::Integer,TFld::Selectable,"1","0",
+	TSYS::strMess("%d;%d;%d;%d",TVArchive::CMB_MovAver,TVArchive::CMB_LastVal,TVArchive::CMB_MinVal,TVArchive::CMB_MaxVal),
+	trS("Moving average;Single;Minimum;Maximum")));
 
     //Value archive DB structure
     elAval.fldAdd(new TFld("ID",trS("Identifier"),TFld::String,TCfg::Key|TFld::NoWrite,i2s(limArchID_SZ).c_str()));
@@ -88,12 +91,12 @@ TArchiveS::TArchiveS( ) :
     elAval.fldAdd(new TFld("DESCR",trS("Description"),TFld::String,TFld::FullText|TFld::TransltText,i2s(limObjDscr_SZ).c_str()));
     elAval.fldAdd(new TFld("START",trS("To start"),TFld::Boolean,0,"1","0"));
     elAval.fldAdd(new TFld("SrcMode",trS("Source"),TFld::Integer,TFld::Selectable,"1","0",
-	TSYS::strMess("%d;%d;%d",TVArchive::Passive,TVArchive::DAQAttr,TVArchive::ActiveAttr),
-	trS("Passive;DAQ Attribute;Active DAQ Attribute (DEPRECATED)")));
+	TSYS::strMess("%d;%d;%d",TVArchive::SRC_Passive,TVArchive::SRC_DAQAttr,TVArchive::SRC_DAQAttrAct),
+	trS("Passive;DAQ Attribute;DAQ Attribute actively")));
     elAval.fldAdd(new TFld("Source",trS("Source"),TFld::String,0,"100"));
-    elAval.fldAdd(new TFld("CombMode",trS("Data combining mode"),TFld::Integer,TFld::Selectable,"1","0",
-	TSYS::strMess("%d;%d;%d;%d",TVArchive::MovAver,TVArchive::LastVal,TVArchive::MinVal,TVArchive::MaxVal),
-	trS("Moving average;Single;Minimum;Maximum")));
+    elAval.fldAdd(new TFld("CombMode",trS("Data combining mode"),TFld::Integer,TFld::Selectable,"1","4",
+	TSYS::strMess("%d;%d;%d;%d;%d",TVArchive::CMB_MovAver,TVArchive::CMB_LastVal,TVArchive::CMB_MinVal,TVArchive::CMB_MaxVal,TVArchive::CMB_FromArchiver),
+	trS("Moving average;Single;Minimum;Maximum;From Archiver")));
     elAval.fldAdd(new TFld("VTYPE",trS("Value type"),TFld::Integer,TFld::Selectable,"1","0",
 	TSYS::strMess("%d;%d;%d;%d;%d;%d;%d;%d;%d",TFld::Boolean,TFld::Integer,TFld::Real,TFld::String,TFld::Int16,TFld::Int32,TFld::Int64,TFld::Float,TFld::Double),
 	trS("Boolean;Integer;Real;String;Int16;Int32;Int64;Real(Float);Real(Double)")));
@@ -263,7 +266,7 @@ void TArchiveS::valDel( const string &id, bool db )
     AutoHD<TVArchive> vDel = valAt(id);
     if(db && !vDel.at().startStat() && vDel.at().toStart())
 	try {
-	    vDel.at().setSrcMode(TVArchive::Passive);
+	    vDel.at().setSrcMode(TVArchive::SRC_Passive);
 	    vDel.at().start();
 	} catch(TError&) { }
     vDel.free();
@@ -1074,7 +1077,8 @@ void TArchiveS::cntrCmdProc( XMLNode *opt )
 	    }
 	}
 	if(ctrMkNode("area",opt,2,"/v_arch",_("Values"),R_R_R_,"root",SARH_ID)) {
-	    ctrMkNode("fld",opt,-1,"/v_arch/per",_("Period of the data receiving, milliseconds"),RWRWR_,"root",SARH_ID,1,"tp","dec");
+	    ctrMkNode("fld",opt,-1,"/v_arch/per",_("Period of the data receiving, milliseconds"),RWRWR_,"root",SARH_ID,2,"tp","dec",
+		"help",_("Mostly for cases of multiple archiving one attribute from the task"));
 	    ctrMkNode("fld",opt,-1,"/v_arch/prior",_("Level of priority of the data receiving task"),RWRWR_,"root",SARH_ID,2,"tp","dec","help",TMess::labTaskPrior().c_str());
 	    //ctrMkNode("fld",opt,-1,"/v_arch/fCurTm",_("Forced to set timestampes in the current time"),RWRWR_,"root",SARH_ID,1,"tp","bool");
 	    ctrMkNode("fld",opt,-1,"/v_arch/appAttrIdMode",_("Mode of forming ID of the automatic created archives"),RWRWR_,"root",SARH_ID,4,"tp","dec", "dest","select",
@@ -1215,11 +1219,11 @@ void TArchiveS::cntrCmdProc( XMLNode *opt )
 	for(unsigned iA = 0; iA < list.size(); iA++) {
 	    AutoHD<TVArchive> vo = valAt(list[iA]);
 	    if(vo.at().startStat()) enCnt++;
-	    else if(vo.at().srcMode() != TVArchive::Passive) {
+	    else if(vo.at().srcMode() != TVArchive::SRC_Passive) {
 		if(SYS->daq().at().attrAt(vo.at().srcData(),'.',true).freeStat()) srcErrCnt++;
 		else dblLnkCnt++;
 	    }
-	    if(vo.at().srcMode() == TVArchive::Passive)	srcNoCnt++;
+	    if(vo.at().srcMode() == TVArchive::SRC_Passive) srcNoCnt++;
 	    if(vo.at().DB().empty())	lostCnt++;
 	}
 	opt->setText(TSYS::strMess(_("all %d, enabled %d; no source (passive) %d, error (missing source) %d, lost (empty storage) %d, doubly linked %d"),
@@ -1236,8 +1240,8 @@ void TArchiveS::cntrCmdProc( XMLNode *opt )
 	valList(list);
 	for(unsigned iA = 0; iA < list.size(); iA++) {
 	    AutoHD<TVArchive> vo = valAt(list[iA]);
-	    if(!((SrcNo && vo.at().srcMode() == TVArchive::Passive) ||
-		    (vo.at().srcMode() != TVArchive::Passive && !vo.at().startStat() &&
+	    if(!((SrcNo && vo.at().srcMode() == TVArchive::SRC_Passive) ||
+		    (vo.at().srcMode() != TVArchive::SRC_Passive && !vo.at().startStat() &&
 			(((tmpSign=SYS->daq().at().attrAt(vo.at().srcData(),'.',true).freeStat()) && SrcErr) ||
 			(dblLnks && !tmpSign))) ||
 		    (Lost && vo.at().DB().empty())))

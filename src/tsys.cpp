@@ -3838,7 +3838,7 @@ void TSYS::cntrCmdProc( XMLNode *opt )
 
 	    time_t stTm = time(NULL);
 	    map<string, map<string,string> >::iterator im = trMessIdx.begin();
-	    for(unsigned pos = 0; im != trMessIdx.end() && (time(NULL)-stTm) < prmInterf_TM; ++im) {
+	    for(unsigned pos = 0, posAbs = 0; im != trMessIdx.end(); ++im, ++posAbs) {
 		//  Checking for the filter
 		if(trFltr.size()) {
 		    map<string,string>::iterator is;
@@ -3849,8 +3849,18 @@ void TSYS::cntrCmdProc( XMLNode *opt )
 		//  Pass the specified items number
 		if((pos++) < passN) continue;
 
+		//  Termination at time
+		if((time(NULL)-stTm) > prmInterf_TM) {
+		    for(unsigned iN = 0; iN < ns.size(); ++iN) {
+			if(iN == 0) ns[iN]->childAdd("el")->setText(TSYS::strMess(_("<<<Stop of proc. row %d(%d)>>>"),posAbs,trMessIdx.size()));
+			else if(iN < (ns.size()-1)) ns[iN]->childAdd("el");
+			else ns[iN]->childAdd("el")->setText(TSYS::strMess(_("Set pass %d for continue..."),pos-1));
+		    }
+		    break;
+		}
+
 		//  Rows appending
-		for(unsigned iN = 0; iN < ns.size(); iN++) {
+		for(unsigned iN = 0; iN < ns.size(); ++iN) {
 		    if(iN == 0)
 			ns[iN]->childAdd("el")->setText(im->first);
 		    else if(iN < (ns.size()-1))

@@ -21,7 +21,7 @@
 #ifndef TARCHIVES_H
 #define TARCHIVES_H
 
-#define SARH_VER	14		//ArchiveS type modules version
+#define SARH_VER	15		//ArchiveS type modules version
 #define SARH_ID		"Archive"
 
 #include <string>

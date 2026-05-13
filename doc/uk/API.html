@@ -1298,21 +1298,22 @@ Structure of template links (class — TPrmTempl::Impl::SLnk):
 <p><b>Data:</b><br />
 The data acquisition mode/source (enumeration — TVArchive::SrcMode):
 </p>
-<ul><li> <i>SaveCur (-1)</i> — save current mode in the commands;</li>
-<li> <i>Passive (0)</i> — passive mode of the data acquisition, the source puts the data into the archive itself;</li>
-<li> <i>DAQAttr (1)</i> — the data acquisition from the DAQ attribute when the DAQ attribute puts the data into the archive itself;</li>
-<li> <i>ActiveAttr (2)</i> [DEPRECATED] — active mode of the data acquisition from the DAQ attribute when the DAQ attribute is periodically polled by the subsystem "Archives";</li></ul>
+<ul><li> <i>SRC_SaveCur (-1)</i> — save current mode in the commands;</li>
+<li> <i>SRC_Passive (0)</i> — passive mode of the data acquisition, the source puts the data into the archive itself;</li>
+<li> <i>SRC_DAQAttr (1)</i> — the data acquisition from the DAQ attribute when the DAQ attribute puts the data into the archive itself;</li>
+<li> <i>SRC_DAQAttrAct (2)</i> — active mode of the data acquisition from the DAQ attribute when the DAQ attribute is periodically polled by the subsystem "Archives";</li></ul>
 <p>The data combination mode (enumeration — TVArchive::CombMode):
 </p>
-<ul><li> <i>MovAver (0)</i> — moving average;</li>
-<li> <i>LastVal (1)</i> — last-previous value;</li>
-<li> <i>MinVal (2)</i> — minimum value;</li>
-<li> <i>MaxVal (3)</i> — maximum value.</li></ul>
+<ul><li> <i>CMB_MovAver (0)</i> — moving average;</li>
+<li> <i>CMB_LastVal (1)</i> — last-previous value;</li>
+<li> <i>CMB_MinVal (2)</i> — minimum value;</li>
+<li> <i>CMB_MaxVal (3)</i> — maximum value;</li>
+<li> <i>CMB_FromArchiver (4)</i> — specified by an archiver.</li></ul>
 <p>Data modes of the <a href="#ServFunc">service request</a> "Requesting for values of the specified value archive" (enumeration — TVArchive::ServReqDtMode):
 </p>
-<ul><li> <i>DMSimple (0)</i> — simple record, one item per line;</li>
-<li> <i>DMPack (1)</i> — packed record, one adjacent equal (rounded) value per line;</li>
-<li> <i>DMBin (2)</i> — array of unpacked binary values encoded by Base64.</li></ul>
+<ul><li> <i>DM_Simple (0)</i> — simple record, one item per line;</li>
+<li> <i>DM_Pack (1)</i> — packed record, one adjacent equal (rounded) value per line;</li>
+<li> <i>DM_Bin (2)</i> — array of unpacked binary values encoded by Base64.</li></ul>
 <p><b>Public methods:</b>
 </p>
 <ul><li> <i>TVArchive( const string &amp;id, const string &amp;db, TElem *cf_el );</i> — Initializing constructor of the archive, where <i>id</i> — archive ID, <i>db</i> — DB for storage and <i>cf_el</i> — DB structure of the values' archives.</li>
@@ -1320,8 +1321,9 @@ The data acquisition mode/source (enumeration — TVArchive::SrcMode):
 <li> <i>string name( );</i> — Archive's name.</li>
 <li> <i>string dscr( );</i> — Archive's description.</li>
 <li> <i>SrcMode srcMode( );</i> — Linkage mode with the data source.</li>
-<li> <i>AutoHD&lt;TVal&gt; srcPAttr( bool force = false, const string &amp;ipath = "" );</i> — Connect to associated attribute of parameter of data source.</li>
 <li> <i>string srcData( );</i> — Parameters of the data source, in the case of access mode to the parameter this is the address of the parameter.</li>
+<li> <i>TVArchive::CombMode combMode( );</i> — Mode of the data combination.</li>
+<li> <i>AutoHD&lt;TVal&gt; srcPAttr( bool force = false, const string &amp;ipath = "" );</i> — Connect to associated attribute of parameter of data source.</li>
 <li> <i>bool toStart( );</i> — Sign: "Start the archive when starting the system".</li>
 <li> <i>bool startStat( );</i> — Status: "Archive started".</li>
 <li> <i>string DB( bool qTop = false ) const;</i> — Storage address of the values' archive, <i>qTop</i> for the storage queue top.</li>
@@ -1337,7 +1339,8 @@ The data acquisition mode/source (enumeration — TVArchive::SrcMode):
 <li> <i>int size( );</i> — Archive buffer size (units).</li>
 <li> <i>void setName( const string &amp;inm );</i> — Setting the name of the archive.</li>
 <li> <i>void setDscr( const string &amp;idscr );</i> — Setting the description of the archive.</li>
-<li> <i>void setSrcMode( SrcMode vl = SaveCur, const string &amp;isrc = "&lt;*&gt;", bool noex = false );</i> — Setting the linkage mode with the data source.</li>
+<li> <i>void setSrcMode( SrcMode vl = SRC_SaveCur, const string &amp;isrc = "&lt;*&gt;", bool noex = false );</i> — Setting the linkage mode with the data source.</li>
+<li> <i>void setCombMode( TVArchive::CombMode vl );</i> — Setting mode of the data combination.</li>
 <li> <i>void setToStart( bool vl );</i> — Setting the sign: "Start the archive when starting the system".</li>
 <li> <i>void setDB( const string &amp;vl, bool qTop = false );</i> — Setting the storage address of the values' archive, <i>qTop</i> for the storage queue top.</li>
 <li> <i>void setValType( TFld::Type vl );</i> — Setting the type of the archived value.</li>
@@ -1510,22 +1513,24 @@ Re-implementation the structure of the message <a href="#TMess">TMess::SRec</a> 
 <li> <i>string workId( );</i> — Working identifier, it includes the name of the module.</li>
 <li> <i>string name( );</i> — Archiver's name.</li>
 <li> <i>string dscr( );</i> — Archiver's description.</li>
+<li> <i>bool toStart( );</i> — The sign "To start the archiver".</li>
 <li> <i>string addr( ) const;</i> — Address of the archiver's storage.</li>
 <li> <i>double valPeriod( );</i> — Frequency of values of the archiver (microseconds).</li>
 <li> <i>int archPeriod( );</i> — Frequency of the values' archiving by the archiver. Time after which the archiver makes archiving of the frame of values from the archive's buffer.</li>
 <li> <i>int selPrior( );</i> — Selection priority for mode "All" archivers.</li>
-<li> <i>bool toStart( );</i> — The sign "To start the archiver".</li>
+<li> <i>TVArchive::CombMode combMode( );</i> — Mode of the data combination.</li>
 <li> <i>bool startStat( );</i> — Archivers' status "Run".</li>
 <li> <i>string DB( bool qTop = false ) const;</i> — Storage address of the archiver, <i>qTop</i> for the storage queue top.</li>
 <li> <i>string tbl( );</i> — Table address of the archiver's DB.</li>
 <li> <i>string fullDB( bool qTop = false );</i> — The full table address of the archiver's storage, <i>qTop</i> for the storage queue top.</li>
 <li> <i>void setName( const string &amp;inm );</i> — Setting the archiver's name.</li>
 <li> <i>void setDscr( const string &amp;idscr );</i> — Setting the archiver's description.</li>
+<li> <i>void setToStart( bool vl );</i> — Setting the sign "To start the archiver".</li>
 <li> <i>void setAddr( const string &amp;vl );</i> — Setting the address of the archiver's storage.</li>
 <li> <i>void setValPeriod( double iper );</i> — Setting the frequency of values of the archiver (microseconds).</li>
 <li> <i>void setArchPeriod( int iper );</i> — Setting the frequency of the values' archiving by the archiver. Time after which the archiver makes archiving of the frame of values from the archive's buffer.</li>
 <li> <i>void setSelPrior( int vl );</i> — Set selection priority for mode "All" archivers.</li>
-<li> <i>void setToStart( bool vl );</i> — Setting the sign "To start the archiver".</li>
+<li> <i>void setCombMode( TVArchive::CombMode vl );</i> — Setting mode of the data combination.</li>
 <li> <i>void setDB( const string &amp;vl, bool qTop = false );</i> — Setting the storage address of the archiver, <i>qTop</i> for the storage queue top.</li>
 <li> <i>virtual void start( );</i> — starting the archiver object, the archiver starts for receiving values and placing them into the storage.</li>
 <li> <i>virtual void stop( bool full_del = false );</i> — stopping the archiver object with the ability to completely remove its data from the storage at <i>full_del</i>.</li>
@@ -5037,5 +5042,5 @@ Error codes (enum — TError::Codes):
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/uk">Documents/API/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/uk">Documents/API/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

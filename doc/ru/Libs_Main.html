@@ -3298,7 +3298,7 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <tr>
 <td> <span id="initRemCntr" title="#initRemCntr"><h3><span class="mw-headline" id="Control_the_remote_initiative_connections_.28initRemCntr.29"><span class="mw-headline-number">3.2</span> Control the remote initiative connections (<a href="Libs_Main.html#initRemCntr" title="Special:MyLanguage/Libs/Main">initRemCntr</a>)</span></h3></span>
 </td>
-<td> 1.1 </td>
+<td> 1.2 </td>
 <td> GPLv2 </td>
 <td> * </td>
 <td> en, uk 
@@ -3315,9 +3315,9 @@ Mostly the same as the basic template "<a href="#pidUnif">PID signal, unified, v
 <li> creating a record in the <a href="Program_manual.html#Transports" title="Special:MyLanguage/Documents/Program manual">OpenSCADA hosts table</a> for the connection and sending all followed requests already through the host;</li>
 <li> creating on the remote host a representative <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">Logical Controller</a>;</li>
 <li> creating on the remote host a representative <a href="../en/Modules/System.html" title="Special:MyLanguage/Modules/System">DAQ.System Controller Object</a> in the automatic mode, at missing any other there;</li>
-<li> processing the present DAQ.System Controller Objects to link the Logical Level parameters to them and creating some processing logical parameters, with updating for all sources at any reconnection;</li>
+<li> processing the present DAQ.System Controller Objects to link the Logical Level parameters to them and creating some processing logical parameters, with updating for all sources at any reconnection and checking for removing ones without sources already;</li>
 <li> writing the generated key by a line "<b>SrcKey: {KEY}</b>" to description of the Logical Controller as a sign of finalizing the initialization;</li>
-<li> creating a Controller Object in <a href="Modules/DAQGate.html" title="Special:MyLanguage/Modules/DAQGate">DAQ.DAQGate</a> with connection to the remote Logical Controller.</li></ul>
+<li> creating a Controller Object in <a href="Modules/DAQGate.html" title="Special:MyLanguage/Modules/DAQGate">DAQ.DAQGate</a> with connection to the remote Logical Controller and syncing its per 10 minutes for appending new sources and removing missing ones.</li></ul>
 <p>ID of the remote host is formed in the view "<b>{HostDomain}{StatName}{RandKey}</b>" and with limiting to 20 symbols, where:
 </p>
 <ul><li> <i>HostDomain</i> — network host name-domain;</li>
@@ -3895,5 +3895,5 @@ Zero or negative value for disabling the control!
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main/ru">Libs/Main/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/Main/ru">Libs/Main/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>

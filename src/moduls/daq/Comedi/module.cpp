@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.Comedi file: module.cpp
 /***************************************************************************
- *   Copyright (C) 2012-2025 by Roman Savochenko                           *
+ *   Copyright (C) 2012-2026 by Roman Savochenko                           *
  *   roman@oscada.org                                                      *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -37,7 +37,7 @@
 #define MOD_NAME	trS("DAQ boards by Comedi")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"1.0.30"
+#define MOD_VER		"1.0.31"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("ISA, PCI, PCMCIA, USB DAQ boards collection by Comedi(http://www.comedi.org).")
 #define LICENSE		"GPL2"
@@ -524,11 +524,11 @@ void TMdPrm::vlArchMake( TVal &val )
 
     if(val.arch().freeStat()) return;
     if(asynchRd) {
-	val.arch().at().setSrcMode(TVArchive::DAQAttr);
+	val.arch().at().setSrcMode(TVArchive::SRC_DAQAttr);
 	val.arch().at().setPeriod(owner().period() ? (int64_t)owner().period()/1000 : 1000000);
     }
     else {
-	val.arch().at().setSrcMode(TVArchive::ActiveAttr);
+	val.arch().at().setSrcMode(TVArchive::SRC_DAQAttrAct);
 	val.arch().at().setPeriod(SYS->archive().at().valPeriod()*1000);
     }
     val.arch().at().setHardGrid(true);

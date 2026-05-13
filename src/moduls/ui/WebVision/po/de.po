@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebVision 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-04-08 22:31+0300\n"
+"POT-Creation-Date: 2026-05-08 10:22+0300\n"
 "PO-Revision-Date: 2009-08-26 08:21+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: de <>\n"
@@ -107,6 +107,15 @@ msgstr ""
 "Visuelle Bedienung Benutzeroberfläche, basierend auf dem WEB - Front-End der "
 "VCA-Engine."
 
+msgid "No connection or network!!!"
+msgstr "Keine Verbindung oder Netzwerk!!!"
+
+msgid "reconnection try"
+msgstr "Wiederverbindungsversuch"
+
+msgid "View access is not permitted."
+msgstr "Der Zugriff auf Ansichten ist nicht zulässig."
+
 msgid "Apply"
 msgstr "Anwenden"
 
@@ -115,9 +124,6 @@ msgstr "Abbrechen"
 
 msgid "Date and time"
 msgstr "Datum und Uhrzeit"
-
-msgid "View access is not permitted."
-msgstr "Der Zugriff auf Ansichten ist nicht zulässig."
 
 msgid "Level"
 msgstr "Stufe"
@@ -295,8 +301,16 @@ msgstr "Die Sitzung '%s' ist geschlossen."
 msgid "You '%s' have no access to close sessions!"
 msgstr "Sie '%s' haben keinen Zugriff auf geschlossene Sitzungen!"
 
-msgid "Going to the different session ..."
-msgstr "Zur anderen Sitzung gehen ..."
+msgid "Going to different session ..."
+msgstr "Wechsel zu einer anderen Sitzung ..."
+
+#, c-format
+msgid ""
+"Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', "
+"vcaUser='%s', vcaUserLast='%s', vcaSender='%s'."
+msgstr ""
+"Die Sitzung '%s' wird geändert in: user='%s', userPrev='%s', sender='%s', "
+"vcaUser='%s', vcaUserLast='%s', vcaSender='%s'."
 
 #, c-format
 msgid "The specified project/session '%s' is false!"

@@ -1,0 +1,799 @@
+# OpenSCADA UI.QTStarter translate to Portuguese pt_BR.
+# This file is distributed under the same license as the OpenSCADA UI.QTStarter module.
+#
+# Diego Eckhard <diego@catfish.eng.br>, 2026
+#
+
+msgid ""
+msgstr ""
+"Project-Id-Version: UI.QTStarter 6.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-05-21 21:25+0300\n"
+"PO-Revision-Date: 2026-04-06 00:00-0300\n"
+"Last-Translator: Diego Eckhard <diego@catfish.eng.br>\n"
+"Language-Team: Portuguese (Brazil) <pt-br@li.org>\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Qt GUI starter"
+msgstr "Inicializador de GUI Qt"
+
+msgid "Roman Savochenko"
+msgstr "Roman Savochenko"
+
+msgid "Provides the Qt GUI starter. Qt-starter is the only and compulsory component for all GUI modules based on the Qt library."
+msgstr "Fornece o inicializador de GUI Qt. O Qt-starter é o único componente obrigatório para todos os módulos de GUI baseados na biblioteca Qt."
+
+msgid "Could not read image data"
+msgstr "Não foi possível ler os dados da imagem"
+
+msgid "&Yes"
+msgstr "&Sim"
+
+msgid "&No"
+msgstr "&Não"
+
+msgid "&Cancel"
+msgstr "&Cancelar"
+
+msgid "&OK"
+msgstr "&OK"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Back"
+msgstr "Voltar"
+
+msgid "Forward"
+msgstr "Avançar"
+
+msgid "Parent Directory"
+msgstr "Diretório pai"
+
+msgid "Look in:"
+msgstr "Procurar em:"
+
+msgid "Computer"
+msgstr "Computador"
+
+msgid "File"
+msgstr "Arquivo"
+
+msgid "Folder"
+msgstr "Pasta"
+
+msgid "File &name:"
+msgstr "&Nome do arquivo:"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "&Open"
+msgstr "&Abrir"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Save"
+msgstr "Salvar"
+
+msgid "&Save"
+msgstr "&Salvar"
+
+msgid "Save As"
+msgstr "Salvar como"
+
+msgid "Date Modified"
+msgstr "Data de modificação"
+
+msgid "All Files (*)"
+msgstr "Todos os arquivos (*)"
+
+msgid "Create New Folder"
+msgstr "Criar nova pasta"
+
+msgid "List View"
+msgstr "Exibição em lista"
+
+msgid "Detail View"
+msgstr "Exibição detalhada"
+
+msgid "Files of type:"
+msgstr "Arquivos do tipo:"
+
+msgid "New Folder"
+msgstr "Nova pasta"
+
+msgid "&New Folder"
+msgstr "&Nova pasta"
+
+msgid "Show &hidden files"
+msgstr "Mostrar arquivos &ocultos"
+
+msgid "&Delete"
+msgstr "&Excluir"
+
+msgid "&Rename"
+msgstr "&Renomear"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "&Undo"
+msgstr "&Desfazer"
+
+msgid "&Redo"
+msgstr "&Refazer"
+
+msgid "Cu&t"
+msgstr "Recor&tar"
+
+msgid "&Copy"
+msgstr "&Copiar"
+
+msgid "&Paste"
+msgstr "Co&lar"
+
+msgid "Delete"
+msgstr "Excluir"
+
+msgid "Select All"
+msgstr "Selecionar tudo"
+
+msgid "Insert Unicode control character"
+msgstr "Inserir caractere de controle Unicode"
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Drive"
+msgstr "Unidade"
+
+msgid "Go back"
+msgstr "Voltar"
+
+msgid "Go forward"
+msgstr "Avançar"
+
+msgid "Reload"
+msgstr "Recarregar"
+
+msgid "Save page"
+msgstr "Salvar página"
+
+msgid "View page source"
+msgstr "Ver código-fonte da página"
+
+msgid "Go to the parent directory"
+msgstr "Ir para o diretório pai"
+
+msgid "Create a New Folder"
+msgstr "Criar uma nova pasta"
+
+msgid "Change to list view mode"
+msgstr "Mudar para o modo de exibição em lista"
+
+msgid "Change to detail view mode"
+msgstr "Mudar para o modo de exibição detalhada"
+
+msgid "Destination file exists"
+msgstr "O arquivo de destino já existe"
+
+msgid "%1 bytes"
+msgstr "%1 bytes"
+
+msgid "%1 KB"
+msgstr "%1 KB"
+
+msgid "%1 MB"
+msgstr "%1 MB"
+
+msgid "Are sure you want to delete '%1'?"
+msgstr "Tem certeza de que deseja excluir '%1'?"
+
+msgid ""
+"%1 already exists.\n"
+"Do you want to replace it?"
+msgstr ""
+"%1 já existe.\n"
+"Deseja substituí-lo?"
+
+msgid "Recent Places"
+msgstr "Locais recentes"
+
+msgid "<h3>About Qt</h3><p>This program uses Qt version %1.</p>"
+msgstr "<h3>Sobre o Qt</h3><p>Este programa usa a versão %1 do Qt.</p>"
+
+msgid "<p>Qt is a C++ toolkit for cross-platform application development.</p><p>Qt provides single-source portability across MS&nbsp;Windows, Mac&nbsp;OS&nbsp;X, Linux, and all major commercial Unix variants. Qt is also available for embedded devices as Qt for Embedded Linux and Qt for Windows CE.</p><p>Qt is available under three different licensing options designed to accommodate the needs of our various users.</p><p>Qt licensed under our commercial license agreement is appropriate for development of proprietary/commercial software where you do not want to share any source code with third parties or otherwise cannot comply with the terms of the GNU LGPL version 2.1 or GNU GPL version 3.0.</p><p>Qt licensed under the GNU LGPL version 2.1 is appropriate for the development of Qt applications (proprietary or open source) provided you can comply with the terms and conditions of the GNU LGPL version 2.1.</p><p>Qt licensed under the GNU General Public License version 3.0 is appropriate for the development of Qt applications where you wish to use such applications in combination with software subject to the terms of the GNU GPL version 3.0 or where you are otherwise willing to comply with the terms of the GNU GPL version 3.0.</p><p>Please see <a href=\"http://qt.digia.com/product/licensing\">qt.digia.com/product/licensing</a> for an overview of Qt licensing.</p><p>Copyright (C) 2012 Digia Plc and/or its subsidiary(-ies).</p><p>Qt is a Digia product. See <a href=\"http://qt.digia.com/\">qt.digia.com</a> for more information.</p>"
+msgstr "<p>Qt é um toolkit C++ para desenvolvimento de aplicações multiplataforma.</p><p>O Qt fornece portabilidade a partir de uma única base de código entre MS&nbsp;Windows, Mac&nbsp;OS&nbsp;X, Linux e todas as principais variantes comerciais do Unix. O Qt também está disponível para dispositivos embarcados como Qt for Embedded Linux e Qt for Windows CE.</p><p>O Qt está disponível sob três diferentes opções de licenciamento, projetadas para atender às necessidades de seus diversos usuários.</p><p>O Qt licenciado sob licença comercial é apropriado para o desenvolvimento de software proprietário/comercial quando você não deseja compartilhar o código-fonte com terceiros ou não pode cumprir os termos da GNU LGPL versão 2.1 ou da GNU GPL versão 3.0.</p><p>O Qt licenciado sob a GNU LGPL versão 2.1 é apropriado para o desenvolvimento de aplicações Qt (proprietárias ou de código aberto), desde que você cumpra os termos e condições da GNU LGPL versão 2.1.</p><p>O Qt licenciado sob a GNU General Public License versão 3.0 é apropriado para o desenvolvimento de aplicações Qt quando você deseja usar essas aplicações em conjunto com software sujeito aos termos da GNU GPL versão 3.0 ou quando está disposto a cumprir os termos da GNU GPL versão 3.0.</p><p>Veja <a href=\"http://qt.digia.com/product/licensing\">qt.digia.com/product/licensing</a> para uma visão geral do licenciamento do Qt.</p><p>Copyright (C) 2012 Digia Plc e/ou suas subsidiárias.</p><p>Qt é um produto da Digia. Veja <a href=\"http://qt.digia.com/\">qt.digia.com</a> para mais informações.</p>"
+
+msgid "Hu&e:"
+msgstr "Ma&tiz:"
+
+msgid "&Sat:"
+msgstr "&Sat:"
+
+msgid "&Val:"
+msgstr "&Val:"
+
+msgid "&Red:"
+msgstr "Ve&rmelho:"
+
+msgid "&Green:"
+msgstr "Ve&rde:"
+
+msgid "Bl&ue:"
+msgstr "A&zul:"
+
+msgid "A&lpha channel:"
+msgstr "Canal a&lfa:"
+
+msgid "&Basic colors"
+msgstr "Cores &básicas"
+
+msgid "&Custom colors"
+msgstr "Cores personali&zadas"
+
+msgid "&Add to Custom Colors"
+msgstr "&Adicionar às cores personalizadas"
+
+msgid "Select color"
+msgstr "Selecionar cor"
+
+msgid "&Restore"
+msgstr "&Restaurar"
+
+msgid "&Move"
+msgstr "&Mover"
+
+msgid "&Size"
+msgstr "&Tamanho"
+
+msgid "Mi&nimize"
+msgstr "Mi&nimizar"
+
+msgid "Ma&ximize"
+msgstr "Ma&ximizar"
+
+msgid "Stay on &Top"
+msgstr "Manter no &topo"
+
+msgid "&Close"
+msgstr "&Fechar"
+
+msgid "Select Color"
+msgstr "Selecionar cor"
+
+msgid "Form"
+msgstr "Formulário"
+
+msgid "Printer"
+msgstr "Impressora"
+
+msgid "&Name:"
+msgstr "&Nome:"
+
+msgid "P&roperties"
+msgstr "P&ropriedades"
+
+msgid "Location:"
+msgstr "Localização:"
+
+msgid "Preview"
+msgstr "Visualização"
+
+msgid "Type:"
+msgstr "Tipo:"
+
+msgid "Output &file:"
+msgstr "&Arquivo de saída:"
+
+msgid "Print range"
+msgstr "Intervalo de impressão"
+
+msgid "Print all"
+msgstr "Imprimir tudo"
+
+msgid "Current Page"
+msgstr "Página atual"
+
+msgid "Pages from"
+msgstr "Páginas de"
+
+msgid "to"
+msgstr "até"
+
+msgid "Selection"
+msgstr "Seleção"
+
+msgid "Output Settings"
+msgstr "Configurações de saída"
+
+msgid "Copies:"
+msgstr "Cópias:"
+
+msgid "Collate"
+msgstr "Agrupar"
+
+msgid "Reverse"
+msgstr "Reverter"
+
+msgid "Copies"
+msgstr "Cópias"
+
+msgid "Color Mode"
+msgstr "Modo de cor"
+
+msgid "Color"
+msgstr "Cor"
+
+msgid "Grayscale"
+msgstr "Escala de cinza"
+
+msgid "Duplex Printing"
+msgstr "Impressão duplex"
+
+msgid "None"
+msgstr "Nenhum"
+
+msgid "Long side"
+msgstr "Lado longo"
+
+msgid "Short side"
+msgstr "Lado curto"
+
+msgid "Options"
+msgstr "Opções"
+
+msgid "&Options >>"
+msgstr "&Opções >>"
+
+msgid "&Options <<"
+msgstr "&Opções <<"
+
+msgid "&Print"
+msgstr "&Imprimir"
+
+msgid "Print"
+msgstr "Imprimir"
+
+msgid "Print to File (PDF)"
+msgstr "Imprimir em arquivo (PDF)"
+
+msgid "Print to File (Postscript)"
+msgstr "Imprimir em arquivo (Postscript)"
+
+msgid "Local file"
+msgstr "Arquivo local"
+
+msgid "Write %1 file"
+msgstr "Gravar arquivo %1"
+
+msgid "Paper"
+msgstr "Papel"
+
+msgid "Page size:"
+msgstr "Tamanho da página:"
+
+msgid "Width:"
+msgstr "Largura:"
+
+msgid "Height:"
+msgstr "Altura:"
+
+msgid "Paper source:"
+msgstr "Origem do papel:"
+
+msgid "Orientation"
+msgstr "Orientação"
+
+msgid "Portrait"
+msgstr "Retrato"
+
+msgid "Landscape"
+msgstr "Paisagem"
+
+msgid "Reverse landscape"
+msgstr "Paisagem invertida"
+
+msgid "Reverse portrait"
+msgstr "Retrato invertido"
+
+msgid "Margins"
+msgstr "Margens"
+
+msgid "top margin"
+msgstr "margem superior"
+
+msgid "left margin"
+msgstr "margem esquerda"
+
+msgid "right margin"
+msgstr "margem direita"
+
+msgid "bottom margin"
+msgstr "margem inferior"
+
+msgid "Points (pt)"
+msgstr "Pontos (pt)"
+
+msgid "Inches (in)"
+msgstr "Polegadas (in)"
+
+msgid "Executive"
+msgstr "Executivo"
+
+msgid "Folio"
+msgstr "Fólio"
+
+msgid "Ledger"
+msgstr "Razão"
+
+msgid "Legal"
+msgstr "Legal"
+
+msgid "Letter"
+msgstr "Carta"
+
+msgid "Tabloid"
+msgstr "Tabloide"
+
+msgid "US Common #10 Envelope"
+msgstr "Envelope comum dos EUA nº 10"
+
+msgid "Custom"
+msgstr "Personalizado"
+
+msgid "Millimeters (mm)"
+msgstr "Milímetros (mm)"
+
+msgid "Centimeters (cm)"
+msgstr "Centímetros (cm)"
+
+msgid "Page"
+msgstr "Página"
+
+msgid "Advanced"
+msgstr "Avançado"
+
+msgid "Mon"
+msgstr "Seg"
+
+msgid "Hold when overloaded to another project."
+msgstr "Manter ao sobrecarregar para outro projeto."
+
+msgid "Loading the module."
+msgstr "Carregando o módulo."
+
+msgid "Saving the module."
+msgstr "Salvando o módulo."
+
+msgid "Starting the module."
+msgstr "Iniciando o módulo."
+
+msgid "Stopping the module."
+msgstr "Parando o módulo."
+
+#, c-format
+msgid "Closing the file %d error '%s (%d)'!"
+msgstr "Erro ao fechar o arquivo %d: '%s (%d)'!"
+
+#, c-format
+msgid "Error writing the file '%s': %s"
+msgstr "Erro ao gravar o arquivo '%s': %s"
+
+#, c-format
+msgid ""
+"======================= Module <%s:%s> options =======================\n"
+"    --QtInNotMainThread Starts Qt into a different from the main thread.\n"
+"    --showWin=<0,1,2>   Window display mode, initial and which is allowed to change from: 0-typical window, 1-maximized window, 2-full screen.\n"
+"    --simulRightMKeyTm=<tm> Timeout, in seconds, to simulate the right mouse key and context menu at holding the left mouse key in this time - more to zero.\n"
+"----------- Qt debug commandline options ----------\n"
+"    --noX11             Prevent the launch of Qt, preferably for a clean console.\n"
+"    --sync              Switch to Sync X11 for debugging.\n"
+"    --widgetcount       Print debug messages at output, the number of widgets\n"
+"                        left unselected and their maximum number.\n"
+"----------- Qt commandline options ----------------\n"
+"    --qws               Do this with Qt server software for embedded Linux.\n"
+"    --style=<name>      Sets the GUI style to <name> (windows, platinum, plastique, ...).\n"
+"    --stylesheet=<path> Set the style sheet from the file by <path>.\n"
+"    --session=<name>    Restore from the previous session with the specified <name>.\n"
+"    --reverse           Set the layout in Qt::RightToLeft.\n"
+"    --graphicssystem=<nm> Install rendering mechanism for screen widgets and QPixmaps (raster, opengl).\n"
+"    --display=<nm>      Set the X display (typically $DISPLAY).\n"
+"    --geometry=<geom>   Set the client geometry of the first display window.\n"
+"---- Parameters of the module section '%s' of the configuration file ----\n"
+"StartMod   <moduls>     List of the modules that are started, separated ';'.\n"
+"CloseToTray <0|1>       Closing all windows or starting without Qt modules to the system tray.\n"
+"SessCntr   [0...*3]     Sessions control-restart: 0-if running, 1-anyway, 2-immediately, 3-never.\n"
+"Style      <name>       The GUI style of Qt.\n"
+"Font       <font>       Common Qt font.\n"
+"Palette    <colors>     Twenty colors of the palette separated by symbol ',' in three lines for active, disabled and inactive groups.\n"
+"StyleSheets <CSS>       Rules of the Cascade Style Sheets.\n"
+"\n"
+msgstr ""
+"======================= Opções do módulo <%s:%s> =======================\n"
+"    --QtInNotMainThread Inicia o Qt em uma thread diferente da principal.\n"
+"    --showWin=<0,1,2>   Modo de exibição da janela, inicial e permitido para alteração: 0-janela normal, 1-janela maximizada, 2-tela cheia.\n"
+"    --simulRightMKeyTm=<tm> Tempo limite, em segundos, para simular o botão direito do mouse e o menu de contexto ao manter o botão esquerdo pressionado por esse tempo, maior que zero.\n"
+"----------- Opções de depuração do Qt -------------\n"
+"    --noX11             Impede a inicialização do Qt, preferencialmente para um console limpo.\n"
+"    --sync              Ativa o Sync X11 para depuração.\n"
+"    --widgetcount       Imprime mensagens de depuração na saída, com o número de widgets\n"
+"                        restantes não selecionados e o número máximo deles.\n"
+"----------- Opções de linha de comando do Qt ------\n"
+"    --qws               Faz isso com o software servidor Qt para Linux embarcado.\n"
+"    --style=<name>      Define o estilo da GUI para <name> (windows, platinum, plastique, ...).\n"
+"    --stylesheet=<path> Define a folha de estilo a partir do arquivo em <path>.\n"
+"    --session=<name>    Restaura a sessão anterior com o <name> especificado.\n"
+"    --reverse           Define o layout em Qt::RightToLeft.\n"
+"    --graphicssystem=<nm> Instala o mecanismo de renderização para widgets de tela e QPixmaps (raster, opengl).\n"
+"    --display=<nm>      Define o display X (normalmente $DISPLAY).\n"
+"    --geometry=<geom>   Define a geometria do cliente da primeira janela exibida.\n"
+"---- Parâmetros da seção '%s' do módulo no arquivo de configuração ----\n"
+"StartMod   <módulos>    Lista dos módulos iniciados, separados por ';'.\n"
+"CloseToTray <0|1>       Fechamento de todas as janelas ou inicialização sem módulos Qt para a bandeja do sistema.\n"
+"SessCntr   [0...*3]     Controle/reinício de sessões: 0-se em execução, 1-sempre, 2-imediatamente, 3-nunca.\n"
+"Style      <name>       Estilo de GUI do Qt.\n"
+"Font       <font>       Fonte comum do Qt.\n"
+"Palette    <cores>      Vinte cores da paleta separadas por ',' em três linhas para grupos ativos, desabilitados e inativos.\n"
+"StyleSheets <CSS>       Regras de Folhas de Estilo em Cascata.\n"
+"\n"
+
+msgid "Module options"
+msgstr "Opções do módulo"
+
+msgid "Qt modules for startup"
+msgstr "Módulos Qt para iniciar"
+
+msgid "Collapse and startup to the system tray"
+msgstr "Recolher e iniciar na bandeja do sistema"
+
+msgid "Sessions control-restart"
+msgstr "Controle-reinício de sessões"
+
+msgid "if running;anyway;immediately;never"
+msgstr "se em execução;sempre;imediatamente;nunca"
+
+msgid ""
+"Applied at the next start for the modes:\n"
+"- 'if running' - if it is still running when the session is shut down;\n"
+"- 'anyway' - wants to be started at the start of the next session;\n"
+"- 'immediately' - wants to be started immediately whenever it is not running;\n"
+"- 'never' - does not want to be restarted automatically."
+msgstr ""
+"Aplicado na próxima inicialização para os modos:\n"
+"- 'se em execução' - se ainda estiver em execução quando a sessão for encerrada;\n"
+"- 'sempre' - deseja ser iniciado no começo da próxima sessão;\n"
+"- 'imediatamente' - deseja ser iniciado imediatamente sempre que não estiver em execução;\n"
+"- 'nunca' - não deseja ser reiniciado automaticamente."
+
+msgid "Look and feel"
+msgstr "Aparência"
+
+msgid "Known profiles"
+msgstr "Perfis conhecidos"
+
+msgid "Widgets style"
+msgstr "Estilo dos widgets"
+
+msgid "Common font"
+msgstr "Fonte comum"
+
+msgid "Palette"
+msgstr "Paleta"
+
+msgid "Style Sheets"
+msgstr "Folhas de estilo"
+
+msgid "<Select a profile to combine>"
+msgstr "<Selecione um perfil para combinar>"
+
+msgid "<Clear>"
+msgstr "<Limpar>"
+
+msgid "<Read back>"
+msgstr "<Ler novamente>"
+
+msgid "OpenSCADA Project: %1"
+msgstr "Projeto OpenSCADA: %1"
+
+msgid "Exit the program"
+msgstr "Sair do programa"
+
+msgid "Qt-starter of OpenSCADA"
+msgstr "Qt-starter do OpenSCADA"
+
+msgid "Project: %1"
+msgstr "Projeto: %1"
+
+msgid "OpenSCADA start"
+msgstr "Inicialização do OpenSCADA"
+
+msgid "&About"
+msgstr "&Sobre"
+
+msgid "Program information"
+msgstr "Informações do programa"
+
+msgid "The button for display the program information."
+msgstr "O botão para exibir as informações do programa."
+
+msgid "About &Qt"
+msgstr "Sobre o &Qt"
+
+msgid "Qt information"
+msgstr "Informações do Qt"
+
+msgid "The button for getting the Qt information."
+msgstr "O botão para obter as informações do Qt."
+
+msgid "%1 manual"
+msgstr "Manual de %1"
+
+msgid "The button for the manual %1."
+msgstr "O botão para o manual de %1."
+
+msgid "What's &This"
+msgstr "O que é i&sso"
+
+msgid "Question about GUI elements"
+msgstr "Pergunta sobre elementos da interface"
+
+msgid "The button for requesting the information about user interface elements."
+msgstr "O botão para solicitar informações sobre os elementos da interface do usuário."
+
+msgid "&Help"
+msgstr "A&juda"
+
+msgid "Qt modules of OpenSCADA"
+msgstr "Módulos Qt do OpenSCADA"
+
+msgid "Call the Qt-based UI module '%1'"
+msgstr "Chamar o módulo de interface Qt '%1'"
+
+msgid ""
+"Module: %1\n"
+"Name: %2\n"
+"Source: %3\n"
+"Version: %4\n"
+"Author: %5\n"
+"Description: %6\n"
+"License: %7"
+msgstr ""
+"Módulo: %1\n"
+"Nome: %2\n"
+"Origem: %3\n"
+"Versão: %4\n"
+"Autor: %5\n"
+"Descrição: %6\n"
+"Licença: %7"
+
+msgid "Projects of OpenSCADA"
+msgstr "Projetos do OpenSCADA"
+
+msgid "List of allowed to call/switch projects of OpenSCADA"
+msgstr "Lista de projetos do OpenSCADA permitidos para chamar/alternar"
+
+msgid "The list for call and switch to allowed projects of OpenSCADA."
+msgstr "A lista para chamar e alternar para projetos permitidos do OpenSCADA."
+
+msgid "Switch to the selected project"
+msgstr "Alternar para o projeto selecionado"
+
+msgid "Call the selected project"
+msgstr "Chamar o projeto selecionado"
+
+msgid "The button for switch to the selected project."
+msgstr "O botão para alternar para o projeto selecionado."
+
+msgid "The button for call the selected project."
+msgstr "O botão para chamar o projeto selecionado."
+
+msgid "Create/update project"
+msgstr "Criar/atualizar projeto"
+
+msgid "New projects creating or updating of presented ones, like to desktop links"
+msgstr "Criar novos projetos ou atualizar os apresentados, como atalhos da área de trabalho"
+
+msgid "The button for new projects creating or updating of presented ones, like to desktop links."
+msgstr "O botão para criar novos projetos ou atualizar os apresentados, como atalhos da área de trabalho."
+
+msgid "The button for exit the program."
+msgstr "O botão para sair do programa."
+
+msgid "CURRENT"
+msgstr "ATUAL"
+
+msgid "RUNNING"
+msgstr "EM EXECUÇÃO"
+
+#, c-format
+msgid "%d backups"
+msgstr "%d backups"
+
+#, c-format
+msgid ""
+"%s v%s on Qt v%s.\n"
+"%s\n"
+"Author: %s\n"
+"License: %s\n"
+"\n"
+"%s v%s.\n"
+"%s\n"
+"License: %s\n"
+"Author: %s\n"
+"Web site: %s"
+msgstr ""
+"%s v%s sobre Qt v%s.\n"
+"%s\n"
+"Autor: %s\n"
+"Licença: %s\n"
+"\n"
+"%s v%s.\n"
+"%s\n"
+"Licença: %s\n"
+"Autor: %s\n"
+"Site: %s"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "No manual '%1' found offline or online!"
+msgstr "Nenhum manual '%1' encontrado offline ou online!"
+
+msgid "New project or project to update"
+msgstr "Novo projeto ou projeto a atualizar"
+
+msgid "Project name for new one creating or to update present one:"
+msgstr "Nome do projeto para criar um novo ou atualizar o existente:"
+
+msgid "Empty name of the project is unavailable!"
+msgstr "Nome vazio de projeto não é permitido!"
+
+msgid "Switch project"
+msgstr "Alternar projeto"
+
+msgid "Do you really want to change the current project \"%1\" to \"%2\"?"
+msgstr "Você realmente deseja mudar o projeto atual \"%1\" para \"%2\"?"
+
+msgid "Call project"
+msgstr "Chamar projeto"
+
+msgid "Project \"%1\" seems running now! You still want to switch the project?"
+msgstr "O projeto \"%1\" parece estar em execução agora! Você ainda deseja alternar o projeto?"
+
+msgid "Project \"%1\" seems running now! You still want to call the project?"
+msgstr "O projeto \"%1\" parece estar em execução agora! Você ainda deseja chamar o projeto?"
+
+msgid "Project \"%1\" seems wrong or broken!"
+msgstr "O projeto \"%1\" parece incorreto ou quebrado!"
+
+msgid "BackUp"
+msgstr "Backup"
+
+msgid "Restore from \"%1\""
+msgstr "Restaurar de \"%1\""
+
+msgid "Remove project"
+msgstr "Remover projeto"
+
+msgid "Do you really want to remove the project \"%1\"?"
+msgstr "Você realmente deseja remover o projeto \"%1\"?"
+
+#, c-format
+msgid "Untranslated Qt message: '%s'"
+msgstr "Mensagem Qt não traduzida: '%s'"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebVision 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-04-08 22:31+0300\n"
+"POT-Creation-Date: 2026-05-08 10:22+0300\n"
 "PO-Revision-Date: 2007-12-03 11:05+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -103,6 +103,15 @@ msgstr ""
 "Рабочий пользовательский интерфейс, основанный на WEB - внешний интерфейс к "
 "движку СВУ."
 
+msgid "No connection or network!!!"
+msgstr ""
+
+msgid "reconnection try"
+msgstr ""
+
+msgid "View access is not permitted."
+msgstr "Отсутствует доступ для просмотра."
+
 msgid "Apply"
 msgstr ""
 
@@ -111,9 +120,6 @@ msgstr ""
 
 msgid "Date and time"
 msgstr "Дата и время"
-
-msgid "View access is not permitted."
-msgstr "Отсутствует доступ для просмотра."
 
 msgid "Level"
 msgstr "Уровень"
@@ -290,8 +296,15 @@ msgstr "Закрыт сеанс '%s'."
 msgid "You '%s' have no access to close sessions!"
 msgstr "Вы '%s' не имеете доступа к закрытию сеансов!"
 
-msgid "Going to the different session ..."
+#, fuzzy
+msgid "Going to different session ..."
 msgstr "Переход к другому сеансу ..."
+
+#, c-format
+msgid ""
+"Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', "
+"vcaUser='%s', vcaUserLast='%s', vcaSender='%s'."
+msgstr ""
 
 #, c-format
 msgid "The specified project/session '%s' is false!"

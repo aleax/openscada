@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-23 19:27+0200\n"
+"POT-Creation-Date: 2026-04-07 21:22+0300\n"
 "PO-Revision-Date: 2007-10-05 19:25+0300\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -70,17 +70,21 @@ msgstr "Период архивирования, секунд"
 msgid "Selection priority"
 msgstr "Приоритет выбора"
 
-msgid "Source"
-msgstr "Источник"
-
-#, fuzzy
-msgid "Passive;DAQ Attribute;Active DAQ Attribute (DEPRECATED)"
-msgstr "Пассивный;Пассивный атрибут параметра;Активный атрибут параметра"
-
 msgid "Data combining mode"
 msgstr "Режим объединения данных"
 
 msgid "Moving average;Single;Minimum;Maximum"
+msgstr "Скользящее среднее;Один;Минимум;Максимум"
+
+msgid "Source"
+msgstr "Источник"
+
+#, fuzzy
+msgid "Passive;DAQ Attribute;DAQ Attribute actively"
+msgstr "Пассивный;Пассивный атрибут параметра;Активный атрибут параметра"
+
+#, fuzzy
+msgid "Moving average;Single;Minimum;Maximum;From Archiver"
 msgstr "Скользящее среднее;Один;Минимум;Максимум"
 
 msgid "Value type"
@@ -290,6 +294,9 @@ msgstr "Значения"
 msgid "Period of the data receiving, milliseconds"
 msgstr "Период получения данных, миллисекунд"
 
+msgid "Mostly for cases of multiple archiving one attribute from the task"
+msgstr ""
+
 msgid "Level of priority of the data receiving task"
 msgstr "Уровень приоритета задачи получения данных"
 
@@ -439,6 +446,11 @@ msgstr "Конец буфера"
 
 msgid "Buffer begin"
 msgstr "Начало буфера"
+
+msgid ""
+"The 'DAQ Attribute actively' mode mostly for cases of multiple archiving one "
+"attribute from a task of values active archiving."
+msgstr ""
 
 msgid ""
 "The size of the buffer of values should be large enough for the periodicity "
@@ -2666,6 +2678,14 @@ msgstr "Сообщений индексировано %d, кешировано %
 msgid "Translation contexts %d."
 msgstr "Контекстов перевода %d."
 
+#, c-format
+msgid "<<<Stop of proc. row %d(%d)>>>"
+msgstr ""
+
+#, c-format
+msgid "Set pass %d for continue..."
+msgstr ""
+
 msgid "<<<SEVERAL VARIANTS>>>\n"
 msgstr ""
 
@@ -3064,6 +3084,10 @@ msgstr "Попытка двойного отключения!"
 
 #, c-format
 msgid "Error deleting the child '%d'."
+msgstr "Ошибка удаления потомка '%d'."
+
+#, fuzzy
+msgid "Error deleting not child."
 msgstr "Ошибка удаления потомка '%d'."
 
 #, c-format

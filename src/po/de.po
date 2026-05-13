@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-23 19:27+0200\n"
+"POT-Creation-Date: 2026-04-07 21:22+0300\n"
 "PO-Revision-Date: 2011-07-24 22:47+0400\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: German <de@li.org>\n"
@@ -75,17 +75,20 @@ msgstr "Zeitintervall für die Archivierung, Sekunden"
 msgid "Selection priority"
 msgstr "Auswahl Priorität"
 
-msgid "Source"
-msgstr "Quelle"
-
-msgid "Passive;DAQ Attribute;Active DAQ Attribute (DEPRECATED)"
-msgstr "Passiv;DAQ Attribut;Aktives DAQ Attribut (VERALTET)"
-
 msgid "Data combining mode"
 msgstr "Modus der Assoziation Daten"
 
 msgid "Moving average;Single;Minimum;Maximum"
 msgstr "Gleitender Durchschnitt;Einer;Minimum;Maximum"
+
+msgid "Source"
+msgstr "Quelle"
+
+msgid "Passive;DAQ Attribute;DAQ Attribute actively"
+msgstr "Passiv;DAQ Attribut;DAQ-Attribut aktiv"
+
+msgid "Moving average;Single;Minimum;Maximum;From Archiver"
+msgstr "Gleitender Durchschnitt;Einer;Minimum;Maximum;Aus dem Archiver"
 
 msgid "Value type"
 msgstr "Datentyp der Werte"
@@ -250,8 +253,7 @@ msgstr ""
 "ALARM;Kritisch (5[X]), ALARM;Wach (6[X]), ALARM;Notfall (7[X]), ALARM"
 
 msgid "Receiving messages with a level greater or equal to the specified."
-msgstr ""
-"Empfangen von Nachrichten mit einem Level größer oder gleich dem angegebenen."
+msgstr "Empfangen von Nachrichten mit einem Level größer oder gleich dem angegebenen."
 
 msgid "Category pattern"
 msgstr "Kategoriemuster"
@@ -293,6 +295,11 @@ msgstr "Werte"
 
 msgid "Period of the data receiving, milliseconds"
 msgstr "Zeitraum des Datenempfangs, Millisekunden"
+
+msgid "Mostly for cases of multiple archiving one attribute from the task"
+msgstr ""
+"Hauptsächlich für Fälle, in denen ein Attribut aus der Aufgabe mehrfach "
+"archiviert werden muss."
 
 msgid "Level of priority of the data receiving task"
 msgstr "Prioritätsstufe der Datenempfangsaufgabe"
@@ -449,6 +456,13 @@ msgid "Buffer begin"
 msgstr "Buffersbeginn"
 
 msgid ""
+"The 'DAQ Attribute actively' mode mostly for cases of multiple archiving one "
+"attribute from a task of values active archiving."
+msgstr ""
+"Der Modus \"DAQ-Attribut aktiv\" ist hauptsächlich für Fälle der Mehrfacharchivierung "
+"eines Attributs aus einer Aufgabe der aktiven Archivierung von Werten vorgesehen."
+
+msgid ""
 "The size of the buffer of values should be large enough for the periodicity "
 "of the archivers.\n"
 "By default, this value is automatically configured for periodicity of the "
@@ -463,8 +477,7 @@ msgid "Default for fast processing of archiving values."
 msgstr "Standard für die schnelle Verarbeitung von Archivierungswerten."
 
 msgid "Set in case of periodicity of values in less than a second."
-msgstr ""
-"Im Falle der Periodizität der Werte in weniger als einer Sekunde eingestellt."
+msgstr "Im Falle der Periodizität der Werte in weniger als einer Sekunde eingestellt."
 
 msgid ""
 "The passage values mostly fill by EVAL but sometime data periodicity of the "
@@ -558,8 +571,7 @@ msgid "Last read buffer"
 msgstr "Letzte Lesepuffer"
 
 #, c-format
-msgid ""
-"Number of the setting items achieved the limit %d for time range [%lld:%lld]!"
+msgid "Number of the setting items achieved the limit %d for time range [%lld:%lld]!"
 msgstr ""
 "Die Anzahl der Einstellungselemente hat den Grenzwert %d für den Zeitraum "
 "[%lld:%lld] erreicht!"
@@ -661,8 +673,7 @@ msgstr "Tabellen sind in der Datenbank aber nicht geöffnet."
 msgid "Load the program from this DB"
 msgstr "Programm aus der Datenbank laden"
 
-msgid ""
-"Codepage of data in the DB. For example it is: UTF-8, KOI8-R, KOI8-U ... ."
+msgid "Codepage of data in the DB. For example it is: UTF-8, KOI8-R, KOI8-U ... ."
 msgstr ""
 "Unicode Zeichensatz in der Datenbank, zum Beispiel: UTF-8, KOI8-R, KOI8-"
 "U ... ."
@@ -1285,10 +1296,8 @@ msgstr "Generische Lagerung"
 msgid "Configuration File"
 msgstr "Konfigurationsdatei"
 
-msgid ""
-"Storage address in the format \"{DB module}.{DB name}\" or the common ones."
-msgstr ""
-"Speicheradresse im Format \"{DB-Modul}.{DB-Name}\" oder die gemeinsamen."
+msgid "Storage address in the format \"{DB module}.{DB name}\" or the common ones."
+msgstr "Speicheradresse im Format \"{DB-Modul}.{DB-Name}\" oder die gemeinsamen."
 
 #, c-format
 msgid "Whole list of the object storages is: %s."
@@ -1581,8 +1590,7 @@ msgstr "2:Akquisition wurde gestoppt."
 msgid "Parameter: "
 msgstr "Parameter: "
 
-msgid ""
-"The type changing leads to lose some data of the specific configurations."
+msgid "The type changing leads to lose some data of the specific configurations."
 msgstr ""
 "Die Typänderung führt dazu, dass einige Daten der spezifischen "
 "Konfigurationen verloren gehen."
@@ -2209,8 +2217,7 @@ msgid "Error writing the configuration file '%s': %s"
 msgstr "Fehler beim Schreiben der Konfigurationsdatei '%s': %s"
 
 #, c-format
-msgid ""
-"Impossible to hold the project lock! Seems the project '%s' already running."
+msgid "Impossible to hold the project lock! Seems the project '%s' already running."
 msgstr ""
 "Unmöglich, die Projektsperre zu halten! Scheint, dass das Projekt '%s' "
 "bereits läuft."
@@ -2711,6 +2718,14 @@ msgstr "Nachrichten indexiert %d, zwischengespeichert %d."
 msgid "Translation contexts %d."
 msgstr "Übersetzungskontexte %d."
 
+#, c-format
+msgid "<<<Stop of proc. row %d(%d)>>>"
+msgstr "<<<Verarb. der Zeile %d(%d) abbrechen>>>"
+
+#, c-format
+msgid "Set pass %d for continue..."
+msgstr "Setze Durchlauf %d für Fortfahren..."
+
 msgid "<<<SEVERAL VARIANTS>>>\n"
 msgstr "<<<MEHRERE VARIANTEN>>>\n"
 
@@ -2737,8 +2752,7 @@ msgstr ""
 
 #, c-format
 msgid "Merging the base message to the translation '%s' for '%s' > '%s'."
-msgstr ""
-"Zusammenführen der Basisnachricht mit der Übersetzung '%s' für '%s' > '%s'."
+msgstr "Zusammenführen der Basisnachricht mit der Übersetzung '%s' für '%s' > '%s'."
 
 msgid "<<<Base changed>>>\n"
 msgstr "<<<Basis geändert>>>\n"
@@ -3117,6 +3131,9 @@ msgstr "Versuch, die Verbindung zu trennen!"
 msgid "Error deleting the child '%d'."
 msgstr "Fehler beim Löschen des untergeordneten '%d'."
 
+msgid "Error deleting not child."
+msgstr "Fehler beim Löschen eines nicht untergeordneten Elements."
+
 #, c-format
 msgid "Child '%d' is not allowed."
 msgstr "Kind '%d' ist nicht erlaubt."
@@ -3134,8 +3151,7 @@ msgid "3:Error loading the file '%s'."
 msgstr "3:Fehler beim Laden der Datei '%s'."
 
 msgid "Object is not connected to a node of the OpenSCADA tree."
-msgstr ""
-"Objekt ist nicht mit einem Knoten der OpenSCADA-Baumstruktur verbunden."
+msgstr "Objekt ist nicht mit einem Knoten der OpenSCADA-Baumstruktur verbunden."
 
 #, c-format
 msgid "Child %d is not present."
@@ -3171,8 +3187,7 @@ msgstr "Unfertig starten Kommentar oder unbekannte blockieren. Pos: %d"
 
 #, c-format
 msgid "Unexpected or error end tag '%s' in not closed '%s'. Pos: %d"
-msgstr ""
-"Unerwarteter oder Fehler End-Tag '%s' in nicht geschlossen '%s'. Pos: %d"
+msgstr "Unerwarteter oder Fehler End-Tag '%s' in nicht geschlossen '%s'. Pos: %d"
 
 #, c-format
 msgid "Start tag error. Pos: %d"
@@ -3266,3 +3281,4 @@ msgstr "Stellen Sie den Namen des Projekts an:"
 
 msgid "already started."
 msgstr "begonnen."
+

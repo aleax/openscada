@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-06 09:17+0300\n"
+"POT-Creation-Date: 2026-05-09 19:20+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -96,6 +96,15 @@ msgstr ""
 msgid "Visual operation user interface, based on the WEB - front-end to the VCA engine."
 msgstr ""
 
+msgid "No connection or network!!!"
+msgstr ""
+
+msgid "reconnection try"
+msgstr ""
+
+msgid "View access is not permitted."
+msgstr ""
+
 msgid "Apply"
 msgstr ""
 
@@ -103,9 +112,6 @@ msgid "Cancel"
 msgstr ""
 
 msgid "Date and time"
-msgstr ""
-
-msgid "View access is not permitted."
 msgstr ""
 
 msgid "Level"
@@ -267,7 +273,11 @@ msgstr ""
 msgid "You '%s' have no access to close sessions!"
 msgstr ""
 
-msgid "Going to the different session ..."
+msgid "Going to different session ..."
+msgstr ""
+
+#, c-format
+msgid "Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', vcaUser='%s', vcaUserLast='%s', vcaSender='%s'."
 msgstr ""
 
 #, c-format

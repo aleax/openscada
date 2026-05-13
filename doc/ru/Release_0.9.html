@@ -342,35 +342,7 @@
 <li> Адаптацию к работе в окружении операционных систем QNX и MS Windows.</li></ul>
 <h2><span class="mw-headline" id=".D0.9E.D0.B1.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.B8.D1.8F"><span class="mw-headline-number">7</span> Обновления</span></h2>
 <h3><span class="mw-headline" id=".5B01.01.7534.2F01.03.2026.5D_.D0.94.D0.95.D0.92.D0.AF.D0.A2.D0.9E.D0.95_.D0.BE.D0.B1.D0.BD.D0.BE.D0.B2.D0.BB.D0.B5.D0.BD.D0.B8.D0.B5"><span class="mw-headline-number">7.1</span> [01.01.7534/01.03.2026] ДЕВЯТОЕ обновление</span></h3>
-<div style="float:right; border:1px solid gray; width:300px; padding:2px; margin-left: 10pt; margin-bottom: 10pt;">
-<ul><li> <b>Состояние:</b> <span style="color: red">тестирование и после-сборки ...</span></li></ul>
-<p>Общий процесс выпуска, пользователям для оценки ваших ожиданий и разработчикам для напоминания задач:<br />
-<b><u>1. Неделя подготовки и сборки:</u></b><br />
-</p>
-<ul><li> Сборка последней Рабочей (Work) SVN-ревизии для всех окружений нерегулярной сборки чтобы обеспечить раннее и широкое тестирование предшествующего LTS релиза.</li>
-<li> Анонсирование начала процесса выпуска:
-<ul><li> создание новой <a href="index.html" title="Special:MyLanguage/Documents">страницы релиза</a> или <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">страницы обновления</a> на Wiki;</li>
-<li> создание новой новости-страницы на <a class="external text" href="http://oscada.org/ru/glavnoe/%7Cофициальном" rel="nofollow noreferrer noopener" target="_blank">сайте OpenSCADA</a>.</li></ul></li>
-<li> Объединение изменений Рабочей (Work) версии, или копирование целиком дерева Рабочей ветви, в LTS ветвь-дерево.</li>
-<li> Внесение некоторых изменений, специфических для LTS, на предмет поднятия версий:
-<ul><li> обновление <b>configure.ac</b> на предмет версии выпуска-обновления и библиотеки ядра;</li>
-<li> обновление <b>data/*.spec</b> и <b>data/{debian,debian_mod}/changelog</b> на предмет нового номера версии и дополнения протокола изменений файлов новыми записями выпуска-обновления.</li></ul></li>
-<li> Формирование-дополнение ПротоколаИзменений LTS изменениями из ПротоколаИзменений Work, группируя изменения по размещению и сортируя их по состоянию исправления и уровню, с комбинированием новых возможностей в одном элементе и без удаления любых отличных изменений.</li>
-<li> Копирование значительных изменений из сформированного ПротоколаИзменений LTS на соответствующую страницу релиза-обновления, беря изменения с уровнем более или равные "!!".</li>
-<li> Перевод страницы(ц) релиза-обновления, обновление "<a href="../en/To_do.html" title="Special:MyLanguage/Works/To do">Сделать (ToDo)</a>" и "<a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Works/Road_map" title="Special:MyLanguage/Works/Road map">Дорожная карта (RoadMap)</a>".</li>
-<li> Генерация актуальной внесетевой документации используя сервисную процедуру "<a href="Libs_Service_procedures.html#docOffLine" title="Special:MyLanguage/Libs/Service procedures">EXT: Off-line documentation</a>".</li>
-<li> Применение-выгрузка изменений LTS дерева в репозиторий и сборка этого.</li></ul>
-<p><b><u>2. The testing and post-building week(s):</u></b><br />
-</p>
-<ul><li> Updating the <a class="external text" href="http://oscada.org/en/main/download/" rel="nofollow noreferrer noopener" target="_blank">Download page</a>.</li>
-<li> Announcing the release-update, also on <a class="external text" href="https://www.facebook.com/Roman.Savochenko" rel="nofollow noreferrer noopener" target="_blank">FaceBook</a> and <a class="external text" href="https://www.linkedin.com/in/roman-savochenko-71b50272/" rel="nofollow noreferrer noopener" target="_blank">LinkedIn</a>.</li>
-<li> Hot testing the release build.</li>
-<li> Finishing and fixing the ChangeLog translating and the documentation.</li>
-<li> Generating the actual offline documentation using the service procedure "<a href="Libs_Service_procedures.html#docOffLine" title="Special:MyLanguage/Libs/Service procedures">EXT: Off-line documentation</a>".</li>
-<li> Committing the release fixes to the repository and building that for the second build, and for each week of appearing critical fixes — the first week without the critical fixes means the final of the LTS releasing, so, USERS — test closely the LTS release for do not complain to its final build!</li>
-<li> Updating binary copies of standard OpenSCADA libraries: <a class="external" href="http://oscada.org/wiki/File:OscadaLibs.db.gz" title="File:OscadaLibs.db.gz">OscadaLibs.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaBase.db.gz" title="File:VcaBase.db.gz">VcaBase.db</a>, <a class="external" href="http://oscada.org/wiki/File:VcaElectroEls.db.gz" title="File:VcaElectroEls.db.gz">VcaElectroEls.db</a>.</li></ul>
-</div>
-<p>Это обновление <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релиза 0.9 LTS</a> исправляет около 70 ошибок и добавляет некоторые улучшения, которые целиком вы можете почитать в <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3060" rel="nofollow noreferrer noopener" target="_blank">протоколе изменений обновления</a>.
+<p>Это обновление <a href="Release_0.9.html" title="Special:MyLanguage/Documents/Release 0.9">релиза 0.9 LTS</a> исправляет около 70 ошибок и добавляет некоторые улучшения, которые целиком вы можете почитать в <a class="external text" href="http://oscada.org/svn/tags/openscada_0.9/ChangeLog?p=3066" rel="nofollow noreferrer noopener" target="_blank">протоколе изменений обновления</a>.
 </p><p><b><u><a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automation_Linux_distributive" title="Special:MyLanguage/Sub-projects/Automation Linux distributive">Automation Linux distributive of the project OpenSCADA</a></u></b><br />
 </p>
 <ul><li> adaptation of work the hosting server under constant DDoS in ~3 million unique IPs and with short time under power net by economy the batteries, and under OpenSCADA control;</li>
@@ -378,11 +350,19 @@
 <li> moving back to the OpenSCADA server of building the Debian 9 base;</li>
 <li> moving of building the Debian 12,11,10 base to the Debian 13 environment with enabling back support SHA-1 here;</li>
 <li> switching the building conception to use <b>sshfs</b> in working remotely with the repositories;</li>
-<li> updating TDE to 14.1.4 and next to 14.1.5;</li>
+<li> updating TDE to 14.1.4, 14.1.5 and next to 14.1.6;</li>
+<li> TDE &gt; krusader-trinity &gt; RAR: Loading the builtin TDEIO RAR library.</li>
+<li> TDE &gt; tdebase-trinity &gt; TDEIO &gt; media: Translation the FS options in the "propsdlg" plugin.</li>
+<li> TDE &gt; tde-i18n-trinity &gt; uk: Adding messages translation in patched packages to the Ukrainian part.</li>
+<li> TDE &gt; tdebase-trinity &gt; KControl &gt; Locale: Clearing the language settings to system ones.</li>
+<li> TDE &gt; tdelibs-trinity &gt; TDELocale: Adding of obtaining country from environment.</li>
+<li> TDE &gt; tdelibs-trinity &gt; TDEIO &gt; SwitchLanguageDialog: Clearing all language setting.</li>
+<li> TDE &gt; tdeutils-trinity &gt; ARK: Adding "unrar-free" using.</li>
+<li> TDE &gt; krusader-trinity &gt; RAR: Adding "unrar-free" using.</li>
+<li> TDE &gt; tdegraphics-trinity &gt; kghostview: Represent PDF on Ghostscript 10.05.</li>
 <li> TDE &gt; tdebase-trinity: KDesktop &gt; Lock: Restoring the locking code to one in version 14.1.4 with extending for the lock dialog itself.</li>
 <li> TDE &gt; tdepim-trinity &gt; holiday_ua &gt; HoliDays: Replacing by actual Holi Days and Memorial Days of Ukraine.</li>
 <li> TDE &gt; kaffeine-trinity &gt; xine-part: Adding translation the message "Impossible to obtain image!" to Ukrainian.</li>
-<li> TDE &gt; tde-i18n-trinity &gt; uk: Adding messages translation in patched packages to the Ukrainian part.</li>
 <li> TDE &gt; tdebase-trinity: Preventing-oppressing double icons in the system tray from programs with equal window ID like to <b>blueman</b> and with an option of disabling that function, with fixing of using <i>readBoolEntry()</i>.</li>
 <li> TDE &gt; tqt3-trinity &gt; Plugins &gt; XIM: Calls <i>XCloseIM()</i> to prevent memory leaking.</li>
 <li> TDE &gt; tdelibs-trinity &gt; TDEIO &gt; KFileView: Processes file extensions with patterns at saving and doesn't reset the dialog size.</li>
@@ -394,11 +374,17 @@
 <li> TDE &gt; tdebase-trinity &gt; TDEIO &gt; SMB: Prevents double <i>result()</i> signal generation through errors.</li>
 <li> TDE &gt; tdepim-trinity &gt; knote: Adding the find only local per selected note.</li>
 <li> TDE &gt; tdelibs-trinity: Complete disabling of processing for the unclassified devices due to it is very CPU intensive, especially on slow HW.</li></ul>
+<p><b><u>Main WWW-resources, documentation of the project and subprojects, and localisation</u></b><br />
+</p>
+<ul><li> appending the <a href="Libs_Main_graphical_elements.html" title="Special:MyLanguage/Libs/Main graphical elements">Main elements library of the user interface</a> by description the new element-frame "Dynamic frame";</li>
+<li> updating information of the subproject <a class="external" href="http://oscada.org/wiki/Special:MyLanguage/Sub-projects/Automatic_Builder_of_OpenSCADA" title="Special:MyLanguage/Sub-projects/Automatic Builder of OpenSCADA">Automatic Builder of OpenSCADA</a>;</li>
+<li> adding Portuguese translation from Diego Eckhard for parts: SYS, DAQ.ModBus, Transport.{Sockets,SSL,Serial}, UI.{QTStarter,QTCfg,VCAEngine,Vision}.</li></ul>
 <p><b><u>New and significantly updated parts</u></b><br />
 </p>
 <ul><li> OpenSCADA Core: 3:15:0 =&gt; <b>3:16:0</b></li></ul>
 <dl><dd> (<a href="#Upd9InitCon">Implementing initiative connections — fixes and expandings of the conceptual changes of the previous updates</a>, <a href="#Upd9MessTrFix">Messages Translation — fixes of the conceptual changes of the previous updates</a>)</dd></dl>
 <ul><li> OpenSCADA "DAQ" subsystem: 15 =&gt; <b>16</b></li>
+<li> OpenSCADA "Archives" subsystem: 14 =&gt; <b>15</b></li>
 <li> DAQ.Siemens: 4.5 =&gt; <b style="color: red">4.8</b></li></ul>
 <dl><dd> (<a href="#Upd9SimStab">Common stabilization in the ISO_TCP connection</a>, <a href="#Upd9DirValAccess">Direct value getting and setting at the source-specific address</a>, <a href="#Upd9StoreDynVal">Storing values of the user's dynamic attributes</a>)</dd></dl>
 <ul><li> DAQ.System: 3.3 =&gt; <b style="color: red">3.5</b></li></ul>
@@ -414,24 +400,31 @@
 <li> UI.WebCfgD: 2.8 =&gt; <b style="color: red">3.0</b></li></ul>
 <dl><dd> (<a href="#Upd9WebCfgD">Syntax highlight in the textareas</a>)</dd></dl>
 <ul><li> UI.VCAEngine: 7.17 =&gt; <b>7.19</b></li>
-<li> UI.WebVision: 6.13 =&gt; <b>6.15</b></li>
+<li> UI.WebVision: 6.13 =&gt; <b>6.16</b></li>
 <li> UI.QTStarter: 6.0 =&gt; <b>6.1</b></li>
+<li> UI.QTCfg: 6.1 =&gt; <b>6.2</b></li>
+<li> UI.WebCfgD: 3.0 =&gt; <b>3.1</b></li>
 <li> LibsDB.OscadaLibs:</li></ul>
-<dl><dd><ul><li> base.UPS: 1.3 =&gt; <b style="color: red">2.2</b></li></ul>
+<dl><dd><ul><li> JavaLikeCalc.flb_Json: <b style="color: red">0.3</b></li>
+<li> base:</li></ul>
+<dl><dd><ul><li> UPS: 1.3 =&gt; <b style="color: red">2.2</b></li></ul>
 <dl><dd> (<a href="#Upd9UPSDirDevs">Implementing devices directly, attributes definition in "Elements definition (defs)"</a>)</dd></dl>
-<ul><li> base.DiskSMART: 1.0 =&gt; <b style="color: red">1.1</b></li></ul>
+<ul><li> DiskSMART: 1.0 =&gt; <b>1.1</b></li></ul>
 <dl><dd> (<a href="#Upd9DSMARTInProc">Input processing procedure</a>)</dd></dl>
-<ul><li> mbBase: 1.3 =&gt; <b style="color: red">1.5</b></li></ul>
+<ul><li> initRemCntr: 1.1 =&gt; <b>1.2</b></li></ul></dd></dl>
+<ul><li> DevLib.mbBase: 1.3 =&gt; <b style="color: red">1.6</b></li></ul>
 <dl><dd> (<a href="#Upd9MbBaseInProcAtrUpd">Input processing procedure, additional types and flexible attributes update</a>)</dd></dl>
-<ul><li> LowDevLib.IEC62056: 1.1 =&gt; <b style="color: red">2.0</b></li></ul>
-<dl><dd> (<a href="#Upd9IEC62056Part21">Support 21 part and many improvements</a>)</dd></dl></dd></dl>
-<ul><li> LibsDB.vcaBase.Main: 2.2 =&gt; <b style="color: red">2.3</b></li></ul>
-<dl><dd><ul><li> dynFrame: <b style="color: red">1.0</b></li>
+<ul><li> LowDevLib:</li></ul>
+<dl><dd><ul><li> IEC62056: 1.1 =&gt; <b style="color: red">2.0</b></li></ul>
+<dl><dd> (<a href="#Upd9IEC62056Part21">Support 21 part and many improvements</a>)</dd></dl>
+<ul><li> S1BP: 1.0 =&gt; <b>1.1</b></li></ul></dd></dl></dd></dl>
+<ul><li> LibsDB.vcaBase.Main: 2.2 =&gt; <b>2.3</b></li></ul>
+<dl><dd><ul><li> dynFrame: <b style="color: red">1.2</b></li>
 <li> storeHouse: 2.1 =&gt; <b style="color: red">2.3</b></li></ul>
 <dl><dd> (<a href="#Upd9StoreHouseExt">Significant extending and fixing</a>)</dd></dl>
-<ul><li> TextLab: 1.2 =&gt; <b style="color: red">1.3</b></li></ul>
+<ul><li> TextLab: 1.2 =&gt; <b>1.3</b></li></ul>
 <dl><dd> (<a href="#Upd9LabExtSt">States extending</a>)</dd></dl>
-<ul><li> ImgLab: 1.2 =&gt; <b style="color: red">1.3</b></li></ul>
+<ul><li> ImgLab: 1.2 =&gt; <b>1.3</b></li></ul>
 <dl><dd> (<a href="#Upd9LabExtSt">States extending</a>)</dd></dl>
 <ul><li> cntrPaspExt: 1.2 =&gt; <b>1.3</b></li></ul></dd></dl>
 <p><b><u><span id="Upd9InitCon" title="#Upd9InitCon">CONCEPTUAL &gt; <a href="DAQ.html#PassiveAndInitiative" title="Special:MyLanguage/Documents/DAQ">Concentration the different OpenSCADA-hosts on the common server, both for IoT on OpenSCADA and other</a> (fixes of the <a href="Release_0.9.html#Upd8InitCon" title="Special:MyLanguage/Documents/Release 0.9">conceptual changes of the previous updates</a>) </span> </u></b><br />
@@ -442,7 +435,9 @@
 <ul><li> Adding of direct freeing data of requests.</li>
 <li> The key changed to force two symbols in HEX.</li>
 <li> Allowed of updating the remote logical source objects for new sources.</li>
-<li> The protection time of the execution increased to 60 seconds.</li></ul></li>
+<li> The protection time of the execution increased to 60 seconds.</li>
+<li> Checking and removing logical parameters with missing sources.</li>
+<li> Setting the field "Allow the automatic removal of parameters and attributes" and "Synchronization time with the remote station, seconds" of the <a href="Modules/DAQGate.html" title="Special:MyLanguage/Modules/DAQGate">DAQGate module</a>.</li></ul></li>
 <li> Security_user,Transport_in.{Sockets,SSL}::RemCntr: Appending detailed description of the objects target and using.</li></ul></li>
 <li> data/{oscada_plc.xml,oscada_server.xml}: Simplifying the station name for short remote identifiers.</li></ul>
 <p><b><u><span id="Upd9MessTrFix" title="#Upd9MessTrFix">CONCEPTUAL &gt; Messages Translation (fixes of the <a href="Release_0.9.html#MessTrFix" title="Special:MyLanguage/Documents/Release 0.9">conceptual changes of the previous updates</a>) </span> </u></b><br />
@@ -451,13 +446,17 @@
 <ul><li> FIX:wlb_Main.ElViewGraph: The attribute "Dimension (ed)" set to the type "String (translate)" to restore the transitive translation of the DAQ-Source messages at the links in the DYNAMIC-MULTILANGUAGE mode.</li></ul></li>
 <li> FIX:DAQ.TDAQS,Archive.TArchives: Fixing dynamic translation of names of the redundant objects.</li>
 <li> FIX:SYS,DAQ.{.,JavaLikeCalc}: TFunction::IO: Fixing-finishing of the default value translation in the constructor and for the DAQ-Templates with its implementations.</li>
-<li> FIX:SYS.TMess: Adding of processing prestored I18N messages in the long <i>TMess::translGet()</i> variant, which is called from <i>objFuncCall()</i>, instead the translation loss here.</li>
+<li> SYS:
+<ul><li> The Translation Manager is appended by an information into the last line about achieving an limit time.</li>
+<li> FIX:TMess: Adding of processing prestored I18N messages in the long <i>TMess::translGet()</i> variant, which is called from <i>objFuncCall()</i>, instead the translation loss here.</li></ul></li>
 <li> FIX:DB: Preventing the warnings "Some messages completely cleaned for the base ..." for items with no translation fields.</li>
+<li> FIX:DAQ: Fixing dynamic translation the select items from the default field in <i>addLinksAttrs()</i>.</li>
 <li> FIX:UI.VCAEngine: The configuration value fixed in translation on the tab "Links" and processing the field translation for values with the prefix "val:" and switching to its.</li></ul>
 <p><b><u>OpenSCADA libraries and projects</u></b><br />
 </p>
 <ul><li> LibsDB.OscadaLibs:
-<ul><li> FIX:{tmplib_base,tmplib_DevLib}.UPS: Fixing of writing to the writable attributes.</li>
+<ul><li> Adding the new library "Json" of support JSON from Arkadii Kysil.</li>
+<li> FIX:{tmplib_base,tmplib_DevLib}.UPS: Fixing of writing to the writable attributes.</li>
 <li> tmplib_base:
 <ul><li> digAlarm,anUnif,anUnifSt,codeState: The input processing procedure added by a parameter "args" as a link to arguments of the main procedure.</li>
 <li> <span id="Upd9UPSDirDevs" title="#Upd9UPSDirDevs">UPS</span>: Expanding by implementing devices directly in this template starting from Must EP2X. Appending of attributes transferring in parameters on the template base with their definition in the new attribute "Elements definition (defs)". Adding the <i>alarm()</i> function for true control of borders with hysteresis.</li>
@@ -476,7 +475,7 @@
 <li> adding preset devices with known main OBISes;</li>
 <li> address field expanded for support single digit like to SN;</li>
 <li> the "tr" and "ctx" attributes moved from IO.</li></ul></li>
-<li> <span id="Upd9MbBaseInProcAtrUpd" title="#Upd9MbBaseInProcAtrUpd">mbBase</span>: Expanded by an input procedure for customizing without changing the template. Expanding in support by the types "Int8 (i8)" and "Double (d)", also as by recreation attributes with changed type and removing attributes are missing in the items list. Allowing to specify address of the register in HEX and OCTAL.</li></ul></li></ul></li>
+<li> <span id="Upd9MbBaseInProcAtrUpd" title="#Upd9MbBaseInProcAtrUpd">mbBase</span>: Expanded by an input procedure for customizing without changing the template. Expanding in support by the types "Int8 (i8)" and "Double (d)", also as by recreation attributes with changed type and removing attributes are missing in the items list. Allowing to specify address of the register in HEX and OCTAL. Adding by applying entries of the register syntax of the module <a href="Modules/ModBus.html" title="Special:MyLanguage/Modules/ModBus">DAQ.ModBus</a>.</li></ul></li></ul></li>
 <li> LibsDB.vcaBase:
 <ul><li> wlb_Main: The library appended by the frame "Dynamic frame (dynFrame)" with documenting.
 <ul><li> The library appended by an extra icon 'weath13n' for the widget "Weather (weather)".</li>
@@ -510,6 +509,7 @@
 <i>!!!!:Changes</i>:
 </p>
 <ul><li> SYS.ResString: <i>getVal()</i> set to constant.</li>
+<li> Archives,DAQ.*: Enumeration items of the source modes added by the "SRC_" prefix and "ActiveAttr" renamed to "DAQAttrAct"; items of the combination modes added by the "CMB_" prefix and an item "FromArchiver"; items of the data mode added by the "DM_" prefix instead "DM".</li>
 <li> DAQ.TFunction: Switching the method "mStor" to ResString.</li></ul>
 <p><i>Appends</i>:
 </p>
@@ -525,16 +525,20 @@
 <li> TParamContr: Added by a virtual function <i>loadVal()</i> of reloading all or one stored values.</li>
 <li> TPrmTempl.Impl.<i>archAttrs()</i>: Appended by a timestamp argument for using common timestamp in archiving.</li>
 <li> <span id="Upd9DirValAccess" title="#Upd9DirValAccess">ModBus,OPC_UA,Siemens</span>: The Controller Object added by a User API function <i>value()</i> of direct value getting and setting at the source-specific address and through the address registering for getting-setting in the generic pooling cycle of the source.</li></ul></li>
+<li> Archives: The TVArchivator object is added by the functions <i>combMode()</i> and <i>setCombMode()</i>.</li>
 <li> JavaLikeCalc: The User API functions to string appended by <i>sep2path()</i>.</li></ul>
 <p><b><u>SYS</u></b><br />
 </p>
 <ul><li> Building: 
-<ul><li> configure.ac: Core library version risen to 3:16:0 and the program version risen to 0.9.9. The module version of the subsystem "DAQ" risen to 16.</li>
-<li> .,DAQ.Siemens: Generic adaptation for building on Debian 13, adaptation for support PCRE2 since missing old PCRE libraries on Debian 13 with moving the variable "vSz" to a definition TRegExp_vSz for old libraries.</li></ul></li>
+<ul><li> configure.ac: Core library version risen to 3:16:0 and the program version risen to 0.9.9. The module version of the subsystem "DAQ" risen to 16 and the subsystem "Archives" risen to 15.</li>
+<li> Appended for building to Debian 13 and Ubuntu 26.04 LTS.</li>
+<li> .,DAQ.Siemens: Generic adaptation for building on Debian 13, adaptation for support PCRE2 since missing old PCRE libraries on Debian 13 with moving the variable "vSz" to a definition TRegExp_vSz for old libraries.</li>
+<li> DB.MySQL: Adaption to build with headers without definition the "my_bool" type on Ubuntu 26.04 LTS.</li></ul></li>
 <li> XMLNode: The function <i>load()</i> appended of parsing pure HTML with: tags without closing, attributes without a value, attribute values without quoting, closing tags switching.</li></ul>
 <p><b><u>DAQ</u></b><br />
 </p>
-<ul><li> FIX:{ModBus,OPC_UA,Siemens}.LogicLev: Preventing of wrong writing to PLC at RO links, when the value changed in the procedure.</li>
+<ul><li> Templates: Enabling the selectable fields in the "Template configuration" tab for constants.</li>
+<li> FIX:{ModBus,OPC_UA,Siemens}.LogicLev: Preventing of wrong writing to PLC at RO links, when the value changed in the procedure.</li>
 <li> LogicLev,ModBus,OPC_UA,Siemens: The User API functions <i>attrAdd()</i> and <i>attrDel()</i> of managing user attributes moved from LogicLev, ModBus, OPC_UA, Siemens to the core parameter object and for all dynamic parameters at <i>dynElCntr()</i>. Adding of <span id="Upd9StoreDynVal" title="#Upd9StoreDynVal">storing values</span> of the user's dynamic attributes.</li>
 <li> FIX:<span id="Upd9SimStab" title="#Upd9SimStab">Siemens</span>: Moving the SELF_ISO_TCP mode to the generic <i>outAt()</i> function. Debugging the connection errors for the modes SELF_ISO_TCP and ISO_TCP on the actual S7-1500 connection.</li>
 <li> System: Adding the data acquisition of the slow sources per some cycle by the new configuration field "In cycle call for slow sources".
@@ -546,7 +550,9 @@
 <li> ModBus: Unified in registering values at the ModBus-specific address in other variant of the function <i>regVal()</i>.</li></ul>
 <p><b><u>Archives-History</u></b><br />
 </p>
-<ul><li> FIX:Value: Prevented of crashing at zero period in <i>TVArchEl::getVals()</i>.</li></ul>
+<ul><li> FIX:Value: Prevented of crashing at zero period in <i>TVArchEl::getVals()</i>.
+<ul><li> Added by a configuration field "Data combining mode (CombMode)", as in the archive object, for specifying the data combination in the archiver, and the field in archive added by an item "From Archiver" by default.</li>
+<li> The "Active DAQ Attribute (DEPRECATED)" item of the archive source renamed to "DAQ Attribute actively" and unmarked deprecated due to it is the single way of creation multiple archives to single source.</li></ul></li></ul>
 <p><b><u>Transports</u></b><br />
 </p>
 <ul><li> FIX: The generic Control Interface requesting function <i>cntrIfCmd()</i> is prevented from any local-direct-custom authentication at reforwarding to intermediate OpenSCADA nodes, that is especially actual for remote connections of UI.Vision for different users.</li>
@@ -2598,5 +2604,5 @@ FIX: The "Translations" tab expansion and fixing for:
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/ru">Documents/Release_0.9/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">March 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/Release_0.9/ru">Documents/Release_0.9/ru</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2026</td><td style="text-align: right;" width="40%">OpenSCADA 0.9.9</td></tr></table></body>
 </html>
