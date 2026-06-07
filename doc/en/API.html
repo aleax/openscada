@@ -269,7 +269,8 @@ Information variables of the program:
 <li> <i>void *(*task) (void *);</i> — pointer to the task.</li>
 <li> <i>void *taskArg;</i> — arguments of the task.</li>
 <li> <i>unsigned flgs;</i> — flags, "enum Flgs { Detached = 0x01, FinishTask = 0x02; }".</li>
-<li> <i>int64_t tm_beg, tm_end, tm_per, tm_pnt, cycleLost, lagMax, consMax;</i> — statistic variables of the task execution.</li></ul>
+<li> <i>int64_t tm_beg, tm_end, tm_per, tm_pnt, cycleLost, lagMax, consMax;</i> — statistic variables of the task execution.</li>
+<li> <i>int64_t tm_callRT;</i> — сall time at the iteration start in RT, for static (during iteration) timestamps of DAQ.</li></ul>
 <p><b>Templates/definitions:</b>
 </p>
 <ul><li> <i>NSTR_BUF_LEN</i> — length of string buffers for numbers (50 symbols);</li>
@@ -5057,5 +5058,5 @@ Error codes (enum — TError::Codes):
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/en">Documents/API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3065</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/en">Documents/API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3068</td></tr></table></body>
 </html>

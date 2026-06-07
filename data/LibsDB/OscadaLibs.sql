@@ -4338,7 +4338,7 @@ State of the protocol implementing:
 Total complexity: 4.3 HD
 Sponsored by, for 3.3 HD complexity: SVItoVYR Ltd
 Sponsored by, for 1.0 HD complexity: Vinnica Poultry Farm
-Version: 2.0.3
+Version: 2.0.4
 License: GPLv2','IEC-62056 є набором стандартів для вимірювання електрики та обміну даними. IEC-62056 стандарти є міжнародними версіями специфікації DLMS/COSEM.
 
 Складна післяобробка і повна генерація-імітація окремих атрибутів на внутрішній мові програмування OpenSCADA у конфігураційному ВВ inProc (із доданням вбудованих правил підсвітлення синтаксису), тобто вам доступна персоналізація без зміни шаблону, де ви можете оперувати наступними сервісними параметрами:
@@ -4358,8 +4358,8 @@ License: GPLv2','IEC-62056 є набором стандартів для вим�
 Загальна працемісткість: 4.3 ЛД
 Спонсорування, на 3.3ЛД: ТОВ "СВІТоВИР АВТоМАТИК"
 Спонсорування, на 1.0ЛД: Вінницька Птахофабрика
-Версія: 2.0.3
-Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
+Версія: 2.0.4
+Ліцензія: GPLv2','',30,0,'JavaLikeCalc.JavaScript
 var tr;		//Transport object
 var ctx;	//Object of the IO context
 var destLow;
@@ -4890,7 +4890,7 @@ if(tErr.toInt()) {
 f_err = tErr;
 
 if(f_stop && !tr.isEVal()) tr.start(false);
-else if(!f_stop && tmSesEnd > 0.1 && tmSesEnd < 1) SYS.sleep(tmSesEnd);','','',1772967348);
+else if(!f_stop && tmSesEnd > 0.1 && tmSesEnd < 1) SYS.sleep(tmSesEnd);','','',1780500525);
 INSERT INTO tmplib_DevLib VALUES('MTP4D','MTP 4D','','','The connection template of a simple vaccuumeter MTP 4D of the firm "Erstevak Ltd (http://www.erstvak.com/)".
 
 Author: Roman Savochenko <roman@oscada.org>
@@ -11260,11 +11260,11 @@ f_err = tErr;','','',1714665270);
 INSERT INTO tmplib_base VALUES('DiskSMART','Disk SMART','Дисковий SMART','','Data combination of the disk SMART in a complex object of the attribute "All items". The template designed to use together with the DAQ-module "System" in the part "Disk SMART" and to represent this data by the frame "Object properties" as a complex object with properties and signalling at common errors. Some SMART attributes can be unknown or wrong for specified disk due to their missing in the disks DB, especially for modern SSD, so the template provides a feature to redefine names the attributes.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.1.1
+Version: 1.2.0
 License: GPLv2','Об''єднання даних дискового SMART у комплексному об''єкті атрибуту "Всі елементи". Шаблон розроблено для використання із модулем джерела даних "Система" у частині "SMART Диску" та представлення цих даних кадром "Властивості об''єкту" як комплексний об''єкт із властивостями і сигналізацією за загальних помилок. Деякі атрибути SMART можуть бути невідомими або помилковими для визначеного диску через їх відсутність у БД дисків, особливо для сучасних SSD, тож шаблоном надається властивість перевизначення назв атрибутів.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.1.1
+Версія: 1.2.0
 Ліцензія: GPLv2','',10,0,'JavaLikeCalc.JavaScript
 if(f_start)	{
 	srcPrm = false; items = new Object();
@@ -11395,14 +11395,12 @@ else {
 	}
 }
 
-//SYS.messInfo("UPS test", "tErr="+tErr+"; alLev="+alLev);
 tErr = tErr.length ? ""+alLev+":"+tErr : "0";
 
-//Alarms forming
 if(tErr.toInt() && tErr.toInt() != f_err.toInt())
-	this.cntr().alarmSet((NAME.length?NAME:SHIFR)+": "+DESCR+": "+tErr.parse(1,":"), -(2+alLev), SHIFR);
+    this.alarmSet(DESCR+": "+tErr.parse(1,":"), -(2+alLev));
 else if(f_err.toInt() && !tErr.toInt())
-	this.cntr().alarmSet((NAME.length?NAME:SHIFR)+": "+DESCR+": "+tr("NORMA"), 1, SHIFR);
+    this.alarmSet(DESCR+": "+tr("NORM"), 1);
 f_err = tErr;','','',1760962471);
 INSERT INTO tmplib_base VALUES('initRemCntr','Control the remote initiative connections','Контроль віддалених ініціативних підключень','','The template of processing input initiative connections expands early one template initiative connections processing for the associated output transports by complete representing data of the remote OpenSCADA hosts on some aggregation server and with a possibility of control the remote hosts through the server, that is finishing the conception of data acquisition in the passive mode and the initiative connection.
 
@@ -14024,7 +14022,7 @@ Currently, only value archives can be used as a data source, either directly to 
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Magomed, SAVTECH
-Version: 1.5.1
+Version: 1.5.2
 License: GPLv2','Побудова діаграми трендів у SVG, яка може надалі вбудовуватися у XHTML-документу, для даних за вказаний період часу [(end-size)...end] та із джерел srcs.
 
 Код формування діаграми засновано на коді примітиву "Діаграма" візуалізаторів, та який було доволі просто перенесено із мови C++ на вбудовану мову JavaLikeCalc. Наразі перенесено-реалізовано лише тренди!
@@ -14048,7 +14046,7 @@ License: GPLv2','Побудова діаграми трендів у SVG, яка
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано: Магомед, SAVTECH
-Версія: 1.5.1
+Версія: 1.5.2
 Ліцензія: GPLv2','Построение диаграммы трендов в SVG, которая может далее встраиваться в XHTML-документ, для данных за указанный период времени [(end-size)...end] и из источников srcs.
 
 Код формирования диаграммы основан на коде примитива "Диаграмма" визуализаторов, и который был довольно просто перенесен с языка C++ на встроенный язык JavaLikeCalc. Сейчас перенесено-реализовано только тренды!
@@ -14069,7 +14067,7 @@ License: GPLv2','Побудова діаграми трендів у SVG, яка
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсировано: Магомед, SAVTECH
-Версия: 1.5.1
+Версия: 1.5.2
 Лицензия: GPLv2',1,10,0,'function strChars(inS) {
 	for(inSz = 0, off = 0; off < inS.length; inSz++)
 		inS.charAt(off, "UTF-8");
@@ -14492,7 +14490,10 @@ for(iTr = 0; iTr < trends.length; iTr++) {
 			if(prev_vl.isEVal()) trPath.setAttr("d", trPath.attr("d")+"M "+c_pos+" "+c_vpos+" ");
 			else if(abs(c_pos-prev_pos) > RndRange && abs(c_vpos-prev_vpos) > RndRange) {
 				// Curvature [0.1...0.5] depending the rising level
-				curvLev = -0.2*(max(-2*RndRange,min(2*RndRange,prev_vpos-c_vpos))-2*RndRange)/(2*RndRange)+0.1;
+				//   0.25 - minimum curvature
+				//   30*RndRange(5) - maximum curvature
+				curvLev = max(0.25, 0.5*min(30*RndRange,abs(prev_vpos-c_vpos))/(30*RndRange));
+
 				// Same drawing
 				trPath.setAttr("d",trPath.attr("d")+"C "+(prev_pos+(tVl=curvLev*(c_pos-prev_pos)))+" "+prev_vpos+", "+(c_pos-tVl)+" "+c_vpos+", "+c_pos+" "+c_vpos+" ");
 			}
@@ -18457,7 +18458,7 @@ INSERT INTO tmplib_LowDevLib_io VALUES('1W_DS9097U','transport','Transport of th
 INSERT INTO tmplib_LowDevLib_io VALUES('1W_DS9097U','tmResc','Rescan period, s',2,64,'60',1,'Період сканування, секунд','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W_DS9097U','tryEVAL','Tries after which set value to EVAL',1,64,'3',2,'Спроб, після який встановлити значення у EVAL','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W_DS9097U','power','Power, for temperature',3,16,'',3,'Живлення, для температур','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('1W_DS9097U','isData','In data mode',3,0,'0',4,'У режимі даних','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('1W_DS9097U','isData','In the data mode',3,0,'0',4,'У режимі даних','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W_DS9097U','this','Object',4,0,'',5,'Об''єкт','Объект','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('BMP180','transport','Transport of the I2C, Serial',0,64,'i2c',0,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('BMP180','addr','Device address [0...119]',1,64,'119',1,'','','','','');
@@ -18594,7 +18595,7 @@ INSERT INTO tmplib_LowDevLib_io VALUES('1W','tryEVAL','Tries after which set val
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','adapter','Code of the detected adaptor',1,0,'-1',6,'Код виявленого адаптеру','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','power','Power, for temperature',3,16,'',7,'Живлення, для температур','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','this','Object',4,0,'',10,'Об''єкт','Объект','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('1W','isData','In data mode',3,0,'0',8,'У режимі даних','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('1W','isData','In the data mode',3,0,'0',8,'У режимі даних','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','onlyAddAtScan','Only add at scan',3,64,'0',3,'Додавати лише при скануванні','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('UC96','Vup','Volts maximum',2,16,'',4,'Вольти максимум','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('UC96','Vdwn','Volts minimum',2,16,'',5,'Вольти мінімум','','','','');
@@ -18603,7 +18604,7 @@ INSERT INTO tmplib_LowDevLib_io VALUES('UC96','Dminus','Data-, V',2,16,'',14,'Д
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','addr','Address of the I2C driver
 [24...27] - for DS2482-100',1,64,'24',1,'Адреса I2C драйверу
 [24...27] - для DS2482-100','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('1W','adapterS','Type of the detected adaptor',0,16,'No detected',5,'Тип виявленого адаптеру','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('1W','adapterS','Type of the detected adaptor',0,16,'Not detected',5,'Тип виявленого адаптеру','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','tr','Вихідний транспорт',4,1,'',9,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','setKWh','Set Energy, KWh',2,32,'',7,'Встановити Енергію, кВтГодин','','','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_tests_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"FLAGS" INTEGER DEFAULT '' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
@@ -21223,28 +21224,20 @@ INSERT INTO tmplib_LowDevLib VALUES('1W','1-Wire','1-Дріт','One Wire sensors
 Supported 1Wire devices: DS1820, DS1820/DS18S20/DS1920 (not tested), DS1822 (not tested), DS2413, DS2408, DS2450, DS2438.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.1.2','Сенсори Одно Дротової шини реалізуються 1Дротовими адаптерами DS9097, DS9097U (DS2480B) на шині RS232 і чипом DS2482-100 на шині I2C. Підтримується пряме і паразитне живлення для температурних сенсорів.
+Version: 2.2.2','Сенсори Одно Дротової шини реалізуються 1Дротовими адаптерами DS9097, DS9097U (DS2480B) на шині RS232 і чипом DS2482-100 на шині I2C. Підтримується пряме і паразитне живлення для температурних сенсорів.
 
 Підтримуються 1Дротові пристрої: DS1820, DS1820/DS18S20/DS1920 (не перевірено), DS1822 (не перевірено), DS2413, DS2408, DS2450, DS2438.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.1.2
+Версія: 2.2.2
 Ліцензія: GPLv2',30,0,'JavaLikeCalc.JavaScript
-//EVAL setting in parameter attributes of missing devices
-//  dP - parameter object
-function setEVAL(dP) {
-	aLs = dP.nodeList("a_");
-	for(iA = 0; iA < aLs.length; iA++)
-		if(!dP[aLs[iA]].isCfg()) dP[aLs[iA]].set(EVAL, 0, 0, true);
-}
-
 //Generic IO with the bus
 //  mess - output message in bytes, as the time slots which are returned after transformation in the bus
 //         FF is used as a sign of force reading in some drivers;
 //  bits - bits number to process the message <mess> as bits.
 function io(mess, bits) {
 	rez = "";
-	if(adapter == 0) {			//DS9097
+	if(adapter == 0) {	//DS9097
 		if(bits == null) bits = mess.length * 8;
 		req = "";
 		for(iB = 0; iB < ceil(bits/8); iB++) {
@@ -21307,7 +21300,7 @@ function io(mess, bits) {
 					while((tVl=tr.messIO(SYS.strFromCharCode(addr),0,1)).length && (tVl.charCodeAt(0)&0x01)) ;
 
 					tr.messIO(SYS.strFromCharCode(addr, 0xE1, 0xE1), 0, 0);	//Read Pointer: DATA
-					if((tVl=tr.messIO(SYS.strFromCharCode(addr),0,1)).length)	rez += tVl[0];
+					if((tVl=tr.messIO(SYS.strFromCharCode(addr),0,1)).length) rez += tVl[0];
 				}
 			}
 		else
@@ -21328,7 +21321,7 @@ function io(mess, bits) {
 
 //Reseting for driver and the bus
 function reset(first) {
-	if(adapter == 0) {			//DS9097
+	if(adapter == 0) {	//DS9097
 		tr.addr(tr.addr().parse(0,":")+":9600:8N1"); tr.start(true);
 		rez = tr.messIO(SYS.strFromCharCode(0xF0));
 		tr.addr(tr.addr().parse(0,":")+":115200:8N1"); tr.timings("100:2-0"); tr.start(true);
@@ -21337,7 +21330,7 @@ function reset(first) {
 	}
 	else if(adapter == 1) {	//DS9097U (DS2480B)
 		req = (isData?SYS.strFromCharCode(0xE3):"") +
-					SYS.strFromCharCode(0xC5);	//CMD_COMM(0x81) | FUNCTSEL_RESET(0x40) | SPEEDSEL_FLEX(0x04)
+				SYS.strFromCharCode(0xC5);	//CMD_COMM(0x81) | FUNCTSEL_RESET(0x40) | SPEEDSEL_FLEX(0x04)
 		isData = false;
 		resp = tr.messIO(req);
 		return (resp.charCodeAt(0)&0x03) == 0x01;	//RB_PRESENCE
@@ -21373,7 +21366,7 @@ function reset(first) {
 function scan(sn, lstDiscr) {
 	if(!reset()) return "";
 
-	if(adapter == 0 || adapter == 2) {			//DS9097 | DS2482-100
+	if(adapter == 0 || adapter == 2) {	//DS9097 | DS2482-100
 		io(SYS.strFromCharCode(0xF0));
 		for(nByte = 0, nBit = 1, tBit = 0, sDir = false, mskByte = 1, lstZero = 0; nByte < 8; ) {
 			tBit = io(SYS.strFromCharCode(0xFF), 1).charCodeAt(0) << 1;
@@ -21422,7 +21415,8 @@ function scan(sn, lstDiscr) {
 
 		tmpLastDesc = -1;
 		for(i = 0; i < 64; i++) {
-			if(resp.charCodeAt(floor((i*2+1)/8)+1)&(1<<((i*2+1)%8)))	sn[floor(i/8)] = sn[floor(i/8)] | (1<<(i%8));
+			if(resp.charCodeAt(floor((i*2+1)/8)+1)&(1<<((i*2+1)%8)))
+				sn[floor(i/8)] = sn[floor(i/8)] | (1<<(i%8));
 			else sn[floor(i/8)] = sn[floor(i/8)] & (~(1<<(i%8)));
 			// Check LastDiscrepancy
 			if((resp.charCodeAt(floor((i*2)/8)+1)&(1<<((i*2)%8))) && !(resp.charCodeAt(floor((i*2+1)/8)+1)&(1<<((i*2+1)%8))))
@@ -21431,15 +21425,83 @@ function scan(sn, lstDiscr) {
 
 		rez = "";
 		for(iB = 0; iB < 8; iB++) rez += SYS.strFromCharCode(sn[iB]);
-		if(sn[0] && lstDiscr != 63 && !Special.FLibSYS.CRC(rez,0x8C,8,0))	lstDiscr = tmpLastDesc;
+		if(sn[0] && lstDiscr != 63 && !Special.FLibSYS.CRC(rez,0x8C,8,0)) lstDiscr = tmpLastDesc;
 		else { rez = ""; lstDiscr = 0; }
 	}
 
 	return rez;
 }
 
+//Attributes of the device''s parameters
+//  dO - device object in devLs
+//  init - initial creation for all attributes, including conditional ones
+function dPrmAttrs(dO, init) {
+	if(dO.isT) {			//Temperature
+		dO.dP.attrAdd("val", tr("Temperature, °С"), "real|ro");
+		dO.dP.attrAdd("m", tr("User cell [0...65535]"), "integer");
+		dO.dP.attrAdd("res", tr("Resolution")+" [9...12]", "integer");
+	}
+	else if(dO.dFamily == 0x20)	//DS2450
+		for(iN = 0; iN < 4; iN++) {
+			dO.dP.attrAdd("ai"+iN, tr("AI, V")+iN, "real|ro");
+			dO.dP.attrAdd("res"+iN, tr("Resolution")+iN+" [1...16]", "integer");
+			dO.dP.attrAdd("md"+iN, tr("Mode")+iN, "integer|sel", "0;1;2\n2.55V;5.10V;DO");
+			dO.dP.attrAdd("do"+iN, tr("DO")+iN, "boolean");
+		}
+	else if(dO.dFamily == 0x26) {	//DS2438
+		dO.dP.attrAdd("IAD", tr("Enable current A/D"), "boolean");
+		dO.dP.attrAdd("AD", tr("Voltage A/D (0-VAD,1-VDD)"), "boolean");
+		dO.dP.attrAdd("t", tr("Temperature [-55...125], °С"), "real|ro");
+		dO.dP.attrAdd("v", tr("Voltage [0...10], V"), "real|ro");
+		if(init == true || (IAD=dO.dP.IAD.get()) == true) {
+			dO.dP.attrAdd("vi", tr("Voltage of current [-0.25...0.25], V"), "real|ro");
+			dO.dP.attrAdd("OFF", tr("Offset of voltage of current [-0.125...0.125], V"), "real");
+			dO.dP.attrAdd("CA", tr("Enable current accumulator"), "boolean");
+		} else { dO.dP.attrDel("CA"); dO.dP.attrDel("vi"); dO.dP.attrDel("OFF"); }
+		if(init == true || (IAD == true && dO.dP.CA.get() == true)) {
+			dO.dP.attrAdd("EE", tr("Enable current accumulator shadow"), "boolean");
+			dO.dP.attrAdd("thr", tr("Accumulation threshold"), "integer|sel", "0;1;2;3\nNone;±2LSB;±4LSB;±8LSB");
+			dO.dP.attrAdd("ETM", tr("Elapsed time meter"), "integer");
+			dO.dP.attrAdd("ICA", tr("Current accumulator"), "integer");
+			dO.dP.attrAdd("TM_DISC", tr("Disconnect time"), "integer");
+			dO.dP.attrAdd("TM_END", tr("End of charge time"), "integer");
+			dO.dP.attrAdd("user", tr("User (2^32)"), "integer");
+			dO.dP.attrAdd("CCA", tr("Charging current accumulator"), "integer");
+			dO.dP.attrAdd("DCA", tr("Discharging current accumulator"), "integer");
+		}
+		else {
+			dO.dP.attrDel("EE"); dO.dP.attrDel("thr"); dO.dP.attrDel("ETM"); dO.dP.attrDel("ICA");
+			dO.dP.attrDel("TM_DISC"); dO.dP.attrDel("TM_END");
+			dO.dP.attrDel("user"); dO.dP.attrDel("CCA"); dO.dP.attrDel("DCA");
+		}
+	}
+	else if(dO.dFamily == 0x29)	//DS2408
+		for(iD = 0; iD < 8; iD++) {
+			dO.dP.attrAdd("di"+iD, tr("DI")+iD, "boolean|ro");
+			dO.dP.attrAdd("do"+iD, tr("DO")+iD, "boolean");
+		}
+	else if(dO.dFamily == 0x3A)	//DS2413
+		for(iD = 0; iD < 2; iD++) {
+			dO.dP.attrAdd("di"+iD, tr("DI")+iD, "boolean|ro");
+			dO.dP.attrAdd("do"+iD, tr("DO")+iD, "boolean");
+		}
+}
+
+//EVAL setting in parameter attributes of missing devices
+//  dP - parameter object
+function setEVAL(dP) {
+	aLs = dP.nodeList("a_");
+	for(iA = 0; iA < aLs.length; iA++)
+		if(!dP[aLs[iA]].isCfg()) dP[aLs[iA]].set(EVAL, 0, 0, true);
+}
+
+//Checking the attribute change
+function chkCh(dO, attr) { return (dO.dP[attr] != null && (tVl=dO.dP[attr].get()) != EVAL && dO[attr] != EVAL && tVl != dO[attr]); }
+
+//Main code
+//======================================================================================
 //Set transport and init
-if(f_start) adapter = -1, adapterS = "No detected", tmResc_ = 0, devLs = new Object();
+if(f_start) adapter = -1, adapterS = "Not detected", tmResc_ = 0, devLs = new Object();
 if(f_stop) {
 	for(var devID in devLs)
 		if(!(dO=devLs[devID]).isEVal())
@@ -21490,6 +21552,7 @@ else {
 	if(f_start || (tmResc && (tmResc_=tmResc_-1/f_frq) <= 0)) {
 		tmResc_ = tmResc;
 		tmSc = SYS.time();
+
 		// Check for power
 		if(!reset(true) ||
 		 	io((req=SYS.strFromCharCode(0xCC))) != req ||
@@ -21504,60 +21567,25 @@ else {
 				//SYS.messInfo("1W","lstDiscr="+lstDiscr+"; devID="+SYS.strDecode(devID,"Bin"," "));
 				if((dO=devLs[devID]).isEVal()) {
 					devLs[devID] = dO = new Object();
-					devFamily = devID.charCodeAt(0)&0x7F; devNm = tr("1W device"); dO.isT = false;
-					if(devFamily == 0x10)			{ devNm = "DS1820/DS18S20/DS1920"; dO.isT = true; }
-					else if(devFamily == 0x20)	devNm = "DS2450";		//4AI
-					else if(devFamily == 0x22)	{ devNm = "DS1822"; dO.isT = true; }
-					else if(devFamily == 0x26)	devNm = "DS2438";		//SmartBat
-					else if(devFamily == 0x28)	{ devNm = "DS18B20"; dO.isT = true; }
-					else if(devFamily == 0x29)	devNm = "DS2408";		//8DIO
-					else if(devFamily == 0x3A)	devNm = "DS2413";		//2DIO
+					dO.isMdf = true;
+					dO.dFamily = devID.charCodeAt(0)&0x7F; dO.dNm = tr("1W device"); dO.isT = false;
+					if(dO.dFamily == 0x10)	    dO.dNm = "DS1820/DS18S20/DS1920", dO.isT = true;
+					else if(dO.dFamily == 0x20) dO.dNm = "DS2450";		//4AI
+					else if(dO.dFamily == 0x22) dO.dNm = "DS1822", dO.isT = true;
+					else if(dO.dFamily == 0x26) dO.dNm = "DS2438";		//SmartBat
+					else if(dO.dFamily == 0x28) dO.dNm = "DS18B20", dO.isT = true;
+					else if(dO.dFamily == 0x29) dO.dNm = "DS2408";		//8DIO
+					else if(dO.dFamily == 0x3A) dO.dNm = "DS2413";		//2DIO
 
 					// Create the device''s parameter object
 					decId = SYS.strDecode(devID,"Bin","");
-					SYS.cntrReq(SYS.XMLNode("add").setAttr("path",this.nodePath()+"/%2fbr%2fprm_").setAttr("id",decId).setText(devNm+": "+decId));
+					SYS.cntrReq(SYS.XMLNode("add").setAttr("path",this.nodePath()+"/%2fbr%2fprm_").setAttr("id",decId).setText(dO.dNm+": "+decId));
 					SYS.cntrReq(SYS.XMLNode("set").setAttr("path",this.nodePath()+"/prm_"+decId+"/%2fprm%2fst%2fen").setText("1"));
-					// Create the device''s proper attributes
-					dO.dP = dP = this["prm_"+decId];
-					if(dO.isT) {	//Temperature
-						dP.attrAdd("val", tr("Temperature, °С"), "real|ro");
-						dP.attrAdd("m", tr("User cell [0...65535]"), "integer");
-						dP.attrAdd("res", tr("Resolution")+" [9...12]", "integer");
-					}
-					else if(devFamily == 0x20)		//DS2450
-						for(iN = 0; iN < 4; iN++) {
-							dP.attrAdd("ai"+iN, tr("AI, V")+iN, "real|ro");
-							dP.attrAdd("res"+iN, tr("Resolution")+iN+" [1...16]", "integer");
-							dP.attrAdd("md"+iN, tr("Mode")+iN, "integer|sel", "0;1;2\n2.55V;5.10V;DO");
-							dP.attrAdd("do"+iN, tr("DO")+iN, "boolean");
-						}
-					else if(devFamily == 0x26) {	//DS2438
-						dP.attrAdd("t", tr("Temperature, °С"), "real|ro");
-						dP.attrAdd("v", tr("Voltage, V"), "real|ro");
-						dP.attrAdd("i", tr("Current, A"), "real|ro");
-						dP.attrAdd("ICA", tr("Current Accumulator"), "integer");
-						dP.attrAdd("thr", tr("Accumulation threshold"), "integer|sel", "0;1;2;3\nNone;±2LSB;±4LSB;±8LSB");
-						dP.attrAdd("ETM", tr("Elapsed time meter"), "integer");
-						dP.attrAdd("TM_DISC", tr("Disconnect time"), "integer");
-						dP.attrAdd("TM_END", tr("End of charge time"), "integer");
-						dP.attrAdd("OFF", tr("Current Offset"), "integer");
-						dP.attrAdd("IAD", tr("Enable Current A/D"), "boolean");
-						dP.attrAdd("CA", tr("Enable Current Accumulator"), "boolean");
-						dP.attrAdd("EE", tr("Enable Current Accumulator Shadow"), "boolean");
-						dP.attrAdd("AD", tr("Voltage A/D (0-VAD,1-VDD)"), "boolean");
-					}
-					else if(devFamily == 0x29)		//DS2408
-						for(iD = 0; iD < 8; iD++) {
-							dP.attrAdd("di"+iD, tr("DI")+iD, "boolean|ro");
-							dP.attrAdd("do"+iD, tr("DO")+iD, "boolean");
-						}
-					else if(devFamily == 0x3A)		//DS2413
-						for(iD = 0; iD < 2; iD++) {
-							dP.attrAdd("di"+iD, tr("DI")+iD, "boolean|ro");
-							dP.attrAdd("do"+iD, tr("DO")+iD, "boolean");
-						}
+					dO.dP = this["prm_"+decId];
+
+					dPrmAttrs(dO, true);
 				}
-				if(dO.tmSc == tmSc)	break;	//Something wrong in the scan but repeat, interruption
+				if(dO.tmSc == tmSc) break;	//Something wrong in the scan but repeat, interruption
 				dO.tmSc = tmSc;
 				dO.try = tryEVAL;
 			}
@@ -21570,264 +21598,348 @@ else {
 					devLs[devID] = EVAL;
 				}
 	}
-	else {
-		//Process devices for reading current value and set modifable
-		for(devID in devLs) {
-			if((dO=devLs[devID]).isEVal()) continue;
-			devFamily = devID.charCodeAt(0)&0x7F;
-			if(dO.isT) {	//Temperature
-				dP = dO.dP;
-				//SYS.messInfo("1W","devID="+SYS.strDecode(devID,"Bin"," "));
-				//Check for a modifications
-				isMdf = false;
-				m_ = dP.m.get(), res_ = max(9,min(12,dP.res.get()));
-				if(!dO.m.isEVal() && !dO.res.isEVal() && (m_ != dO.m || res_ != dO.res)) {
-					//Set scratchpad
-					if(!reset()) continue;
-					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-					if(io((req=SYS.strFromCharCode(0x4E,m_&0xFF,(m_>>8)&0xFF,((res_-9)<<5)|0x1F))) != req) continue;
-					//Copy scratchpad part to the EEPROM
-					if(!reset()) continue;
-					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-					if(io((req=SYS.strFromCharCode(0x48))) != req) continue;
-					isMdf = true;
-				}
 
-				//Read current
-				// Call the transmission
+	//Processing the devices for reading current values and setting modifable ones
+	for(devID in devLs) {
+		if((dO=devLs[devID]).isEVal()) continue;
+		if(dO.isT) {	//Temperature
+			dP = dO.dP;
+			//Checking and writing modifications
+			isMdf = false;
+			m_ = dP.m.get(), res_ = max(9,min(12,dP.res.get()));
+			if(!dO.m.isEVal() && !dO.res.isEVal() && (m_ != dO.m || res_ != dO.res)) {
+				//Set scratchpad
 				if(!reset()) continue;
 				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-				if(io((req=SYS.strFromCharCode(0x44))) != req) continue;
-				if(!power) SYS.sleep(0.094*pow(2,(dO.res.isEVal()?12:dO.res)-9));
-				// Get scratchpad
+				if(io((req=SYS.strFromCharCode(0x4E,m_&0xFF,(m_>>8)&0xFF,((res_-9)<<5)|0x1F))) != req) continue;
+				//Copy scratchpad part to the EEPROM
 				if(!reset()) continue;
 				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-				io(SYS.strFromCharCode(0xBE));
-				resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
-				//SYS.messInfo("1W","resp="+SYS.strDecode(resp,"Bin"," "));
-				if(!Special.FLibSYS.CRC(resp,0x8C,8,0)) {
-					val = resp.charCodeAt(1)*256 + resp.charCodeAt(0);
-					if(val > 32767) val -= 65536;
-					dP.val.set(val/16, 0, 0, true);
-					if(dO.m.isEVal() || dO.res.isEVal() || isMdf) {
-						dO.m = resp.charCodeAt(3)*256 + resp.charCodeAt(2); dP.m.set(dO.m, 0, 0, true);
-						dO.res = ((resp.charCodeAt(4)>>5)&0x3)+9; dP.res.set(dO.res, 0, 0, true);
-					}
-					dO.try = 0;
+				if(io((req=SYS.strFromCharCode(0x48))) != req) continue;
+				isMdf = true;
+			}
+
+			//Read current
+			// Call the transmission
+			if(!reset()) continue;
+			if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+			if(io((req=SYS.strFromCharCode(0x44))) != req) continue;
+			if(!power) SYS.sleep(0.094*pow(2,(dO.res.isEVal()?12:dO.res)-9));
+			// Get scratchpad
+			if(!reset()) continue;
+			if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+			io(SYS.strFromCharCode(0xBE));
+			resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
+			//SYS.messInfo("1W","resp="+SYS.strDecode(resp,"Bin"," "));
+			if(!Special.FLibSYS.CRC(resp,0x8C,8,0)) {
+				val = resp.charCodeAt(1)*256 + resp.charCodeAt(0);
+				if(val > 32767) val -= 65536;
+				dP.val.set(val/16, 0, 0, true);
+				if(dO.m.isEVal() || dO.res.isEVal() || isMdf) {
+					dO.m = resp.charCodeAt(3)*256 + resp.charCodeAt(2); dP.m.set(dO.m, 0, 0, true);
+					dO.res = ((resp.charCodeAt(4)>>5)&0x3)+9; dP.res.set(dO.res, 0, 0, true);
 				}
-				else if((dO.try=dO.try+1) > tryEVAL) {
-					dP.val.set(EVAL, 0, 0, true); dP.m.set(EVAL, 0, 0, true); dP.res.set(EVAL, 0, 0, true);
-					dO.m = dO.res = EVAL;
+				dO.try = 0;
+			}
+			else if((dO.try=dO.try+1) > tryEVAL) {
+				dP.val.set(EVAL, 0, 0, true); dP.m.set(EVAL, 0, 0, true); dP.res.set(EVAL, 0, 0, true);
+				dO.m = dO.res = EVAL;
+			}
+		}
+		else if(dO.dFamily == 0x20) {	//DS2450
+			dP = dO.dP;
+			//Checking and writing modifications
+			for(iN = 0; iN < 4; iN++) {
+				if(dO["st1"+iN].isEVal()) continue;
+				if((tRes=max(0,min(16,dP["res"+iN].get()))) == 16) tRes = 0;
+				tSt = (dO["st1"+iN]&(~0xCF)) + tRes + ((dP["md"+iN].get()==2)?0x80:0) + (dP["do"+iN].get()?0x40:0);
+				if(tSt != dO["st1"+iN]) {	//Same write and check the result
+					if(!reset()) continue;
+					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+					if(io((req=SYS.strFromCharCode(0x55,8+iN*2,0,tSt))) != req) continue;
+					resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF));
+					if(((~((resp.charCodeAt(1)<<8) + resp.charCodeAt(0)))&0xFFFF) == Special.FLibSYS.CRC(req,0xA001,16,0) && resp.charCodeAt(2) == tSt)
+						dO["st1"+iN] = tSt;
+				}
+				tSt = (dO["st2"+iN]&(~0x01)) + (dP["md"+iN].get()?1:0);
+				if(tSt != dO["st2"+iN]) {	//Same write and check the result
+					if(!reset()) continue;
+					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+					if(io((req=SYS.strFromCharCode(0x55,8+iN*2+1,0,tSt))) != req) continue;
+					resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF));
+					if(((~((resp.charCodeAt(1)<<8) + resp.charCodeAt(0)))&0xFFFF) == Special.FLibSYS.CRC(req,0xA001,16,0) && resp.charCodeAt(2) == tSt)
+						dO["st2"+iN] = tSt;
 				}
 			}
-			else if(devFamily == 0x20) {	//DS2450
-				dP = dO.dP;
-				//Check for a modifications
+
+			//Read control status data
+			if(dP["res0"].get().isEVal()) {
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				if(io((req=SYS.strFromCharCode(0xAA,0x08,0x00))) != req) continue;
+				resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
+				CRC_OK = (~((resp.charCodeAt(resp.length-1)<<8) + resp.charCodeAt(resp.length-2)))&0xFFFF;
+				CRC_OK = (Special.FLibSYS.CRC(SYS.strFromCharCode(0xAA,0x08,0x00)+resp.slice(0,-2),0xA001,16,0) == CRC_OK);
 				for(iN = 0; iN < 4; iN++) {
-					if(dO["st1"+iN].isEVal())	continue;
-					if((tRes=max(0,min(16,dP["res"+iN].get()))) == 16)	tRes = 0;
-					tSt = (dO["st1"+iN]&(~0xCF)) + tRes + ((dP["md"+iN].get()==2)?0x80:0) + (dP["do"+iN].get()?0x40:0);
-					if(tSt != dO["st1"+iN]) {	//Same write and check the result
-						if(!reset()) continue;
-						if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-						if(io((req=SYS.strFromCharCode(0x55,8+iN*2,0,tSt))) != req) continue;
-						resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF));
-						if(((~((resp.charCodeAt(1)<<8) + resp.charCodeAt(0)))&0xFFFF) == Special.FLibSYS.CRC(req,0xA001,16,0) && resp.charCodeAt(2) == tSt)
-							dO["st1"+iN] = tSt;
-					}
-					tSt = (dO["st2"+iN]&(~0x01)) + (dP["md"+iN].get()?1:0);
-					if(tSt != dO["st2"+iN]) {	//Same write and check the result
-						if(!reset()) continue;
-						if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-						if(io((req=SYS.strFromCharCode(0x55,8+iN*2+1,0,tSt))) != req) continue;
-						resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF));
-						if(((~((resp.charCodeAt(1)<<8) + resp.charCodeAt(0)))&0xFFFF) == Special.FLibSYS.CRC(req,0xA001,16,0) && resp.charCodeAt(2) == tSt)
-							dO["st2"+iN] = tSt;
-					}
+					dP["res"+iN].set(CRC_OK?((tVl=resp.charCodeAt(iN*2)&0xF)?tVl:16):EVAL, 0, 0, true);
+					dP["md"+iN].set(CRC_OK?((resp.charCodeAt(iN*2)&0x80)?2:resp.charCodeAt(iN*2+1)&1):EVAL, 0, 0, true);
+					dP["do"+iN].set(CRC_OK?((resp.charCodeAt(iN*2)&0x40)?true:false):EVAL, 0, 0, true);
+					dO["st1"+iN] = resp.charCodeAt(iN*2); dO["st2"+iN] = resp.charCodeAt(iN*2+1);
 				}
+			} else CRC_OK = true;
 
-				//Read control status data
-				if(dP["res0"].get().isEVal()) {
-					if(!reset()) continue;
-					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-					if(io((req=SYS.strFromCharCode(0xAA,0x08,0x00))) != req) continue;
-					resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
-					CRC_OK = (~((resp.charCodeAt(resp.length-1)<<8) + resp.charCodeAt(resp.length-2)))&0xFFFF;
-					CRC_OK = (Special.FLibSYS.CRC(SYS.strFromCharCode(0xAA,0x08,0x00)+resp.slice(0,-2),0xA001,16,0) == CRC_OK);
-					for(iN = 0; iN < 4; iN++) {
-						dP["res"+iN].set(CRC_OK?((tVl=resp.charCodeAt(iN*2)&0xF)?tVl:16):EVAL, 0, 0, true);
-						dP["md"+iN].set(CRC_OK?((resp.charCodeAt(iN*2)&0x80)?2:resp.charCodeAt(iN*2+1)&1):EVAL, 0, 0, true);
-						dP["do"+iN].set(CRC_OK?((resp.charCodeAt(iN*2)&0x40)?true:false):EVAL, 0, 0, true);
-						dO["st1"+iN] = resp.charCodeAt(iN*2); dO["st2"+iN] = resp.charCodeAt(iN*2+1);
-					}
-				} else CRC_OK = true;
-
-				//Read AI value
-				if(CRC_OK) {
-					if(!reset()) continue;
-					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-					if(io((req=SYS.strFromCharCode(0xAA,0x00,0x00))) != req) continue;
-					resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
-					//SYS.messInfo("1W","resp="+SYS.strDecode(resp,"Bin"," ")/*+"; CRC="+Special.FLibSYS.CRC(SYS.strFromCharCode(0x3C,0x08,0x00)/*+resp.slice(0,-2),0xA001,16,0).toString(16)*/);
-					CRC_OK = (~((resp.charCodeAt(resp.length-1)<<8) + resp.charCodeAt(resp.length-2)))&0xFFFF;
-					CRC_OK = (Special.FLibSYS.CRC(SYS.strFromCharCode(0xAA,0x00,0x00)+resp.slice(0,-2),0xA001,16,0) == CRC_OK);
-				}
-				for(iN = 0; iN < 4; iN++)
-					if(CRC_OK) {
-						tVl = (resp.charCodeAt(iN*2+1)<<8) + resp.charCodeAt(iN*2);
-						vlMax = dP["md"+iN].get() ? 5.1 : 2.55;
-						dP["ai"+iN].set(tVl*vlMax/65536, 0, 0, true);
-					} else dP["ai"+iN].set(EVAL, 0, 0, true);
-
-				//Start A/D conversion for prepare data for next iteration
-				if(CRC_OK) {
-					if(!reset()) continue;
-					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-					if(io((req=SYS.strFromCharCode(0x3C,0x0F,0x00))) != req) continue;
-					resp = io(SYS.strFromCharCode(0xFF,0xFF));
-				}
+			//Read AI value
+			if(CRC_OK) {
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				if(io((req=SYS.strFromCharCode(0xAA,0x00,0x00))) != req) continue;
+				resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
+				//SYS.messInfo("1W","resp="+SYS.strDecode(resp,"Bin"," ")/*+"; CRC="+Special.FLibSYS.CRC(SYS.strFromCharCode(0x3C,0x08,0x00)/*+resp.slice(0,-2),0xA001,16,0).toString(16)*/);
+				CRC_OK = (~((resp.charCodeAt(resp.length-1)<<8) + resp.charCodeAt(resp.length-2)))&0xFFFF;
+				CRC_OK = (Special.FLibSYS.CRC(SYS.strFromCharCode(0xAA,0x00,0x00)+resp.slice(0,-2),0xA001,16,0) == CRC_OK);
 			}
-			else if(devFamily == 0x26) {	//DS2438
-				dP = dO.dP;
-				//Check for a modifications
-				//????
+			for(iN = 0; iN < 4; iN++)
+				if(CRC_OK) {
+					tVl = (resp.charCodeAt(iN*2+1)<<8) + resp.charCodeAt(iN*2);
+					vlMax = dP["md"+iN].get() ? 5.1 : 2.55;
+					dP["ai"+iN].set(tVl*vlMax/65536, 0, 0, true);
+				} else dP["ai"+iN].set(EVAL, 0, 0, true);
 
-				//Recall memory page 0
+			//Start A/D conversion for prepare data for next iteration
+			if(CRC_OK) {
 				if(!reset()) continue;
 				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-				if(io((req=SYS.strFromCharCode(0xB8,0))) != req) continue;
-				//Read current state
+				if(io((req=SYS.strFromCharCode(0x3C,0x0F,0x00))) != req) continue;
+				resp = io(SYS.strFromCharCode(0xFF,0xFF));
+			}
+		}
+		else if(dO.dFamily == 0x26) {	//DS2438
+			dP = dO.dP;
+			//Checking and writing modifications
+			// Writing Page 0
+			if(chkCh(dO,"IAD") || chkCh(dO,"CA") || chkCh(dO,"EE") || chkCh(dO,"AD") || chkCh(dO,"thr")) {
 				if(!reset()) continue;
 				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-				if(io((req=SYS.strFromCharCode(0xBE,0))) != req) continue;
-				resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
-				CRC_OK = !Special.FLibSYS.CRC(resp, 0x8C, 8, 0);
-				if(CRC_OK) {
-					if((tVl=(resp.charCodeAt(2)<<8)+resp.charCodeAt(1)) >= 32767) tVl -= 65536;
-					dP["t"].set(tVl/256, 0, 0, true);
-					if((tVl=(resp.charCodeAt(6)<<8)+resp.charCodeAt(5)) >= 32767) tVl -= 65536;
-					dP["i"].set(tVl, 0, 0, true);
-				}
-				else {
-					dP["t"].set(EVAL, 0, 0, true);
-					dP["i"].set(EVAL, 0, 0, true);
-				}
-				dP["v"].set(CRC_OK?((resp.charCodeAt(4)<<8)+resp.charCodeAt(3))/100:EVAL, 0, 0, true);
-				dP["IAD"].set(CRC_OK?(resp.charCodeAt(0)&0x01):EVAL, 0, 0, true);
-				dP["CA"].set(CRC_OK?(resp.charCodeAt(0)&0x02):EVAL, 0, 0, true);
-				dP["EE"].set(CRC_OK?(resp.charCodeAt(0)&0x04):EVAL, 0, 0, true);
-				dP["AD"].set(CRC_OK?(resp.charCodeAt(0)&0x08):EVAL, 0, 0, true);
-				dP["thr"].set(CRC_OK?(resp.charCodeAt(7)>>6):EVAL, 0, 0, true);
+				tVl = (dP.IAD.get()?0x01:0)|(dP.CA.get()?0x02:0)|(dP.EE.get()?0x04:0)|(dP.AD.get()?0x08:0);
+				if(io((req=SYS.strFromCharCode(0x4E,0,tVl,0,0,0,0,0,0,(dP.thr.get()<<6)))) != req) continue;
+				// Copy scratchpad part to the EEPROM
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				if(io((req=SYS.strFromCharCode(0x48,0))) != req) continue;
+				dO.isMdf = true;
+			}
+			// Writing Page 1
+			if(chkCh(dO,"ETM") || chkCh(dO,"ICA") || chkCh(dO,"OFF")) {
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				tVl = dP.ETM.get(); tVl2 = (dP.OFF.get()/0.2441e-3)<<3;
+				if(io((req=SYS.strFromCharCode(0x4E,1,tVl&0xFF,(tVl>>8)&0xFF,(tVl>>16)&0xFF,(tVl>>24)&0xFF,dP.ICA.get(),tVl2&0xFF,(tVl2>>8)&0xFF,0))) != req) continue;
+				// Copy scratchpad part to the EEPROM
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				if(io((req=SYS.strFromCharCode(0x48,1))) != req) continue;
+			}
+			// Writing Page 2
+			if(chkCh(dO,"TM_DISC") || chkCh(dO,"TM_END")) {
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				tVl = dP.TM_DISC.get(); tVl2 = dP.TM_END.get();
+				if(io((req=SYS.strFromCharCode(0x4E,2,tVl&0xFF,(tVl>>8)&0xFF,(tVl>>16)&0xFF,(tVl>>24)&0xFF,tVl2&0xFF,(tVl2>>8)&0xFF,(tVl2>>16)&0xFF,(tVl2>>24)&0xFF))) != req) continue;
+				// Copy scratchpad part to the EEPROM
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				if(io((req=SYS.strFromCharCode(0x48,2))) != req) continue;
+			}
+			// Writing Page 7
+			if(chkCh(dO,"user") || chkCh(dO,"CCA") || chkCh(dO,"DCA")) {
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				tVl = dP.user.get(); tVl2 = dP.CCA.get(); tVl3 = dP.DCA.get();
+				if(io((req=SYS.strFromCharCode(0x4E,7,tVl&0xFF,(tVl>>8)&0xFF,(tVl>>16)&0xFF,(tVl>>24)&0xFF,tVl2&0xFF,(tVl2>>8)&0xFF,tVl3&0xFF,(tVl3>>8)&0xFF))) != req) continue;
+				// Copy scratchpad part to the EEPROM
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				if(io((req=SYS.strFromCharCode(0x48,7))) != req) continue;
+			}
 
+			//Read current state — Page 0
+			if(!reset()) continue;
+			if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+			if(io((req=SYS.strFromCharCode(0xB8,0))) != req) continue;	//Recall Page 0
+
+			if(!reset()) continue;
+			if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+			if(io((req=SYS.strFromCharCode(0xBE,0))) != req) continue;
+			resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
+			if((CRC_OK=!Special.FLibSYS.CRC(resp,0x8C,8,0))) dO.try = 0;
+			else dO.try++;
+
+			if(CRC_OK) {
+				if((tVl=(resp.charCodeAt(2)<<8)+resp.charCodeAt(1)) >= 32767) tVl -= 65536;
+				dP.t.set(tVl/256, 0, 0, true);
+				if((tVl=(resp.charCodeAt(6)<<8)+resp.charCodeAt(5)) >= 32767) tVl -= 65536;
+				dP.vi.set(0.2441e-3*tVl, 0, 0, true);
+				dP.v.set(((resp.charCodeAt(4)<<8)+resp.charCodeAt(3))/100, 0, 0, true);
+				dP.IAD.set(dO.IAD=(resp.charCodeAt(0)&0x01)?true:false, 0, 0, true);
+				dP.CA.set(dO.CA=(resp.charCodeAt(0)&0x02)?true:false, 0, 0, true);
+				dP.EE.set(dO.EE=(resp.charCodeAt(0)&0x04)?true:false, 0, 0, true);
+				dP.AD.set(dO.AD=(resp.charCodeAt(0)&0x08)?true:false, 0, 0, true);
+				dP.thr.set(dO.thr=(resp.charCodeAt(7)>>6), 0, 0, true);
+			}
+			else if(dO.try > tryEVAL) {
+				dP.t.set(EVAL, 0, 0, true); dP.vi.set(EVAL, 0, 0, true); dP.v.set(EVAL, 0, 0, true); dP.IAD.set(EVAL, 0, 0, true);
+				dP.CA.set(EVAL, 0, 0, true); dP.EE.set(EVAL, 0, 0, true); dP.AD.set(EVAL, 0, 0, true); dP.thr.set(EVAL, 0, 0, true);
+			}
+
+			//Read counter, time and current offset — Page 1
+			if(dP.IAD.get() == true) {
 				if(CRC_OK) {
+					if(!reset()) continue;
+					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+					if(io((req=SYS.strFromCharCode(0xB8,1))) != req) continue;	//Recall Page 1
+
 					if(!reset()) continue;
 					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
 					if(io((req=SYS.strFromCharCode(0xBE,1))) != req) continue;
 					resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
-					CRC_OK = !Special.FLibSYS.CRC(resp, 0x8C, 8, 0);
-					//SYS.messInfo("1W","resp="+SYS.strDecode(resp,"Bin"," "));
+					if((CRC_OK=!Special.FLibSYS.CRC(resp,0x8C,8,0))) dO.try = 0;
+					else dO.try++;
 				}
-				dP["ETM"].set(CRC_OK?((resp.charCodeAt(3)<<24)+(resp.charCodeAt(2)<<16)+(resp.charCodeAt(1)<<8)+resp.charCodeAt(0)):EVAL, 0, 0, true);
-				dP["ICA"].set(CRC_OK?resp.charCodeAt(4):EVAL, 0, 0, true);
 				if(CRC_OK) {
-					if((tVl=(resp.charCodeAt(6)<<8)+resp.charCodeAt(5)) >= 32767) tVl -= 65536;
-					dP["OFF"].set(tVl, 0, 0, true);
-				} else dP["OFF"].set(EVAL, 0, 0, true);
+					dP.ETM.set(dO.ETM=((resp.charCodeAt(3)<<24)+(resp.charCodeAt(2)<<16)+(resp.charCodeAt(1)<<8)+resp.charCodeAt(0)), 0, 0, true);
+					dP.ICA.set(dO.ICA=resp.charCodeAt(4), 0, 0, true);
+					if((tVl=((resp.charCodeAt(6)<<8)+resp.charCodeAt(5))>>3) >= 512) tVl -= 1024;
+					dP.OFF.set(dO.OFF=0.2441e-3*tVl, 0, 0, true);
+				}
+				else if(dO.try > tryEVAL) { dP.ETM.set(EVAL, 0, 0, true); dP.ICA.set(EVAL, 0, 0, true); dP.OFF.set(EVAL, 0, 0, true); }
+			}
 
+			//Read disconnect and end of charge — Page 2
+			if(dP.IAD.get() == true && dP.CA.get() == true) {
 				if(CRC_OK) {
+					if(!reset()) continue;
+					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+					if(io((req=SYS.strFromCharCode(0xB8,2))) != req) continue;	//Recall Page 2
+
 					if(!reset()) continue;
 					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
 					if(io((req=SYS.strFromCharCode(0xBE,2))) != req) continue;
 					resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
-					CRC_OK = !Special.FLibSYS.CRC(resp, 0x8C, 8, 0);
-					//SYS.messInfo("1W","resp="+SYS.strDecode(resp,"Bin"," "));
+					if((CRC_OK=!Special.FLibSYS.CRC(resp,0x8C,8,0))) dO.try = 0;
+					else dO.try++;
 				}
-				dP["TM_DISC"].set(CRC_OK?((resp.charCodeAt(3)<<24)+(resp.charCodeAt(2)<<16)+(resp.charCodeAt(1)<<8)+resp.charCodeAt(0)):EVAL, 0, 0, true);
-				dP["TM_END"].set(CRC_OK?((resp.charCodeAt(7)<<24)+(resp.charCodeAt(6)<<16)+(resp.charCodeAt(5)<<8)+resp.charCodeAt(4)):EVAL, 0, 0, true);
+				if(CRC_OK) {
+					dP.TM_DISC.set(dO.TM_DISC=((resp.charCodeAt(3)<<24)+(resp.charCodeAt(2)<<16)+(resp.charCodeAt(1)<<8)+resp.charCodeAt(0)), 0, 0, true);
+					dP.TM_END.set(dO.TM_END=((resp.charCodeAt(7)<<24)+(resp.charCodeAt(6)<<16)+(resp.charCodeAt(5)<<8)+resp.charCodeAt(4)), 0, 0, true);
+				}
+				else if(dO.try > tryEVAL) { dP.TM_DISC.set(EVAL, 0, 0, true); dP.TM_END.set(EVAL, 0, 0, true); }
 
-				//Start T ant V conversion for prepare the data for next iteration
+				//Read CCA and DCA — Page 7
 				if(CRC_OK) {
 					if(!reset()) continue;
 					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-					if(io((req=SYS.strFromCharCode(0x44))) != req) continue;
-					if(!reset()) continue;
-					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-					if(io((req=SYS.strFromCharCode(0xB4))) != req) continue;
-				}
-			}
-			else if(devFamily == 0x29) {	//DS2408
-				dP = dO.dP;
-				//Check for a modifications
-				isMdf = false; tVl = 0; do_ = new Array();
-				for(iD = 0; iD < 8; iD++) {
-					if(dO["do"+iD].isEVal())	{ isMdf = false; break; }
-					do_[iD] = dP["do"+iD].get();
-					if(do_[iD] != dO["do"+iD])	isMdf = true;
-					if(do_[iD])	tVl = tVl | (1<<iD);
-				}
-				if(isMdf) {
-					if(!reset()) continue;
-					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-					if(io((req=SYS.strFromCharCode(0x5A,tVl,~tVl))) != req) continue;
-					// Verify the correct writing, pass by that can be wrong
-					//resp = io(SYS.strFromCharCode(0xFF,0xFF));
-					//SYS.messInfo("1W","Write resp="+SYS.strDecode(resp,"Bin"," "));
-				}
+					if(io((req=SYS.strFromCharCode(0xB8,7))) != req) continue;	//Recall Page 2
 
-				//Read current state
+					if(!reset()) continue;
+					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+					if(io((req=SYS.strFromCharCode(0xBE,7))) != req) continue;
+					resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
+					if((CRC_OK=!Special.FLibSYS.CRC(resp,0x8C,8,0))) dO.try = 0;
+					else dO.try++;
+				}
+				if(CRC_OK) {
+					dP.user.set(dO.user=((resp.charCodeAt(3)<<24)+(resp.charCodeAt(2)<<16)+(resp.charCodeAt(1)<<8)+resp.charCodeAt(0)), 0, 0, true);
+					dP.CCA.set(((resp.charCodeAt(5)<<8)+resp.charCodeAt(4)), 0, 0, true);
+					dP.DCA.set(((resp.charCodeAt(7)<<8)+resp.charCodeAt(6)), 0, 0, true);
+				}
+				else if(dO.try > tryEVAL) { dP.user.set(EVAL, 0, 0, true); dP.CCA.set(EVAL, 0, 0, true); dP.DCA.set(EVAL, 0, 0, true);	}
+			}
+
+			//Start T ant V conversion for prepare the data for next iteration
+			if(CRC_OK) {
 				if(!reset()) continue;
 				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-				if(io((req=SYS.strFromCharCode(0xF0,0x88,0x00))) != req) continue;
-				resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
-				//SYS.messInfo("1W","resp="+SYS.strDecode(resp,"Bin"," ")+"; CRC="+Special.FLibSYS.CRC(SYS.strFromCharCode(0xF0,0x88,0x00)+resp.slice(0,-2),0xA001,16,0).toString(16));
-				CRC_OK = (~((resp.charCodeAt(resp.length-1)<<8) + resp.charCodeAt(resp.length-2)))&0xFFFF;
-				CRC_OK = (Special.FLibSYS.CRC(SYS.strFromCharCode(0xF0,0x88,0x00)+resp.slice(0,-2),0xA001,16,0) == CRC_OK);
-				for(iD = 0; iD < 8; iD++) {
-					dP["di"+iD].set(CRC_OK?resp.charCodeAt(0)&(1<<iD):EVAL, 0, 0, true);
-					if(dO["do"+iD].isEVal() || isMdf || !CRC_OK) {
-						dO["do"+iD] = CRC_OK ? ((resp.charCodeAt(1)&(1<<iD))?true:false) : EVAL;
-						dP["do"+iD].set(dO["do"+iD], 0, 0, true);
-					}
-				}
-			}
-			else if(devFamily == 0x3A) {	//DS2413
-				dP = dO.dP;
-				//SYS.messInfo("1W","devID="+SYS.strDecode(devID,"Bin"," "));
-				//Check for a modifications
-				isMdf = false;
-				do0_ = dP.do0.get(), do1_ = dP.do1.get();
-				if(!dO.do0.isEVal() && !dO.do1.isEVal() && (do0_ != dO.do0 || do1_ != dO.do1)) {
-					tVl = (do1_<<1) | do0_;
-					if(!reset()) continue;
-					if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-					if(io((req=SYS.strFromCharCode(0x5A,tVl,(~tVl)&0xFF))) != req) continue;
-					isMdf = true;
-				}
-
-				//Read current state
+				if(io((req=SYS.strFromCharCode(0x44))) != req) continue;
 				if(!reset()) continue;
 				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
-				if(io((req=SYS.strFromCharCode(0xF5))) != req) continue;
-				resp = io(SYS.strFromCharCode(0xFF));
-				//SYS.messInfo("1W","resp="+SYS.strDecode(resp,"Bin"," "));
-				if(((tVl=resp.charCodeAt(0))&0xF) == ((~(tVl>>4))&0xF)) {
-					dP.di0.set(tVl&0x01, 0, 0, true); dP.di1.set(tVl&0x04, 0, 0, true);
-					if(dO.do0.isEVal() || dO.do1.isEVal() || isMdf) {
-						dO.do0 = (tVl&0x02)?true:false; dP.do0.set(dO.do0, 0, 0, true);
-						dO.do1 = (tVl&0x08)?true:false; dP.do1.set(dO.do1, 0, 0, true);
-					}
+				if(io((req=SYS.strFromCharCode(0xB4))) != req) continue;
+
+				// Updating conditional attributes presence
+				if(dO.isMdf == true) { dPrmAttrs(dO); dO.isMdf = false; }
+			}
+		}
+		else if(dO.dFamily == 0x29) {	//DS2408
+			dP = dO.dP;
+			//Checking modifications
+			isMdf = false; tVl = 0; do_ = new Array();
+			for(iD = 0; iD < 8; iD++) {
+				if(dO["do"+iD].isEVal()) { isMdf = false; break; }
+				do_[iD] = dP["do"+iD].get();
+				if(do_[iD] != dO["do"+iD]) isMdf = true;
+				if(do_[iD]) tVl = tVl | (1<<iD);
+			}
+			if(isMdf) {
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				if(io((req=SYS.strFromCharCode(0x5A,tVl,~tVl))) != req) continue;
+				// Verify the correct writing, pass by that can be wrong
+				//resp = io(SYS.strFromCharCode(0xFF,0xFF));
+				//SYS.messInfo("1W","Write resp="+SYS.strDecode(resp,"Bin"," "));
+			}
+
+			//Reading current state
+			if(!reset()) continue;
+			if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+			if(io((req=SYS.strFromCharCode(0xF0,0x88,0x00))) != req) continue;
+			resp = io(SYS.strFromCharCode(0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF));
+			//SYS.messInfo("1W","resp="+SYS.strDecode(resp,"Bin"," ")+"; CRC="+Special.FLibSYS.CRC(SYS.strFromCharCode(0xF0,0x88,0x00)+resp.slice(0,-2),0xA001,16,0).toString(16));
+			CRC_OK = (~((resp.charCodeAt(resp.length-1)<<8) + resp.charCodeAt(resp.length-2)))&0xFFFF;
+			CRC_OK = (Special.FLibSYS.CRC(SYS.strFromCharCode(0xF0,0x88,0x00)+resp.slice(0,-2),0xA001,16,0) == CRC_OK);
+			for(iD = 0; iD < 8; iD++) {
+				dP["di"+iD].set(CRC_OK?resp.charCodeAt(0)&(1<<iD):EVAL, 0, 0, true);
+				if(dO["do"+iD].isEVal() || isMdf || !CRC_OK) {
+					dO["do"+iD] = CRC_OK ? ((resp.charCodeAt(1)&(1<<iD))?true:false) : EVAL;
+					dP["do"+iD].set(dO["do"+iD], 0, 0, true);
 				}
-				else {
-					dP.di0.set(EVAL, 0, 0, true); dP.di1.set(EVAL, 0, 0, true);
-					dP.do0.set(EVAL, 0, 0, true); dP.do1.set(EVAL, 0, 0, true);
-					dO.do0 = dO.do1 = EVAL;
+			}
+		}
+		else if(dO.dFamily == 0x3A) {	//DS2413
+			dP = dO.dP;
+			//SYS.messInfo("1W","devID="+SYS.strDecode(devID,"Bin"," "));
+			//Check for a modifications
+			isMdf = false;
+			do0_ = dP.do0.get(), do1_ = dP.do1.get();
+			if(!dO.do0.isEVal() && !dO.do1.isEVal() && (do0_ != dO.do0 || do1_ != dO.do1)) {
+				tVl = (do1_<<1) | do0_;
+				if(!reset()) continue;
+				if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+				if(io((req=SYS.strFromCharCode(0x5A,tVl,(~tVl)&0xFF))) != req) continue;
+				isMdf = true;
+			}
+
+			//Read current state
+			if(!reset()) continue;
+			if(io((req=SYS.strFromCharCode(0x55)+devID)) != req) continue;
+			if(io((req=SYS.strFromCharCode(0xF5))) != req) continue;
+			resp = io(SYS.strFromCharCode(0xFF));
+			//SYS.messInfo("1W","resp="+SYS.strDecode(resp,"Bin"," "));
+			if(((tVl=resp.charCodeAt(0))&0xF) == ((~(tVl>>4))&0xF)) {
+				dP.di0.set(tVl&0x01, 0, 0, true); dP.di1.set(tVl&0x04, 0, 0, true);
+				if(dO.do0.isEVal() || dO.do1.isEVal() || isMdf) {
+					dO.do0 = (tVl&0x02)?true:false; dP.do0.set(dO.do0, 0, 0, true);
+					dO.do1 = (tVl&0x08)?true:false; dP.do1.set(dO.do1, 0, 0, true);
 				}
+			}
+			else {
+				dP.di0.set(EVAL, 0, 0, true); dP.di1.set(EVAL, 0, 0, true);
+				dP.do0.set(EVAL, 0, 0, true); dP.do1.set(EVAL, 0, 0, true);
+				dO.do0 = dO.do1 = EVAL;
 			}
 		}
 	}
 }
 
-f_err = tErr;','',1743749567);
+f_err = tErr;','',1780385144);
 CREATE TABLE IF NOT EXISTS 'Security_grp' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"USERS" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
 INSERT INTO Security_grp VALUES('DAQ','Data Acquisition','','root;RemCntr;');
 CREATE TABLE IF NOT EXISTS 'Security_user' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"uk#LONGDESCR" TEXT DEFAULT '' ,"PASS" TEXT DEFAULT '' ,"LANG" TEXT DEFAULT '' ,"PICTURE" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));

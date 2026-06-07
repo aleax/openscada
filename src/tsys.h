@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tsys.h
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -136,10 +136,10 @@ class TSYS : public TCntrNode
 
 		//Methods
 		STask( ) : thr(0), policy(0), phase(0), prior(0), tid(0), flgs(0), tm_beg(0), tm_end(0), tm_per(0), tm_pnt(0),
-		    cycleLost(0), lagMax(0), consMax(0)	{ }
+		    cycleLost(0), lagMax(0), consMax(0), tm_callRT(0)	{ }
 		STask( pthread_t ithr, char ipolicy, char iprior ) :
 		    thr(ithr), policy(ipolicy), phase(0), prior(iprior), tid(0), flgs(0), tm_beg(0), tm_end(0), tm_per(0), tm_pnt(0),
-		    cycleLost(0), lagMax(0), consMax(0)	{ }
+		    cycleLost(0), lagMax(0), consMax(0), tm_callRT(0)	{ }
 
 		float consumpt( ) const	{ return tm_beg ? 1e-9*(tm_end-tm_beg) : 0; }
 		float period( ) const	{ return tm_beg ? 1e-9*(tm_per-tm_beg) : 0; }
@@ -154,7 +154,8 @@ class TSYS : public TCntrNode
 		void *(*task) (void *);
 		void		*taskArg;
 		unsigned	flgs;
-		int64_t		tm_beg, tm_end, tm_per, tm_pnt, cycleLost, lagMax, consMax;
+		int64_t		tm_beg, tm_end, tm_per, tm_pnt, cycleLost, lagMax, consMax,
+				tm_callRT;	//Call time at the iteration start in RT, for static (during iteration) timestamps of DAQ
 	};
 
 	// Remote station structure

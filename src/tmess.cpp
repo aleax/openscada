@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tmess.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -258,13 +258,14 @@ void TMess::setLangBase( const string &vl )
     if(vl.empty() && translDyn()) setTranslDyn(false, false);	//Disabling the dynamic translation flag with disabling the multilingual mode
 }
 
-string TMess::langToLocale( const string &lang )
+string TMess::langToLocale( const string &ilang )
 {
+    if(ilang.empty()) return lang();
+
     string lIt;
+    for(int off = 0; (lIt=TSYS::strParse(langBase(),0,";",&off)).size() && lIt.find(ilang) != 0; ) ;
 
-    for(int off = 0; (lIt=TSYS::strParse(langBase(),0,";",&off)).size() && lIt.find(lang) != 0; ) ;
-
-    return lIt.size() ? lIt : lang;
+    return lIt.size() ? lIt : lang();
 }
 
 void TMess::setTranslDyn( bool val, bool plan )

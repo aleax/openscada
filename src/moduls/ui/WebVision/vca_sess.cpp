@@ -44,7 +44,7 @@ using namespace VCA;
 //* VCASess					  *
 //*************************************************
 VCASess::VCASess( const string &iid ) :
-    toRemoveSelf(false), fStatusOrder(false), fStatusText(dataRes()), mId(iid), mUser(dataRes()), mUserLast(dataRes())
+    toRemoveSelf(false), fStatusOrder(false), fStatusText(dataRes()), mId(iid), mUser(dataRes())
 {
     open_ses = lst_ses_req	= time(NULL);
     id_objs	= grpAdd("obj_");
@@ -5476,7 +5476,9 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 			int c_vpos_prv = tArY + tArH - (int)((double)tArH*vmax(0,vmin(1,((isLogT?log10(vmax(1e-100,prevVl)):prevVl)-vsMinT)/(vsMaxT-vsMinT))));
 			if(abs(averPos-prevPos) > TRND_RND_RANGE && abs(c_vpos-c_vpos_prv) > TRND_RND_RANGE) {
 			    // Curvature [0.1...0.5] depending the rising level
-			    double curvLev = -0.2*(vmax(-2*TRND_RND_RANGE,vmin(2*TRND_RND_RANGE,c_vpos_prv-c_vpos))-2*TRND_RND_RANGE)/(2*TRND_RND_RANGE)+0.1;
+			    //   0.25 - minimum curvature
+			    //   30*TRND_RND_RANGE(5) - maximum curvature
+			    double curvLev = vmax(0.25, 0.5*vmin(30*TRND_RND_RANGE,abs(c_vpos_prv-c_vpos))/(30*TRND_RND_RANGE));
 			    int wPos = curvLev*(averPos-prevPos);
 			    // Same drawing
 			    gdImageCubic(im, Point(prevPos,c_vpos_prv), Point(prevPos+wPos,c_vpos_prv), Point(averPos-wPos,c_vpos), Point(averPos,c_vpos), clr_t);

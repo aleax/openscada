@@ -398,7 +398,6 @@ string TSYS::atime2str( time_t itm, const string &format, bool gmt, const string
 	    lang = Mess->langCode(user, true);
 
 	lang = Mess->langToLocale(lang);
-	//!?!? Prepare the locales cache to speed up. Use in new locale string functions of conversion real numbers
 	locale_t dLoc = newlocale(LC_TIME_MASK, lang.c_str(), 0);
 	if(dLoc != 0) {
 	    rez = strftime_l(buf, sizeof(buf), format.empty()?"%d-%m-%Y %H:%M:%S":format.c_str(), &tm_tm, dLoc);
@@ -2734,6 +2733,7 @@ void TSYS::taskSleep( int64_t per, const string &icron, int64_t *lag )
 	    stsk->tm_pnt = pnt_tm;
 	    stsk->lagMax = vmax(stsk->lagMax, stsk->tm_per - stsk->tm_pnt);
 	    if(stsk->tm_beg)	stsk->consMax = vmax(stsk->consMax, stsk->tm_end-stsk->tm_beg);
+	    stsk->tm_callRT = SYS->clockRT() ? wake_tm+off : (TSYS::curTimeN()/per)*per;
 	}
     }
     else {
@@ -2759,6 +2759,7 @@ void TSYS::taskSleep( int64_t per, const string &icron, int64_t *lag )
 	    stsk->lagMax = vmax(stsk->lagMax, stsk->tm_per - stsk->tm_pnt);
 	    if(stsk->tm_beg && (stsk->tm_end-stsk->tm_beg) < 60*60*1000000ll)	//!!!! To prevent for very big values at the scheduling mode switch
 		stsk->consMax = vmax(stsk->consMax, stsk->tm_end-stsk->tm_beg);
+	    stsk->tm_callRT = SYS->clockRT() ? stsk->tm_per : TSYS::curTimeN();
 	}
     }
 }

@@ -713,7 +713,8 @@ void TVal::setS( const string &value, int64_t tm, bool sys )
 	    string pvl = *val.s;
 	    val.s->assign(value.data(), value.size());
 	    dataRes().unlock();
-	    mTime = tm;
+	    if(!(mTime=tm))
+		try { mTime = TSYS::taskDescr().tm_callRT/1000; } catch(TError&) { }
 	    if(!mTime) mTime = TSYS::curTime();
 	    if(fld().flg()&TVal::DirWrite && !sys)	owner().vlSet(*this, value, pvl);
 	    //Set to archive
@@ -747,7 +748,8 @@ void TVal::setI( int64_t value, int64_t tm, bool sys )
 		    (minV=s2ll(TSYS::strParse(fld().values(),0,";"))) < (maxV=s2ll(TSYS::strParse(fld().values(),1,";"))))
 		value = vmin(maxV, vmax(minV,value));
 	    int64_t pvl = val.i; val.i = value;
-	    mTime = tm;
+	    if(!(mTime=tm))
+		try { mTime = TSYS::taskDescr().tm_callRT/1000; } catch(TError&) { }
 	    if(!mTime) mTime = TSYS::curTime();
 	    if(fld().flg()&TVal::DirWrite && !sys) owner().vlSet(*this, value, pvl);
 	    //Set to archive
@@ -782,7 +784,8 @@ void TVal::setR( double value, int64_t tm, bool sys )
 		    (minV=s2r(TSYS::strParse(fld().values(),0,";"))) < (maxV=s2r(TSYS::strParse(fld().values(),1,";"))))
 		value = vmin(maxV, vmax(minV,value));
 	    double pvl = val.r; val.r = value;
-	    mTime = tm;
+	    if(!(mTime=tm))
+		try { mTime = TSYS::taskDescr().tm_callRT/1000; } catch(TError&) { }
 	    if(!mTime) mTime = TSYS::curTime();
 	    if(fld().flg()&TVal::DirWrite && !sys) owner().vlSet(*this, value, pvl);
 	    //Set to archive
@@ -812,7 +815,8 @@ void TVal::setB( char value, int64_t tm, bool sys )
 	    if(!sys && fld().flg()&TFld::NoWrite) return;
 	    //Set current value and time
 	    char pvl = val.b; val.b = value;
-	    mTime = tm;
+	    if(!(mTime=tm))
+		try { mTime = TSYS::taskDescr().tm_callRT/1000; } catch(TError&) { }
 	    if(!mTime) mTime = TSYS::curTime();
 	    if(fld().flg()&TVal::DirWrite && !sys) owner().vlSet(*this, value, pvl);
 	    //Set to archive
@@ -839,7 +843,8 @@ void TVal::setO( AutoHD<TVarObj> value, int64_t tm, bool sys )
     AutoHD<TVarObj> pvl = *val.o;
     *val.o = value;
     dataRes().unlock();
-    mTime = tm;
+    if(!(mTime=tm))
+	try { mTime = TSYS::taskDescr().tm_callRT/1000; } catch(TError&) { }
     if(!mTime) mTime = TSYS::curTime();
     if(fld().flg()&TVal::DirWrite && !sys) owner().vlSet(*this, value, pvl);
     //Set to archive. Set object to archive did not support

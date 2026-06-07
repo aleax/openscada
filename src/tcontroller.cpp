@@ -474,10 +474,10 @@ void TController::alarmSet( const string &mess, int lev, const string &prm, bool
 	    //Appending to the message name of the Controller name at presence
 	    TArrayObj *messNm = TRegExp("^MessName:(.*?)$", "gm").match(trD(descr()));
 	    bool isMessName = (messNm && messNm->arSize() >= 2);
-	    aMess = isMessName ? sTrm(messNm->arGet(1).getS()) : "";
+	    aMess = isMessName ? TRegExp(":","g").replace(sTrm(messNm->arGet(1).getS()),"=") : "";
 	    if(messNm) delete messNm;
 	    if(!isMessName && cfg("NAME").getS().size() && mess.find(trD(name())) == string::npos)
-		aMess = trD(name());
+		aMess = TRegExp(":","g").replace(trD(name()), "=");
 	    //Appending to the message name of whole Parameter name (with includes) at presence
 	    if(pNm.size()) aMess += (aMess.size()?" > ":"") + pNm;
 	    //Appending to the message name of the end symbol whether " > " at no parameter name for compatibility or ": ".

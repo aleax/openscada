@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-09 19:20+0300\n"
+"POT-Creation-Date: 2026-06-06 21:07+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -277,7 +277,7 @@ msgid "Going to different session ..."
 msgstr ""
 
 #, c-format
-msgid "Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', vcaUser='%s', vcaUserLast='%s', vcaSender='%s'."
+msgid "Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', vcaUser='%s', vcaSender='%s'."
 msgstr ""
 
 #, c-format

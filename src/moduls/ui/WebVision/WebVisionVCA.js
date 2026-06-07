@@ -776,8 +776,8 @@ function makeEl( pgBr, inclPg, full, FullTree )
 
 	var xSc = this.xScale(true);
 	var ySc = this.yScale(true);
-	var geomW = parseFloat(this.attrs['geomW'])*xSc;
-	var geomH = parseFloat(this.attrs['geomH'])*ySc;
+	var geomW = parseFloat(this.attrs['geomW']) * xSc;
+	var geomH = parseFloat(this.attrs['geomH']) * ySc;
 
 	this.mousedown = new Array;
 	this.mouseup = new Array;
@@ -791,9 +791,10 @@ function makeEl( pgBr, inclPg, full, FullTree )
 	    geomH = Math.max(geomH, geomHpar-geomHScrl);
 
 	    // Updating the real geometry in VCAEngine to closely adjust the content
+	    // ?!?! Concoct something for resetting at scale changes
 	    if(this.parent.place.style.overflow == 'hidden') {
-		setWAttrs(this.addr, 'geomW', Math.floor(geomW/this.xScale(true)));
-		setWAttrs(this.addr, 'geomH', Math.floor(geomH/this.yScale(true)));
+		setWAttrs(this.addr, 'geomW', Math.floor(geomW/xSc));
+		setWAttrs(this.addr, 'geomH', Math.floor(geomH/ySc));
 	    }
 	}
 	//else elStyle += 'overflow: hidden; ';

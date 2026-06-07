@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_run_widgs.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -84,8 +84,8 @@ void RunWdgView::resizeF( const QSizeF &size )
 
     if(holdPg && cntW) {
 	QAbstractScrollArea *sa = (cntW->root() == "Box") ? ((ShapeBox::ShpDt*)cntW->shpData)->inclScrl : NULL;
-	bool wHold = (holdPg->sizeOrigF().width()*holdPg->xScale() <= cntW->sizeOrigF().width()*cntW->xScale());
-	bool hHold = (holdPg->sizeOrigF().height()*holdPg->yScale() <= cntW->sizeOrigF().height()*cntW->yScale());
+	bool wHold = (floor(holdPg->sizeOrigF().width()*holdPg->xScale()) <= floor(cntW->sizeOrigF().width()*cntW->xScale()));
+	bool hHold = (floor(holdPg->sizeOrigF().height()*holdPg->yScale()) <= floor(cntW->sizeOrigF().height()*cntW->yScale()));
 
 	holdPg->setMaximumSize(wHold ? cntW->size().width() : 1000000, hHold ? cntW->size().height() : 1000000);	//Needed to hide the spare scroll bar on big scale rates
 
@@ -95,6 +95,7 @@ void RunWdgView::resizeF( const QSizeF &size )
 	    holdPg->setMinimumSize(wHold ? holdB.width() : holdPg->size().width(), hHold ? holdB.height() : holdPg->size().height());
 
 	    // Updating the real geometry in VCAEngine to closely adjust the content
+	    // ?!?! Concoct something for resetting at scale changes
 	    if(wHold) attrSet("geomW", r2s(floor(holdB.width()/xScale(true))), A_NO_ID, true);
 	    if(hHold) attrSet("geomH", r2s(floor(holdB.height()/yScale(true))), A_NO_ID, true);
 	}

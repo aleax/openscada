@@ -905,18 +905,19 @@ void *TArchiveS::ArhMessTask( void *param )
 void *TArchiveS::ArhValTask( void *param )
 {
     TArchiveS &arh = *(TArchiveS*)param;
+    const TSYS::STask &tsk = TSYS::taskDescr();
     arh.endrunReqVal = false;
     arh.prcStVal = true;
 
     while(!arh.endrunReqVal) {
-	int64_t work_tm = SYS->curTime();
+	int64_t work_tm = tsk.tm_callRT/1000;
+	if(!work_tm) work_tm = SYS->curTime();
 
 	arh.vRes.lock();
-	int64_t stm = TSYS::curTime(); // arh.valForceCurTm() ? TSYS::curTime() : 0;
 	for(unsigned iArh = 0; iArh < arh.actVal.size(); iArh++)
 	    try {
 		if(work_tm/arh.actVal[iArh].at().period() > arh.actVal[iArh].at().end()/arh.actVal[iArh].at().period())
-		    arh.actVal[iArh].at().getActiveData(stm);
+		    arh.actVal[iArh].at().getActiveData(work_tm);
 	    } catch(TError &err) { mess_err(err.cat.c_str(), "%s", err.mess.c_str()); }
 	arh.vRes.unlock();
 

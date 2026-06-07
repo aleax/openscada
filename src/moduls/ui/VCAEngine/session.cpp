@@ -2227,7 +2227,7 @@ void SessWdg::calc( bool first, bool last, int pos )
 			vl = SYS->daq().at().attrAt(TSYS::strParse(cfgVal,0,"#",&detOff),0,true);
 			if(vl.freeStat()) { attr.at().setS(EVAL_STR); continue; }
 			if(attr.at().flgGlob()&Attr::Address) {
-			    string nP = vl.at().nodePath(0,true);
+			    string nP = vl.at().nodePath(0, true);
 			    attr.at().setS((nP.size()&&nP[nP.size()-1]=='/')?nP.substr(0,nP.size()-1):"");// "/DAQ"+attr.at().cfgVal().substr(obj_tp.size()));
 			}
 			else if(vl.at().fld().type() == TFld::Object && detOff < (int)cfgVal.size())

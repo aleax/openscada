@@ -39,7 +39,7 @@
 #define MOD_NAME	trS("Logical level")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.11.7"
+#define MOD_VER		"2.11.8"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides the pure logical level of the DAQ parameters.")
 #define LICENSE		"GPL2"
@@ -233,15 +233,13 @@ void *TMdContr::Task( void *icntr )
     bool isStop  = false;
 
     while(true) {
-	int64_t tm = TSYS::curTime();
-
 	//Update controller's data
 	if(!cntr.redntUse()) {
 	    cntr.enRes.lock();
 	    for(unsigned iP = 0; iP < cntr.pHd.size(); iP++)
 		try {
 		    cntr.pHd[iP].at().calc(isStart, isStop,
-			(isStart||isStop) ? DAQ_APER_FRQ : (tsk.period()?(1/tsk.period()):1e9/vmax(1e9/DAQ_APER_FRQ,cntr.period())), tm);
+			(isStart||isStop) ? DAQ_APER_FRQ : (tsk.period()?(1/tsk.period()):1e9/vmax(1e9/DAQ_APER_FRQ,cntr.period())), tsk.tm_callRT/1000);
 		} catch(TError &err) { mess_err(err.cat.c_str(), "%s", err.mess.c_str()); }
 	    isStart = false;
 	    cntr.enRes.unlock();

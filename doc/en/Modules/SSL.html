@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Modules/SSL</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--low" href="../../ru/Modules/SSL.html" title="Модули/SSL (29% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/SSL.html" title="Модулі/SSL (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--low" href="../../ru/Modules/SSL.html" title="Модули/SSL (23% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/SSL.html" title="Модулі/SSL (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -54,6 +54,7 @@
 <li class="toclevel-1 tocsection-1"><a href="#Input_transports"><span class="tocnumber">1</span> <span class="toctext"><span>Input transports</span></span></a></li>
 <li class="toclevel-1 tocsection-2"><a href="#Output_transports"><span class="tocnumber">2</span> <span class="toctext">Output transports</span></a></li>
 <li class="toclevel-1 tocsection-3"><a href="#Certificates_and_keys"><span class="tocnumber">3</span> <span class="toctext">Certificates and keys</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Specific_errors_of_the_OpenSSL_library"><span class="tocnumber">4</span> <span class="toctext">Specific errors of the OpenSSL library</span></a></li>
 </ul>
 </div>
 
@@ -128,12 +129,17 @@ openssl genrsa -out ./key.pem -des3 -rand /var/log/messages 2048
 <span class="c"># Generation of self-subscription certificate</span>
 openssl req -x509 -new -key ./key.pem -out ./selfcert.pem -days 365
 </pre></div>
-<p>Next, the contents of the files "key.pem" and "selfcert.pem" is copied into the text field of the certificate and key. Password of the private key is installed in the appropriate field.
+<p>Next, the contents of the files "key.pem" and "selfcert.pem" is copied into the text field of the certificate and key. Password of the private key is installed in the appropriate field. Or you can place the private key and the certificate into single PEM-File and specify its in the corresponded configuration field.
 </p>
+<h2><span class="mw-headline" id="Specific_errors_of_the_OpenSSL_library"><span class="mw-headline-number">4</span> Specific errors of the OpenSSL library</span></h2>
+<p>The OpenSSL library is coding errors in own way, which often is not obvious for problems understanding, so there we provide such errors with explanation:
+</p>
+<ul><li> "BIO_do_accept: error:10000075:BIO routines:unable to bind socket" — this error from an input transport in case of busy the specified port.</li></ul>
 
 
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/SSL/en">Modules/SSL/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">May 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3065</td></tr></table></body>
+
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/SSL/en">Modules/SSL/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3068</td></tr></table></body>
 </html>

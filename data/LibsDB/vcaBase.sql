@@ -11181,7 +11181,7 @@ if(abs(toCalcCycles) > 0.1) {
 	this.attrSet("event", this.attr("event")+"usr_calcIn\n");	//!!!! Just to calc in the next session cycle for update
 	toCalcCycles = (sign(toCalcCycles) < 0 && lb_sfr_color != "grey") ? 0 : max(0, abs(toCalcCycles)-1)*sign(toCalcCycles);
 }
-if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',2000,'path;perm;name;dscr;en;active;geomW;geomH;tipTool;tipStatus;contextMenu;evProc;backColor;bordWidth;bordColor;bordStyle;',1752165631);
+if(toFastCalc != toFastCalc_)	{ toFastCalc_ = toFastCalc; this.calcPer(toFastCalc?500:-3); }','','',2000,'path;perm;name;dscr;en;active;geomW;geomH;tipTool;tipStatus;contextMenu;evProc;backColor;bordWidth;bordColor;bordStyle;',1779884773);
 INSERT INTO wlb_Main VALUES('prescrEdit','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAqCAIAAACMZMq1AAAACXBIWXMAAAx1AAAMdQEteJR1AAAF
 gUlEQVRYhe1ZTW8TRxh+52N37fVXDLGd1FEUEomQEqGmUpB66YkjvfYf9HfAkUt/Ab+BUwuX0N4L
 QUV1cdzg2ASEnQTbWcf27uzXTA/TLmaduhslrlUpz2G1fuaZ1/PMzM6+M4vu378Pn6Ldbuu6rmka
@@ -12548,7 +12548,7 @@ if(((cnt++)%(f_frq*1) == 0 || f_start || toUpdate) && !f_stop) {
 				srcO = iM.categ.match("^al(.+):([^\\.]+)|^(.*):al");
 				tVl = "";
 				//From remote station
-				if(srcO.length == 4)
+				/*if(srcO.length == 4)
 					for(off2 = 0, isFirst = true; (tVl2=srcO[3].parse(0,":",off2)).length; tVl += (tVl.length?".":"")+tVl2, isFirst = false) {
 						if(!isFirst)	continue;
 						if(!sourceCache[tVl2].isEVal())	tVl2 = sourceCache[tVl2];
@@ -12561,7 +12561,7 @@ if(((cnt++)%(f_frq*1) == 0 || f_start || toUpdate) && !f_stop) {
 									break;
 								}
 						}
-					}
+					}*/
 
 				items += "<s>"+SYS.strEncode((tVl.length?tVl+" > ":"")+iM.mess.parse(0,messItSep),"HTML")+"</s>";
 			}
@@ -12677,7 +12677,7 @@ function getSrc( categ, sourceCache ) {
 	tVl = "";
 
 	//From remote station
-	if(srcO.length == 4)
+	/*if(srcO.length == 4)
 		for(off2 = 0, isFirst = true; (tVl2=srcO[3].parse(0,":",off2)).length; tVl += (tVl.length?".":"")+tVl2, isFirst = false) {
 			if(!isFirst)	continue;
 			if(!sourceCache[tVl2].isEVal())	tVl2 = sourceCache[tVl2];
@@ -12690,7 +12690,7 @@ function getSrc( categ, sourceCache ) {
 						break;
 					}
 			}
-		}
+		}*/
 
 	return tVl;
 }
@@ -16859,6 +16859,8 @@ if(f_start) {
 
 	cnt = 0;
 	toCalcCycles = cnt_ = max(3, 2000/this.ownerSess().period());
+
+	return;
 }
 cnt++;
 if(cnt == cnt_ && !this.attr("pgNoOpenProc"))	event = "ws_FocusIn";
@@ -16878,7 +16880,7 @@ if(!n && time != lastTime) {
 	SYS.localtime(time, 0, curMin, curHour, curDay, curMonth, curYear);
 	doc_bTime_ = SYS.mktime(0, 0, repHour, curDay, curMonth, curYear);
 	doc_time_ = SYS.mktime(0, 0, repHour, curDay+1, curMonth, curYear);
-	if(time < lastTime || curHour < repHour || (curHour == repHour && !curMin)) { doc_bTime_ -= 24*60*60; doc_time_ -= 24*60*60; }
+	if((time < lastTime && lastTime < SYS.time()) || curHour < repHour || (curHour == repHour && !curMin)) { doc_bTime_ -= 24*60*60; doc_time_ -= 24*60*60; }
 	bTime = doc_bTime_;
 	time = lastTime = doc_time_;
 	doc_doc = "";
@@ -16922,7 +16924,7 @@ else if(n) {
 if(toCalcCycles > 0.1) {
 	this.attrSet("event", this.attr("event")+"usr_calc\n");	//!!!! Just to calc in the next session cycle for update
 	toCalcCycles = max(0, toCalcCycles-1);
-}','','',-1,'name;dscr;evProc;backColor;',1748706293);
+}','','',-1,'name;dscr;evProc;backColor;',1779902364);
 INSERT INTO wlb_doc VALUES('docRepMonth','','/wlb_doc/wdg_doc',0,'JavaLikeCalc.JavaScript
 if(f_start) {
 	//Init the avialable parameters
@@ -16950,6 +16952,8 @@ if(f_start) {
 
 	cnt = 0;
 	toCalcCycles = cnt_ = max(3, 2000/this.ownerSess().period());
+
+	return;
 }
 cnt++;
 if(cnt == cnt_ && !this.attr("pgNoOpenProc"))	event = "ws_FocusIn";
@@ -16980,8 +16984,8 @@ if(!n && time != lastTime) {
 	time = lastTime = doc_time_;
 	bTime = time - 30*24*60*60; // doc_bTime;
 	doc_doc = "";
-	if(doc_time == doc_time_) doc_time = 0;
-	else doc_time = doc_time_, doc_bTime = doc_bTime_;
+	doc_time = (doc_time == doc_time_) ? 0 : doc_time_;
+	doc_bTime = doc_bTime_;
 }
 //Document generation one per hour
 else if(n) {
@@ -17416,7 +17420,7 @@ if(toBuild) {
 			tTime = tTimeLast = SYS.timegm(0, 0, 0, 1, (pO.isCntr?-1:0), year_value.toInt());
 			eTime = SYS.timegm(0, 0, 0, 1, 0, year_value.toInt()+1)-1;
 			for(iMonth = (pO.isCntr?-1:0); !(tTime >= SYS.time() || iMonth > 12); ) {
-				pO.manData[tTime] = finVl = vVl = SYS.DAQ.JavaLikeCalc.lib_doc.getVal(pO.var, tTime, 0, -1, this.doc.attr("arch").parse(0,";"), false, 1e6*(tTime-10*60*60));
+				pO.manData[tTime] = finVl = vVl = SYS.DAQ.JavaLikeCalc.lib_doc.getVal(pO.var, tTime, 0, -1, this.doc.attr("arch").parse(0,";"), false, 1e6*(tTime-86400));
 					//aO.getVal(1e6*tTime, false, this.doc.attr("arch").parse(0,";"));
 				if(pO.isCntr) { if(lastV != EVAL)	pO.cntrData[tTime] = finVl = vVl - lastV; else finVl = EVAL; }
 				if(firstV == EVAL)	firstV = vVl;
@@ -21226,15 +21230,15 @@ INSERT INTO wlb_Main_io VALUES('prescrRunSimple','name','',32,'','','btPass','',
 INSERT INTO wlb_Main_io VALUES('ElViewGraph','dscr','Element is provided to create graphics groups. Element contains information about a parameter, the regulator mode, if the parameter is such, the units of analog parameter, as well as the color corresponding to the parameter''s trend. The element commonly uses and represents the representative structure of the DAQ-templates "Analog signal" and "Discrete block".
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.5.1
+Version: 1.5.2
 License: GPLv2',42,'Parameter|DESCR','','','Елемент слугує для створення груп графіків. Елемент містить інформацію про параметр, режим регулятору, якщо параметр є таким, одиницю виміру аналогового параметру, а також колір, що відповідає параметру тренда. Елемент загалом використовує та представляє представницьку структуру DAQ-шаблонів "Аналоговий сигнал" та "Дискретний блок".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.5.1
+Версія: 1.5.2
 Ліцензія: GPLv2','','Элемент служит для создания групп графиков. Элемент содержит информацию о параметре, режиме регулятора, если параметр является таковым, единице измерения аналогового параметра, а также цвет, соответствующий параметру тренда. Элемент в целом использует и представляет представительскую структуру DAQ-шаблонов "Аналоговый сигнал" и "Дискретный блок".
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версия: 1.5.1
+Версия: 1.5.2
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('ElViewGraph','tipStatus','',40,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('prescrRunSimple','geomX','71.508',32,'','','btPass','','','','','','','');
@@ -24607,7 +24611,7 @@ As you can see from the list of possible table fields, this item supports confir
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Ustijancev Michael
-Version: 1.4.3
+Version: 1.4.4
 License: GPLv2',32,'','','','Елемент на рисунку 1.5 слугує для динамічного відображення активних порушень у табличному вигляді та із виділенням їх за кольором та текстом. Порушення отримуються із буферу поточних-активних порушень OpenSCADA. Фактично елемент реалізує функції примітиву "Протокол" для порушень та із розширенням можливостей.
 
 Для детального вивчення актуальних порушень елементом передбачено функцію збільшення висоти угору або униз за отриманням фокусу.
@@ -24633,7 +24637,7 @@ License: GPLv2',32,'','','','Елемент на рисунку 1.5 слугує
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Устьянцев Михайло
-Версія: 1.4.3
+Версія: 1.4.4
 Ліцензія: GPLv2','','Элемент на рисунке 1.5 служит для динамического отображения активных нарушений в табличном виде и с выделением их цветом и текстом. Нарушения получаются из буфера текущих-активных нарушений OpenSCADA. Фактически элемент реализует функции примитива "Протокол" для нарушений и с расширением возможностей.
 
 Для детального изучения актуальных нарушений элементом предусмотрено функцию увеличения высоты вверх или вниз при получении фокуса.
@@ -24659,7 +24663,7 @@ License: GPLv2',32,'','','','Елемент на рисунку 1.5 слугує
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Устьянцев Михаил
-Версия: 1.4.3
+Версия: 1.4.4
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('alarmsSt','dscr','The element-frame serves to display the violations history and to update their dynamically for the current time in a full-format tabular form, to highlight them in color and text and the possibility of multilevel filtering. The violations are obtained from the buffer of current-active violations of OpenSCADA and archive(s), specified in the configuration field <alArch>. In fact, the element implements the primitive "Protocol" functions for violations and extension opportunities.
 
@@ -24699,7 +24703,7 @@ As you can see from the list of possible table fields, this item supports confir
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Ustijancev Michael
-Version: 1.5.4
+Version: 1.5.5
 License: GPLv2',32,'','','','Елемент-кадр слугує для відображення історії порушень та динамічного їх оновлення на поточний час у повноформатному табличному вигляді, із виділенням їх за кольором та текстом та можливістю багаторівневого фільтрування. Порушення отримуються із буферу поточних-активних порушень OpenSCADA та архіву(ів), визначеного конфігураційним полем <alArch>. Фактично елемент реалізує функції примітиву "Протокол" для порушень та із розширенням можливостей.
 
 Загалом кадр містить елементи:
@@ -24716,7 +24720,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для від�
 
 Згідно до оголошеного переліку елементів контролю, сортування повідомлень може змінюватися користувачем, як шляхом вбудованого механізму сортування стовпчиків окремо взятого візуалізатору, так і на рівні моделі даних, якщо візуалізатором такої функції не передбачено. Враховуючи основне призначення кадру — стан порушень (тобто історія), типовим правилом сортування є "останні" для повідомлень нагорі.
 
-Кадр створено, та він зазвичай використовується, у парі з віджетом динамічного відображення активних порушень, який наділено основними функціями цього кадру, але лише для активних порушень та у малому віджеті.
+Кадр створено та він зазвичай використовується у парі з віджетом динамічного відображення активних порушень, який наділено основними функціями цього кадру, але лише для активних порушень та у малому віджеті.
 
 Основним користувацьким розширенням є можливість визначення видимих полів таблиці із переліку варіантів:
 - atm — час виникнення порушення;
@@ -24738,7 +24742,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для від�
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Устьянцев Михайло
-Версія: 1.5.4
+Версія: 1.5.5
 Ліцензія: GPLv2','','Элемент-кадр служит для отображения истории нарушений и динамического их обновление для текущего времени в полноформатном табличном виде, с выделением их цветом и текстом и возможностью многоуровневого фильтрования. Нарушения получаются из буфера текущих-активных сообщений OpenSCADA и архива(ов), определённого конфигурационным полем <alArch>. Фактически элемент реализует функции примитива "Протокол" для нарушений и с расширением возможностей.
 
 В целом кадр содержит элементы:
@@ -24777,7 +24781,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для від�
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсирование: Устьянцев Михаил
-Версия: 1.5.4
+Версия: 1.5.5
 Лицензия: GPLv2','','','','');
 INSERT INTO wlb_Main_io VALUES('userManager','view','7',32,'','','pass','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('grpGraph','backColor','black',96,'backColorVal','','trnd1','','','','','','','');
@@ -26043,6 +26047,7 @@ Author: Roman Savochenko <roman@oscada.org>
 Version: 1.2.7
 License: GPLv2',0,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('dynFrame','owner','root:ITW',0,'','','items','','','','','','','');
+INSERT INTO wlb_Main_io VALUES('ElViewGraph','wordWrap','0',0,'','','lb_val','','','','','','','');
 CREATE TABLE IF NOT EXISTS 'wlb_doc_uio' ("IDW" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"IO_TYPE" INTEGER DEFAULT '' ,"IO_VAL" TEXT DEFAULT '' ,"SELF_FLG" INTEGER DEFAULT '' ,"CFG_TMPL" TEXT DEFAULT '' ,"CFG_VAL" TEXT DEFAULT '' ,"IDC" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#IO_VAL" TEXT DEFAULT '' ,"uk#CFG_TMPL" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#IO_VAL" TEXT DEFAULT '' ,"ru#CFG_TMPL" TEXT DEFAULT '' ,"ru#CFG_VAL" TEXT DEFAULT '' ,"uk#CFG_VAL" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("IDW","ID","IDC"));
 INSERT INTO wlb_doc_uio VALUES('docRepDay','lastDay','Last day',131073,'-1|',8,'','','','Останній день','','','Последний день','','','','','');
 INSERT INTO wlb_doc_uio VALUES('docRepDay','lastHour','Last hour',131073,'-1|',8,'','','','Остання година','','','Последний час','','','','','');
@@ -30357,26 +30362,24 @@ INSERT INTO wlb_doc_io VALUES('docRepDay','tmpl','<body docProcLang="JavaLikeCal
 	if((rTime-rPer) > SYS.time())	return "";
 	rez = "<TD style=''text-align: center;''>"+SYS.strftime(rTime,"%d %m")+"</TD>"+
 		"<TD style=''text-align: center;''>"+SYS.strftime(rTime-rPer,"%H:%M")+"&nbsp;&nbsp;"+SYS.strftime(rTime,"%H:%M")+"</TD>";
-	for(iP = 0; iP < params.length; iP++) {
-		pO = params[iP];
-		if(pO.type == "string")
+	for(iP = 0; iP < params.length; iP++)
+		if((pO=params[iP]).type == "string")
 			rez += "<TD style=''text-align: center;''>"+getVal(pO.var,rTime-rPer,0,0,arch,false,rTime*1e6)+"</TD>";
 		else if(pO.isCntr == true) {
 			if(!(V1=getVal(pO.var,rTime-rPer,0,-1,arch,false,rTime*1e6)).isEVal())	V1 = V1.toReal();
 			if(!(V2=getVal(pO.var,rTime,0,-1,arch,false,(rTime-rPer)*1e6)).isEVal())	V2 = V2.toReal();
 			rez += "<TD style=''text-align: center;''>"+((V1.isEVal() || V2.isEVal())?tr("Empty"):abs(V2-V1).toFixed(pO.prec))+"</TD>";
 		} else rez += "<TD style=''text-align: center;''>"+averVal(pO.var,rTime-rPer,rTime,pO.prec,arch)+"</TD>";
-	}
 	return rez; ?>
   </TR>
   <TR style="font-weight: bold;">
   <?dp using DAQ.JavaLikeCalc.lib_doc;
 	rez = "<TD colspan=''2'' style=''text-align: center;''>"+tr("Summary")+"</TD>";
 	for(iP = 0; iP < params.length; iP++)
-		if(params[iP].isCntr == true) {
-			if(!(V1=getVal(params[iP].var,bTime,0,-1,arch,false,time*1e6)).isEVal())	V1 = V1.toReal();
-			if(!(V2=getVal(params[iP].var,time,0,-1,arch,false,bTime*1e6)).isEVal())	V2 = V2.toReal();
-			rez += "<TD style=''text-align: center;''>"+((V1.isEVal() || V2.isEVal())?tr("Empty"):abs(V2-V1).toFixed(3))+"</TD>";
+		if((pO=params[iP]).isCntr == true) {
+			if(!(V1=getVal(pO.var,bTime,0,-1,arch,false,time*1e6)).isEVal()) V1 = V1.toReal();
+			if(!(V2=getVal(pO.var,time,0,-1,arch,false,bTime*1e6)).isEVal()) V2 = V2.toReal();
+			rez += "<TD style=''text-align: center;''>"+((V1.isEVal() || V2.isEVal())?tr("Empty"):abs(V2-V1).toFixed(pO.prec))+"</TD>";
 		} else rez += "<TD/>";
 	return rez; ?>
   </TR>
@@ -30467,7 +30470,7 @@ INSERT INTO wlb_doc_io VALUES('docUsersSet','tmpl','<body docProcLang="JavaLikeC
 
 		srcO = tVl; tVl = "";
 		//From remote station
-		if(srcO.length >= 3)
+		/*if(srcO.length >= 3)
 			for(off2 = 0, isFirst = true; (tVl2=srcO[1].parse(0,":",off2)).length; tVl += (tVl.length?".":"")+tVl2, isFirst = false) {
 			if(!isFirst)	continue;
 			if(!sourceCache[tVl2].isEVal())	tVl2 = sourceCache[tVl2];
@@ -30480,7 +30483,7 @@ INSERT INTO wlb_doc_io VALUES('docUsersSet','tmpl','<body docProcLang="JavaLikeC
 						break;
 					}
 			}
-		}
+		}*/
 
 		return "<TD>"+SYS.strftime(mTime,"%d %m")+"</TD>"+
 			"<TD>"+SYS.strftime(mTime,"%H:%M:%S")+"</TD>"+
@@ -30505,7 +30508,7 @@ INSERT INTO wlb_doc_io VALUES('docAlarmsRep','tmpl','<body docProcLang="JavaLike
 <TABLE border="1" cellpadding="2" cellspacing="0" width="100%" class="data">
   <TR><TH colspan="5" align="left">Violations at <?dp return tr("Violations at %1").replace("%1",SYS.strftime(bTime)+" — "+SYS.strftime(time));?></TH></TR>
   <TR><TH>Date</TH><TH>Time</TH><TH>Source</TH><TH>Violation</TH><TH>Value</TH>
-   <?dp return "<TH>"+tr("Date")+"</TH><TH>"+tr("Time")+"</TH><TH>"+tr("Source")+"</TH><TH>"+tr("Violation")+"</TH><TH>"+tr("Value")+"</TH>"; ?>
+   <?dp return "<TH>"+tr("Date")+"</TH><TH>"+tr("Time")+"</TH><TH>"+tr("Source")+"</TH><TH>"+tr("Description")+"</TH><TH>"+tr("Violation")+"</TH>"; ?>
   </TR>
   <TR docAMess="@@messCat@@" docRevers="1">
 <?dp
@@ -30513,7 +30516,7 @@ INSERT INTO wlb_doc_io VALUES('docAlarmsRep','tmpl','<body docProcLang="JavaLike
 	tVl = "";
 
 	//From remote station
-	if(srcO.length == 4)
+	/*if(srcO.length == 4)
 		for(off2 = 0, isFirst = true; (tVl2=srcO[3].parse(0,":",off2)).length; tVl += (tVl.length?".":"")+tVl2, isFirst = false) {
 			if(!isFirst)	continue;
 			if(!sourceCache[tVl2].isEVal())	tVl2 = sourceCache[tVl2];
@@ -30526,7 +30529,7 @@ INSERT INTO wlb_doc_io VALUES('docAlarmsRep','tmpl','<body docProcLang="JavaLike
 						break;
 					}
 			}
-		}
+		}*/
 
 	return "<TD><center style=''white-space: nowrap;''>"+SYS.strftime(mTime,"%d %m")+"</center></TD>"+
 		"<TD><center style=''white-space: nowrap;''>"+SYS.strftime(mTime,"%H:%M:%S")+"</center></TD>"+
@@ -30804,7 +30807,7 @@ mValPrm = mVal.parse(0, ": "); mValDscr = mVal.parse(1, ": "); mValVal = mVal.pa
 srcO = mCat.match("^al(.+):([^\\.]+)|^(.*):(al|OP)");
 tVl = "";
 //From remote station
-if(srcO.length >= 4)
+/*if(srcO.length >= 4)
 	for(off2 = 0, isFirst = true; (tVl2=srcO[3].parse(0,":",off2)).length; tVl += (tVl.length?".":"")+tVl2, isFirst = false) {
 		if(!isFirst)	continue;
 		if(!sourceCache[tVl2].isEVal())	tVl2 = sourceCache[tVl2];
@@ -30817,7 +30820,7 @@ if(srcO.length >= 4)
 					break;
 				}
 		}
-	}
+	}*/
 
 if(tVl.length)	mValPrm = tVl + " > " + mValPrm;
 
@@ -30899,11 +30902,11 @@ INSERT INTO wlb_doc_io VALUES('docMessRep','text','Filter:',32,'','','lab_fltr',
 INSERT INTO wlb_doc_io VALUES('docAlarmsRep','dscr','The document is provided for generating a report of the violations. The document is the dynamic type, so you can specify the data time and depth. The document commonly uses and represents the messages structure "Violations". As a data source of this document is the message archive.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.7.1
+Version: 1.7.3
 License: GPLv2',32,'','','','Документ слугує для генерації звіту з порушень. Документ динамічного типу, відтак ви можете визначити час та глибину даних. Документ загалом використовує та представляє структуру повідомлень "Порушення". У якості джерела даних документу виступає архів повідомлень.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.7.1
+Версія: 1.7.3
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepDay','dscr','The document is provided for generating a day report of the hour-averaged values in view of the trends diagram and the data table. The document is initially the archival type but in time it is made dynamic also, so, depending from the execution mode, you can whether select a ready document from the archive or specify the data time and depth. The document commonly uses and represents the representative structure of the DAQ-template "Analog signal". As a data source of this document is the value archives of the DAQ-parameters.
 
@@ -30911,14 +30914,14 @@ Working in the primary archival mode performed with the 5 minutes period, when d
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored for the dynamization by: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 3.2.2
+Version: 3.2.6
 License: GPLv2',32,'','','','Документ слугує для генерації добового звіту середніх за годину значень у вигляді діаграми трендів та таблиці даних. Документ початково архівного типу, та з часом він зроблений і динамічним, відтак, залежно від режиму виконання, ви можете або обирати готові документи із архіву або визначити час та глибину даних. Документ загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал". У якості джерела даних документу виступають архіви значень DAQ-параметрів.
 
 Робота у первинному архівному режимі відбувається із періодом 5 хвилин, коли протягом години формується один запис-рядок. Останній запис-рядок закривається на п''ятій хвилині нової години (наприклад, 14:05) та розпочинається новий запис-рядок. Весь та завершений документ архівується на третій хвилині "Звітного часу (repHour)" наступного дня (наприклад, 09:03).
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано щодо динамізації: Еліор Турабоєв, ТОВ BLUE STAR GROUP
-Версія: 3.2.2
+Версія: 3.2.6
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepInstVals','dscr','The document is provided for generating a report of the instantaneous values in view of the trends diagram and the data table. The document is the dynamic type, so you can specify the data time and depth. The document commonly uses and represents the representative structure of the DAQ-template "Analog signal". As a data source of this document is the value archives of the DAQ-parameters.
 
@@ -30935,14 +30938,14 @@ Working in the primary archival mode performed with the 5 minutes period, when d
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored for the dynamization by: Elyor Turaboev, BLUE STAR GROUP Ltd
-Version: 3.2.4
+Version: 3.2.5
 License: GPLv2',32,'','','','Документ слугує для генерації місячного звіту середніх за добу значень у вигляді діаграми трендів та таблиці даних. Документ початково архівного типу, та з часом він зроблений і динамічним, відтак, залежно від режиму виконання, ви можете або обирати готові документи із архіву або визначити час та глибину даних. Документ загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал". У якості джерела даних документу виступають архіви значень DAQ-параметрів.
 
 Робота у первинному архівному режимі відбувається із періодом 5 хвилин, коли протягом доби формується один запис-рядок. Останній запис-рядок закривається на п''ятій хвилині нової доби (наприклад, 05 09:05) та розпочинається новий запис-рядок. Весь та завершений документ архівується на третій хвилині "Звітного часу (repHour)" наступного місяця (наприклад, 05 09:03).
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсоровано щодо динамізації: Еліор Турабоєв, ТОВ BLUE STAR GROUP
-Версія: 3.2.4
+Версія: 3.2.5
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docMessRep','dscr','The document is provided for generating a report of different sort messages together, including: "Violations", "User-operator actions" and "System". The document is the dynamic type, so you can specify the data time and depth. The document so commonly uses and represents the messages structures: "Violations", "User-operator actions" and "System". As a data source of this document is the message archive.
 
@@ -30950,14 +30953,14 @@ The document also provides a simple filtering for selected criteria: "Disabled",
 
 Author: Roman Savochenko <roman@oscada.org>
 Sponsored by: Ustijancev Michael
-Version: 1.5.4
+Version: 1.5.5
 License: GPLv2',32,'','','','Документ слугує для генерації звіту різного сорту повідомлень разом, включаючи: "Порушення", "Дії користувача-оператора" та "Системні". Документ динамічного типу, відтак ви можете визначити час та глибину даних. Документ загалом використовує та представляє структури повідомлень: "Порушення", "Дії користувача-оператора" та "Системні". У якості джерела даних документу виступає архів повідомлень.
 
 Документ також надає просту фільтрацію за обраним критерієм: "Вимкнено", "Дата та час (dttm)", "Рівень (lev)", "Параметр (prm)", "Опис (dscr)", "Значення (alrm)".
 
 Автор: Роман Савоченко <roman@oscada.org>
 Спонсорування: Устьянцев Михайло
-Версія: 1.5.4
+Версія: 1.5.5
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRep2WorkSh','dscr','The document is provided for generating a report of the hour values of up to 10 parameters for two working shift of day with the result sum for flows and related parameters. The document is the dynamic type, so you can specify the data time and depth (fixed). The document commonly uses and represents the representative structure of the DAQ-template "Analog signal". As a data source of this document is the value archives of the DAQ-parameters.
 
@@ -30973,11 +30976,11 @@ License: GPLv2',32,'','','','Документ слугує для генерац
 INSERT INTO wlb_doc_io VALUES('docUsersSet','dscr','The document is provided for generating a report of the user interruptions. The document is the dynamic type, so you can specify the data time and depth. The document commonly uses and represents the messages structure "User-operator actions". As a data source of this document is the message archive.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.8.3
+Version: 1.8.4
 License: GPLv2',32,'','','','Документ слугує для генерації звіту з втручань користувача. Документ динамічного типу, відтак ви можете визначити час та глибину даних. Документ загалом використовує та представляє структуру повідомлень "Дії користувача-оператора". У якості джерела даних документу виступає архів повідомлень.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.8.3
+Версія: 1.8.4
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepDay','doc','',40,'','','doc','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepMonth','doc','',40,'','','doc','','','','','','','');
@@ -31001,7 +31004,7 @@ Manually entered data is stored or traditionally in an archive of values, with o
 The message archiver of the module FSArch must be set for the next attributes to correct work perform together this document: set "Prevent duplicates", "Consider duplicates and prevent, for equal time, category, level" and set "Time size of the archive files" to 3660 days. The module DBArch must work without such kind specific.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 1.3.7
+Version: 1.3.8
 License: GPLv2',32,'','','','Документ слугує для генерації добового звіту місячних значень у вигляді діаграми трендів та таблиці даних. Документ динамічного типу. Документ загалом використовує та представляє представницьку структуру DAQ-шаблону "Аналоговий сигнал". У якості джерела даних документу виступають переважно архіви значень DAQ-параметрів.
 
 Документом вперше запроваджено ручне введення архівних значень великого інтервалу часу вимірювання, яким у цьому випадку є місяць, як недетермінований інтервал. Найбільшу актуальність ця функція становить для лічильників, які з тієї або іншої причини неможливо підключити до системи прямо, із безперервним вимірюванням або періодичним вивантаженням ділянок архіву. Визначення параметру до ручного вводу здійснюється встановленням постійної isMan відповідного параметру, що вмикає елементи форми нагорі документу, за відповідних прав ("root" або у групі "ITW"), та доступ до даних для таблиці та тренду суворо за інтервалом документу — місяць, як і їх введення.
@@ -31015,7 +31018,7 @@ License: GPLv2',32,'','','','Документ слугує для генерац
 Архіватор повідомлень модуля FSArch має бути встановлено у наступних атрибутах для здійснення коректної роботи разом із цим документом: встановити "Запобігати дублікатам", "Вважати дублікатами та запобігати, для рівного часу, категорії, рівня" та встановити "Розмір файлів за часом" у 3660 діб. Модуль DBArch має працювати без такого роду специфіки.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 1.3.7
+Версія: 1.3.8
 Ліцензія: GPLv2','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepYear','evProc','',32,'','','','','','','','','','');
 INSERT INTO wlb_doc_io VALUES('docRepYear','owner','root:ITW',32,'','','lab_set','','','','','','','');
@@ -31486,7 +31489,7 @@ INSERT INTO wlb_Main_incl VALUES('ElViewGraph','mode','/wlb_originals/wdg_Text',
 INSERT INTO wlb_Main_incl VALUES('ElViewGraph','trClr','/wlb_originals/wdg_ElFigure',-1,'name;geomX;geomY;geomW;geomH;geomZ;lineWdth;lineClr;elLst;');
 INSERT INTO wlb_Main_incl VALUES('ElViewGraph','lb_ed','/wlb_originals/wdg_Text',-1,'name;geomX;geomY;geomW;geomH;geomZ;font;color;alignment;text;');
 INSERT INTO wlb_Main_incl VALUES('ElViewGraph','lb_sfr','/wlb_originals/wdg_Text',-1,'name;geomX;geomW;geomH;geomZ;font;color;wordWrap;alignment;text;');
-INSERT INTO wlb_Main_incl VALUES('ElViewGraph','lb_val','/wlb_originals/wdg_Text',-1,'name;geomX;geomY;geomW;geomH;font;color;alignment;text;numbArg;arg0tp;arg0val;arg0cfg;');
+INSERT INTO wlb_Main_incl VALUES('ElViewGraph','lb_val','/wlb_originals/wdg_Text',-1,'name;geomX;geomY;geomW;geomH;font;color;wordWrap;alignment;text;numbArg;arg0tp;arg0val;arg0cfg;');
 INSERT INTO wlb_Main_incl VALUES('prescrRunSimple','prog','/wlb_originals/wdg_Document',-1,'name;active;geomX;geomY;geomW;geomH;geomZ;style;tmpl;doc;font;time;');
 INSERT INTO wlb_Main_incl VALUES('prescrRunSimple','title','/wlb_originals/wdg_Text',-1,'name;geomX;geomY;geomW;geomH;geomZ;font;alignment;text;');
 INSERT INTO wlb_Main_incl VALUES('prescrRunSimple','btPass','/wlb_originals/wdg_FormEl',-1,'name;active;geomX;geomY;geomW;geomH;geomZ;tipTool;elType;img;font;');
