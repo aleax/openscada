@@ -1709,7 +1709,7 @@ string Func::getValS( TValFunc *io, RegW &rg )
 	    case Reg::String:	return *rg.val().s;
 	    case Reg::Var:	return io->getS(rg.val().io);
 	    case Reg::PrmAttr:	return rg.val().pA->at().getS();
-	    case Reg::Obj:	return (rg.val().pA->at().objName() != "EVAL") ? rg.val().o->at().getStrXML() : EVAL_STR;
+	    case Reg::Obj:	return (rg.val().pA->at().objName() != "EVAL") ? rg.val().o->at().getStr() : EVAL_STR;
 	    default:	break;
 	}
     else return getVal(io,rg).getS();
@@ -2082,7 +2082,7 @@ void Func::exec( TValFunc *val, const uint8_t *cprg, ExecData &dt )
 				    for(unsigned iRg = 0; iRg < mRegs.size(); ++iRg)
 					if(iRg != ptr->r && reg[iRg].type() == Reg::Obj && !reg[iRg].vConst() && mRegs[iRg]->name().empty() &&
 						reg[iRg].val().o->at().objName().find("TCntrNode") == 0 &&
-						reg[iRg].val().o->at().getStrXML() == reg[ptr->r].val().o->at().getStrXML())
+						reg[iRg].val().o->at().getStr() == reg[ptr->r].val().o->at().getStr())
 					    reg[iRg] = EVAL_REAL;
 				}
 

@@ -558,7 +558,7 @@ string TVal::getS( int64_t *tm, bool sys )
 	case TFld::Integer:	{ int64_t vl = getI(tm,sys); return (vl!=EVAL_INT)  ? ll2s(vl) : EVAL_STR; }
 	case TFld::Real:	{ double vl = getR(tm,sys); return (vl!=EVAL_REAL) ? r2s(vl) : EVAL_STR; }
 	case TFld::Boolean:	{ char vl = getB(tm,sys); return (vl!=EVAL_BOOL) ? i2s((bool)vl) : EVAL_STR; }
-	case TFld::Object:	return (getO().at().objName()!="EVAL") ? getO().at().getStrXML() : EVAL_STR;
+	case TFld::Object:	return (getO().at().objName()!="EVAL") ? getO().at().getStr() : EVAL_STR;
 	case TFld::String: {
 	    setReqFlg(true);
 	    //Get from archive
@@ -701,7 +701,7 @@ void TVal::setS( const string &value, int64_t tm, bool sys )
 	case TFld::Real:	setR((value!=EVAL_STR) ? s2r(value) : EVAL_REAL, tm, sys);	break;
 	case TFld::Boolean:	setB((value!=EVAL_STR) ? (bool)s2i(value) : EVAL_BOOL, tm, sys);	break;
 	case TFld::Object:
-	    setO((value!=EVAL_STR) ? TVarObj::parseStrXML(value,NULL,getO(NULL,true)) : new TEValObj(), tm, sys);
+	    setO((value!=EVAL_STR) ? TVarObj::parseStr(value,getO(NULL,true)) : new TEValObj(), tm, sys);
 	    break;
 	case TFld::String: {
 	    //Set value to config

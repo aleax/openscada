@@ -1,3 +1,16 @@
+2026-06-22 Roman (stable)
+- !!:FIX:LibsDB.vcaBase: Fixing generation the common report.
+    !:FIX:wlb_Main.storeHouse: Moving of forming colLists of the selectable items from lists of the filters to formation
+	before the representing.
+    FIX: Preventing of spare using celO.fltr in NULL.
+- !!!!:SYS,TFunction,TVal,DAQ.JavaLikeCalc,UI.VCAEngine: Implementing the builtin support JSON for the TVarObj and TArrayObj objects,
+    with the UserAPI functions SYS.obj2str() and SYS.str2obj(),
+    and the objects implicit conversion to string and back switched to JSON for generic objects and arrays.
+- SYS: The Variant ShieldSymb of the function strDecode() added of decoding \uXXXX to UTF8.
+- FIX:UI.WebVision:  Prevention of the VCA-Session change at resetting the previous user (restarting browser),
+    that is using the module's session at its presence for the identification.
+
+
 2026-06-06 Roman (stable)
 - LibsDB.OscadaLibs:
     !!!!:tmplib_LowDevLib.1W: Finishing implementation DS2438 with writing and conditional requesting.

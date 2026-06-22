@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tfunction.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -586,8 +586,8 @@ string TValFunc::getS( unsigned id )
 	case IO::Integer: { int64_t tvl = getI(id);return (tvl!=EVAL_INT) ? ll2s(tvl) : EVAL_STR; }
 	case IO::Real:	  { double tvl = getR(id); return (tvl!=EVAL_REAL) ? r2s(tvl) : EVAL_STR; }
 	case IO::Boolean: { char tvl = getB(id);   return (tvl!=EVAL_BOOL) ? i2s((bool)tvl) : EVAL_STR; }
-	case IO::Object:  { AutoHD<TVarObj> tvl = getO(id); return (tvl.at().objName() == "EVAL") ? EVAL_STR : tvl.at().getStrXML(); }
-	//case IO::Object:  return getO(id).at().getStrXML();
+	case IO::Object:  { AutoHD<TVarObj> tvl = getO(id); return (tvl.at().objName() == "EVAL") ? EVAL_STR : tvl.at().getStr(); }
+	//case IO::Object:  return getO(id).at().getStr();
 	case IO::String: {
 	    mRes.lock();
 	    string tvl(mVal[id].val.s->data(), mVal[id].val.s->size());
@@ -672,7 +672,7 @@ void TValFunc::setS( unsigned id, const string &val )
 	case IO::Real:		setR(id, (val!=EVAL_STR) ? s2r(val) : EVAL_REAL);	break;
 	case IO::Boolean:	setB(id, (val!=EVAL_STR) ? (bool)s2i(val) : EVAL_BOOL);	break;
 	case IO::Object:
-	    setO(id, (val!=EVAL_STR) ? TVarObj::parseStrXML(val,NULL,*mVal[id].val.o) : new TEValObj());
+	    setO(id, (val!=EVAL_STR) ? TVarObj::parseStr(val,*mVal[id].val.o) : new TEValObj());
 	    break;
 	case IO::String:
 	    mRes.lock();
@@ -733,7 +733,7 @@ void TValFunc::setO( unsigned id, AutoHD<TVarObj> val )
 {
     if(id >= mVal.size()) throw TError("ValFnc", _("%s: Error with ID or IO %d!"), "setO()", id);
     switch(mVal[id].tp) {
-	case IO::String:	setS(id, val.at().getStrXML());	break;
+	case IO::String:	setS(id, val.at().getStr());	break;
 	case IO::Integer: case IO::Real: case IO::Boolean:
 				setB(id, true);			break;
 	case IO::Object:

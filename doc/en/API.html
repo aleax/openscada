@@ -2463,8 +2463,12 @@ Error values for the different data types (definition):
 <li> <i>virtual void propSet( const string &amp;id, TVariant val );</i> — Set the object property with an ID <i>id</i> to the value <i>val</i>.</li>
 <li> <i>void propSet( const string &amp;ids, char sep, TVariant val );</i> — Set the object hierarchical property with a path <i>ids</i> and separator <i>sep</i> to the value <i>val</i>.</li>
 <li> <i>void propClear( const string &amp;ids = "" );</i> — Property <i>ids</i> clear or all properties clear for empty <i>ids</i>.</li>
-<li> <i>virtual string getStrXML( const string &amp;oid = "" );</i> — Conversion of the contents of the object in the XML flow.</li>
-<li> <i>static AutoHD&lt;TVarObj&gt; parseStrXML( const string &amp;str, XMLNode *nd = NULL, AutoHD&lt;TVarObj&gt; prev = NULL );</i> — Backward serialization for XML-stream to object.</li>
+<li> <i>string getStr( const string &amp;tp = "" );</i> — Conversion-serialisation contents of the object to the XML stream for <i>tp</i> in "xml" or not the generic object and not array; else to JSON.</li>
+<li> <i>virtual string getStrXML( const string &amp;oid = "" );</i> — Conversion-serialisation contents of the object to the XML stream.</li>
+<li> <i>virtual string getStrJSON( TVariant *it = NULL, unsigned lev = 0 );</i> — Conversion-serialisation contents of the object to the JSON stream.</li>
+<li> <i>static AutoHD&lt;TVarObj&gt; parseStr( const string &amp;str, AutoHD&lt;TVarObj&gt; prev = NULL );</i> — Deserialization the stream <i>str</i> to the object firstly from JSON and at an error to XML.</li>
+<li> <i>static AutoHD&lt;TVarObj&gt; parseStrXML( const string &amp;str, XMLNode *nd = NULL, AutoHD&lt;TVarObj&gt; prev = NULL );</i> — Deserialization the XML-stream <i>str</i> to the object.</li>
+<li> <i>static AutoHD&lt;TVarObj&gt; parseStrJSON( const string &amp;str, AutoHD&lt;TVarObj&gt; prev = NULL );</i> — Deserialization the JSON-stream <i>str</i> to the object.</li>
 <li> <i>virtual TVariant funcCall( const string &amp;id, vector&lt;TVariant&gt; &amp;prms );</i> — Call of the object function with the ID <i>id</i> and with the parameters <i>prms</i>.</li></ul>
 <h2><span class="mw-headline" id="Control_Interface_and_dynamic_tree_of_program_objects"><span class="mw-headline-number">14</span> <span id="CntrNode" title="#CntrNode">Control Interface and dynamic tree of program objects</span></span></h2>
 <p>For complete coverage of the key components of the program by the network of objects the same structure, the object of the dynamic tree's node <a href="#TCntrNode">#TCntrNode</a> is provided. The object provides the following functions:

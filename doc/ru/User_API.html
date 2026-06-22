@@ -478,8 +478,10 @@
 <li> "*/2 * * * *" — for minutes: 0,2,4,...,56,58;</li>
 <li> "* 2-4 * * *" — for any minutes in hours from 2 to 4(include).</li></ul>
 </li>
+<li><i>string obj2str( TVarObj obj, string type = "json" );</i> — Conversion-serialisation contents of the object <i>obj</i> to the XML stream for <i>type</i> in "xml" or not the generic object and not array; else to JSON.</li>
 <li><i>string time2str( real tm, bool inParts = true );</i> — Converts the time interval <i>tm</i> in seconds to human string like "1hour 23minutes 10s" at setting <i>inParts</i> or "1.5 hour" else.</li>
 <li><i>string cpct2str( real cnt );</i> — Converts the capacity <i>cnt</i> in bytes to the human representing string.</li>
+<li><i>TVarObj str2obj( string str );</i> — Deserialization the stream <i>str</i> to the object firstly from JSON and at an error to XML.</li>
 <li><i>string str2time( string val, bool inParts = true );</i> — Converts the human representing relative time <i>val</i> of the function <i>time2str()</i> to the time in seconds, with parsing parts at setting <i>inParts</i>.</li>
 <li><i>string strFromCharCode( int char1, int char2, int char3, ... );</i> — creates a string from symbol codes <i>char1</i>, <i>char2</i> ... <i>charN</i>.</li>
 <li><i>string strFromCharUTF([string type = "UTF-8",] int char1, int char2, int char3, ...);</i> — creates a string from UTF symbols <i>char1</i>, <i>char2</i> ... <i>charN</i>. These types of the symbol are supported: UTF-8, UTF-16, UTF-16LE, UTF-16BE, UTF-32, UTF-32LE, UTF-32BE.</li>
@@ -505,7 +507,7 @@
 <dl><dd>"PathEl", "HttpURL", "Custom" — symbols like "%NN" to the binary represent;</dd>
 <dd>"Base64" — same from Base 64;</dd>
 <dd>"Bin" — the binary string to ASCII bytes ("XX XX XX XX ..   A.b.c.."), <i>opt</i> points to the separator or "&lt;text&gt;" for enable the offset to the left and the text part to the right;</dd>
-<dd>"ShieldSymb" — shielded symbols like to '\n', '\r', ..., '\0NNN', '\xNN' to the binary represent.</dd></dl>
+<dd>"ShieldSymb" — shielded symbols like to '\n', '\r', ..., '\0NNN', '\xNN', '\uXXXX' to the binary represent.</dd></dl>
 </li></ul>
 <h2><span class="mw-headline" id="Any_object_.28TCntrNode.29_of_OpenSCADA_objects_tree_.28SYS..2A.29"><span class="mw-headline-number">4</span> <span id="TCntrNode" title="#TCntrNode">Any object (TCntrNode) of OpenSCADA objects tree (SYS.*)</span></span></h2>
 <p>Object functions:

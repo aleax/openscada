@@ -160,8 +160,13 @@ class TVarObj
 	void propSet( const string &ids, char sep, TVariant val );	//Set hierarchical by separator or path for <sep>=0
 	void propClear( const string &ids = "" );
 
+	string getStr( const string &tp = "" );
 	virtual string getStrXML( const string &oid = "" );
+	virtual string getStrJSON( TVariant *it = NULL, unsigned lev = 0 );
+
+	static AutoHD<TVarObj> parseStr( const string &str, AutoHD<TVarObj> prev = NULL );
 	static AutoHD<TVarObj> parseStrXML( const string &str, XMLNode *nd = NULL, AutoHD<TVarObj> prev = NULL );
+	static AutoHD<TVarObj> parseStrJSON( const string &str, AutoHD<TVarObj> prev = NULL );
 
 	virtual TVariant funcCall( const string &id, vector<TVariant> &prms );
 
@@ -210,6 +215,7 @@ class TArrayObj : public TVarObj
 	void propSet( const string &id, TVariant val );
 
 	string getStrXML( const string &oid = "" );
+	string getStrJSON( TVariant *it = NULL, unsigned lev = 0 );
 	static AutoHD<TVarObj> parseStrXML( XMLNode *nd = NULL );
 
 	TVariant funcCall( const string &id, vector<TVariant> &prms );

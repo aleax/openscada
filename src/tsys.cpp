@@ -1729,6 +1729,12 @@ string TSYS::strDecode( const string &in, TSYS::Code tp, const string &opt )
 			    { sout += (char)strtol(in.substr(iSz+2,2).c_str(),NULL,16); iSz += 2; }
 			    else sout += in[iSz+1];
 			    break;
+			case 'u':
+			    if(Mess->isUTF8() && (iSz+5) < (int)in.size() &&
+				isxdigit(in[iSz+2]) && isxdigit(in[iSz+3]) && isxdigit(in[iSz+4]) && isxdigit(in[iSz+5]))
+			    { sout += TMess::setUTF8(strtol(in.substr(iSz+2,4).c_str(),NULL,16)); iSz += 4; }
+			    else sout += in[iSz+1];
+			    break;
 			default:
 			    if((iSz+3) < (int)in.size() && in[iSz+1] >= '0' && in[iSz+1] <= '7' &&
 							    in[iSz+2] >= '0' && in[iSz+2] <= '7' &&
@@ -3151,10 +3157,19 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 
     // int cron( string cronreq, int base = 0 ) - returns the time, planned in the format of the standard Cron <cronreq>,
     //      beginning from basic time <base> or from the current, if the basic is not specified
-    //  cronreq - shedule in standard Cron format
-    //  base - base time
+    //  cronreq - shedule in standard Cron format;
+    //  base - base time.
     if(iid == "cron" && prms.size())
 	return (int64_t)cron(prms[0].getS(), (prms.size()>=2) ? prms[1].getI() : 0);
+
+    // string obj2str( TVarObj obj, string type = "json" ) - serialize the object <obj> to <type>.
+    //  obj - TVarObj object;
+    //  type - type of representing (json, xml).
+    if(iid == "obj2str" && prms.size() && prms[0].type() == TVariant::Object) {
+	AutoHD<TVarObj> obj = prms[0].getO();
+	if(obj.freeStat()) return "";
+	return obj.at().getStr((prms.size()>1)?prms[1].getS():"");
+    }
 
     // string time2str( real tm, bool inParts = true ) - converts the time interval <tm> in seconds to human string
     //    like "1hour 23minutes 10s" at setting <inParts> or "1.5 hour" else.
@@ -3173,6 +3188,11 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	if(Mess->translDyn()) trCtx.hold(user_lang);
 	return cpct2str(prms[0].getR());
     }
+
+    // TVarObj str2obj( string str ) - deserialize the object from string <str>.
+    //  str - string of the object whether in JSON or XML.
+    if(iid == "str2obj" && prms.size() && prms[0].type() == TVariant::String)
+	return TVarObj::parseStr(prms[0].getS());
 
     // string str2time( string val, bool inParts = true ) - converts the human representing relative time <val>
     //    of the function time2str() to the time in seconds, with parsing parts at setting <inParts>.

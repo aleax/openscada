@@ -236,7 +236,7 @@ string TVariant::getS( ) const
 	case Integer:	{ int64_t tvl = getI();return (tvl==EVAL_INT) ? EVAL_STR : ll2s(tvl); }
 	case Real:	{ double tvl = getR(); return (tvl==EVAL_REAL) ? EVAL_STR : r2s(tvl); }
 	case Boolean:	{ char tvl = getB();   return (tvl==EVAL_BOOL) ? EVAL_STR : i2s(tvl); }
-	case Object:	{ AutoHD<TVarObj> tvl = getO(); return (tvl.at().objName() == "EVAL") ? EVAL_STR : tvl.at().getStrXML(); }
+	case Object:	{ AutoHD<TVarObj> tvl = getO(); return (tvl.at().objName() == "EVAL") ? EVAL_STR : tvl.at().getStr(); }
 	case String:
 	    if(mStdString)	return *val.s;
 	    if(mSize < sizeof(val.sMini)) return string(val.sMini, mSize);
@@ -333,7 +333,7 @@ void TVariant::setS( const string &ivl )
 	case Integer:	setI((ivl==EVAL_STR) ? EVAL_INT : s2ll(ivl));	break;
 	case Real:	setR((ivl==EVAL_STR) ? EVAL_REAL : s2r(ivl));	break;
 	case Boolean:	setB((ivl==EVAL_STR) ? EVAL_BOOL : (bool)s2i(ivl));	break;
-	case Object:	setO((ivl==EVAL_STR) ? AutoHD<TVarObj>(new TEValObj()) : TVarObj::parseStrXML(ivl,NULL,getO())); break;
+	case Object:	setO((ivl==EVAL_STR) ? AutoHD<TVarObj>(new TEValObj()) : TVarObj::parseStr(ivl,getO())); break;
 	default: break;
     }
 }
@@ -442,6 +442,11 @@ void TVarObj::propClear( const string &ids )
     dataM.unlock();
 }
 
+string TVarObj::getStr( const string &tp )
+{
+    return (tp == "xml" || (objName() != "object" && objName() != "array")) ? getStrXML() : getStrJSON();
+}
+
 string TVarObj::getStrXML( const string &oid )
 {
     string nd("<TVarObj");
@@ -462,6 +467,39 @@ string TVarObj::getStrXML( const string &oid )
     nd += "</TVarObj>\n";
 
     return nd;
+}
+
+string TVarObj::getStrJSON( TVariant *it, unsigned lev )
+{
+    if(it) {
+	if(it->isEVal()) return "null";
+	switch(it->type()) {
+	    case TVariant::String: return "\""+TSYS::strEncode(it->getS(),TSYS::ShieldSymb,"\\\"\b\f\n\r\t")+"\"";
+	    case TVariant::Boolean:return it->getB() ? "true" : "false";
+	    case TVariant::Object: return it->getO().at().getStrJSON(NULL, lev+1);
+	    default: return it->getS();
+	}
+	return "";
+    }
+
+    string nd("{");
+
+    dataM.lock();
+    bool notFirst = false;
+    for(map<string,TVariant>::iterator ip = mProps.begin(); ip != mProps.end(); ++ip, notFirst = true)
+	nd = nd + (notFirst?",":"")+"\n"+string(2*(lev+1),' ')+
+		"\""+TSYS::strEncode(ip->first,TSYS::ShieldSymb,"\\\"\b\f\n\r\t")+"\": "+getStrJSON(&(ip->second), lev);
+    dataM.unlock();
+    nd = nd + (notFirst?"\n":"") + string(2*lev,' ')+"}";
+
+    return nd;
+}
+
+AutoHD<TVarObj> TVarObj::parseStr( const string &str, AutoHD<TVarObj> prev )
+{
+    AutoHD<TVarObj> obj = TVarObj::parseStrJSON(str, prev);
+    if(obj == prev) obj = TVarObj::parseStrXML(str, NULL, prev);
+    return obj;
 }
 
 AutoHD<TVarObj> TVarObj::parseStrXML( const string &str, XMLNode *nd, AutoHD<TVarObj> prev )
@@ -495,6 +533,86 @@ AutoHD<TVarObj> TVarObj::parseStrXML( const string &str, XMLNode *nd, AutoHD<TVa
     else if(TSYS::strParse(nd->name(),0,":") == "XMLNodeObj")	return XMLNodeObj::parseStrXML(nd);
 
     return prev;
+}
+
+AutoHD<TVarObj> TVarObj::parseStrJSON( const string &str, AutoHD<TVarObj> prev )
+{
+    TVarObj *rootO = NULL;
+    vector<TVarObj*> objs;
+    unsigned pos = 0, posB = 0;
+    string propNm;
+    TVariant propVl;
+
+    try {
+	for( ; pos < str.size(); ++pos)
+	    if(isspace(str[pos])) ;
+	    else if(rootO && objs.empty()) throw TError("TVarObj", _("No opened dictionary - spare closing. Pos: %u"), pos);
+	    //Opening
+	    else if(str[pos] == '{' || str[pos] == '[') {
+		TVarObj *tObj = (str[pos] == '{') ? new TVarObj : new TArrayObj;
+		if(!rootO) rootO = tObj;
+		else if(objs.size()) {
+		    if(objs.back()->objName() == "array") ((TArrayObj*)objs.back())->arSet(-1, tObj);
+		    else objs.back()->mProps[propNm] = tObj;
+		    propNm = "";
+		}
+		objs.push_back(tObj);
+	    }
+	    //Closing
+	    else if(str[pos] == '}' || str[pos] == ']') {
+		if(str[pos] == '}' && objs.back()->objName() != "object") throw TError("TVarObj", _("Closing not dictionary. Pos: %u"), pos);
+		if(str[pos] == ']' && objs.back()->objName() != "array") throw TError("TVarObj", _("Closing not list. Pos: %u"), pos);
+		objs.pop_back();
+	    }
+	    else if(!rootO) throw TError("TVarObj", _("No opening global container. Pos: %u"), pos);
+	    else if(str[pos] == ',') ;
+	    //Property name or string value
+	    else if(str[pos] == '"') {
+		// ... name
+		for(posB = ++pos; pos < str.size() && (str[pos] != '\"' || str[pos-1] == '\\'); ++pos) ;
+		if(pos >= str.size()) throw TError("TVarObj", _("Unexpected end."));
+		propVl = TSYS::strDecode(str.substr(posB,pos-posB), TSYS::ShieldSymb);
+
+		if(propNm.empty() && objs.back()->objName() != "array") {
+		    if(propVl.getS().empty()) throw TError("TVarObj", _("Empty attribute name. Pos: %u"), posB);
+		    propNm = propVl.getS();
+
+		    for(++pos; pos < str.size() && isspace(str[pos]); ++pos) ;
+		    if(pos >= str.size()) throw TError("TVarObj", _("Unexpected end."));
+		    if(str[pos] != ':') throw TError("TVarObj", _("Wrong delimiter ':' in a property '%s'. Pos: %u"), propNm.c_str(), pos);
+		}
+		// ... string value
+		else {
+		    if(objs.back()->objName() == "array") ((TArrayObj*)objs.back())->arSet(-1, propVl);
+		    else objs.back()->mProps[propNm] = propVl;
+		    propNm = "";
+		}
+	    }
+	    //Not quoted values
+	    else {
+		for(posB = pos; pos < str.size() && !isspace(str[pos]) && str[pos] != ',' && str[pos] != '}' && str[pos] != ']'; ++pos) ;
+		if(pos >= str.size()) throw TError("TVarObj", _("Unexpected end."));
+		propVl = str.substr(posB, pos-posB); --pos;
+		if(TRegExp("^[+-]?\\d+$").test(propVl.getS()))
+		    propVl = s2i(propVl.getS());
+		else if(TRegExp("^[+-]?\\d+\\.?\\d*[eE]?[+-]?\\d*$").test(propVl.getS()))
+		    propVl = s2r(propVl.getS());
+		else if(propVl.getS() == "true")  propVl = true;
+		else if(propVl.getS() == "false") propVl = false;
+		else if(propVl.getS() == "null")  propVl = EVAL_STR;
+
+		if(objs.back()->objName() == "array") ((TArrayObj*)objs.back())->arSet(-1, propVl);
+		else objs.back()->mProps[propNm] = propVl;
+		propNm = "";
+	    }
+
+	if(objs.size()) throw TError("TVarObj", _("Not closed %d."), objs.size());
+    }
+    catch(TError &err) {
+	if(rootO) mess_warning("TVarObj", _("Error JSON parsing. %s"), err.mess.c_str());
+    }
+
+    return rootO ? AutoHD<TVarObj>(rootO) : prev;
 }
 
 TVariant TVarObj::funcCall( const string &id, vector<TVariant> &prms )
@@ -605,10 +723,10 @@ AutoHD<TVarObj> TArrayObj::parseStrXML( XMLNode *nd )
 	XMLNode *cNd = nd->childGet(iCh);
 	string p = cNd->attr("p");
 	TVariant vl;
-	if(cNd->name() == "str")		vl = cNd->text();
-	else if(cNd->name() == "int")		vl = (int64_t)s2ll(cNd->text());
-	else if(cNd->name() == "real")		vl = s2r(cNd->text());
-	else if(cNd->name() == "bool")		vl = (char)s2i(cNd->text());
+	if(cNd->name() == "str")	vl = cNd->text();
+	else if(cNd->name() == "int")	vl = (int64_t)s2ll(cNd->text());
+	else if(cNd->name() == "real")	vl = s2r(cNd->text());
+	else if(cNd->name() == "bool")	vl = (char)s2i(cNd->text());
 	else vl = TVarObj::parseStrXML("", cNd);
 	if(!vl.isNull()) {
 	    if(p.size()) rez->mProps[p] = vl;
@@ -616,6 +734,22 @@ AutoHD<TVarObj> TArrayObj::parseStrXML( XMLNode *nd )
 	}
     }
     return rez;
+}
+
+string TArrayObj::getStrJSON( TVariant *it, unsigned lev )
+{
+    if(it) return TVarObj::getStrJSON(it, lev);
+
+    string nd("[");
+
+    dataM.lock();
+    bool notFirst = false;
+    for(vector<TVariant>::iterator ip = mEls.begin(); ip != mEls.end(); ++ip, notFirst = true)
+	nd = nd + (notFirst?",":"") + "\n" + string(2*(lev+1),' ')+getStrJSON(&(*ip), lev);
+    dataM.unlock();
+    nd = nd + (notFirst?"\n":"") + string(2*lev,' ')+"]";
+
+    return nd;
 }
 
 TVariant TArrayObj::funcCall( const string &id, vector<TVariant> &prms )

@@ -477,8 +477,10 @@
 <li> "*/2 * * * *" — для хвилин: 0,2,4,...,56,58;</li>
 <li> "* 2-4 * * *" — для будь якої хвилини у годинах від 2 до 4(включно).</li></ul>
 </li>
+<li><i>string obj2str( TVarObj obj, string type = "json" );</i> — Перетворення-серіалізація вмісту об'єкту <i>obj</i> у XML потік для <i>type</i> в "xml" або не загальний об'єкт і не масив; інакше у JSON.</li>
 <li><i>string time2str( real tm, bool inParts = true );</i> — Перетворює інтервал часу <i>tm</i> в секундах у людський рядок на кшталт "1година 23хвилини 10с" при встановлені <i>inParts</i> або "1.5 година" інакше.</li>
 <li><i>string cpct2str( real cnt );</i> — Перетворює обсяг <i>cnt</i> в байтах у рядок людського представлення.</li>
+<li><i>TVarObj str2obj( string str );</i> — Десеріалізація потоку <i>str</i> у об'єкт спочатку із JSON і за помилки у XML.</li>
 <li><i>string str2time( string val, bool inParts = true );</i> — Перетворює відносний час людського представлення <i>val</i> функції <i>time2str()</i> у час в секундах, із розбором частин при встановлені <i>inParts</i>.</li>
 <li><i>string strFromCharCode( int char1, int char2, int char3, ... );</i> — створює рядок з кодів символів <i>char1</i>, <i>char2</i> ... <i>charN</i>.</li>
 <li><i>string strFromCharUTF([string type = "UTF-8",] int char1, int char2, int char3, ...);</i> — створює рядок з UTF символів <i>char1</i>, <i>char2</i> ... <i>charN</i>. Наступні типи символу підтримуються: UTF-8, UTF-16, UTF-16LE, UTF-16BE, UTF-32, UTF-32LE, UTF-32BE.</li>
@@ -504,7 +506,7 @@
 <dl><dd>"PathEl", "HttpURL", "Custom" — символи вигляду "%NN" у бінарне представлення;</dd>
 <dd>"Base64" — відповідно з Base 64;</dd>
 <dd>"Bin" — бінарний рядок у ASCII байти ("XX XX XX XX ..   A.b.c.."), <i>opt</i> вказує на роздільник або "&lt;text&gt;", для включення зміщення ліворуч та текстової частини праворуч;</dd>
-<dd>"ShieldSymb" — захищені символи на кшталт '\n', '\r', ..., '\0NNN', '\xNN' у бінарне представлення.</dd></dl>
+<dd>"ShieldSymb" — захищені символи на кшталт '\n', '\r', ..., '\0NNN', '\xNN', '\uXXXX' у бінарне представлення.</dd></dl>
 </li></ul>
 <h2><span class="mw-headline" id=".D0.91.D1.83.D0.B4.D1.8C_.D1.8F.D0.BA.D0.B8.D0.B9_.D0.BE.D0.B1.27.D1.94.D0.BA.D1.82_.28TCntrNode.29_.D0.B4.D0.B5.D1.80.D0.B5.D0.B2.D0.B0_OpenSCADA_.28SYS..2A.29"><span class="mw-headline-number">4</span> <span id="TCntrNode" title="#TCntrNode">Будь який об'єкт (TCntrNode) дерева OpenSCADA (SYS.*)</span></span></h2>
 <p>Функції об'єкту:

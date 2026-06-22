@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.VCAEngine file: widget.cpp
 /***************************************************************************
- *   Copyright (C) 2006-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2006-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -1837,7 +1837,7 @@ string Attr::getS( bool sys )
 	case TFld::Integer:	{ int64_t tvl = getI(sys); return (tvl != EVAL_INT) ? ll2s(tvl) : EVAL_STR; }
 	case TFld::Real:	{ double tvl = getR(sys); return (tvl != EVAL_REAL) ? r2s(tvl) : EVAL_STR; }
 	case TFld::Boolean:	{ char tvl = getB(sys); return (tvl != EVAL_BOOL) ? i2s((bool)tvl) : EVAL_STR; }
-	case TFld::Object:	{ AutoHD<TVarObj> tvl = getO(sys); return (tvl.at().objName() != "EVAL") ? tvl.at().getStrXML() : EVAL_STR; }
+	case TFld::Object:	{ AutoHD<TVarObj> tvl = getO(sys); return (tvl.at().objName() != "EVAL") ? tvl.at().getStr() : EVAL_STR; }
 	case TFld::String: {
 	    owner()->mtxAttr().lock();
 	    string tvl = *mVal.s;
@@ -1928,7 +1928,7 @@ void Attr::setS( const string &val, bool strongPrev, bool sys )
 	case TFld::Real:	setR((val!=EVAL_STR) ? s2r(val) : EVAL_REAL, strongPrev, sys);	break;
 	case TFld::Boolean:	setB((val!=EVAL_STR) ? (bool)s2i(val) : EVAL_BOOL, strongPrev, sys);	break;
 	case TFld::Object:
-	    setO((val!=EVAL_STR) ? TVarObj::parseStrXML(val,NULL,getO()) : AutoHD<TVarObj>(new TEValObj), strongPrev, sys);
+	    setO((val!=EVAL_STR) ? TVarObj::parseStr(val,getO()) : AutoHD<TVarObj>(new TEValObj), strongPrev, sys);
 	    break;
 	case TFld::String: {
 	    owner()->mtxAttr().lock();
@@ -2025,7 +2025,7 @@ void Attr::setO( AutoHD<TVarObj> val, bool strongPrev, bool sys )
 {
     if(flgGlob()&Attr::OnlyRead)	return;
     switch(fld().type()) {
-	case TFld::String:	setS(val.at().getStrXML(), strongPrev, sys);break;
+	case TFld::String:	setS(val.at().getStr(), strongPrev, sys);break;
 	case TFld::Integer: case TFld::Real: case TFld::Boolean:
 				setB(true, strongPrev, sys);		break;
 	case TFld::Object: {

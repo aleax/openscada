@@ -13604,7 +13604,7 @@ function messByLang(iMess) {
 }
 
 function labSize( ltext, charW ) {
-	if(charW == null)	charW = 11;
+	if(charW == null) charW = 11;
 	for(labSz = 0, off = 0; off < ltext.length; labSz++)
 		ltext.charAt(off, "UTF-8");
 
@@ -13612,9 +13612,10 @@ function labSize( ltext, charW ) {
 }
 
 function itHighl( celO, itVl ) {
-	if(celO == null)	return "";
+	if(celO == null) return "";
 	tLs = new Array();
-	if(celO.fltr.indexOf("index") == 0 && itVl.length) { celO.ls[tVl=itVl.trim()] = true; tLs.push(tVl); }
+	if(celO.fltr == null) ;
+	else if(celO.fltr.indexOf("index") == 0 && itVl.length) { celO.ls[tVl=itVl.trim()] = true; tLs.push(tVl); }
 	else if(celO.fltr.indexOf("list") == 0)
 		for(tLs = itVl.split(celO.fltr[4]), iLs = 0; iLs < tLs.length; iLs++)
 			celO.ls[tLs[iLs]=tLs[iLs].trim()] = true;
@@ -13732,7 +13733,7 @@ if((f_start || toUpdate) /*&& !classFix.length*/) {
 
 	clsNm = SYS.BD.nodeAt(db,".").SQLReq("SELECT `NAME` FROM `classes` WHERE `CLASS`=''"+class+"'' AND `ID`=''*TITLE'';", false);
 	classNm_text = classSel_value = classEd_value = class;
-	if(clsNm.length == 2)	classNm_text = classSel_value = messByLang(clsNm[1][0]) + " ("+class+")";
+	if(clsNm.length == 2) classNm_text = classSel_value = messByLang(clsNm[1][0]) + " ("+class+")";
 
 	dataTbl_geomY = btClassEdit_value ? lab_fltr_geomY : fltrCol0_geomY + fltrCol0_geomH;
 	dataTbl_geomH = itDel_geomY - dataTbl_geomY + ((btClassEdit_value||btEdit_value)?0:itDel_geomH);
@@ -13915,7 +13916,7 @@ if(f_start || toUpdate) {
 			noFilter = false;
 		}
 		for(var iC in colVars)
-			if(colVars[iC]["<lock>"] == true)	delete colVars[iC]["<lock>"];
+			if(colVars[iC]["<lock>"] == true) delete colVars[iC]["<lock>"];
 			else delete colVars[iC];
 
 		// Same requesting
@@ -13950,7 +13951,14 @@ if(f_start || toUpdate) {
 				//  ... getting whole lists without filters
 				for(iC = 0; noFilter && iC < dataTbl[iR].length; iC++) {
 					itVlCol = dataTbl[0][iC];
-					colLists[itVlCol] = colVars[itVlCol].ls;
+					celO = colVars[itVlCol];
+					itVl = dataTbl[iR][iC];
+					if(colLists[itVlCol] == null) colLists[itVlCol] = new Object();
+					if(celO.fltr == null) ;
+					else if(celO.fltr.indexOf("index") == 0 && itVl.length) colLists[itVlCol][itVl.trim()] = true;
+					else if(celO.fltr.indexOf("list") == 0)
+						for(tLs = itVl.split(celO.fltr[4]), iLs = 0; iLs < tLs.length; iLs++)
+							colLists[itVlCol][tLs[iLs].trim()] = true;
 				}
 			}
 		}
@@ -13999,9 +14007,9 @@ if(f_start || toUpdate) {
 						tVl = ((tVl=tVl1.parse(2,":")).length?" color=''"+tVl+"''":"") + ((tVl=tVl1.parse(3,":")).length?" font=''"+tVl+"''":"");
 						if(tVl1.parse(1,":")[0] == "1") optR += tVl; else opt += tVl;
 					}
-					if(dataTbl_value.length && itVlCol == "ID" && itVl == dataTbl_value)	noDataTbl_value = false;
+					if(dataTbl_value.length && itVlCol == "ID" && itVl == dataTbl_value) noDataTbl_value = false;
 				
-					if(!colTps[iC].isEVal())	cntR += "<"+colTps[iC]+opt+">"+SYS.strEncode(itVl,"HTML")+"</"+colTps[iC]+">";
+					if(!colTps[iC].isEVal()) cntR += "<"+colTps[iC]+opt+">"+SYS.strEncode(itVl,"HTML")+"</"+colTps[iC]+">";
 					else cntR += "<s"+opt+">"+SYS.strEncode(itVl,"HTML")+"</s>";
 					if(toReport)
 						tRep += "<td style=''white-space: pre-wrap;"+((colTps[iC]=="t")?"text-align: left;":"")+"''>"+
@@ -14080,6 +14088,7 @@ if(f_start || toUpdate) {
 							if(celO.fltr.indexOf("list") == 0)
 								for(fCfgAdd = "", off = 0; (iFv=itVl.parse(0,celO.fltr[4],off)).length; )
 									fCfgAdd += (fCfgAdd.length?celO.fltr[4]:"") + iFv, fCfg += fCfgAdd + "\n";
+
 							for(var iFv in colLists[itVlId])
 								if(fCfg.indexOf(iFv) < 0)
 									fCfg += fCfgPref + iFv + "\n";
@@ -14114,7 +14123,7 @@ if(f_start || toUpdate) {
 		dataTbl_items += "</tbl>\n";
 		if(toReport) { tRep += "</table>\n</body>\n"; go_report_report = tRep; tRep = ""; }
 
-		if(noDataTbl_value)	dataTbl_value = "";
+		if(noDataTbl_value) dataTbl_value = "";
 
 		//Filter''s selection list update
 		for(iF = 0; iF < fMax; iF++) {
@@ -14277,7 +14286,7 @@ if(event.length) {
 
 //Representing events process
 for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
-	if(sval == "ws_BtToggleChange:/btItEdit")	{
+	if(sval == "ws_BtToggleChange:/btItEdit") {
 		toCalcCycles = 0.5;
 		// Dynamic filter fields hide/show
 		for(iF = 1; iF < fMax; iF++) {
@@ -14402,7 +14411,7 @@ for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
 		formO["fItValSP_"+celId+"_CL"].attrSet("active",1);
 		fItValFileLD.attrSet("value","|||"+celO.tp.parse(3,":")).attrSet("active",fItValFileSL.attr("items").split("\n").length < max(1,celO.tp.parse(1,":").toInt()));
 
-		if(formO != this)	toCalcCycles = 1;
+		if(formO != this) toCalcCycles = 1;
 		else if(celO.tp.parse(4,":").toInt())
 			formO["fItValSP_"+celId+"_VW"].attrSet("src", ((tVl=SYS.UI.mimeGet(fItValFileNm)).indexOf("image/") >= 0)
 				? "data:"+tVl+"\n"+SYS.strEncode(getFileFIt("SP_"+celId,celO),"Base64") : "");
@@ -14441,7 +14450,7 @@ for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
 		formO["fItValSP_"+celId+"_GT"].attrSet("active",itVlRez.length);
 		formO["fItValSP_"+celId+"_CL"].attrSet("active",itVlRez.length);
 
-		if(formO != this)	toCalcCycles = 1;
+		if(formO != this) toCalcCycles = 1;
 		else if(celO.tp.parse(4,":").toInt())
 			formO["fItValSP_"+celId+"_VW"].attrSet("src", (itVlRez.length && (tVl=SYS.UI.mimeGet(itVlRez.parseLine(0).parse(0,";;"))).indexOf("image/") >= 0)
 						? "data:"+tVl+"\n"+SYS.strEncode(getFileFIt("SP_"+celId,celO),"Base64") : "");
@@ -14497,6 +14506,7 @@ for(offEv = 0; (sval=event.parse(0,"\n",offEv)).length; ) {
 	else if(sval == "ws_BtRelease:/go_report") {
 		toCalcCycles = 1;
 
+		toReport = true;
 		this.attrSet("event", this.attr("event")+"usr_report:/go_report\n");
 	}
 }
@@ -14515,7 +14525,7 @@ if(toCalcCycles > 0.1) {
 	if(toCalcCycles <= 10) toCalcCycles = SYS.time()+toCalcCycles;	//Conversion the relative time in seconds to absolute
 	else if(SYS.time() > toCalcCycles) toCalcCycles = 0, toUpdate = true;
 	//if(!(toCalcCycles=max(0,toCalcCycles-1)))	toUpdate = true;
-}','','',-1,'owner;name;dscr;geomX;geomY;geomW;geomH;geomZ;evProc;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1777138920);
+}','','',-1,'owner;name;dscr;geomX;geomY;geomW;geomH;geomZ;evProc;pgOpenSrc;pgGrp;backColor;bordWidth;bordColor;',1781633872);
 INSERT INTO wlb_Main VALUES('weather','iVBORw0KGgoAAAANSUhEUgAAAEAAAAAxCAIAAADldTjtAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAO
 KUlEQVRogdVa228bV3o/Z87cyRnebyJF8SJLsmRZchy7cSUncQyjDjbbNhssdrsLNFsUaNEWfSgK
 9F/xS9CgD3loUewiKFqk62w2XslO1rZs2bEki5JMihJ1o3jRkJwZzu30YWxqRMluI2eb7PdEHn7n
@@ -25323,7 +25333,7 @@ The frame provides currently and in future for next features:
   - fast control and accessing data of the complex fields through the dynamic Control Panel based on the Terminator frame.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.3.9
+Version: 2.3.12
 License: GPLv2',32,'','','','Елемент-кадр слугує для контролю складу зі зберігання-керування речами різних класів-категорій. Початково його розроблено та перевірено на класі "Бібліотека". Кадр передбачає прямий доступ до БД за SQL та наразі підтримує лише MySQL/MariaDB.
 
 Кадр надає наразі, та надасть у майбутньому, наступні властивості:
@@ -25338,7 +25348,7 @@ License: GPLv2',32,'','','','Елемент-кадр слугує для кон�
   - швидкий контроль і доступ до даних складних полів через динамічну Панель Керування, засновану на Термінальному кадрі.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.3.9
+Версія: 2.3.12
 Лицензия: GPLv2','','','','','','');
 INSERT INTO wlb_Main_io VALUES('storeHouse','geomX','6',32,'','','','','','','','','','');
 INSERT INTO wlb_Main_io VALUES('storeHouse','geomY','62',32,'','','','','','','','','','');
