@@ -783,17 +783,32 @@ function makeEl( pgBr, inclPg, full, FullTree )
 	this.mouseup = new Array;
 
 	if(this.pg && this.parent && this.parent.inclOpen && this.parent.inclOpen == this.addr) {
-	    var geomWpar = parseFloat(this.parent.attrs['geomW'])*this.parent.xScale(true);
-	    var geomHpar = parseFloat(this.parent.attrs['geomH'])*this.parent.yScale(true);
-	    this.parent.place.style.overflow = (geomW > geomWpar || geomH > geomHpar) ? 'auto' : 'hidden';
+	    // Restoring geometry after the closely adjust at changing scale
+	    if(this.sv_xScale != null && realRound(this.sv_xScale,3) != realRound(xSc,3)) {
+		setWAttrs(this.addr, 'geomW', this.sv_geomW);
+		this.attrs['geomW'] = this.sv_geomW, this.sv_xScale = null;
+	    }
+	    if(this.sv_yScale != null && realRound(this.sv_yScale,3) != realRound(ySc,3)) {
+		setWAttrs(this.addr, 'geomH', this.sv_geomH);
+		this.attrs['geomH'] = this.sv_geomH, this.sv_yScale = null;
+	    }
+
+	    // Checking the holding
+	    var geomWpar = parseFloat(this.parent.attrs['geomW'])*this.parent.xScale(true); var wHold = (geomW <= geomWpar);
+	    var geomHpar = parseFloat(this.parent.attrs['geomH'])*this.parent.yScale(true); var hHold = (geomH <= geomHpar);
+	    this.parent.place.style.overflow = (wHold && hHold) ? 'hidden' : 'auto';
+
+	    // Hidding spare scroll bars
 	    geomWScrl = (geomH > geomHpar) ? 20 : 0; geomHScrl = (geomW > geomWpar) ? 20 : 0;	//!!!! 20 is most scrollbar width and clientWidth does not work here
-	    geomW = Math.max(geomW, geomWpar-geomWScrl);
-	    geomH = Math.max(geomH, geomHpar-geomHScrl);
+	    geomW = Math.max(geomW, geomWpar-geomWScrl); geomH = Math.max(geomH, geomHpar-geomHScrl);
 
 	    // Updating the real geometry in VCAEngine to closely adjust the content
-	    // ?!?! Concoct something for resetting at scale changes
-	    if(this.parent.place.style.overflow == 'hidden') {
+	    if(wHold) {
+		if(this.sv_xScale == null) this.sv_geomW = this.attrs['geomW'], this.sv_xScale = xSc;
 		setWAttrs(this.addr, 'geomW', Math.floor(geomW/xSc));
+	    }
+	    if(hHold) {
+		if(this.sv_yScale == null) this.sv_geomH = this.attrs['geomH'], this.sv_yScale = ySc;
 		setWAttrs(this.addr, 'geomH', Math.floor(geomH/ySc));
 	    }
 	}

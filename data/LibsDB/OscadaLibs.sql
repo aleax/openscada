@@ -18589,7 +18589,27 @@ INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','KWh','Energy, KWh',2,16,'',6,'Е�
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','Hz','Frequency, Hz',2,16,'',8,'Частота, Гц','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','Pf','Power factor, Pf',2,16,'',9,'Фактор потужності, Pf','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','power','Power mode switch Off/Auto/On',3,32,'',13,'Перемкнути режим живлення Вимкн/Авто/Увімкн','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('1W','transport','Transport',0,64,'1Wire:/dev/ttyS0',0,'Транспорт','Транспорт','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('1W','transport','Transport
+There is some specific in the address for different adapters:
+DS9097 - no need in specifying any speed, message format and timeouts,
+    due to they are set automatically
+  - "1Wire:/dev/ttyS0"
+DS9097U (DS2480B) - the DS2480B chip stable works on 9600
+  - "1Wire:/dev/ttyS0:9600"
+DS2482-100 - no need in specifying any speed and message format,
+    due to they are missing here, and timeouts are set automatically,
+    only point the I2C device
+  - "1Wire:/dev/i2c-1"',0,64,'1Wire:/dev/ttyS0',0,'Транспорт
+У адресі є специфіка для різних адаптерів:
+DS9097 - не потрібно визначати швидкість, формат посилки і таймаути,
+    оскільки вони встановлюються автоматично
+  - "1Wire:/dev/ttyS0"
+DS9097U (DS2480B) - чип DS2480B стабільно працює на 9600
+  - "1Wire:/dev/ttyS0:9600"
+DS2482-100 - не потрібно визначати швидкість і формат посилки,
+    оскільки вони тут відсутні, і таймаути встановлюються автоматично,
+    лише вказати I2C пристрій
+  - "1Wire:/dev/i2c-1"','Транспорт','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','tmResc','Rescan period, seconds',2,64,'60',2,'Період сканування, секунд','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','tryEVAL','Tries after which set value to EVAL',1,64,'3',4,'Спроб, після яких встановлювати значення у EVAL','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','adapter','Code of the detected adaptor',1,0,'-1',6,'Код виявленого адаптеру','','','','');
@@ -21224,12 +21244,12 @@ INSERT INTO tmplib_LowDevLib VALUES('1W','1-Wire','1-Дріт','One Wire sensors
 Supported 1Wire devices: DS1820, DS1820/DS18S20/DS1920 (not tested), DS1822 (not tested), DS2413, DS2408, DS2450, DS2438.
 
 Author: Roman Savochenko <roman@oscada.org>
-Version: 2.2.2','Сенсори Одно Дротової шини реалізуються 1Дротовими адаптерами DS9097, DS9097U (DS2480B) на шині RS232 і чипом DS2482-100 на шині I2C. Підтримується пряме і паразитне живлення для температурних сенсорів.
+Version: 2.2.3','Сенсори Одно Дротової шини реалізуються 1Дротовими адаптерами DS9097, DS9097U (DS2480B) на шині RS232 і чипом DS2482-100 на шині I2C. Підтримується пряме і паразитне живлення для температурних сенсорів.
 
 Підтримуються 1Дротові пристрої: DS1820, DS1820/DS18S20/DS1920 (не перевірено), DS1822 (не перевірено), DS2413, DS2408, DS2450, DS2438.
 
 Автор: Роман Савоченко <roman@oscada.org>
-Версія: 2.2.2
+Версія: 2.2.3
 Ліцензія: GPLv2',30,0,'JavaLikeCalc.JavaScript
 //Generic IO with the bus
 //  mess - output message in bytes, as the time slots which are returned after transformation in the bus
@@ -21516,8 +21536,9 @@ tErr = "0";
 if(!(tr=SYS.Transport.outAt("Serial."+transport)) || !tr.start(true))
 	tErr = "1:"+tr("Output Serial transport ''%1'' error.").replace("%1",transport);
 else {
-	//Try DS2480 of DS9097U
+	//Try adapters
 	if(adapter < 0)	{
+		//... for DS2482-100
 		if(transport.indexOf("/dev/i2c") >= 0) {
 			tr.timings("100:0.05-0");	//the symbol timeout in 50us of the 1Wire time slot
 			if(!tr.start(true))
@@ -21528,6 +21549,7 @@ else {
 				tErr = "11:"+tr("No driver chip detected on the I2C bus ''%1'' with address ''%2''.").replace("%1",transport).replace("%2",addr.toString());
 			else adapter = 2, adapterS = "I2C (DS2482-100)";
 		}
+		//... for DS2480 of DS9097U
 		else {
 			tr.addr(tr.addr().parse(0,":")+":9600:8N1"); tr.timings("500:20");
 			if(!tr.start(true))

@@ -889,7 +889,18 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 </th></tr>
 <tr>
 <td> transport </td>
-<td> Transport </td>
+<td> Transport
+<pre>There is some specific in the address for different adapters:
+DS9097 - no need in specifying any speed, message format and timeouts,
+    due to they are set automatically
+  - "1Wire:/dev/ttyS0"
+DS9097U (DS2480B) - the DS2480B chip stable works on 9600
+  - "1Wire:/dev/ttyS0:9600"
+DS2482-100 - no need in specifying any speed and message format,
+    due to they are missing here, and timeouts are set automatically,
+    only point the I2C device
+  - "1Wire:/dev/i2c-1"</pre>
+</td>
 <td> String </td>
 <td> Input </td>
 <td> Not attribute </td>
@@ -1031,7 +1042,7 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <dl><dd>1. Create and start <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">a logical controller object</a> or use any presented one with the needed scheduling properties.</dd>
 <dd>2. Create <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">a logical parameter object</a> and select the template for that, one for each the devices. Enable the parameter.</dd>
 <dd>3. Into the tab "Template configuration" of the logical parameter object you need to set:
-<ul><li> <i>Transport</i> — to the address of the automatically created transport with its parameters after ":", according to <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">the function SYS.Transport.outAt() address format</a>, where the device address corresponds to the serial device with a DS9097 adaptor or the I2C device like to "/dev/i2c-1".</li>
+<ul><li> <i>Transport</i> — to the address of the automatically created Serial transport with its parameters after ":", according to <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">the function SYS.Transport.outAt() address format</a>, where the device address corresponds to the serial device with a DS9097 adaptor or the I2C device like to "/dev/i2c-1".</li>
 <li> <i>Address of the I2C driver</i> — in decimal number of address the I2C driver on the bus above and in range pointed in help to the field.</li>
 <li> <i>Rescan period</i> — periodicity of rescaning for new and removed devices search.</li>
 <li> <i>Only add at scan</i> — the sign of adding devices only at scan, that is preventing also their removing (mark of removed) at any wrong request on bad busses.</li>
@@ -2646,5 +2657,5 @@ DS3231;DS1307
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/LowLevelDevices/en">Libs/LowLevelDevices/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3068</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/LowLevelDevices/en">Libs/LowLevelDevices/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">July 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3070</td></tr></table></body>
 </html>

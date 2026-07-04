@@ -889,7 +889,18 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 </th></tr>
 <tr>
 <td> transport </td>
-<td> Транспорт </td>
+<td> Транспорт
+<pre>У адресі є специфіка для різних адаптерів:
+DS9097 - не потрібно визначати швидкість, формат посилки і таймаути,
+    оскільки вони встановлюються автоматично
+  - "1Wire:/dev/ttyS0"
+DS9097U (DS2480B) - чип DS2480B стабільно працює на 9600
+  - "1Wire:/dev/ttyS0:9600"
+DS2482-100 - не потрібно визначати швидкість і формат посилки,
+    оскільки вони тут відсутні, і таймаути встановлюються автоматично,
+    лише вказати I2C пристрій
+  - "1Wire:/dev/i2c-1"</pre>
+</td>
 <td> Рядок </td>
 <td> Вхід </td>
 <td> Не атрибут </td>
@@ -1031,7 +1042,7 @@ rfcomm <span class="nb">bind </span><span class="m">0</span> 98:D3:31:F8:52:29  
 <dl><dd>1. Створити та запустити <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">об'єкт логічного контролеру</a> або використати будь який наявний із необхідними властивостями планування.</dd>
 <dd>3. Створити <a href="Modules/LogicLev.html" title="Special:MyLanguage/Modules/LogicLev">об'єкт логічного параметру</a> та обрати цей шаблон для нього, один для кожного пристрою. Увімкнути параметр.</dd>
 <dd>4. У вкладці "Конфігурація шаблону" об'єкту логічного параметру ви маєте встановити:
-<ul><li> <i>Транспорт</i> — адресу автоматично створюваного транспорту із його параметрами після ":", відповідно до <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">формату адреси функції SYS.Transport.outAt()</a>, де адреса пристрою відповідає послідовному пристрою із адаптером DS9097 або I2C пристрою на кшталт "/dev/i2c-1".</li>
+<ul><li> <i>Транспорт</i> — адресу автоматично створюваного Послідовного транспорту із його параметрами після ":", відповідно до <a href="User_API.html#SYSTransport" title="Special:MyLanguage/Documents/User API">формату адреси функції SYS.Transport.outAt()</a>, де адреса пристрою відповідає послідовному пристрою із адаптером DS9097 або I2C пристрою на кшталт "/dev/i2c-1".</li>
 <li> <i>Адреса I2C драйверу</i> — у десятковому номері адреси драйверу I2C на шині вище і у діапазоні, вказаному у допомозі до поля.</li>
 <li> <i>Період сканування</i> — періодичність повторного сканування на предмет пошуку нових і видалених пристроїв.</li>
 <li> <i>Додавати лише при скануванні</i> — ознака додавання пристроїв лише при скануванні, тобто також запобігання їх видаленню (позначення видаленим) за помилкових запитах на поганих шинах.</li>
@@ -2646,5 +2657,5 @@ DS3231;DS1307
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/LowLevelDevices/uk">Libs/LowLevelDevices/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">June 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3068</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Libs/LowLevelDevices/uk">Libs/LowLevelDevices/uk</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">July 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3070</td></tr></table></body>
 </html>

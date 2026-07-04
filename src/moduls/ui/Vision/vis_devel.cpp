@@ -1789,7 +1789,7 @@ void VisDevelop::visualItPaste( const string &wsrc, const string &wdst, const st
 	    string it_nm = wnm.empty() ? dlg.name().toStdString() : wnm;
 
 	    //  Make link
-	    if(d_el_.starts_with("wdg_") ||		//Forcing copying to widget as a link
+	    if((d_el_.starts_with("wdg_") && d_elp != s_elp) ||		//Forcing copying to widget as a link
 		    (wInher && wInher->isChecked())) {
 		QAction addAct(NULL);
 		addAct.setObjectName((s_elp+"/"+s_el).c_str());

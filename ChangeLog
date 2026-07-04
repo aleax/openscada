@@ -1,3 +1,14 @@
+2026-07-04 Roman (stable)
+- LibsDB.OscadaLibs: tmplib_LowDevLib,1W: Adding help to the "Transport" attribute and updating some comments.
+- !!:FIX:UI.{Vision,WebVision}: Adding restoring geometry of runtime pages after the closely adjust
+	at changing common scale of the page.
+    FIX:UI.Vision: Preventing the geometry sticking after hiding the scrollbars by their hiding directly instead
+	    setting the page maximum.
+	FIX: Preventing of flickering the pages at adjusting during resize
+	Whole refactoring the pages adjusting code.
+	Preventing of linking included widgets at local copying.
+
+
 2026-06-22 Roman (stable)
 - !!:FIX:LibsDB.vcaBase: Fixing generation the common report.
     !:FIX:wlb_Main.storeHouse: Moving of forming colLists of the selectable items from lists of the filters to formation
