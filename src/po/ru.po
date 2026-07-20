@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-07 21:22+0300\n"
+"POT-Creation-Date: 2026-07-19 11:54+0300\n"
 "PO-Revision-Date: 2007-10-05 19:25+0300\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -657,7 +657,8 @@ msgstr "Включен"
 msgid "Accessible tables"
 msgstr "Доступные таблицы"
 
-msgid "Tables in the database, but not open at this time."
+#, fuzzy
+msgid "All tables in the database, which can be not opened right now."
 msgstr "Таблицы которые в БД, но не открыты на данный момент."
 
 msgid "Load the program from this DB"
@@ -3081,6 +3082,42 @@ msgstr "Ошибка выделения памяти для строки бол�
 
 msgid "Attempt to double disconnect!"
 msgstr "Попытка двойного отключения!"
+
+#, c-format
+msgid "No opened dictionary - spare closing. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "Closing not dictionary. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "Closing not list. Pos: %u"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "No opening global container. Pos: %u"
+msgstr "Нет окончания блока комментария. Поз: %d"
+
+#, fuzzy
+msgid "Unexpected end."
+msgstr "Неожиданный конец. Поз: %d"
+
+#, fuzzy, c-format
+msgid "Empty attribute name. Pos: %u"
+msgstr "Незавершённый атрибут. Поз: %d"
+
+#, c-format
+msgid "Wrong delimiter ':' in a property '%s'. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "Not closed %d."
+msgstr ""
+
+#, fuzzy, c-format
+msgid "Error JSON parsing. %s"
+msgstr "Ошибка SO '%s': %s"
 
 #, c-format
 msgid "Error deleting the child '%d'."

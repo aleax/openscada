@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebVision 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-06 21:07+0300\n"
+"POT-Creation-Date: 2026-07-19 12:09+0300\n"
 "PO-Revision-Date: 2007-12-03 11:05+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -56,6 +56,16 @@ msgstr ""
 #, c-format
 msgid "gdImageStringFTEx: error for the font '%s': %s."
 msgstr "gdImageStringFTEx: ошибка для шрифта '%s': %s."
+
+#, fuzzy
+msgid "\"Date and time\";\"us\""
+msgstr "Дата и время"
+
+msgid "Empty"
+msgstr ""
+
+msgid "\"Frequency (Hz)\""
+msgstr ""
 
 #, c-format
 msgid "%ds"
@@ -223,6 +233,9 @@ msgstr ""
 #, fuzzy
 msgid "Main Page"
 msgstr "Страница"
+
+msgid "Diagram %1"
+msgstr ""
 
 msgid "Document %1"
 msgstr ""

@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Modules/WebVision</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/WebVision.html" title="Модули/WebVision (90% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/WebVision.html" title="Модулі/WebVision (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/WebVision.html" title="Модули/WebVision (88% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/WebVision.html" title="Модулі/WebVision (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -30,7 +30,7 @@
 <td> <a href="../Modules/WebVision.html" title="Special:MyLanguage/Modules/WebVision">WebVision</a> </td>
 <td> Operation user interface (WEB)
 </td>
-<td> 6.16 </td>
+<td> 6.17 </td>
 <td> GPL2 </td>
 <td> ui_WebVision.so </td>
 <td> en,uk,ru,de </td>
@@ -51,14 +51,14 @@
 <li> <b>Sponsored by, for the Export on 0.8 <span title="human-days, 1 HD — 10 hours">HD<sup style="color: blue">[!]</sup></span>:</b> Vinnica Poultry Farm</li>
 <li> <b><a href="../To_do.html" title="Special:MyLanguage/Works/To do">To Do</a>:</b></li></ul>
 <dl><dd> * revise and unify the keyboard focus forcing on a first active element considering them specifity, to ensure the keyboard shortcuts;</dd>
-<dd> - expand the primitive "Diagram" by the mouse scaling operations;</dd>
-<dd> - implement own RTE-editor for the view Text of the primitive FormEl;</dd>
-<dd> - ElFigure: fix some properties loss (line width at the least) at the actions processing, in the way of the primitive code common refactoring;</dd>
-<dd> - expand the status-bar, with the functions:
-<dl><dd> - printing and exporting the Diagram primitive after it moving to "SVG".</dd></dl></dd>
-<dd> - ElFigure,Diagram: enable or make the anti aliasing, for the library GD;</dd>
-<dd> - implement the primitives "Diagram", "ElFigure" in the tag "SVG";</dd>
-<dd> - expand the variant "Animation" of the primitive "Media" in using the raw image files, like to PNG.</dd></dl>
+<dd> + Diagram: expand by the mouse moving and scaling operations;</dd>
+<dd> - FormEl &gt; Text: implement own RTE-editor;</dd>
+<dd> - ElFigure: fix some properties loss (line width at least) at the actions processing in the way of the primitive code common refactoring;</dd>
+<dd> + expand the status-bar with the functions:
+<dl><dd> + Diagram: exporting.</dd></dl></dd>
+<dd> - Diagram: implement in SVG;</dd>
+<dd> - ElFigure: implement in SVG;</dd>
+<dd> - Media: expand the variant "Animation" in using the raw image files like to PNG.</dd></dl>
 </td></tr></table>
 <p>The module provides in OpenSCADA a mechanism of the final visualization of the visual control area (VCA). The module is based on WEB technologies (XHTML, JavaScript, CSS, AJAX). In its work, the module uses the data from the VCA engine — module <a href="../Modules/VCAEngine.html" title="Special:MyLanguage/Modules/VCAEngine">VCAEngine</a>.
 </p><p>Visual control area (VCA) is an integral part of the SCADA system. It applies to the client stations with a view to providing accessible information about the control object and to for the the issuance of the control actions to the object. In various practical situations and conditions the VCA, based on different principles of visualization, may by applied. For example, this may be the library of widgets Qt, GTK+, WxWidgets or hypertext mechanisms based on the technologies HTML, XHTML, XML, CSS and JavaScript, or third-party applications of visualization, realized in various programming languages Java, Python, etc. Any of these principles has its advantages and disadvantages, the combination of which could become an insurmountable obstacle to the use of VCA in a practical case. For example, technologies like the Qt library can create highly-productive VCA, which will undoubtedly important for the operator station for control the technological processes (TP). However, the need for installation of that client software in some cases may make using of it impossible. On the other hand, Web-technology does not require installation on client systems and is extremely multi-platform (it is enough to create a link to the Web-server at any Web-browser) that is most important for various engineering and administrative stations, but the productivity and reliability of such interfaces is lower, that actually eliminates the using of them at the operator stations of TP.
@@ -137,7 +137,7 @@
 <li> the current alarm status by a lamp with color related to the alarm level and the active notifiers' icons; blinks at the alarm appearing or changing; pressing on the lamp you may quiet the alarm in whole or the desired type of the notification, pressing the correspond notifier icon near;</li>
 <li> the menu buttons of call the page printing and data exporting for:
 <ul><li> printing: Main Page, Documents;</li>
-<li> exporting: Documents (HTML,CSV), Tables (CSV).</li></ul></li>
+<li> exporting: Diagrams (CSV), Documents (HTML,CSV), Tables (CSV).</li></ul></li>
 <li> manual on the VCA-project — calls by a click the manual on the visualization project for the file "<b>{ProjVCA_ID}.[pdf|html|odt]</b>" in <a href="../Program_manual.html#Config" title="Special:MyLanguage/Documents/Program manual">the document folder</a> or specified in the <a href="#SpecAttrs">"prjDoc" attribute</a>;</li>
 <li> panel of user statuses and actions when specified in the <a href="#SpecAttrs">"statLine" attribute</a>; mouse clicking left, right and double forms events to the main interface page.</li></ul></li>
 <li> In the main field of the status line various messages and assistance messages are displayed.</li></ul>
@@ -396,7 +396,9 @@
 <li> controlling by axis ranges in way increasing, decreasing and shifting;</li>
 <li> wide range of scaling and adapting the time axis with automatic fitting the requested data to quality pretty for imaging, or needed for export — specifying the maximum number of measurements per pixel;</li>
 <li> imaging dimensional grid and markers in horizontal and vertical with adapting to the imaging range;</li>
-<li> tracing mode of the current time by periodically updating and shifting the time of the diagram to the current time — the time of the last data in the archive buffer.</li></ul></li>
+<li> tracing mode of the current time by periodically updating and shifting the time of the diagram to the current time — the time of the last data in the archive buffer;</li>
+<li> horizontal sliding by mouse;</li>
+<li> scaling of a window selected part, by the mouse.</li></ul></li>
 <li> Properties of the diagram type "Graph":
 <ul><li> constructing graphics up to 100 parameters per diagram in a percentage scale and displaying the selected parameters in its own scale;</li>
 <li> constructing graph for: current, archiving and users data;</li>

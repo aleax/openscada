@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-07 21:22+0300\n"
+"POT-Creation-Date: 2026-07-19 11:54+0300\n"
 "PO-Revision-Date: 2011-07-24 22:47+0400\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: German <de@li.org>\n"
@@ -459,8 +459,9 @@ msgid ""
 "The 'DAQ Attribute actively' mode mostly for cases of multiple archiving one "
 "attribute from a task of values active archiving."
 msgstr ""
-"Der Modus \"DAQ-Attribut aktiv\" ist hauptsächlich für Fälle der Mehrfacharchivierung "
-"eines Attributs aus einer Aufgabe der aktiven Archivierung von Werten vorgesehen."
+"Der Modus \"DAQ-Attribut aktiv\" ist hauptsächlich für Fälle der "
+"Mehrfacharchivierung eines Attributs aus einer Aufgabe der aktiven "
+"Archivierung von Werten vorgesehen."
 
 msgid ""
 "The size of the buffer of values should be large enough for the periodicity "
@@ -667,8 +668,8 @@ msgstr "Aktiviert"
 msgid "Accessible tables"
 msgstr "Verfügbare Tabellen"
 
-msgid "Tables in the database, but not open at this time."
-msgstr "Tabellen sind in der Datenbank aber nicht geöffnet."
+msgid "All tables in the database, which can be not opened right now."
+msgstr "Alle Tabellen in der Datenbank, die momentan nicht geöffnet werden können."
 
 msgid "Load the program from this DB"
 msgstr "Programm aus der Datenbank laden"
@@ -3126,6 +3127,41 @@ msgstr "Fehler beim Zuweisen von Speicher für große Zeichenfolge (%d)!"
 
 msgid "Attempt to double disconnect!"
 msgstr "Versuch, die Verbindung zu trennen!"
+
+#, c-format
+msgid "No opened dictionary - spare closing. Pos: %u"
+msgstr "Kein Wörterbuch geöffnet – Ersatzschluss. Pos: %u"
+
+#, c-format
+msgid "Closing not dictionary. Pos: %u"
+msgstr "Schließt nicht Wörterbuch. Pos: %u"
+
+#, c-format
+msgid "Closing not list. Pos: %u"
+msgstr "Schließt nicht Liste. Pos: %u"
+
+#, c-format
+msgid "No opening global container. Pos: %u"
+msgstr "Kein globaler Container geöffnet. Pos: %u"
+
+msgid "Unexpected end."
+msgstr "Unerwartetes Ende."
+
+#, c-format
+msgid "Empty attribute name. Pos: %u"
+msgstr "Leerer Attributname. Pos: %u"
+
+#, c-format
+msgid "Wrong delimiter ':' in a property '%s'. Pos: %u"
+msgstr "Falsches Trennzeichen ':' in einer Eigenschaft '%s'. Pos: %u"
+
+#, c-format
+msgid "Not closed %d."
+msgstr "Nicht geschlossen %d."
+
+#, c-format
+msgid "Error JSON parsing. %s"
+msgstr "Fehler beim Parsen der JSON-Datei. %s"
 
 #, c-format
 msgid "Error deleting the child '%d'."

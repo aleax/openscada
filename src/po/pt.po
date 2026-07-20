@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 0.9.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-07 21:22+0300\n"
+"POT-Creation-Date: 2026-07-19 11:54+0300\n"
 "PO-Revision-Date: 2026-04-05 22:10-0300\n"
 "Last-Translator: Diego Eckhard <diego@catfish.eng.br>\n"
 "Language-Team: Portuguese (Brazil) <pt-br@li.org>\n"
@@ -665,7 +665,8 @@ msgstr "Ativado"
 msgid "Accessible tables"
 msgstr "Tabelas acessíveis"
 
-msgid "Tables in the database, but not open at this time."
+#, fuzzy
+msgid "All tables in the database, which can be not opened right now."
 msgstr "Tabelas no banco de dados, mas não abertas neste momento."
 
 msgid "Load the program from this DB"
@@ -3112,6 +3113,42 @@ msgstr "Erro ao alocar memória para string grande (%d)!"
 
 msgid "Attempt to double disconnect!"
 msgstr "Tentativa de desconectar duas vezes!"
+
+#, c-format
+msgid "No opened dictionary - spare closing. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "Closing not dictionary. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "Closing not list. Pos: %u"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "No opening global container. Pos: %u"
+msgstr "Bloco de comentário não finalizado. Pos: %d"
+
+#, fuzzy
+msgid "Unexpected end."
+msgstr "Fim inesperado. Pos: %d"
+
+#, fuzzy, c-format
+msgid "Empty attribute name. Pos: %u"
+msgstr "Atributo '%s' não finalizado. Pos: %d"
+
+#, c-format
+msgid "Wrong delimiter ':' in a property '%s'. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "Not closed %d."
+msgstr ""
+
+#, fuzzy, c-format
+msgid "Error JSON parsing. %s"
+msgstr "Erro na SO '%s': %s"
 
 #, c-format
 msgid "Error deleting the child '%d'."

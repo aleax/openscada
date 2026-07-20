@@ -1,3 +1,15 @@
+2026-07-19 Roman (stable)
+- FIX:DB: Rewriting the original message "Tables in the database, but not open at this time.".
+- FIX:Archives.Value,UI.{Vision,WebVision}: Preventing of using microseconds part in labels of the horizontal scale.
+- FIX:UI.Vision: Marking EVAL items as "Empty" for export to CSV of the Diagram primitive in the Spectrum mode.
+- !!!!:UI.WebVision: For the Diagram primitive implementing:
+    - moving-dragging by mouse;
+    - scaling at selection by window;
+    - export to CSV;
+    - moving cursor setting with all previous to the GET request;
+    - switching to the mouse event property "button" at missing "which".
+
+
 2026-07-04 Roman (stable)
 - LibsDB.OscadaLibs: tmplib_LowDevLib,1W: Adding help to the "Transport" attribute and updating some comments.
 - !!:FIX:UI.{Vision,WebVision}: Adding restoring geometry of runtime pages after the closely adjust

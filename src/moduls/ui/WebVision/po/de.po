@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.UI.WebVision 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-06 21:07+0300\n"
+"POT-Creation-Date: 2026-07-19 12:09+0300\n"
 "PO-Revision-Date: 2009-08-26 08:21+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: de <>\n"
@@ -61,6 +61,15 @@ msgstr ""
 msgid "gdImageStringFTEx: error for the font '%s': %s."
 msgstr "gdImageStringFTEx: Fehler für die Schriftart '%s': %s."
 
+msgid "\"Date and time\";\"us\""
+msgstr "\"Datum und Uhrzeit\";\"us\""
+
+msgid "Empty"
+msgstr "Leeren"
+
+msgid "\"Frequency (Hz)\""
+msgstr "\"Frequenz (Hz)\""
+
 #, c-format
 msgid "%ds"
 msgstr "%ds"
@@ -98,8 +107,7 @@ msgid "Operation user interface (WEB)"
 msgstr "Benutzerschnittstelle (WEB)"
 
 msgid "Roman Savochenko, Lysenko Maxim (2008-2012), Yashina Kseniya (2007)"
-msgstr ""
-"Roman Savotschenko, Maxim Lysjenko (2008-2012), Ksenija Jaschina (2007)"
+msgstr "Roman Savotschenko, Maxim Lysjenko (2008-2012), Ksenija Jaschina (2007)"
 
 msgid ""
 "Visual operation user interface, based on the WEB - front-end to the VCA "
@@ -228,6 +236,9 @@ msgstr "Bereich zum Erhalten des Projekthandbuchs."
 msgid "Main Page"
 msgstr "Hauptseite"
 
+msgid "Diagram %1"
+msgstr "Diagramm %1"
+
 msgid "Document %1"
 msgstr "Dokument %1"
 
@@ -282,12 +293,10 @@ msgid "Available projects"
 msgstr "Verfügbare Projekte"
 
 msgid "There is no session and project of the VCA engine for the user!"
-msgstr ""
-"Es gibt keine Sitzung und kein Projekt der VCA-Engine für den Benutzer!"
+msgstr "Es gibt keine Sitzung und kein Projekt der VCA-Engine für den Benutzer!"
 
 msgid "Sorry, the number of open sessions has reached a limit!"
-msgstr ""
-"Entschuldigung, die Anzahl der offenen Sitzungen hat ein Limit erreicht!"
+msgstr "Entschuldigung, die Anzahl der offenen Sitzungen hat ein Limit erreicht!"
 
 #, c-format
 msgid "Going to the session '%s' for the project '%s' ..."
@@ -307,6 +316,7 @@ msgstr "Sie '%s' haben keinen Zugriff auf geschlossene Sitzungen!"
 msgid "Going to different session ..."
 msgstr "Wechsel zu einer anderen Sitzung ..."
 
+#, c-format
 msgid ""
 "Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', "
 "vcaUser='%s', vcaSender='%s'."
@@ -404,3 +414,4 @@ msgstr ""
 
 msgid "FrontEnd: "
 msgstr "VorderesEnde: "
+

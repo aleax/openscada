@@ -144,9 +144,19 @@ function realRound( val, dig, toInt )
  ***************************************************/
 function evMouseGet( e )
 {
-    if(e.which == 1)		return 'Left';
-    else if(e.which == 2)	return 'Midle';
-    else if(e.which == 3)	return 'Right';
+    if(e.which != null)
+	switch(e.which) {
+	    case 1: return 'Left';
+	    case 2: return 'Midle';
+	    case 3: return 'Right';
+	}
+    else 
+	switch(e.button) {
+	    case 0: return 'Left';
+	    case 1: return 'Midle';
+	    case 2: return 'Right';
+	}
+
     return '';
 }
 
@@ -2443,24 +2453,87 @@ function makeEl( pgBr, inclPg, full, FullTree )
 	else if(this.attrs['root'] == 'Diagram') {
 	    elStyle += 'border-style: solid; border-width: '+this.attrs['bordWidth']+'px; ';
 	    var dgrObj = this.place.childNodes[0];
-	    if(!dgrObj)	{
-		this.place.appendChild((dgrObj=this.place.ownerDocument.createElement('img')));
+	    if(!dgrObj) {
+		dgrObj = this.place.ownerDocument.createElement('img');
 		dgrObj.wdgLnk = this;
+
+		dgrObj.onload = function( )	{ this.isLoad = true; }
+		dgrObj.onmousedown = function(e) {
+		    e = e?e:window.event;
+		    if(e.preventDefault) e.preventDefault();	//Disable drag mostly for FireFox
+		    if(!this.isActive || evMouseGet(e) != 'Left' || parseInt(this.wdgLnk.attrs['type']) != 0) return;	//0 - FD_TRND
+
+		    this.holdPntX = this.startPntX = e.offsetX; this.holdPntY = this.startPntY = e.offsetY;
+		}
+		dgrObj.onmouseup = function(e) {
+		    if(!this.isActive) return false;
+		    if(!e) e = window.event;
+
+		    if(this.fMoveHold != true)
+			this.update('sub=point&x='+(e.offsetX?e.offsetX:(e.clientX-posGetX(this)))+
+					     '&y='+(e.offsetY?e.offsetY:(e.clientY-posGetY(this)))+
+					     '&key='+evMouseGet(e));
+		    else if(this.selW) {
+			this.wdgLnk.place.removeChild(this.selW); this.selW = null;
+			this.update('sub=sclWin&x='+this.startPntX+'&y='+this.startPntY+'&x2='+this.holdPntX+'&y2='+this.holdPntY);
+		    }
+
+		    this.style.cursor = '';
+		    this.holdPntX = this.startPntX = this.holdPntY = this.startPntY = this.fMoveHold = null;
+
+		    return false;
+		}
+		dgrObj.onmousemove = function(e) {
+		    e = e?e:window.event;
+		    if(this.holdPntX == null || parseInt(this.wdgLnk.attrs['type']) != 0) return;	//0 - FD_TRND
+		    var dX = e.offsetX - this.holdPntX; var dY = e.offsetY - this.holdPntY;
+		    // Moving/selecting
+		    if(this.fMoveHold == true || (evMouseGet(e) == 'Left' && (Math.abs(dX)+Math.abs(dY)) >= 3)) {
+			if(this.fMoveHold != true)
+			    this.fMoveHold = true, this.style.cursor = parseInt(this.wdgLnk.attrs['sclWin']) ? 'crosshair' : 'col-resize';
+
+			// Drawing the selection window
+			if(parseInt(this.wdgLnk.attrs['sclWin'])) {
+			    this.holdPntX = e.offsetX, this.holdPntY = e.offsetY;
+			    if(!this.selW) {
+				this.selW = this.wdgLnk.place.ownerDocument.createElement('div');
+				this.selW.className = 'SelWin';
+				this.selW.style = 'pointer-events: none;';
+				this.wdgLnk.place.appendChild(this.selW);
+			    }
+			    this.selW.style.left = (tVl=Math.min(this.startPntX,this.holdPntX))+'px';
+			    this.selW.style.width = (Math.max(this.startPntX,this.holdPntX)-tVl)+'px';
+			    this.selW.style.top = (tVl=Math.min(this.startPntY,this.holdPntY))+'px';
+			    this.selW.style.height = (Math.max(this.startPntY,this.holdPntY)-tVl)+'px';
+			}
+			// Sending the moving command
+			else if((dX > 0 || (dX < 0 && parseInt(this.wdgLnk.attrs['tSek']))) && this.isLoad && Math.abs(dX) > 20) {
+			    this.holdPntX = e.offsetX, this.holdPntY = e.offsetY;
+			    this.update('sub=move&dt='+dX);
+			}
+		    }
+		    // Exiting from moving/selecting
+		    if(this.fMoveHold == true && evMouseGet(e) != 'Left') {
+			this.fMoveHold = false, this.style.cursor = '';
+			if(this.selW) this.onmouseup(e)
+		    }
+
+		    return false;
+		}
+		dgrObj.update = function(add) {
+		    this.src = '/'+MOD_ID+this.wdgLnk.addr+'?com=obj&tm='+tmCnt+
+								   '&xSc='+this.wdgLnk.xScale(true).toFixed(3)+
+								   '&ySc='+this.wdgLnk.yScale(true).toFixed(3)+
+								   ((add!=null)?"&"+add:"");
+		    this.isLoad = false;
+		}
+
+		this.place.appendChild(dgrObj);
 	    }
+
 	    dgrObj.isActive = elWr;
-	    dgrObj.onclick = function(e) {
-		if(!this.isActive) return false;
-		if(!e) e = window.event;
-		servSet(this.wdgLnk.addr,'com=obj&sub=point&x='+(e.offsetX?e.offsetX:(e.clientX-posGetX(this)))+
-							  '&y='+(e.offsetY?e.offsetY:(e.clientY-posGetY(this)))+
-							  '&key='+evMouseGet(e),'');
-		return false;
-	    }
-	    dgrObj.isLoad = false;
-	    dgrObj.onload = function( )	{ this.isLoad = true; }
-	    dgrObj.src = '/'+MOD_ID+this.addr+'?com=obj&tm='+tmCnt+'&xSc='+xSc.toFixed(3)+'&ySc='+ySc.toFixed(3);
-	    //Disable drag mostly for FireFox
-	    dgrObj.onmousedown = function(e) { e = e?e:window.event; if(e.preventDefault) e.preventDefault(); }
+	    dgrObj.update();
+
 	    this.perUpdtEn(this.isEnabled() && parseInt(this.attrs['trcPer']));
 	}
 	else if(this.attrs['root'] == 'Protocol') {
@@ -2957,8 +3030,7 @@ function perUpdt( )
 	var dgrObj = this.place.childNodes[0];
 	if(!dgrObj.stLoadTm) dgrObj.stLoadTm = (new Date()).getTime();
 	if(dgrObj && (dgrObj.isLoad || ((new Date()).getTime()-dgrObj.stLoadTm) > this.updCntr*3000)) {
-	    dgrObj.isLoad = false;
-	    dgrObj.src = '/'+MOD_ID+this.addr+'?com=obj&tm='+tmCnt+'&xSc='+this.xScale(true).toFixed(3)+'&ySc='+this.yScale(true).toFixed(3);
+	    dgrObj.update();
 	    dgrObj.stLoadTm = (new Date()).getTime();
 	}
     }
@@ -3411,22 +3483,26 @@ function printElData(e) {
 
 function exportElData(e) {
     var optEl = '';
-    docs = document.getElementsByClassName("Primitive Document");
-    for(iD = 0; iD < docs.length; iD++) {
-	optEl += "<option id='"+docs[iD].wdgLnk.addr+"' file='Document "+iD+".html'>"+
-		    "###Document %1### (HTML)".replace("%1",iD.toString())+"</option>";
-	tables = docs[iD].children[0].contentDocument.getElementsByTagName('table');
-	for(iT = 0; iT < tables.length; iT++) {
+    var diagrams = document.getElementsByClassName("Primitive Diagram");
+    for(var iEl = 0; iEl < diagrams.length; iEl++)
+	optEl += "<option id='"+diagrams[iEl].wdgLnk.addr+"' file='Diagram "+(iEl?iEl+1:"")+".csv'>"+
+		    "###Diagram %1### (CSV)".replace("%1",iEl?(iEl+1).toString():"")+"</option>";
+    var docs = document.getElementsByClassName("Primitive Document");
+    for(var iEl = 0; iEl < docs.length; iEl++) {
+	optEl += "<option id='"+docs[iEl].wdgLnk.addr+"' file='Document "+(iEl?iEl+1:"")+".html'>"+
+		    "###Document %1### (HTML)".replace("%1",iEl?(iEl+1).toString():"")+"</option>";
+	var tables = docs[iEl].children[0].contentDocument.getElementsByTagName('table');
+	for(var iT = 0; iT < tables.length; iT++) {
 	    if(tables[iT].getAttribute("export") != "1") continue;
-	    optEl += "<option id='"+docs[iD].wdgLnk.addr+"' file='Document "+iD+".csv'>"+
-			"###Document %1### (CSV)".replace("%1",iD.toString())+"</option>";
+	    optEl += "<option id='"+docs[iEl].wdgLnk.addr+"' file='Document "+(iEl?iEl+1:"")+".csv'>"+
+			"###Document %1### (CSV)".replace("%1",iEl?(iEl+1).toString():"")+"</option>";
 	    break;
 	}
     }
-    tables = document.getElementsByClassName("Primitive FormEl Table");
-    for(iT = 0; iT < tables.length; iT++)
-	optEl += "<option id='"+tables[iT].wdgLnk.addr+"' file='Table "+iT+".csv'>"+
-		    "###Table %1### (CSV)".replace("%1",iT.toString())+"</option>";
+    var tables = document.getElementsByClassName("Primitive FormEl Table");
+    for(var iEl = 0; iEl < tables.length; iEl++)
+	optEl += "<option id='"+tables[iEl].wdgLnk.addr+"' file='Table "+(iEl?iEl+1:"")+".csv'>"+
+		    "###Table %1### (CSV)".replace("%1",iEl?(iEl+1).toString():"")+"</option>";
 
     if(!optEl.length) alert("###No data for export!###");
     else {

@@ -4955,6 +4955,9 @@ VCADiagram::VCADiagram( const string &iid ) : VCAObj(iid), type(0), tTimeCurent(
     sclHorPer(0), tSize(1), sclVerScl(100), sclVerSclOff(0), sclHorScl(100), sclHorSclOff(0), lstTrc(false), mRes(true)
 {
     if(mess_lev() == TMess::Debug) SYS->cntrIter(objName(), 1);
+
+    XMLNode reqSpc("activate"); reqSpc.setAttr("path", path()+"/%2fserv%2fattr%2fsclWin");
+    mod->cntrIfCmd(reqSpc, SSess("root"));
 }
 
 VCADiagram::~VCADiagram( )
@@ -4966,6 +4969,137 @@ string VCADiagram::objName( )	{ return VCAObj::objName()+":VCADiagram"; }
 
 void VCADiagram::getReq( SSess &ses )
 {
+    MtxAlloc res(mRes, true);
+
+    //Exporting
+    //=========
+    if(TSYS::strParseEnd(TSYS::pathLevEnd(ses.url,0),0,".") == "csv") {
+	// Trend type process
+	if(type == 0) {
+	    int firstPrm = -1, vPos = 0;
+	    //  Prepare header
+	    ses.page += _("\"Date and time\";\"us\"");
+	    for(unsigned iP = 0; iP < trnds.size(); iP++)
+		if(trnds[iP].val().size() && !((trnds[iP].color()>>31)&0x01)) {
+		    ses.page += ";\""+TSYS::path2sepstr(trnds[iP].addr())+"\"";
+		    if(firstPrm < 0) firstPrm = iP;
+		}
+	    ses.page += "\x0D\x0A";
+	    if(firstPrm < 0) return;
+	    //  Place data
+	    deque<TrendObj::SHg> &baseVls = trnds[firstPrm].val();
+	    int64_t eTmVl = tTime;
+	    int64_t bTmVl = eTmVl - 1e6*tSize;
+	    for(unsigned iV = 0; iV < baseVls.size() && baseVls[iV].tm <= eTmVl; iV++) {
+		if(baseVls[iV].tm < bTmVl) continue;
+		ses.page += atm2s(baseVls[iV].tm/1000000, "\"%d/%m/%Y %H:%M:%S\"") + ";" + i2s(baseVls[iV].tm%1000000);
+		for(unsigned iP = 0; iP < trnds.size(); iP++) {
+		    TrendObj &cPrm = trnds[iP];
+		    if(cPrm.val().size() && !((cPrm.color()>>31)&0x01)) {
+			vPos = cPrm.val(baseVls[iV].tm);
+			ses.page = ses.page + ";"+((vPos < (int)cPrm.val().size())?((cPrm.val()[vPos].val!=EVAL_REAL)?r2s(cPrm.val()[vPos].val):"\""+string(_("Empty"))+"\""):"");
+		    }
+		}
+		ses.page += "\x0D\x0A";
+	    }
+	}
+	// Frequency spectrum type
+	else if(type == 1) {
+#if HAVE_FFTW3_H
+	    //  Prepare header
+	    ses.page += _("\"Frequency (Hz)\"");
+	    for(unsigned iP = 0; iP < trnds.size(); iP++)
+		if(trnds[iP].fftN && !((trnds[iP].color()>>31)&0x01))
+		    ses.page += ";\""+TSYS::path2sepstr(trnds[iP].addr())+"\"";
+	    ses.page += "\x0D\x0A";
+	    //  Place data
+	    int fftN = width;				//Samples number
+	    double fftBeg = 1/tSize;			//Minimum frequency or maximum period time (s)
+	    double fftEnd = (double)fftN*fftBeg/2;	//Maximum frequency or minimum period time (s)
+	    for(double i_frq = fftBeg; i_frq <= fftEnd; i_frq += fftBeg) {
+		ses.page += r2s(i_frq);
+		for(unsigned iP = 0; iP < trnds.size(); iP++) {
+		    TrendObj &cPrm = trnds[iP];
+		    if(cPrm.fftN && !((cPrm.color()>>31)&0x01)) {
+			int vpos = (int)((i_frq*cPrm.fftN)/(fftBeg*fftN));
+			double val = EVAL_REAL;
+			if(vpos >= 1 && vpos < (cPrm.fftN/2+1))
+			    val = cPrm.fftOut[0][0]/cPrm.fftN + pow(pow(cPrm.fftOut[vpos][0],2)+pow(cPrm.fftOut[vpos][1],2),0.5)/(cPrm.fftN/2+1);
+			ses.page += ";"+((val!=EVAL_REAL)?r2s(val):string(_("Empty")));
+		    }
+		}
+		ses.page += "\x0D\x0A";
+	    }
+#endif
+	}
+
+	ses.page = mod->pgCreator(ses.prt, ses.page, "200 OK", "Content-Type:text/csv");
+
+	return;
+    }
+
+    //Cursor setting, Moving and scaling by window
+    //--------------------------------------------
+    map<string, string>::iterator prmEl = ses.prm.find("sub");
+    if(prmEl != ses.prm.end()) {
+	XMLNode req("set");
+	req.setAttr("path", path()+"/%2fserv%2fattr")->setAttr("noUser", "1");
+
+	// Cursor setting
+	if(prmEl->second == "point") {
+	    int x_coord = ((prmEl=ses.prm.find("x"))!=ses.prm.end()) ? s2i(prmEl->second) : 0;
+	    if(x_coord >= tArX && x_coord <= (tArX+tArW))
+		switch(type) {
+		    case FD_TRND: {
+			int64_t tTimeGrnd = tPict - (int64_t)(1e6*tSize);
+			setCursor(tTimeGrnd + (tPict-tTimeGrnd)*(x_coord-tArX)/tArW, ses.user);
+			break;
+		    }
+		    case FD_SPECTR:
+			setCursor((int64_t)(1e6/(fftBeg+(fftEnd-fftBeg)*(x_coord-tArX)/tArW)), ses.user);
+			break;
+		}
+	}
+	// Horizontal moving
+	else if(prmEl->second == "move") {
+	    if(trcPer) req.childAdd("el")->setAttr("id","trcPer")->setText(i2s(trcPer=0));
+	    int dt = ((prmEl=ses.prm.find("dt"))!=ses.prm.end()) ? s2i(prmEl->second) : 0;
+	    int64_t toTm;
+	    if(dt && (toTm=vmax(0,vmin((int64_t)time(NULL)*1000000,tTime-((int64_t)(1e6*tSize)/tArW)*dt))) != tTime) {
+		tTime = toTm;
+		req.childAdd("el")->setAttr("id","tSek")->setText(i2s(tTime/1000000));
+		req.childAdd("el")->setAttr("id","tUSek")->setText(i2s(tTime%1000000));
+	    }
+	}
+	//Selection by window
+	else if(prmEl->second == "sclWin") {
+	    int p1x = ((prmEl=ses.prm.find("x"))!=ses.prm.end()) ? s2i(prmEl->second) : 0;
+	    int p1y = ((prmEl=ses.prm.find("y"))!=ses.prm.end()) ? s2i(prmEl->second) : 0;
+	    int p2x = ((prmEl=ses.prm.find("x2"))!=ses.prm.end()) ? s2i(prmEl->second) : 0;
+	    int p2y = ((prmEl=ses.prm.find("y2"))!=ses.prm.end()) ? s2i(prmEl->second) : 0;
+
+	    //Calcullate the time scale
+	    int64_t tTimeGrnd = tPict - (int64_t)(1e6*tSize);
+	    int64_t tP1 = tTimeGrnd + (tPict-tTimeGrnd)*(p1x-tArX)/tArW;
+	    int64_t tP2 = tTimeGrnd + (tPict-tTimeGrnd)*(p2x-tArX)/tArW;
+	    tTimeGrnd = vmin(tP1, tP2); tTime = vmax(tP1, tP2);
+	    req.childAdd("el")->setAttr("id","tSek")->setText(i2s(tTime/1000000));
+	    req.childAdd("el")->setAttr("id","tUSek")->setText(i2s(tTime%1000000));
+	    req.childAdd("el")->setAttr("id","tSize")->setText(r2s(tSize=1e-6*(tTime-tTimeGrnd)));
+	    req.childAdd("el")->setAttr("id","trcPer")->setText(i2s(trcPer=0));
+
+	    //Calculate the vertical scale
+	    float vScl = fabs(p1y-p2y)/tArH;
+	    float vOff = ((float)vmin(p1y,p2y)/tArH + vScl/2 - 0.5)*sclVerScl;
+	    req.childAdd("el")->setAttr("id","sclVerScl")->setText(r2s(sclVerScl=sclVerScl*vScl));
+	    req.childAdd("el")->setAttr("id","sclVerSclOff")->setText(r2s(sclVerSclOff=sclVerSclOff-vOff));
+	}
+
+	if(req.childSize()) mod->cntrIfCmd(req, ses.user);
+    }
+
+    res.unlock();
+
     switch(type) {
 	case FD_TRND:	makeTrendsPicture(ses);		break;
 	case FD_SPECTR:	makeSpectrumPicture(ses);	break;
@@ -5345,14 +5479,14 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 		    if((hvLev == 4 || hvLev == 3 || ttm.tm_hour || ttm.tm_min) && !ttm.tm_sec)
 			lab_tm = TSYS::strMess("%d:%02d", ttm.tm_hour, ttm.tm_min);
 		    //Seconds
-		    else if((hvLev == 2 || ttm.tm_sec) && !(iH%1000000))
+		    else if((hvLev == 2 || ttm.tm_sec) && !(((iH/hDiv)*hDiv)%1000000))
 			lab_tm = chLev >= 2 ? TSYS::strMess("%d:%02d:%02d",ttm.tm_hour,ttm.tm_min,ttm.tm_sec) :
 					      Mess->codeConvOut("UTF-8",TSYS::strMess(_("%ds"),ttm.tm_sec));
 		    //Milliseconds
-		    else if(hvLev <= 1 || iH%1000000)
-			lab_tm = chLev >= 2 ? TSYS::strMess("%d:%02d:%g",ttm.tm_hour,ttm.tm_min,(float)ttm.tm_sec+(float)(iH%1000000)/1e6) :
-				 chLev >= 1 ? Mess->codeConvOut("UTF-8",TSYS::strMess(_("%gs"),(float)ttm.tm_sec+(float)(iH%1000000)/1e6)) :
-					      Mess->codeConvOut("UTF-8",TSYS::strMess(_("%gms"),(double)(iH%1000000)/1000.));
+		    else if(hvLev <= 1 || ((iH/hDiv)*hDiv)%1000000)
+			lab_tm = chLev >= 2 ? TSYS::strMess("%d:%02d:%g",ttm.tm_hour,ttm.tm_min,(float)ttm.tm_sec+(float)(((iH/hDiv)*hDiv)%1000000)/1e6) :
+				 chLev >= 1 ? Mess->codeConvOut("UTF-8",TSYS::strMess(_("%gs"),(float)ttm.tm_sec+(float)(((iH/hDiv)*hDiv)%1000000)/1e6)) :
+					      Mess->codeConvOut("UTF-8",TSYS::strMess(_("%gms"),(double)(((iH/hDiv)*hDiv)%1000000)/1000.));
 		    int wdth, tpos, endPosTm = 0, endPosDt = 0, markY = tArY + tArH + 3;
 		    if(hvLev < 6) {
 			gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)lab_tm.c_str(), &strex);
@@ -6425,7 +6559,7 @@ void VCADiagram::makeXYPicture( SSess &ses )
 
 void VCADiagram::postReq( SSess &ses )
 {
-    MtxAlloc res(mRes, true);
+    /*MtxAlloc res(mRes, true);
 
     map<string, string>::iterator prmEl = ses.prm.find("sub");
     if(prmEl != ses.prm.end() && prmEl->second == "point") {
@@ -6442,7 +6576,7 @@ void VCADiagram::postReq( SSess &ses )
 		    setCursor((int64_t)(1e6/(fftBeg+(fftEnd-fftBeg)*(x_coord-tArX)/tArW)), ses.user);
 		    break;
 	    }
-    }
+    }*/
 }
 
 void VCADiagram::setAttrs( XMLNode &node, const SSess &ses )

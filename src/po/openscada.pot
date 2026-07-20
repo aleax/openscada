@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-11 20:12+0300\n"
+"POT-Creation-Date: 2026-07-19 11:54+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -568,7 +568,7 @@ msgstr ""
 msgid "Accessible tables"
 msgstr ""
 
-msgid "Tables in the database, but not open at this time."
+msgid "All tables in the database, which can be not opened right now."
 msgstr ""
 
 msgid "Load the program from this DB"
@@ -2560,6 +2560,41 @@ msgid "Error allocating memory for large string (%d)!"
 msgstr ""
 
 msgid "Attempt to double disconnect!"
+msgstr ""
+
+#, c-format
+msgid "No opened dictionary - spare closing. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "Closing not dictionary. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "Closing not list. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "No opening global container. Pos: %u"
+msgstr ""
+
+msgid "Unexpected end."
+msgstr ""
+
+#, c-format
+msgid "Empty attribute name. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "Wrong delimiter ':' in a property '%s'. Pos: %u"
+msgstr ""
+
+#, c-format
+msgid "Not closed %d."
+msgstr ""
+
+#, c-format
+msgid "Error JSON parsing. %s"
 msgstr ""
 
 #, c-format

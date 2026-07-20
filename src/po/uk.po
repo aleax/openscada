@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-07 21:22+0300\n"
+"POT-Creation-Date: 2026-07-19 11:54+0300\n"
 "PO-Revision-Date: 2020-10-25 10:52+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team:  <uk@li.org>\n"
@@ -291,7 +291,9 @@ msgid "Period of the data receiving, milliseconds"
 msgstr "Період отримання даних, мілісекунд"
 
 msgid "Mostly for cases of multiple archiving one attribute from the task"
-msgstr "Переважно для випадків багаторазового архівування одного атрибуту цим завданням"
+msgstr ""
+"Переважно для випадків багаторазового архівування одного атрибуту цим "
+"завданням"
 
 msgid "Level of priority of the data receiving task"
 msgstr "Рівень пріоритету задачі отримання даних"
@@ -658,8 +660,8 @@ msgstr "Ввімкнено"
 msgid "Accessible tables"
 msgstr "Наявні таблиці"
 
-msgid "Tables in the database, but not open at this time."
-msgstr "Таблиці у БД, але не відкриті на цей час."
+msgid "All tables in the database, which can be not opened right now."
+msgstr "Усі таблиці у БД, які можуть бути не відкриті прямо зараз."
 
 msgid "Load the program from this DB"
 msgstr "Завантажити програму з цієї БД"
@@ -3086,6 +3088,41 @@ msgstr "Помилка виділення пам'яті для рядка вел
 
 msgid "Attempt to double disconnect!"
 msgstr "Спроба подвійного від'єднання!"
+
+#, c-format
+msgid "No opened dictionary - spare closing. Pos: %u"
+msgstr "Невідкритий каталог - зайве закриття. Поз: %u"
+
+#, c-format
+msgid "Closing not dictionary. Pos: %u"
+msgstr "Закриття не каталогу. Поз: %u"
+
+#, c-format
+msgid "Closing not list. Pos: %u"
+msgstr "Закриття не переліку. Поз: %u"
+
+#, c-format
+msgid "No opening global container. Pos: %u"
+msgstr "Відсутнє відкриття глобального контейнеру. Поз: %u"
+
+msgid "Unexpected end."
+msgstr "Неочікуваний кінець."
+
+#, c-format
+msgid "Empty attribute name. Pos: %u"
+msgstr "Порожня назва атрибуту. Поз: %u"
+
+#, c-format
+msgid "Wrong delimiter ':' in a property '%s'. Pos: %u"
+msgstr "Помилковий розділювач ':' у властивості '%s'. Поз: %u"
+
+#, c-format
+msgid "Not closed %d."
+msgstr "Не закрито %d."
+
+#, c-format
+msgid "Error JSON parsing. %s"
+msgstr "Помилка розбору JSON. %s"
 
 #, c-format
 msgid "Error deleting the child '%d'."

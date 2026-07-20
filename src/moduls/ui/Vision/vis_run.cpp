@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_run.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -917,13 +917,13 @@ void VisRun::exportDiag( const string &idg )
 		deque<ShapeDiagram::TrendObj::SHg> &baseVls = dgDt->prms[firstPrm].val();
 		int64_t eTmVl = dgDt->tTime;
 		int64_t bTmVl = eTmVl - 1e6*dgDt->tSize;
-		for(unsigned i_v = 0; i_v < baseVls.size() && baseVls[i_v].tm <= eTmVl; i_v++) {
-		    if(baseVls[i_v].tm < bTmVl) continue;
-		    CSVr += atm2s(baseVls[i_v].tm/1000000, "\"%d/%m/%Y %H:%M:%S\"") + ";" + i2s(baseVls[i_v].tm%1000000);
+		for(unsigned iV = 0; iV < baseVls.size() && baseVls[iV].tm <= eTmVl; iV++) {
+		    if(baseVls[iV].tm < bTmVl) continue;
+		    CSVr += atm2s(baseVls[iV].tm/1000000, "\"%d/%m/%Y %H:%M:%S\"") + ";" + i2s(baseVls[iV].tm%1000000);
 		    for(unsigned iP = 0; iP < dgDt->prms.size(); iP++) {
 			ShapeDiagram::TrendObj &cPrm = dgDt->prms[iP];
 			if(cPrm.val().size() && cPrm.color().isValid()) {
-			    vPos = cPrm.val(baseVls[i_v].tm);
+			    vPos = cPrm.val(baseVls[iV].tm);
 			    CSVr = CSVr + ";"+((vPos < (int)cPrm.val().size())?((cPrm.val()[vPos].val!=EVAL_REAL)?QLocale().toString(cPrm.val()[vPos].val).toStdString():"\""+string(_("Empty"))+"\""):"");
 			}
 		    }
@@ -952,7 +952,7 @@ void VisRun::exportDiag( const string &idg )
 			    double val = EVAL_REAL;
 			    if(vpos >= 1 && vpos < (cPrm.fftN/2+1))
 				val = cPrm.fftOut[0][0]/cPrm.fftN + pow(pow(cPrm.fftOut[vpos][0],2)+pow(cPrm.fftOut[vpos][1],2),0.5)/(cPrm.fftN/2+1);
-			    CSVr += ";"+QLocale().toString(val).toStdString();
+			    CSVr += ";"+((val!=EVAL_REAL)?QLocale().toString(val).toStdString():string(_("Empty")));
 			}
 		    }
 		    CSVr += "\x0D\x0A";

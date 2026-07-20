@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Модули/WebVision</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FWebVision&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/WebVision" title="Modules/WebVision">Modules/WebVision</a> and the translation is 90% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/WebVision.html" title="Modules/WebVision (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/WebVision.html" title="Модулі/WebVision (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FWebVision&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/WebVision" title="Modules/WebVision">Modules/WebVision</a> and the translation is 88% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/WebVision.html" title="Modules/WebVision (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/WebVision.html" title="Модулі/WebVision (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -30,7 +30,7 @@
 <td> <a href="../Modules/WebVision.html" title="Special:MyLanguage/Modules/WebVision">WebVision</a> </td>
 <td> Рабочий пользовательский интерфейс (WEB)
 </td>
-<td> 6.16 </td>
+<td> 6.17 </td>
 <td> GPL2 </td>
 <td> ui_WebVision.so </td>
 <td> en,uk,ru,de </td>
@@ -51,14 +51,14 @@
 <li> <b>Sponsored by, for the Export on 0.8 <span title="human-days, 1 HD — 10 hours">HD<sup style="color: blue">[!]</sup></span>:</b> Vinnica Poultry Farm</li>
 <li> <b><a href="../../en/To_do.html" title="Special:MyLanguage/Works/To do">To Do</a>:</b></li></ul>
 <dl><dd> * revise and unify the keyboard focus forcing on a first active element considering them specifity, to ensure the keyboard shortcuts;</dd>
-<dd> - expand the primitive "Diagram" by the mouse scaling operations;</dd>
-<dd> - implement own RTE-editor for the view Text of the primitive FormEl;</dd>
-<dd> - ElFigure: fix some properties loss (line width at the least) at the actions processing, in the way of the primitive code common refactoring;</dd>
-<dd> - expand the status-bar, with the functions:
-<dl><dd> - printing and exporting the Diagram primitive after it moving to "SVG".</dd></dl></dd>
-<dd> - ElFigure,Diagram: enable or make the anti aliasing, for the library GD;</dd>
-<dd> - implement the primitives "Diagram", "ElFigure" in the tag "SVG";</dd>
-<dd> - expand the variant "Animation" of the primitive "Media" in using the raw image files, like to PNG.</dd></dl>
+<dd> + Diagram: expand by the mouse moving and scaling operations;</dd>
+<dd> - FormEl &gt; Text: implement own RTE-editor;</dd>
+<dd> - ElFigure: fix some properties loss (line width at least) at the actions processing in the way of the primitive code common refactoring;</dd>
+<dd> + expand the status-bar with the functions:
+<dl><dd> + Diagram: exporting.</dd></dl></dd>
+<dd> - Diagram: implement in SVG;</dd>
+<dd> - ElFigure: implement in SVG;</dd>
+<dd> - Media: expand the variant "Animation" in using the raw image files like to PNG.</dd></dl>
 </td></tr></table>
 <p>Модуль предоставляет в OpenSCADA механизм конечной визуализации среды визуализации и управления (СВУ). Модуль основан на WEB технологиях (XHTML, JavaScript, CSS, AJAX). В своей работе модуль использует данные движка СВУ — модуль <a href="../Modules/VCAEngine.html" title="Special:MyLanguage/Modules/VCAEngine">VCAEngine</a>.
 </p><p>Середовище візуалізації та управління (СВУ) є невід'ємною складовою SCADA системи. Воно застосовується на клієнтських станціях з метою доступного представлення інформації про об'єкт управління та видачі керуючого впливу на об'єкт. У різних практичних ситуаціях та умовах можуть застосовуватися СВУ, побудовані на різних принципах візуалізації. Наприклад, це можуть бути бібліотеки віджетів Qt, GTK+, wxWidgets або гіпертекстові механізми на основі технологій HTML, XHTML, XML, CSS та JavaScript або сторонні додатки візуалізації, реалізовані на різних мовах програмування Java, Python та інше. Будь-який з цих принципів має свої переваги та недоліки, комбінація яких може стати непереборною перепоною у можливості використання СВУ у тому або іншому практичному випадку. Наприклад, технології на кшталт бібліотеки Qt дозволяють створювати високопродуктивні СВУ, що безсумнівно важливо для станцій оператору управління технологічним процесом (ТП). Однак необхідність інсталяції даного клієнтського ПЗ може унеможливити його використання у окремих випадках. З іншого боку, Web-технології не потребують інсталяції на клієнтські системи та є гранично багатоплатформними (достатньо вказати посилання на Web-сервер у будь-якому Web-браузері), що найбільш важливо для різних інженерних та адміністративних станцій. З іншого боку, продуктивність та надійність таких інтерфейсів нижче, що практично виключає їх використання на станціях оператору ТП.
@@ -76,7 +76,7 @@
 <li class="toclevel-2 tocsection-5"><a href="#.D0.9F.D1.80.D0.B8.D0.BC.D0.B8.D1.82.D0.B8.D0.B2_.D1.82.D0.B5.D0.BA.D1.81.D1.82.D0.B0_.28Text.29"><span class="tocnumber">3.2</span> <span class="toctext">Примитив текста (Text)</span></a></li>
 <li class="toclevel-2 tocsection-6"><a href="#.D0.9F.D1.80.D0.B8.D0.BC.D0.B8.D1.82.D0.B8.D0.B2_.D1.8D.D0.BB.D0.B5.D0.BC.D0.B5.D0.BD.D1.82.D0.B0_.D1.84.D0.BE.D1.80.D0.BC.D1.8B_.28FormEl.29"><span class="tocnumber">3.3</span> <span class="toctext">Примитив элемента формы (FormEl)</span></a></li>
 <li class="toclevel-2 tocsection-7"><a href="#Primitive_of_the_displaying_the_media-materials_.28Media.29"><span class="tocnumber">3.4</span> <span class="toctext">Primitive of the displaying the media-materials (Media)</span></a></li>
-<li class="toclevel-2 tocsection-8"><a href="#.D0.9F.D1.80.D0.B8.D0.BC.D0.B8.D1.82.D0.B8.D0.B2_.D0.BF.D0.BE.D1.81.D1.82.D1.80.D0.BE.D0.B5.D0.BD.D0.B8.D1.8F_.D0.B4.D0.B8.D0.B0.D0.B3.D1.80.D0.B0.D0.BC.D0.BC_.28Diagram.29"><span class="tocnumber">3.5</span> <span class="toctext">Примитив построения диаграмм (Diagram)</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#Primitive_of_constructing_diagrams_.28Diagram.29"><span class="tocnumber">3.5</span> <span class="toctext">Primitive of constructing diagrams (Diagram)</span></a></li>
 <li class="toclevel-2 tocsection-9"><a href="#.D0.9F.D1.80.D0.B8.D0.BC.D0.B8.D1.82.D0.B8.D0.B2_.D1.84.D0.BE.D1.80.D0.BC.D0.B8.D1.80.D0.BE.D0.B2.D0.B0.D0.BD.D0.B8.D1.8F_.D0.BF.D1.80.D0.BE.D1.82.D0.BE.D0.BA.D0.BE.D0.BB.D0.B0_.28Protocol.29"><span class="tocnumber">3.6</span> <span class="toctext">Примитив формирования протокола (Protocol)</span></a></li>
 <li class="toclevel-2 tocsection-10"><a href="#.D0.9F.D1.80.D0.B8.D0.BC.D0.B8.D1.82.D0.B8.D0.B2_.D1.84.D0.BE.D1.80.D0.BC.D0.B8.D1.80.D0.BE.D0.B2.D0.B0.D0.BD.D0.B8.D1.8F_.D0.BE.D1.82.D1.87.D1.91.D1.82.D0.BD.D0.BE.D0.B9_.D0.B4.D0.BE.D0.BA.D1.83.D0.BC.D0.B5.D0.BD.D1.82.D0.B0.D1.86.D0.B8.D0.B8_.28Document.29"><span class="tocnumber">3.7</span> <span class="toctext">Примитив формирования отчётной документации (Document)</span></a></li>
 <li class="toclevel-2 tocsection-11"><a href="#.D0.9F.D1.80.D0.B8.D0.BC.D0.B8.D1.82.D0.B8.D0.B2_.D0.BA.D0.BE.D0.BD.D1.82.D0.B5.D0.B9.D0.BD.D0.B5.D1.80.D0.B0_.28Box.29"><span class="tocnumber">3.8</span> <span class="toctext">Примитив контейнера (Box)</span></a></li>
@@ -138,7 +138,7 @@
 <li> the current alarm status by a lamp with color related to the alarm level and the active notifiers' icons; blinks at the alarm appearing or changing; pressing on the lamp you may quiet the alarm in whole or the desired type of the notification, pressing the correspond notifier icon near;</li>
 <li> the menu buttons of call the page printing and data exporting for:
 <ul><li> printing: Main Page, Documents;</li>
-<li> exporting: Documents (HTML,CSV), Tables (CSV).</li></ul></li>
+<li> exporting: Diagrams (CSV), Documents (HTML,CSV), Tables (CSV).</li></ul></li>
 <li> manual on the VCA-project — calls by a click the manual on the visualization project for the file "<b>{ProjVCA_ID}.[pdf|html|odt]</b>" in <a href="../Program_manual.html#Config" title="Special:MyLanguage/Documents/Program manual">the document folder</a> or specified in the <a href="#SpecAttrs">"prjDoc" attribute</a>;</li>
 <li> panel of user statuses and actions when specified in the <a href="#SpecAttrs">"statLine" attribute</a>; mouse clicking left, right and double forms events to the main interface page.</li></ul></li>
 <li> In the main field of the status line various messages and assistance messages are displayed.</li></ul>
@@ -388,32 +388,34 @@
 <div class="center"><div class="floatnone"><a class="image" href="http://oscada.org/wiki/File:WebVision_wvis_run_media.png"><img alt="WebVision wvis run media.png" height="216" src="../../en/files/WebVision_wvis_run_media.png" width="245" /></a></div></div>
 <p><br />
 </p>
-<h3><span class="mw-headline" id=".D0.9F.D1.80.D0.B8.D0.BC.D0.B8.D1.82.D0.B8.D0.B2_.D0.BF.D0.BE.D1.81.D1.82.D1.80.D0.BE.D0.B5.D0.BD.D0.B8.D1.8F_.D0.B4.D0.B8.D0.B0.D0.B3.D1.80.D0.B0.D0.BC.D0.BC_.28Diagram.29"><span class="mw-headline-number">3.5</span> Примитив построения диаграмм (Diagram)</span></h3>
-<p>Реализована поддержка элемента построения диаграмм для типов "График", "Спектр" и "XY", со свойствами:
+<h3><span class="mw-headline" id="Primitive_of_constructing_diagrams_.28Diagram.29"><span class="mw-headline-number">3.5</span> Primitive of constructing diagrams (Diagram)</span></h3>
+<p>The diagrams construction element releases for types: "Graph", "Spectrum" and "XY", with properties:
 </p>
-<ul><li> Общие свойства типов диаграммы "График", "Спектр" и "XY":
-<ul><li> возможность выбора архиватора, буфера архива или всех данных, при работе с архивными данными;</li>
-<li> адаптация графика параметра к реальным значениям данных путём подстройки шкалы, в случае отсутствия прямо указанного диапазона значений;</li>
-<li> управление масштабом шкалы значений путём увеличения, уменьшения и смещения;</li>
-<li> широкий диапазон масштабирования и адаптации шкалы времени с автоматическим приведением запрашиваемых данных к качеству достаточному для отображения, или нужному для экспорта — указанием предельного количества измерений в пикселе;</li>
-<li> отображение размерной сетки и маркеров по горизонтали и вертикали с адаптацией к диапазону отображения;</li>
-<li> следящий режим за текущим временем путём периодического обновления и смещения времени диаграммы к текущему времени —  времени последних данных в буфере архива.</li></ul></li>
-<li> Свойства типа диаграммы "График":
-<ul><li> построение графиков до 100 параметров на одной диаграмме в процентной шкале и возможностью отображения выбранных параметров в собственной шкале;</li>
-<li> построение графика для: текущих, архивных и пользовательских данных;</li>
-<li> формирования промежуточного буфера отображения для текущих значений;</li>
-<li> поддержка активного режима с курсором и получением значений под курсором;</li>
-<li> возможность построения графиков как в линейной, так и логарифмической шкале значений.</li></ul></li>
-<li> Свойства типа диаграммы "Спектр":
-<ul><li> построение графиков частотного спектра параметров до 100 на одной диаграмме в процентной шкале и возможностью отображения выбранных параметров в собственной шкале;</li>
-<li> построение графика для: архивных и пользовательских данных;</li>
-<li> поддержка активного режима с курсором и получением значений под курсором.</li></ul></li>
-<li> Свойства типа диаграммы "XY":
-<ul><li> построение XY графиков параметров до 50 на одной диаграмме в процентной шкале и возможностью отображения выбранных параметров в собственной шкале;</li>
-<li> построение графика для: текущих, архивных и пользовательских данных;</li>
-<li> формирования промежуточного буфера отображения для текущих значений;</li>
-<li> параметры распределяются парами на график, где чётные по оси Y (0,2,4...) и нечётные по оси X (1,3,5...);</li>
-<li> возможность построения графиков как в линейной, так и логарифмической шкале значений.</li></ul></li></ul>
+<ul><li> General properties of the diagram types "Graph", "Spectrum" and "XY":
+<ul><li> possibility to select the archiver, the archive buffer or all their, at working with the archiving data;</li>
+<li> adaptation of the parameter graph to real data values by adjusting the scale, in the absence of a directly specified range of values;</li>
+<li> controlling by axis ranges in way increasing, decreasing and shifting;</li>
+<li> wide range of scaling and adapting the time axis with automatic fitting the requested data to quality pretty for imaging, or needed for export — specifying the maximum number of measurements per pixel;</li>
+<li> imaging dimensional grid and markers in horizontal and vertical with adapting to the imaging range;</li>
+<li> tracing mode of the current time by periodically updating and shifting the time of the diagram to the current time — the time of the last data in the archive buffer;</li>
+<li> horizontal sliding by mouse;</li>
+<li> scaling of a window selected part, by the mouse.</li></ul></li>
+<li> Properties of the diagram type "Graph":
+<ul><li> constructing graphics up to 100 parameters per diagram in a percentage scale and displaying the selected parameters in its own scale;</li>
+<li> constructing graph for: current, archiving and users data;</li>
+<li> forming of an intermediate display buffer for current values;</li>
+<li> support for the active mode with cursor and getting values under the cursor;</li>
+<li> possibility of construction graphics as into both linear and logarithmic scale of the values.</li></ul></li>
+<li> Properties of the diagram type "Spectrum":
+<ul><li> construction of graphics of the frequency spectrum of parameters up to 100 on one diagram in a percentage scale and the ability to display selected parameters in its own scale;</li>
+<li> constructing graph for: archiving and users data;</li>
+<li> support for the active mode with cursor and getting values under the cursor;</li></ul></li>
+<li> Properties of the diagram type "XY":
+<ul><li> construction of XY graphs of parameters up to 50 on one diagram in a percentage scale and the ability to display selected parameters on its own scale;</li>
+<li> constructing graph for: current, archiving and users data;</li>
+<li> forming of an intermediate display buffer for current values;</li>
+<li> the parameters distributed by pairs at one graph, where paired by axis Y (0,2,4...) and unpaired by axis X (1,3,5...);</li>
+<li> possibility of construction graphics as into both linear and logarithmic scale of the values.</li></ul></li></ul>
 <p>На рисунке представлена часть экрана с кадром, содержащим примеры диаграмм: "График", "Спектр" и "XY".
 </p>
 <div class="center"><div class="floatnone"><a class="image" href="http://oscada.org/wiki/File:WebVision_wvis_run_diag.png"><img alt="WebVision wvis run diag.png" height="448" src="../../en/files/WebVision_wvis_run_diag.png" width="348" /></a></div></div>
