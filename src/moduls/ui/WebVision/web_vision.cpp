@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"6.16.0"
+#define MOD_VER		"6.16.5"
 #define AUTHORS		trS("Roman Savochenko, Lysenko Maxim (2008-2012), Yashina Kseniya (2007)")
 #define DESCRIPTION	trS("Visual operation user interface, based on the WEB - front-end to the VCA engine.")
 #define LICENSE		"GPL2"
@@ -465,18 +465,17 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 	    else if(zero_lev.starts_with("prj_")) {
 		string sName;
 		// Find for early created session for the user and the sender
-		XMLNode req("get");
+		XMLNode req("get"), *tNd = NULL;
 		req.setAttr("path","/%2fses%2fses")->setAttr("chkUserPerm","1");
 		cntrIfCmd(req, ses);
 		ResAlloc sesRes(mSesRes, false);
 		//if(!ses.isRoot())
 		AutoHD<VCASess> vs;
 		for(unsigned iCh = 0; iCh < req.childSize(); iCh++)
-		    if(req.childGet(iCh)->attr("user") == ses.user && req.childGet(iCh)->attr("proj") == zero_lev.substr(4) &&
-			vcaSesPresent(req.childGet(iCh)->text()) &&
-			(vs=vcaSesAt(req.childGet(iCh)->text())).at().sender() == sender &&
-			(ses.user == vs.at().user() || ses.user == vs.at().userLast()))
-		    { sName = req.childGet(iCh)->text(); break; }
+		    if((!vcaSesPresent((tNd=req.childGet(iCh))->text()) && tNd->attr("user") == ses.user && tNd->attr("proj") == zero_lev.substr(4)) ||	//At presence such VCA-Session from the user
+			(vcaSesPresent(tNd->text()) && (vs=vcaSesAt(tNd->text())).at().sender() == sender &&	//or presence the local VCA-Session
+			    (ses.user == vs.at().user() || ses.userPrev == vs.at().user())))			//... from the previous user also
+		    { sName = tNd->text(); break; }
 		vs.free();
 		if(sName.empty()) {
 		    vector<string> vcaLs;
@@ -526,14 +525,14 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 			    "401 Unauthorized", "", "", "", ses.lang);
 		}
 		// Checking for the internal session presence
-		else if(!vs.freeStat() && (!(ses.user == vs.at().user() || ses.userPrev == vs.at().user() || ses.user == vs.at().userLast()) ||
+		else if(!vs.freeStat() && (!(ses.user == vs.at().user() || ses.userPrev == vs.at().user()) ||
 			    sender != vs.at().sender()) &&
 			!SYS->security().at().access(ses.user,SEC_WR,"root","root",RWRWR_)) {
 		    page = pgCreator(iprt, _("Going to different session ..."),
 			"200 OK", "", "<META HTTP-EQUIV='Refresh' CONTENT='0; URL=/" MOD_ID "/prj_"+vs.at().proj()+"'/>", "", ses.lang);
-		    mess_info(nodePath().c_str(), _("Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', vcaUser='%s', vcaUserLast='%s', vcaSender='%s'."),
+		    mess_info(nodePath().c_str(), _("Changing the session '%s' for: user='%s', userPrev='%s', sender='%s', vcaUser='%s', vcaSender='%s'."),
 				sesnm.c_str(), ses.user.c_str(), ses.userPrev.c_str(), sender.c_str(),
-				vs.at().user().c_str(), vs.at().userLast().c_str(), vs.at().sender().c_str());
+				vs.at().user().c_str(), vs.at().sender().c_str());
 		}
 		// The main requesting code
 		else {
@@ -576,7 +575,6 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 		    // Same request
 		    if(!vs.freeStat()) {
 			ResAlloc sesRes(mSesRes, false);
-			vs.at().userLastSet(ses.user);
 			vs.at().getReq(ses);
 			page = ses.page;
 		    } else HTTP_GET("", page, vars, user, iprt);

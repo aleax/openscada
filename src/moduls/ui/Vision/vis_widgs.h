@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_widgs.h
 /***************************************************************************
- *   Copyright (C) 2007-2022 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -353,7 +353,7 @@ namespace VISION
 	    bool		mAllAttrLoad;	//All attributes load
 	    int			mWLevel;	//Widget level
 	    QPointF		mWPos;		//Widget position into real
-	    QSizeF		mWSize, mWSizeOrig;	//Widget real and original (unscaled) size into real
+	    QSizeF		mWSize, mWSizeOrig; //Widget real and original (unscaled) size into real
 	    float		x_scale, 	//Widget x scale
 				y_scale;	//	 y scale
 	    int			z_coord;	//Z coordinate

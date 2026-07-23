@@ -1,7 +1,7 @@
 
 //OpenSCADA module Protocol.HTTP file: http.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -36,7 +36,7 @@
 #define MOD_NAME	trS("HTTP-realization")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"3.11.0"
+#define MOD_VER		"3.12.0"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides support for the HTTP protocol for WWW-based user interfaces.")
 #define LICENSE		"GPL2"
@@ -351,7 +351,7 @@ void TProt::sesClose( int sid )
 	} catch(TError &err) { mess_err(err.cat.c_str(), "%s", err.mess.c_str()); }
 }
 
-string TProt::sesCheck( int sid, const string &chUser )
+string TProt::sesCheck( int sid, const string &chUser, string *prevUser )
 {
     time_t cur_tm = time(NULL);
 
@@ -399,7 +399,10 @@ string TProt::sesCheck( int sid, const string &chUser )
     //Checking for the session
     authEl = mAuth.find(sid);
     if(authEl != mAuth.end()) {
-	if(chUser.size())	authEl->second.name = chUser;
+	if(chUser.size()) {
+	    authEl->second.prevName = authEl->second.name;
+	    authEl->second.name = chUser;
+	}
 	if(authSessTbl().size() && (cur_tm=(cur_tm/10)*10) > authEl->second.tAuth)
 	    try {
 		TConfig cEl(&elAuth);
@@ -413,6 +416,7 @@ string TProt::sesCheck( int sid, const string &chUser )
 	    } catch(TError &err) { mess_err(err.cat.c_str(), "%s", err.mess.c_str()); }
 
 	authEl->second.tAuth = cur_tm;
+	if(prevUser) *prevUser = authEl->second.prevName;
 	return authEl->second.name;
     }
 
@@ -509,11 +513,11 @@ void TProt::outMess( XMLNode &io, TTransportOut &tro )
 	//Process response
 	io.setText("");
 	// Parse first record
-	int pos = 0;
-	tw = TSYS::strLine(resp,0,&pos);
-	string protocol	= TSYS::strParse(tw, 0, " ");
-	string rcod	= TSYS::strParse(tw, 1, " ");
-	string rstr	= TSYS::strParse(tw, 2, " ");
+	int pos = 0, pos2 = 0;
+	tw = TSYS::strLine(resp, 0, &pos);
+	string protocol	= TSYS::strParse(tw, 0, " ", &pos2);
+	string rcod	= TSYS::strParse(tw, 0, " ", &pos2);
+	string rstr	= tw.substr(pos2);
 	if((protocol != "HTTP/1.0" && protocol != "HTTP/1.1") || rcod.empty() || rstr.empty())
 	    throw TError(nodePath(), i2s(TError::Tr_ErrResponse)+":"+_("Error the HTTP response"));
 	io.setAttr("Protocol",protocol)->setAttr("RezCod",rcod)->setAttr("RezStr",rstr);
@@ -766,8 +770,7 @@ bool TProtIn::mess( const string &reqst, string &answer )
 		size_t vpos = val.find(mod->cookieLab.getVal()+"=", 0);
 		if(vpos != string::npos) {
 		    val = val.substr(vpos+mod->cookieLab.size()+1);
-		    user = mod->sesCheck((sesId=s2i(val)));
-		    if(user.size()) userPrev = TSYS::strParse(val, 1, "-");
+		    user = mod->sesCheck((sesId=s2i(val)), "", &userPrev);
 		}
 	    }
 	    else if(strcasecmp(var.c_str(),"accept-language") == 0 && (brLang=TSYS::strTrim(TSYS::strParse(val,0,","))).size() > 2)
@@ -820,15 +823,19 @@ bool TProtIn::mess( const string &reqst, string &answer )
 			    SYS->security().at().usrAt(user).at().auth(pass)))
 		    {
 			string prevUser;
-			if(sesId) { prevUser = mod->sesCheck(sesId); mod->sesClose(sesId); }
+			if(sesId) prevUser = mod->sesCheck(sesId);
 			if(prevUser.size() && prevUser != user) {
 			    mess_info(owner().nodePath().c_str(),_("Successful user change from '%s' to '%s'. Host: %s. User agent: %s."),
 				prevUser.c_str(), user.c_str(), sender.c_str(), userAgent.c_str());
+			    mod->sesCheck(sesId, user);
 			}
-			else mess_info(owner().nodePath().c_str(),_("Successful authentication for the user '%s'. Host: %s. User agent: %s."),
+			else {
+			    mess_info(owner().nodePath().c_str(),_("Successful authentication for the user '%s'. Host: %s. User agent: %s."),
 				user.c_str(), sender.c_str(), userAgent.c_str());
+			    sesId = mod->sesOpen(user, sender, userAgent);
+			}
 			answer = pgCreator("<h2 class='title'>"+TSYS::strMess(_("Going to the page: <b>%s</b>"),(uri+prms).c_str())+"</h2>\n", "200 OK",
-				"Set-Cookie: "+mod->cookieLab.getVal()+"="+i2s(mod->sesOpen(user,sender,userAgent))+(prevUser.size()?"-"+prevUser:"")+"; path=/;",
+				"Set-Cookie: "+mod->cookieLab.getVal()+"="+i2s(sesId)+"; path=/;",
 				"<META HTTP-EQUIV='Refresh' CONTENT='0; URL="+uri+prms+"'/>");
 			return mNotFull || KeepAlive;
 		    }

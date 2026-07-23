@@ -1,7 +1,7 @@
 
 //OpenSCADA module Protocol.HTTP file: http.h
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -115,7 +115,7 @@ class TProt: public TProtocol
 	// Auth session manipulation functions
 	int sesOpen( const string &name, const string &srcAddr = "", const string &userAgent = "" );
 	void sesClose( int sid );
-	string sesCheck( int sid, const string &chUser = "" );
+	string sesCheck( int sid, const string &chUser = "", string *prevUser = NULL );
 
 	// Auto-login
 	string autoLogGet( const string &sender );
@@ -143,7 +143,7 @@ class TProt: public TProtocol
 
 		//Attributes
 		time_t tAuth;
-		string name, addr, agent;
+		string name, prevName, addr, agent;
 	};
 
 	//*************************************************

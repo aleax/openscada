@@ -3635,14 +3635,14 @@ void ShapeDiagram::makeTrendsPicture( WdgView *w )
 		    if((hvLev == 4 || hvLev == 3 || ttm.tm_hour || ttm.tm_min) && !ttm.tm_sec)
 			lab_tm = TSYS::strMess("%d:%02d",ttm.tm_hour,ttm.tm_min);
 		    //Seconds
-		    else if((hvLev == 2 || ttm.tm_sec) && !(iH%1000000))
+		    else if((hvLev == 2 || ttm.tm_sec) && !(((iH/hDiv)*hDiv)%1000000))
 			lab_tm = chLev >= 2 ? TSYS::strMess("%d:%02d:%02d",ttm.tm_hour,ttm.tm_min,ttm.tm_sec) :
 					      TSYS::strMess(_("%ds"),ttm.tm_sec);
 		    //Milliseconds
-		    else if(hvLev <= 1 || iH%1000000)
-			lab_tm = chLev >= 2 ? TSYS::strMess("%d:%02d:%g",ttm.tm_hour,ttm.tm_min,(float)ttm.tm_sec+(float)(iH%1000000)/1e6) :
-				 chLev >= 1 ? TSYS::strMess(_("%gs"),(float)ttm.tm_sec+(float)(iH%1000000)/1e6) :
-					      TSYS::strMess(_("%gms"),(double)(iH%1000000)/1000.);
+		    else if(hvLev <= 1 || ((iH/hDiv)*hDiv)%1000000)
+			lab_tm = chLev >= 2 ? TSYS::strMess("%d:%02d:%g",ttm.tm_hour,ttm.tm_min,(float)ttm.tm_sec+(float)(((iH/hDiv)*hDiv)%1000000)/1e6) :
+				 chLev >= 1 ? TSYS::strMess(_("%gs"),(float)ttm.tm_sec+(float)(((iH/hDiv)*hDiv)%1000000)/1e6) :
+					      TSYS::strMess(_("%gms"),(double)(((iH/hDiv)*hDiv)%1000000)/1000.);
 
 		    int wdth, tpos, endPosTm = 0, endPosDt = 0, markY = tAr.y()+tAr.height()+mrkHeight;
 		    pnt.setPen(mrkPen);
@@ -3774,7 +3774,9 @@ void ShapeDiagram::makeTrendsPicture( WdgView *w )
 			int c_vpos_prv = tAr.y()+tAr.height()-(int)((double)tAr.height()*vmax(0,vmin(1,((isLogT?log10(vmax(1e-100,prevVl)):prevVl)-vsMinT)/(vsMaxT-vsMinT))));
 			if(abs(averPos-prevPos) > TRND_RND_RANGE && abs(c_vpos-c_vpos_prv) > TRND_RND_RANGE) {
 			    // Curvature [0.1...0.5] depending the rising level
-			    double curvLev = -0.2*(vmax(-2*TRND_RND_RANGE,vmin(2*TRND_RND_RANGE,c_vpos_prv-c_vpos))-2*TRND_RND_RANGE)/(2*TRND_RND_RANGE)+0.1;
+			    //   0.25 - minimum curvature
+			    //   30*TRND_RND_RANGE(5) - maximum curvature
+			    double curvLev = vmax(0.25, 0.5*vmin(30*TRND_RND_RANGE,abs(c_vpos_prv-c_vpos))/(30*TRND_RND_RANGE));
 			    int wPos = curvLev*(averPos-prevPos);
 			    // Same drawing
 			    QPainterPath path;

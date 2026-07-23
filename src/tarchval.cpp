@@ -1455,20 +1455,20 @@ string TVArchive::makeTrendImg( int64_t ibeg, int64_t iend, const string &iarch,
 #endif
 
     //Make horisontal grid and symbols
-    int64_t h_div = 1;
-    int64_t h_min = ibeg;
-    int64_t h_max = iend;
+    int64_t hDiv = 1;
+    int64_t hMin = ibeg;
+    int64_t hMax = iend;
     if(hmax_ln >= 2) {
 	int hvLev = 0;
 	int64_t hLen = iend - ibeg;
-	if(hLen/86400000000ll >= 2)	{ hvLev = 5; h_div = 86400000000ll; }	//Days
-	else if(hLen/3600000000ll >= 2)	{ hvLev = 4; h_div =  3600000000ll; }	//Hours
-	else if(hLen/60000000 >= 2)	{ hvLev = 3; h_div =    60000000; }	//Minutes
-	else if(hLen/1000000 >= 2)	{ hvLev = 2; h_div =     1000000; }	//Seconds
-	else if(hLen/1000 >= 2)		{ hvLev = 1; h_div =        1000; }	//Milliseconds
-	while(hLen/h_div > hmax_ln)	h_div *= 10;
-	while(h_div && hLen/h_div < hmax_ln/2)	h_div /= 2;
-	if(!h_div) h_div = 1;
+	if(hLen/86400000000ll >= 2)	{ hvLev = 5; hDiv = 86400000000ll; }	//Days
+	else if(hLen/3600000000ll >= 2)	{ hvLev = 4; hDiv =  3600000000ll; }	//Hours
+	else if(hLen/60000000 >= 2)	{ hvLev = 3; hDiv =    60000000; }	//Minutes
+	else if(hLen/1000000 >= 2)	{ hvLev = 2; hDiv =     1000000; }	//Seconds
+	else if(hLen/1000 >= 2)		{ hvLev = 1; hDiv =        1000; }	//Milliseconds
+	while(hLen/hDiv > hmax_ln)	hDiv *= 10;
+	while(hDiv && hLen/hDiv < hmax_ln/2)	hDiv /= 2;
+	if(!hDiv) hDiv = 1;
 
 	// Select most like archiver
 	string rarch = iarch;
@@ -1477,14 +1477,14 @@ string TVArchive::makeTrendImg( int64_t ibeg, int64_t iend, const string &iarch,
 	    ResAlloc res(aRes, false);
 	    for(unsigned iA = 0; iA < archEl.size(); iA++)
 		if(archEl[iA]->archivator().valPeriod() > best_a_per &&
-		    archEl[iA]->archivator().valPeriod() <= (double)(h_max-h_min)/(1e5*hsz))
+		    archEl[iA]->archivator().valPeriod() <= (double)(hMax-hMin)/(1e5*hsz))
 		{
 		    best_a_per = archEl[iA]->archivator().valPeriod();
 		    rarch = archEl[iA]->archivator().workId();
 		}
 	}
 
-	getVals(buf, h_min, h_max, rarch, 1000000);	//!!!! More than 1000000 is notable slow
+	getVals(buf, hMin, hMax, rarch, 1000000);	//!!!! More than 1000000 is notable slow
 	if(!buf.end() || !buf.begin()) {
 #if HAVE_GD_FORCE
 	    gdImageDestroy(im);
@@ -1523,9 +1523,9 @@ string TVArchive::makeTrendImg( int64_t ibeg, int64_t iend, const string &iarch,
 
 	// Draw grid and/or markers
 	bool first_m = true;
-	for(int64_t i_h = h_min; true; ) {
+	for(int64_t iH = hMin; true; ) {
 	    //  Draw grid
-	    int h_pos = h_w_start + h_w_size*(i_h-h_min)/(h_max-h_min);
+	    int h_pos = h_w_start + h_w_size*(iH-hMin)/(hMax-hMin);
 #if HAVE_GD_FORCE
 	    gdImageLine(im, h_pos, v_w_start, h_pos, v_w_start+v_w_size, clr_grid);
 #else
@@ -1533,8 +1533,8 @@ string TVArchive::makeTrendImg( int64_t ibeg, int64_t iend, const string &iarch,
 		setAttr("width","1")->setAttr("height",i2s(v_w_size))->setAttr("stroke","none")->setAttr("fill",clr_grid);
 #endif
 
-	    if(mrkHeight && !(i_h%h_div) && i_h != iend) {
-		tm_t = i_h/1000000;
+	    if(mrkHeight && !(iH%hDiv) && iH != iend) {
+		tm_t = iH/1000000;
 		localtime_r(&tm_t, &ttm);
 		int chLev = -1;
 		if(!first_m) {
@@ -1553,14 +1553,14 @@ string TVArchive::makeTrendImg( int64_t ibeg, int64_t iend, const string &iarch,
 		//Hours and minuts
 		if((hvLev == 4 || hvLev == 3 || ttm.tm_hour || ttm.tm_min) && !ttm.tm_sec) lab_tm = TSYS::strMess("%d:%02d", ttm.tm_hour, ttm.tm_min);
 		//Seconds
-		else if((hvLev == 2 || ttm.tm_sec) && !(i_h%1000000))
+		else if((hvLev == 2 || ttm.tm_sec) && !(((iH/hDiv)*hDiv)%1000000))
 		    lab_tm = (chLev>=2 || chLev==-1) ? TSYS::strMess("%d:%02d:%02d",ttm.tm_hour,ttm.tm_min,ttm.tm_sec) :
 						       TSYS::strMess(_("%ds"),ttm.tm_sec);
 		//Milliseconds
-		else if(hvLev <= 1 || i_h%1000000)
-		    lab_tm = (chLev>=2 || chLev==-1) ? TSYS::strMess("%d:%02d:%g",ttm.tm_hour,ttm.tm_min,(float)ttm.tm_sec+(float)(i_h%1000000)/1e6) :
-			     (chLev>=1) ? TSYS::strMess(_("%gs"),(float)ttm.tm_sec+(float)(i_h%1000000)/1e6) :
-					  TSYS::strMess(_("%gms"),(double)(i_h%1000000)/1000.);
+		else if(hvLev <= 1 || ((iH/hDiv)*hDiv)%1000000)
+		    lab_tm = (chLev>=2 || chLev==-1) ? TSYS::strMess("%d:%02d:%g",ttm.tm_hour,ttm.tm_min,(float)ttm.tm_sec+(float)(((iH/hDiv)*hDiv)%1000000)/1e6) :
+			     (chLev>=1) ? TSYS::strMess(_("%gs"),(float)ttm.tm_sec+(float)(((iH/hDiv)*hDiv)%1000000)/1e6) :
+					  TSYS::strMess(_("%gms"),(double)(((iH/hDiv)*hDiv)%1000000)/1000.);
 		int tpos;
 #if HAVE_GD_FORCE
 		int wdth, endPosTm = 0, endPosDt = 0;
@@ -1603,9 +1603,9 @@ string TVArchive::makeTrendImg( int64_t ibeg, int64_t iend, const string &iarch,
 		first_m = false;
 	    }
 	    //  Next
-	    if(i_h >= iend)	break;
-	    i_h = (i_h/h_div)*h_div + h_div;
-	    if(i_h > iend)	i_h = iend;
+	    if(iH >= iend) break;
+	    iH = (iH/hDiv)*hDiv + hDiv;
+	    if(iH > iend) iH = iend;
 	}
     }
 
@@ -1672,7 +1672,7 @@ string TVArchive::makeTrendImg( int64_t ibeg, int64_t iend, const string &iarch,
 	if(c_tm <= buf.end()) {
 	    c_val = buf.getR(&c_tm, true);
 	    if(c_val != EVAL_REAL) c_val = vmax(v_min, vmin(v_max,c_val));
-	    c_pos = h_w_start+h_w_size*(vmax(vmin(c_tm,h_max),h_min)-h_min)/(h_max-h_min);
+	    c_pos = h_w_start+h_w_size*(vmax(vmin(c_tm,hMax),hMin)-hMin)/(hMax-hMin);
 	} else c_pos = 0;
 	//Square Average
 	if(aver_pos == c_pos) {

@@ -1,3 +1,46 @@
+2026-07-22 Roman 0.9.9.1
+- FIX:LibsDB.OscadaLibs.flb_doc.diagram: Fixing the rounding in calculation curve for decreasing.
+- !!:FIX:LibsDB.vcaBase:
+    !!:FIX:wlb_Main.storeHouse: Fixing generation the common report.
+	!:FIX: Moving of forming colLists of the selectable items from lists of the filters to formation before the representing.
+	FIX: Preventing of spare using celO.fltr in NULL.
+    FIX:wlb_Main.{alarmsAct,alarmsSt},wlb_doc.{docUsersSet,docAlarmsRep,docMessRep}:
+	    Disabling the code of external stations checking from DAQ.DAQGate,
+	    since that is implemented in the main messaging functions and its can double.
+	wlb_doc.{docRepDay,docRepMonth}: Preventing the main code execution at starting (by f_start) for the dynamic mode,
+	    since links can be not ready in the Document widget.
+    FIX:wlb_doc.docRepDay: Fixing the date jumps of the document generation on the range of the reporting hour
+	for the dynamic mode.
+    FIX: Preventing of setting document begin to zero at current time for the dynamic mode.
+	Precision of the summary value set from the configuration.
+    wlb_doc.docRepYear: Checking valid values for the diagram set to the daily depth also as for the table.
+    wlb_doc.docAlarmsRep: Last column titles of the table changed to "Description" and "Violation".
+    wlb_Main.ElViewGraph: Disabling word wrapping in the "lb_val" field.
+- FIX:Archives.Value,UI.{Vision,WebVision}: Preventing of using microseconds part in labels of the horizontal scale.
+- FIX:SYS: Function of obtaining locale from language langToLocale() set to return current locale at empty language
+    or its missing in langBase(), that is fixing its bhaviour in the demon mode and single language.
+- FIX:DB: Rewriting the original message "Tables in the database, but not open at this time.".
+- DAQ: Names of DAQ-Objects of the alarmSet() function added by encoding the ":" symbol to "=".
+- FIX:Protocol.HTTP: The SAuth structure added by the previous user and the authentication unification for that traсking
+	in HTTP-Modules.
+    FIX: Whole parsing of HTTP-Result name in output requests.
+    Prevention of closing the authentication session at changing the user, just changing him in SAuth.
+- !!:FIX:UI.{Vision,WebVision}: Adding restoring geometry of runtime pages after the closely adjust
+	at changing common scale of the page.
+    FIX:UI.Vision: Preventing the geometry sticking after hiding the scrollbars by their hiding directly instead
+	    setting the page maximum.
+	FIX: Preventing of flickering the pages at adjusting during resize.
+	FIX: The primitive Diagram fixed the rounding in calculation curve for decreasing.
+	Whole refactoring the pages adjusting code.
+	Preventing of linking included widgets at local copying.
+- FIX:UI.Vision: Marking EVAL items as "Empty" for export to CSV of the Diagram primitive in the Spectrum mode.
+    Holding the included pages at resize added by rounding the geometry.
+- !:FIX:UI.WebVision: Removing the mUserLast attribute from the VCASess object with fixing and unification that mechanism
+	in Protocol.HTTP.
+    FIX: Prevention of the VCA-Session change at resetting the previous user (restarting browser),
+	that is using the module's session at its presence for the identification.
+
+
 2026-05-12 Roman 0.9.9
 - !!!!:LibsDB.OscadaLibs: The JavaLikeCalc functions added by the library "Json" of support JSON
 	from Arkadii Kysil.

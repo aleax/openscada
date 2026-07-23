@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.Vision file: vis_run_widgs.cpp
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -82,23 +82,46 @@ void RunWdgView::resizeF( const QSizeF &size )
     if(holdPg && !cntW)	resize((mWSize=size).toSize());
     else WdgView::resizeF(size);
 
-    if(holdPg && cntW) {
-	QAbstractScrollArea *sa = (cntW->root() == "Box") ? ((ShapeBox::ShpDt*)cntW->shpData)->inclScrl : NULL;
-	bool wHold = (holdPg->sizeOrigF().width()*holdPg->xScale() <= cntW->sizeOrigF().width()*cntW->xScale());
-	bool hHold = (holdPg->sizeOrigF().height()*holdPg->yScale() <= cntW->sizeOrigF().height()*cntW->yScale());
-
-	holdPg->setMaximumSize(wHold ? cntW->size().width() : 1000000, hHold ? cntW->size().height() : 1000000);	//Needed to hide the spare scroll bar on big scale rates
-
-	if(cntW != this) {
-	    QSize holdB = QSize(cntW->size().width()  - ((sa&&sa->verticalScrollBar()&&holdPg->size().height()>cntW->size().height())?sa->verticalScrollBar()->size().width():0),
-				cntW->size().height() - ((sa&&sa->horizontalScrollBar()&&holdPg->size().width()>cntW->size().width())?sa->horizontalScrollBar()->size().height():0));
-	    holdPg->setMinimumSize(wHold ? holdB.width() : holdPg->size().width(), hHold ? holdB.height() : holdPg->size().height());
-
-	    // Updating the real geometry in VCAEngine to closely adjust the content
-	    if(wHold) attrSet("geomW", r2s(floor(holdB.width()/xScale(true))), A_NO_ID, true);
-	    if(hHold) attrSet("geomH", r2s(floor(holdB.height()/yScale(true))), A_NO_ID, true);
+    if(holdPg && cntW && cntW != this) {
+	// Restoring geometry after the closely adjust at changing scale
+	double tVl;
+	if(property("xScale").isValid() && rRnd(property("xScale").toDouble(),POS_PREC_DIG) != rRnd(xScale(true),POS_PREC_DIG)) {
+	    attrSet("geomW", r2s(tVl=property("geomW").toDouble()), A_NO_ID, true);
+	    mWSizeOrig.setWidth(tVl);
+	    setProperty("xScale", QVariant());
 	}
-	else holdPg->resize(QSize(holdPg->sizeOrigF().width()*holdPg->xScale(),holdPg->sizeOrigF().height()*holdPg->yScale()));
+	if(property("yScale").isValid() && rRnd(property("yScale").toDouble(),POS_PREC_DIG) != rRnd(yScale(true),POS_PREC_DIG)) {
+	    attrSet("geomH", r2s(tVl=property("geomH").toDouble()), A_NO_ID, true);
+	    mWSizeOrig.setHeight(tVl);
+	    setProperty("yScale", QVariant());
+	}
+
+	// Checking the holding
+	QAbstractScrollArea *sa = (cntW->root() == "Box") ? ((ShapeBox::ShpDt*)cntW->shpData)->inclScrl : NULL;
+	bool wHold = (floor(sizeOrigF().width()*xScale()) <= floor(cntW->sizeOrigF().width()*cntW->xScale()));
+	bool hHold = (floor(sizeOrigF().height()*yScale()) <= floor(cntW->sizeOrigF().height()*cntW->yScale()));
+
+	//Need to hide spare scroll bar on big scale rates
+	setMaximumSize(wHold ? cntW->size().width() : 1000000, hHold ? cntW->size().height() : 1000000);
+	//... and at original geometry lesser to container's with accounting scroll size
+	if(sa && sa->horizontalScrollBar() && sa->verticalScrollBar()) {
+	    (hHold && property("yScale").isValid() && (property("geomH").toDouble()*yScale(true)) <= (cntW->size().height()-sa->horizontalScrollBar()->size().height()))
+		? sa->verticalScrollBar()->hide()
+		: sa->verticalScrollBar()->show();
+	    (wHold && property("xScale").isValid() && (property("geomW").toDouble()*xScale(true)) <= (cntW->size().width()-sa->verticalScrollBar()->size().width()))
+		? sa->horizontalScrollBar()->hide()
+		: sa->horizontalScrollBar()->show();
+	}
+
+	// Updating the real geometry in VCAEngine to closely adjust the content
+	if(wHold) {
+	    if(!property("xScale").isValid()) { setProperty("geomW", sizeOrigF().width()); setProperty("xScale", xScale(true)); }
+	    attrSet("geomW", r2s(floor(cntW->size().width()/xScale(true))), A_NO_ID, true);
+	}
+	if(hHold) {
+	    if(!property("yScale").isValid()) { setProperty("geomH", sizeOrigF().height()); setProperty("yScale", yScale(true)); }
+	    attrSet("geomH", r2s(floor(cntW->size().height()/yScale(true))), A_NO_ID, true);
+	}
     }
 }
 
