@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tsecurity.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -326,7 +326,7 @@ void TUser::setPass( const string &n_pass )
     char *tRez = NULL;
     string tPass = n_pass;
 #if defined(HAVE_CRYPT_H)
-    string salt = "$1$"+name();		//Use MD5
+    string salt = "$1$" + i2s(rand()%0xFFFFFFFF,TSYS::Hex);
 # if defined(__USE_GNU) && !defined(__UCLIBC__)
     crypt_data data;
     data.initialized = 0;
@@ -348,29 +348,23 @@ bool TUser::auth( const string &ipass, string *hash )
     char *tRez = NULL;
 #if defined(HAVE_CRYPT_H)
     string pass = cfg("PASS").getS();
-    string salt = (pass.compare(0,3,"$1$") == 0) ? "$1$"+name() : name();	//Check for MD5 or the old method
-    if(hash && ipass.find(SEC_HASH_MAGIC) == 0)
+    int off = pass.size();
+    TSYS::strParseEnd(pass,0,"$",&off);
+    string salt = pass.starts_with("$1$") ? pass.substr(0,off+1) : name();
+    if(hash && ipass.starts_with(SEC_HASH_MAGIC))
 	return (ipass.compare(strlen(SEC_HASH_MAGIC),pass.size(),pass) == 0);
 # if defined(__USE_GNU) && !defined(__UCLIBC__)
     crypt_data data;
     data.initialized = 0;
-    if(hash) {
-	tRez = crypt_r(ipass.c_str(), salt.c_str(), &data);
-	if(!tRez) { mess_sys(TMess::Error, _("Error crypt_r(): %s (%d)"), strerror(errno), errno); return false; }
-	*hash = tRez;
-    }
     tRez = crypt_r(ipass.c_str(), salt.c_str(), &data);
     if(!tRez) { mess_sys(TMess::Error, _("Error crypt_r(): %s (%d)"), strerror(errno), errno); return false; }
+    if(hash) *hash = tRez;
     return (pass == tRez);
 # else
     MtxAlloc cRes(*SYS->commonLock("crypt"), true);
-    if(hash) {
-	tRez = crypt(ipass.c_str(), salt.c_str());
-	if(!tRez) { mess_sys(TMess::Error, _("Error crypt(): %s (%d)"), strerror(errno), errno); return false; }
-	*hash = tRez;
-    }
     tRez = crypt(ipass.c_str(), salt.c_str());
     if(!tRez) { mess_sys(TMess::Error, _("Error crypt(): %s (%d)"), strerror(errno), errno); return false; }
+    if(hash) *hash = tRez;
     return (pass == tRez);
 # endif
 #else
@@ -426,8 +420,7 @@ bool TUser::cfgChange( TCfg &co, const TVariant &pc )
     if(co.name() == "LANG" && co.getS() != pc.getS())	Mess->translCacheLimits(0, "user");
 #if defined(HAVE_CRYPT_H)
     //Check password at it loading and changing for plain one to generate its hash
-    else if(co.name() == "PASS" && co.getS() != pc.getS() &&
-	    co.getS().compare(0,3+vmin(8,name().size()),"$1$"+name().substr(0,vmin(8,name().size()))) != 0)
+    else if(co.name() == "PASS" && co.getS() != pc.getS() && !co.getS().starts_with("$1$"))
 	setPass(co.getS());
 #endif
 
@@ -550,7 +543,7 @@ void TUser::cntrCmdProc( XMLNode *opt )
 	    modif();
 	}
     }
-    else if(a_path.find("/prm") == 0)
+    else if(a_path.starts_with("/prm"))
 	TConfig::cntrCmdProc(this, opt, TSYS::pathLev(a_path,1), name().c_str(), SSEC_ID, RWRWR_);
     else TCntrNode::cntrCmdProc(opt);
 }
@@ -623,7 +616,7 @@ void TGroup::userAdd( const string &name )
 void TGroup::userDel( const string &name )
 {
     string tUsrs = users();
-    size_t pos = tUsrs.find(name+";", 0);
+    size_t pos = tUsrs.find(name+";");
     if(pos != string::npos)
 	cfg("USERS").setS(tUsrs.erase(pos, name.size()+1));
 }
@@ -675,6 +668,7 @@ void TGroup::cntrCmdProc( XMLNode *opt )
 	if(ctrChkNode(opt,"add",RWRWR_,"root",SSEC_ID,SEC_WR))	userAdd(opt->text());
 	if(ctrChkNode(opt,"del",RWRWR_,"root",SSEC_ID,SEC_WR))	userDel(opt->text());
     }
-    else if(a_path.find("/prm") == 0) TConfig::cntrCmdProc(this, opt, TSYS::pathLev(a_path,1), "root", SSEC_ID, RWRWR_);
+    else if(a_path.starts_with("/prm"))
+	TConfig::cntrCmdProc(this, opt, TSYS::pathLev(a_path,1), "root", SSEC_ID, RWRWR_);
     else TCntrNode::cntrCmdProc(opt);
 }

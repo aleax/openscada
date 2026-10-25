@@ -1,3 +1,17 @@
+2026-10-24 Roman (stable)
+- !!!:FIX:SYS: Preventing local requests as root in the User API function cntrIfCmd() and ID of the local station.
+    !!: Adding an error TError::Core_NoAccess for using in the User API function system() in its access at run from
+	the superuser root, that is only for users with the permition "root-root".
+    FIX: Fixing of obtaining the system user.
+    Increasing entropy of the function rand() with its using in srand().
+- Security: Replacing the salt in the password hash from user to a random hex sequence.
+    The auth code is set optimal.
+- FIX:Protocol.HTTP: Preventing of requesting template resources at errors with "/../" and NULs in the path.
+- FIX:UI.QTCfg: Moving the node's prefix from be searched into the fast search.
+- FIX:UI.WebCfgD: Preventing from updating at zero resizing, which causes to loss keyboard focus on Android Chrome.
+- FIX:UI.WebVision: Allowing of accessing second projects at opening the first one.
+
+
 2026-07-19 Roman (stable)
 - FIX:DB: Rewriting the original message "Tables in the database, but not open at this time.".
 - FIX:Archives.Value,UI.{Vision,WebVision}: Preventing of using microseconds part in labels of the horizontal scale.
@@ -11,20 +25,19 @@
 
 
 2026-07-04 Roman (stable)
-- LibsDB.OscadaLibs: tmplib_LowDevLib,1W: Adding help to the "Transport" attribute and updating some comments.
+- LibsDB.OscadaLibs: tmplib_LowDevLib.1W: Adding help to the "Transport" attribute and updating some comments.
 - !!:FIX:UI.{Vision,WebVision}: Adding restoring geometry of runtime pages after the closely adjust
 	at changing common scale of the page.
     FIX:UI.Vision: Preventing the geometry sticking after hiding the scrollbars by their hiding directly instead
 	    setting the page maximum.
-	FIX: Preventing of flickering the pages at adjusting during resize
+	FIX: Preventing of flickering the pages at adjusting during resize.
 	Whole refactoring the pages adjusting code.
 	Preventing of linking included widgets at local copying.
 
 
 2026-06-22 Roman (stable)
-- !!:FIX:LibsDB.vcaBase: Fixing generation the common report.
-    !:FIX:wlb_Main.storeHouse: Moving of forming colLists of the selectable items from lists of the filters to formation
-	before the representing.
+- !!:FIX:LibsDB.vcaBase.wlb_Main.storeHouse: Fixing generation the common report.
+    !:FIX: Moving of forming colLists of the selectable items from lists of the filters to formation before the representing.
     FIX: Preventing of spare using celO.fltr in NULL.
 - !!!!:SYS,TFunction,TVal,DAQ.JavaLikeCalc,UI.VCAEngine: Implementing the builtin support JSON for the TVarObj and TArrayObj objects,
     with the UserAPI functions SYS.obj2str() and SYS.str2obj(),
@@ -41,6 +54,7 @@
 	Moving the main code call just after sync to prevent the data loss.
 	Cleaning the source code.
     !:tmplib_base.DiskSMART: Alarms generation moved to the alarmSet() function.
+    FIX:flb_doc.diagram: Fixing the rounding in calculation curve for decreasing.
     tmplib_DevLib.IEC62056: The protection time increased up to 30 seconds.
 - LibsDB.vcaBase:
     FIX:wlb_Main.{alarmsAct,alarmsSt},wlb_doc.{docUsersSet,docAlarmsRep,docMessRep}:
@@ -52,7 +66,6 @@
 	    for the dynamic mode.
 	FIX: Preventing of setting document begin to zero at current time for the dynamic mode.
 	Precision of the summary value set from the configuration.
-    FIX:flb_doc.diagram: Fixing the rounding in calculation curve for decreasing.
     wlb_doc.docRepYear: Checking valid values for the diagram set to the daily depth also as for the table.
     wlb_doc.docAlarmsRep: Last column titles of the table changed to "Description" and "Violation".
     wlb_Main.ElViewGraph: Disabling word wrapping in the "lb_val" field.
