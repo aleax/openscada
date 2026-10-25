@@ -2686,17 +2686,19 @@ function pageResize( horOnly ) {
     genPnlDown = document.getElementById('gen-pnl-down');
     genPnlSplt = document.getElementById('gen-pnl-splt');
 
-    genPnlUp.style.width = (w-getSpareWidth(genPnlUp))+'px';
+    var toUpd = (Math.abs(parseInt(genPnlUp.style.width)-(tVl=(w-getSpareWidth(genPnlUp)))) > 2);
+    genPnlUp.style.width = tVl+'px';
     genPnlDown.style.width = (w-getSpareWidth(genPnlDown))+'px';
     genPnlRight.style.width = (w-genPnlRight.offsetLeft-getSpareWidth(genPnlRight))+'px';
     if(!horOnly) {
-	genPnlDown.style.top = (h-genPnlDown.clientHeight-1)+'px';
+	toUpd = (Math.abs(parseInt(genPnlDown.style.top)-(tVl=(h-genPnlDown.clientHeight-1))) > 2 || toUpd);
+	genPnlDown.style.top = tVl+'px';
 	genPnlLeft.style.height = (genPnlDown.offsetTop-genPnlLeft.offsetTop-getSpareHeight(genPnlLeft))+'px';
 	genPnlRight.style.height = (genPnlDown.offsetTop-genPnlRight.offsetTop-getSpareHeight(genPnlRight))+'px';
 	genPnlSplt.style.height = (genPnlDown.offsetTop-genPnlSplt.offsetTop-getSpareHeight(genPnlSplt))+'px';
     }
 
-    setTimeout('pageRefresh(true)', 2000);
+    if(toUpd) setTimeout('pageRefresh(true)', 2000);
 }
 window.onresize = function( ) { pageResize(); }
 pageResize();

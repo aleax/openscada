@@ -1,3 +1,17 @@
+2026-10-25 Roman 0.9.9.2
+- !!!:FIX:SYS: Preventing local requests as root in the User API function cntrIfCmd() and ID of the local station.
+    !!: Adding an error TError::Core_NoAccess for using in the User API function system() in its access at run from
+	the superuser root, that is only for users with the permition "root-root".
+    FIX: Fixing of obtaining the system user.
+    Increasing entropy of the function rand() with its using in srand().
+- Security: Replacing the salt in the password hash from user to a random hex sequence.
+    The auth code is set optimal.
+- FIX:Protocol.HTTP: Preventing of requesting template resources at errors with "/../" and NULs in the path.
+- FIX:UI.QTCfg: Moving the node's prefix from be searched into the fast search.
+- FIX:UI.WebCfgD: Preventing from updating at zero resizing, which causes to loss keyboard focus on Android Chrome.
+- FIX:UI.WebVision: Allowing of accessing second projects at opening the first one.
+
+
 2026-07-22 Roman 0.9.9.1
 - FIX:LibsDB.OscadaLibs.flb_doc.diagram: Fixing the rounding in calculation curve for decreasing.
 - !!:FIX:LibsDB.vcaBase:

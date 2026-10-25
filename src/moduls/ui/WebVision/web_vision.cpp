@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"6.16.5"
+#define MOD_VER		"6.16.6"
 #define AUTHORS		trS("Roman Savochenko, Lysenko Maxim (2008-2012), Yashina Kseniya (2007)")
 #define DESCRIPTION	trS("Visual operation user interface, based on the WEB - front-end to the VCA engine.")
 #define LICENSE		"GPL2"
@@ -472,9 +472,10 @@ void TWEB::HTTP_GET( const string &url, string &page, vector<string> &vars, cons
 		//if(!ses.isRoot())
 		AutoHD<VCASess> vs;
 		for(unsigned iCh = 0; iCh < req.childSize(); iCh++)
-		    if((!vcaSesPresent((tNd=req.childGet(iCh))->text()) && tNd->attr("user") == ses.user && tNd->attr("proj") == zero_lev.substr(4)) ||	//At presence such VCA-Session from the user
-			(vcaSesPresent(tNd->text()) && (vs=vcaSesAt(tNd->text())).at().sender() == sender &&	//or presence the local VCA-Session
-			    (ses.user == vs.at().user() || ses.userPrev == vs.at().user())))			//... from the previous user also
+		    if((tNd=req.childGet(iCh))->attr("proj") == zero_lev.substr(4) &&
+			((!vcaSesPresent(tNd->text()) && tNd->attr("user") == ses.user) ||	//At presence such VCA-Session from the user
+			 (vcaSesPresent(tNd->text()) && (vs=vcaSesAt(tNd->text())).at().sender() == sender &&	//or presence the local VCA-Session
+			    (ses.user == vs.at().user() || ses.userPrev == vs.at().user()))))			//... from the previous user also
 		    { sName = tNd->text(); break; }
 		vs.free();
 		if(sName.empty()) {

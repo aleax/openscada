@@ -1,7 +1,7 @@
 
 //OpenSCADA file: terror.h
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -42,6 +42,7 @@ class TError
 	    Core_RWLock_EDEADLK = 3,
 	    Core_TaskCrt = 4,
 	    Core_NoNode = 5,
+	    Core_NoAccess = 6,
 	    Tr_Connect = 10,
 	    Tr_UnknownHost = 11,
 	    Tr_ErrTransport = 12,

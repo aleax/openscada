@@ -750,7 +750,12 @@ void ConfApp::treeSearch( )
 	    continue;
 	}
 	if(pi->child(iC)->text(0).contains(wvl,Qt::CaseInsensitive)) break;
-	else if(QString(TSYS::pathLevEnd(pi->child(iC)->text(2).toStdString(),0).c_str()).contains(wvl,Qt::CaseInsensitive)) break;
+	else {
+	    string tVl;
+	    int off = -1;
+	    TSYS::strParse(tVl=TSYS::pathLevEnd(pi->child(iC)->text(2).toStdString(),0), 0, "_", &off);
+	    if(off < tVl.size() && QString(tVl.substr(off).c_str()).contains(wvl,Qt::CaseInsensitive)) break;
+	}
     }
     if(iC < pi->childCount()) {
 	pi->treeWidget()->setCurrentItem(pi->child(iC), 0, QItemSelectionModel::Clear|QItemSelectionModel::Select);

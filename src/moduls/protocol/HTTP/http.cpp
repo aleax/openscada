@@ -36,7 +36,7 @@
 #define MOD_NAME	trS("HTTP-realization")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"3.12.0"
+#define MOD_VER		"3.12.1"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides support for the HTTP protocol for WWW-based user interfaces.")
 #define LICENSE		"GPL2"
@@ -924,7 +924,8 @@ bool TProtIn::mess( const string &reqst, string &answer )
 				    "501 Method Not Implemented");
 	} catch(TError &err) {
 	    //Check to direct file request for template
-	    if(method == "GET" && mod->tmpl().size() && uris != "/") {
+	    if(method == "GET" && mod->tmpl().size() && uris != "/" && uris.rfind("/../") == string::npos) {
+		uris = uris.c_str();	//To process NULs internally
 		int hd = -1;
 		//Open file
 		size_t tmplDirPos = mod->tmpl().rfind("/");

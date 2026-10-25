@@ -140,7 +140,7 @@ TSYS::TSYS( int argi, char ** argb, char **env ) : argc(argi), argv((const char 
     mRdStLevel(DEF_RdStLevel), mRdRestConnTm(DEF_RdRestConnTm), mRdTaskPer(DEF_RdTaskPer), mRdPrimCmdTr(DEF_RdPrimCmdTr),
     trPassN(0), trChkAndFix(false), trChkAndFixMB(false)
 {
-    srand(TSYS::curTime()%1000000);
+    srand((TSYS::curTime()%1000000) * (rand()%100));
     mWorkDB = DEF_WorkDB;
 
     Mess = new TMess();
@@ -1140,7 +1140,7 @@ void TSYS::unload( )
     mRdStLevel = DEF_RdStLevel, mRdRestConnTm = DEF_RdRestConnTm, mRdTaskPer = DEF_RdTaskPer, mRdPrimCmdTr = DEF_RdPrimCmdTr;
     mRdRes.unlock();
 
-    mId = DEF_Id, mName = DEF_StName, mNameB = "", mUser = DEF_User, mMainCPUs = DEF_MainCPUs;
+    mId = DEF_Id, mName = DEF_StName, mNameB = "", mMainCPUs = DEF_MainCPUs;
     mConfFile = DEF_ConfFile, mWorkDB = DEF_WorkDB, mModDir = DEF_ModPath, mIcoDir = DEF_IcoDir, mDocDir = DEF_DocDir;
     mSaveAtExit = DEF_SaveAtExit, mSavePeriod = DEF_SavePeriod, isLoaded = false, rootModifCnt = 0, sysModifFlgs = MDF_NONE, mPrjCustMode = true;
 
@@ -2910,6 +2910,10 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
     //  cmd - command text
     //  noPipe - pipe result disable for background call
     if(iid == "system" && prms.size() >= 1) {
+	//Limiting access for root user also only for root:root
+	if(user() == "root" && !security().at().access(TSYS::strLine(user_lang,0),SEC_WR,"root","root",RWRWR_))
+	    return i2s(TError::Core_NoAccess) + ":" + _("No access for not root!");
+
 	if(prms.size() >= 2 && prms[1].getB()) return system(prms[0].getS().c_str());
 	FILE *fp = popen(prms[0].getS().c_str(), "r");
 	if(!fp) return string("");
@@ -3028,7 +3032,7 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	}
 	else try {
 	    req.setAttr("path", "/"+prms[1].getS()+path);
-	    transport().at().cntrIfCmd(req, "cntrReq");
+	    transport().at().cntrIfCmd(req, "cntrReq", TSYS::strLine(user_lang,0));
 	    req.setAttr("path", path);
 	} catch(TError &err) { return TSYS::strMess(_("10:Error remote request: %s"), err.mess.c_str()); }
 	xnd.at().fromXMLNode(req);
