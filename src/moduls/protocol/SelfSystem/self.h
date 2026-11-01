@@ -1,7 +1,7 @@
 
 //OpenSCADA module Protocol.SelfSystem file: self.h
 /***************************************************************************
- *   Copyright (C) 2007-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -32,6 +32,7 @@
 #define ERR_AUTH	"1"
 #define ERR_PRC		"2"
 #define ERR_CMD		"3"
+#define ERR_SIZE	"4"
 
 #define EMPTY_PASS	"<EMPTY>"
 #define H_LIM		255
@@ -98,10 +99,10 @@ class TProt : public TProtocol
 	void setComprLev( int vl )	{ mComprLev = vmax(-1,vmin(9,vl)); modif(); }
 	void setComprBrd( int vl )	{ mComprBrd = vmax(10,vl); modif(); }
 
-	int sesOpen( const string &user, const string &pass, const string &src, int authTime, int singleUserHostLimit );
-	void sesClose( int idSes );
-	SAuth sesGet( int idSes, int authTime );
-	void sesSet( int idSes, const SAuth &auth );
+	int64_t sesOpen( const string &user, const string &pass, const string &src, int authTime, int singleUserHostLimit );
+	void sesClose( int64_t idSes );
+	SAuth sesGet( int64_t idSes, int authTime );
+	void sesSet( int64_t idSes, const SAuth &auth );
 
 	void outMess( XMLNode &io, TTransportOut &tro );
 
@@ -121,7 +122,7 @@ class TProt : public TProtocol
 	TProtocolIn *in_open( const string &name );
 
 	//Attributes
-	map<int, SAuth>	mAuth;
+	map<int64_t, SAuth>	mAuth;
 	int		mTAuth, mComprLev, mComprBrd, mSingleUserHostLimit;
 
 	ResMtx		authRes;

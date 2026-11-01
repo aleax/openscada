@@ -1,7 +1,7 @@
 
 //OpenSCADA module Archive.FSArch file: base.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -139,6 +139,21 @@ string ModArch::optDescr( )
 	"\n"), MOD_TYPE,MOD_ID);
 }
 
+//???? Remove with moving compression to the libz library
+void ModArch::cntrCmdProc( XMLNode *opt )
+{
+    //Get page info
+    if(opt->name() == "info") TTypeArchivator::cntrCmdProc(opt);
+
+    //Process command to page
+    string a_path = opt->attr("path");
+    if((a_path == "/br/mess_" || a_path == "/arch/mess") && ctrChkNode(opt,"add",RWRWR_,"root",SARH_ID,SEC_WR))
+    { opt->setAttr("id", messAdd(TSYS::strEncode(opt->attr("id"),TSYS::oscdID,"$"))); messAt(opt->attr("id")).at().setName(opt->text()); }
+    else if((a_path == "/br/val_" || a_path == "/arch/val") && ctrChkNode(opt,"add",RWRWR_,"root",SARH_ID,SEC_WR))
+    { opt->setAttr("id", valAdd(TSYS::strEncode(opt->attr("id"),TSYS::oscdID,"$"))); valAt(opt->attr("id")).at().setName(opt->text()); }
+    else TTypeArchivator::cntrCmdProc(opt);
+}
+
 void ModArch::load_( )
 {
     //Load parameters from command line
@@ -155,22 +170,22 @@ void ModArch::perSYSCall( unsigned int cnt )
 
 	//Check message archivators
 	messList(a_list);
-	for(unsigned i_a = 0; time(NULL) < end_tm && i_a < a_list.size(); i_a++)
-	    if(messAt(a_list[i_a]).at().startStat())
-		try { messAt(a_list[i_a]).at().checkArchivator(); }
+	for(unsigned iA = 0; time(NULL) < end_tm && iA < a_list.size(); iA++)
+	    if(messAt(a_list[iA]).at().startStat())
+		try { messAt(a_list[iA]).at().checkArchivator(); }
 		catch(TError &err) {
 		    mess_err(err.cat.c_str(), "%s", err.mess.c_str());
-		    mess_sys(TMess::Error, _("Error checking the message archiver '%s'."), a_list[i_a].c_str());
+		    mess_sys(TMess::Error, _("Error checking the message archiver '%s'."), a_list[iA].c_str());
 		}
 
 	//Check value archivators
 	valList(a_list);
-	for(unsigned i_a = 0; time(NULL) < end_tm && i_a < a_list.size(); i_a++)
-	    if(valAt(a_list[i_a]).at().startStat())
-		try { valAt(a_list[i_a]).at().checkArchivator(); }
+	for(unsigned iA = 0; time(NULL) < end_tm && iA < a_list.size(); iA++)
+	    if(valAt(a_list[iA]).at().startStat())
+		try { valAt(a_list[iA]).at().checkArchivator(); }
 		catch(TError &err) {
 		    mess_err(err.cat.c_str(), "%s", err.mess.c_str());
-		    mess_sys(TMess::Error, _("Error checking the value archiver '%s'."), a_list[i_a].c_str());
+		    mess_sys(TMess::Error, _("Error checking the value archiver '%s'."), a_list[iA].c_str());
 		}
 
 	//Check for not presented files of the archive

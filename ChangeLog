@@ -1,3 +1,18 @@
+2026-11-01 Roman 0.9.9.3
+- ModelsDB/AGLKS/oscada_AGLKS.xml: Storing in ExtTansp the password directly instead not actual hash now.
+- SYS: Move the random rand() function to a wrapper in the TSYS object for treating all random functions include
+    the strong one getrandom().
+- SYS: Moving the srand() setting from a non psevdo function.
+    The TSYS::oscdID variant of the strEncode() function expanded by support specific symbols from "opt".
+- Security: Moving generation the salt of the password hash to a non psevdo function.
+- Archive.FSArch: Adding of encoding the symbols "$()" into the container address and node's ID to prevent
+    the bash procedures injection and before moving compression to the libz library.
+- !!!:FIX:Protocol.ModBus: Preventing of crashes at coils requesting greater 128.
+- !!!!:FIX:Protocol.SelfSystem: Moving the session IDs to 64bit depth and a non psevdo function.
+	Clients must be not older for servers now!
+    !!:FIX: Adding of limiting size of the client requests in limUserFile_SZ to prevent of the flooding atacks.
+
+
 2026-10-25 Roman 0.9.9.2
 - !!!:FIX:SYS: Preventing local requests as root in the User API function cntrIfCmd() and ID of the local station.
     !!: Adding an error TError::Core_NoAccess for using in the User API function system() in its access at run from

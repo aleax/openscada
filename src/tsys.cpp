@@ -46,6 +46,9 @@
 #ifdef HAVE_SYSCALL_H
 # include <syscall.h>
 #endif
+#if HAVE_DECL_GETRANDOM
+# include <sys/random.h>
+#endif
 
 #define DEF_Id		"InitSt"
 #define DEF_StName	_("Initial Station")
@@ -140,7 +143,11 @@ TSYS::TSYS( int argi, char ** argb, char **env ) : argc(argi), argv((const char 
     mRdStLevel(DEF_RdStLevel), mRdRestConnTm(DEF_RdRestConnTm), mRdTaskPer(DEF_RdTaskPer), mRdPrimCmdTr(DEF_RdPrimCmdTr),
     trPassN(0), trChkAndFix(false), trChkAndFixMB(false)
 {
-    srand((TSYS::curTime()%1000000) * (rand()%100));
+    unsigned seed = TSYS::curTime()%1000000;
+#if HAVE_DECL_GETRANDOM
+    seed = this->rand(false);
+#endif
+    srand(seed);
     mWorkDB = DEF_WorkDB;
 
     Mess = new TMess();
@@ -359,7 +366,7 @@ string TSYS::uint2str( unsigned val, IntView view )
     return buf;
 }
 
-string TSYS::ll2str( long long val, IntView view )
+string TSYS::ll2str( long long int val, IntView view )
 {
     char buf[NSTR_BUF_LEN];
     switch(view) {
@@ -1612,18 +1619,27 @@ string TSYS::strEncode( const string &in, TSYS::Code tp, const string &opt )
 		if(sout[iSz] == '%') { sout.replace(iSz,1,"%%"); iSz++; }
 	    break;
 	case TSYS::oscdID:
-	    sout.reserve(in.size());
-	    for(iSz = 0; iSz < (int)in.size(); iSz++)
-		switch(in[iSz]) {
-		    case ' ': case '/': case '\\': case '&': case '(':
-		    case ')': case '[': case ']': case '!': case '~':
-		    case '`': case '@': case '%': case '^': case '-':
-		    case '+': case '=': case '*': case '{': case '}':
-		    case ':': case ';': case '"': case '\'': case '<':
-		    case '>': case '?': case '.': case ',':
-			sout += "_";	break;
-		    default:	sout += in[iSz];
-		}
+	    if(!opt.size()) {
+		sout.reserve(in.size());
+		for(iSz = 0; iSz < (int)in.size(); iSz++)
+		    switch(in[iSz]) {
+			case ' ': case '/': case '\\': case '&': case '(':
+			case ')': case '[': case ']': case '!': case '~':
+			case '`': case '@': case '%': case '^': case '-':
+			case '+': case '=': case '*': case '{': case '}':
+			case ':': case ';': case '"': case '\'': case '<':
+			case '>': case '?': case '.': case ',':
+			    sout += "_";	break;
+			default:	sout += in[iSz];
+		    }
+	    }
+	    else {
+		sout = in;
+		for(unsigned iSz = 0; iSz < sout.size(); iSz++)
+		    for(unsigned iSmb = 0; iSmb < opt.size(); iSmb++)
+			if(sout[iSz] == opt[iSmb])
+			    sout.replace(iSz++, 1, 1, '_');
+	    }
 	    break;
 	case TSYS::Bin: {
 	    string svl, evl;
@@ -2118,6 +2134,17 @@ double TSYS::doubleBErev( double in )
 #endif
 
     return in;
+}
+
+uint64_t TSYS::rand( bool pseudo )
+{
+#if HAVE_DECL_GETRANDOM
+    if(!pseudo) {
+	uint64_t rez;
+	if(getrandom(&rez,sizeof(rez),GRND_RANDOM) == sizeof(rez)) return rez;
+    }
+#endif
+    return ::rand();
 }
 
 bool TSYS::cntrEmpty( )

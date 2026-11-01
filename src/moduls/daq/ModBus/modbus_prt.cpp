@@ -1053,14 +1053,14 @@ bool Node::req( const string &itr, const string &iprt, unsigned char inode, stri
 		int c_addr = (uint16_t)(pdu[1]<<8) | (uint8_t)pdu[2];
 		pdu.assign(1, pdu[0]);
 		pdu += (char)(c_sz/8+((c_sz%8)?1:0));
-		pdu += string(pdu[1], (char)0);
+		pdu += string((uint8_t)pdu[1], (char)0);
 
 		bool isData = false;
 		map<int,SIO> &blk = (pdu[0]==0x01) ? data->coilR : data->coilI;
 		map<int,SIO>::iterator itc;
-		for(int i_c = c_addr; i_c < (c_addr+c_sz); i_c++) {
-		    if((itc=blk.find(i_c)) != blk.end()) {
-			if(data->getB(itc->second.id)) pdu[2+(i_c-c_addr)/8] |= (1<<((i_c-c_addr)%8));
+		for(int iC = c_addr; iC < (c_addr+c_sz); iC++) {
+		    if((itc=blk.find(iC)) != blk.end()) {
+			if(data->getB(itc->second.id)) pdu[2+(iC-c_addr)/8] |= (1<<((iC-c_addr)%8));
 			isData = true;
 		    }
 		}
@@ -1215,11 +1215,11 @@ bool Node::req( const string &itr, const string &iprt, unsigned char inode, stri
 		int bCnt = (uint8_t)pdu[5];
 		if((int)pdu.size() != (6+bCnt) || bCnt < (c_aCnt/8)) { pdu.assign(1, pdu[0]|0x80); pdu += 0x3; return true; }
 		bool noWrReg = false;
-		for(int i_c = 0; i_c < c_aCnt; i_c++) {
-		    map<int,SIO>::iterator ic = data->coilW.find(c_aSt+i_c);
+		for(int iC = 0; iC < c_aCnt; iC++) {
+		    map<int,SIO>::iterator ic = data->coilW.find(c_aSt+iC);
 		    if(ic == data->coilW.end()) noWrReg = true;
 		    else {
-			data->setB(ic->second.id, (bool)(1&(pdu[6+i_c/8]>>(i_c%8))));
+			data->setB(ic->second.id, (bool)(1&(pdu[6+iC/8]>>(iC%8))));
 			data->lnkOutput(ic->second.id, data->getB(ic->second.id));
 			data->wCoil++;
 		    }
