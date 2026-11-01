@@ -32,7 +32,7 @@
 #define MOD_NAME	trS("Own protocol of OpenSCADA")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"2.0.8"
+#define MOD_VER		"2.1.1"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides own OpenSCADA protocol based at XML and the control interface of OpenSCADA.")
 #define LICENSE		"GPL2"
@@ -97,7 +97,7 @@ string TProt::comprLevHelp( )
 
 string TProt::comprBrdHelp( )	{ return _("Limit in bytes."); }
 
-int TProt::sesOpen( const string &user, const string &pass, const string &src, int iauthTime, int isingleUserHostLimit )
+int64_t TProt::sesOpen( const string &user, const string &pass, const string &src, int iauthTime, int isingleUserHostLimit )
 {
     string pHash;
     if(!(SYS->security().at().usrPresent(user) &&
@@ -108,8 +108,8 @@ int TProt::sesOpen( const string &user, const string &pass, const string &src, i
 
     //Check sesions for close old and reuse more other
     unsigned i_oCnt = 0;
-    map<int, SAuth>::iterator aOldI = mAuth.end();
-    for(map<int, SAuth>::iterator aI = mAuth.begin(); aI != mAuth.end(); )
+    map<int64_t, SAuth>::iterator aOldI = mAuth.end();
+    for(map<int64_t, SAuth>::iterator aI = mAuth.begin(); aI != mAuth.end(); )
 	if(time(NULL) > (aI->second.tAuth+authTime()*60*100) ||			//Very long unused (100x from global authTime())
 		(aI->second.name == user && aI->second.src == src && time(NULL) > (aI->second.tAuth+iauthTime*60)))	//Long unused
 	    mAuth.erase(aI++);
@@ -129,8 +129,8 @@ int TProt::sesOpen( const string &user, const string &pass, const string &src, i
     }
 
     //New session ID generation
-    int idSes = rand();
-    while(mAuth.find(idSes) != mAuth.end()) idSes = rand();
+    int64_t idSes = llabs((int64_t)TSYS::rand(false));
+    while(mAuth.find(idSes) != mAuth.end()) idSes = llabs((int64_t)TSYS::rand(false));
 
     //Make new sesion
     mAuth[idSes] = TProt::SAuth(time(NULL), user, src);
@@ -139,16 +139,16 @@ int TProt::sesOpen( const string &user, const string &pass, const string &src, i
     return idSes;
 }
 
-void TProt::sesClose( int idSes )
+void TProt::sesClose( int64_t idSes )
 {
     MtxAlloc res(authRes, true);
     mAuth.erase(idSes);
 }
 
-TProt::SAuth TProt::sesGet( int idSes, int iauthTime )
+TProt::SAuth TProt::sesGet( int64_t idSes, int iauthTime )
 {
     MtxAlloc res(authRes, true);
-    map<int, SAuth>::iterator aI = mAuth.find(idSes);
+    map<int64_t, SAuth>::iterator aI = mAuth.find(idSes);
     if(aI != mAuth.end()) {
 	time_t cur_tm = time(NULL);
 	if(cur_tm > (aI->second.tAuth+iauthTime*60)) mAuth.erase(aI);
@@ -161,7 +161,7 @@ TProt::SAuth TProt::sesGet( int idSes, int iauthTime )
     return TProt::SAuth();
 }
 
-void TProt::sesSet( int idSes, const SAuth &auth )
+void TProt::sesSet( int64_t idSes, const SAuth &auth )
 {
     MtxAlloc res(authRes, true);
     mAuth[idSes] = auth;
@@ -246,13 +246,13 @@ void TProt::outMess( XMLNode &io, TTransportOut &tro )
 		if(TSYS::strParse(resp,0," ",&off) == "REZ") {
 		    if((rez=s2i(TSYS::strParse(resp,0," ",&off))) > 0 || off >= (int)resp.size())
 			throw TError(nodePath().c_str(), (i2s(TError::Tr_ErrResponse)+":"+_("Station %s error: %s.")).c_str(), tro.id().c_str(), resp.substr(off).c_str());
-		    tro.conPrm("auth"+user, (authID=s2i(resp.substr(off))));
+		    tro.conPrm("auth"+user, (authID=s2ll(resp.substr(off))));
 		} else throw TError(nodePath().c_str(), (i2s(TError::Tr_ErrResponse)+":"+_("Station %s error: %s.")).c_str(), tro.id().c_str(), _("error the header format."));
 	    }
 
 	    //The same Request
 	    if(isDir)	req = "REQDIR " + user + " " + pass + " " + i2s(data.size()*(reqCompr?-1:1)) + "\x0A" + data;
-	    else	req = "REQ " + i2s(authID) + " " + i2s(data.size()*(reqCompr?-1:1)) + "\x0A" + data;
+	    else	req = "REQ " + ll2s(authID) + " " + i2s(data.size()*(reqCompr?-1:1)) + "\x0A" + data;
 
 	    if(mess_lev() == TMess::Debug) mess_debug(nodePath().c_str(), _("REQ send: %d"), req.size());
 
@@ -339,7 +339,7 @@ void TProt::cntrCmdProc( XMLNode *opt )
     string a_path = opt->attr("path");
     if(a_path == "/prm/st/auths" && ctrChkNode(opt)) {
 	MtxAlloc res(authRes, true);
-	for(map<int,SAuth>::iterator authEl = mAuth.begin(); authEl != mAuth.end(); ++authEl)
+	for(map<int64_t,SAuth>::iterator authEl = mAuth.begin(); authEl != mAuth.end(); ++authEl)
 	    opt->childAdd("el")->setText(TSYS::strMess("%s %s(%s)",
 		atm2s(authEl->second.tAuth).c_str(),authEl->second.name.c_str(),authEl->second.src.c_str()));
     }
@@ -378,7 +378,7 @@ TProtIn::~TProtIn( )
 bool TProtIn::mess( const string &request, string &answer )
 {
     int64_t d_tm = 0;
-    int ses_id = -1;
+    int64_t ses_id = 0;
     int req_sz = 0;
     char user[256] = "", pass[256] = "";
     string user_, pass_;
@@ -408,7 +408,7 @@ bool TProtIn::mess( const string &request, string &answer )
 	if(pass_ == EMPTY_PASS) pass_ = "";
 	if((ses_id=mod->sesOpen(user_,pass_,TSYS::strLine(srcAddr(),0),authTime,singleUserHostLimit)) < 0)
 	    answer = "REZ " ERR_AUTH " Error authentication.\x0A";
-	else answer = "REZ " ERR_NO " " + i2s(ses_id) + "\x0A";
+	else answer = "REZ " ERR_NO " " + ll2s(ses_id) + "\x0A";
     }
     else if(header.find("SES_CLOSE") == 0) {
 	sscanf(header.c_str(), "SES_CLOSE %d", &ses_id);
@@ -423,11 +423,21 @@ bool TProtIn::mess( const string &request, string &answer )
 	}
 
 	int rez = 0;
-	if((rez=sscanf(header.c_str(),"REQ %d %d",&ses_id,&req_sz)) != 2 && (rez=sscanf(header.c_str(),"REQDIR %255s %255s %d",user,pass,&req_sz)) != 3)
-	{ answer = "REZ " ERR_CMD " Command format error.\x0A"; reqBuf.clear(); return false; }
+	if((rez=sscanf(header.c_str(),"REQ %lld %d",&ses_id,&req_sz)) != 2 &&
+	   (rez=sscanf(header.c_str(),"REQDIR %255s %255s %d",user,pass,&req_sz)) != 3)
+	{
+	    answer = "REZ " ERR_CMD " Command format error.\x0A";
+	    reqBuf.clear();
+	    return false;
+	}
 
 	// Waiting the tail before any other checkings
-	if(reqBuf.size() < (header.size()+1+abs(req_sz))) return true;
+	if(llabs(req_sz) > limUserFile_SZ) {
+	    answer = "REZ " ERR_SIZE " Request size is too big.\x0A";
+	    reqBuf.clear();
+	    return false;
+	}
+	else if(reqBuf.size() < (header.size()+1+abs(req_sz))) return true;
 
 	// Checking the authentication
 	TProt::SAuth auth;
@@ -440,7 +450,11 @@ bool TProtIn::mess( const string &request, string &answer )
 		SYS->security().at().usrAt(user_).at().alowRemAuth() && SYS->security().at().usrAt(user_).at().auth(pass_,&auth.pHash))
 	    { auth.tAuth = 1; auth.name = user_; }
 	}
-	if(!auth.tAuth) { answer = "REZ " ERR_AUTH " Error authentication: invalid session or direct authentication.\x0A"; reqBuf.clear(); return false; }
+	if(!auth.tAuth) {
+	    answer = "REZ " ERR_AUTH " Error authentication: invalid session or direct authentication.\x0A";
+	    reqBuf.clear();
+	    return false;
+	}
 
 	try {
 	    int comprL = vmax(-1, vmin(9,(int)srcTr().at().conPrm("ComprLev",((TProt&)owner()).comprLev(),

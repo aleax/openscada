@@ -391,7 +391,7 @@ Information variables of the program:
 <li> <i>string rdStRequest( XMLNode &amp;req, const string &amp;st = "" );</i> — Common request <i>req</i> to pointed redundancy station <i>st</i>.</li>
 <li> <i>static string int2str( int val, IntView view=Dec );</i> — Transformation of a signed integer to the string of the type of view <i>view</i>. </li>
 <li> <i>static string uint2str( unsigned val, IntView view=Dec );</i> — Transformation of unsigned integer to the string type of view <i>view</i>.</li>
-<li> <i>static string ll2str( long long val, IntView view=Dec );</i> — Transformation of a long integer (64bit) to the string type of view <i>view</i>.</li>
+<li> <i>static string ll2str( long long int val, IntView view=Dec );</i> — Transformation of a long integer (64bit) to the string type of view <i>view</i>.</li>
 <li> <i>static string real2str( double val, int prec=15, char tp='g');</i> — Real transformation with an accuracy <i>prec</i> signs and type <i>tp</i> to the string.</li>
 <li> <i>static double realRound( double val, int dig=0, bool toint=false );</i> — Rounding the real number to the specified digit <i>dig</i> after the decimal point with the possibility of transformation to integer after rounding <i>toint</i>.</li>
 <li> <i>static string atime2str( time_t tm, const string &amp;format = "", bool gmt = false, const string &amp;user_lang = "" );</i> — Astronomic UNIX time <i>tm</i> conversion to string in the <i>format</i> of the POSIX-function "strftime()" or "gmtime()" for <i>gmt</i>, also can be localised for the user and language <i>user_lang</i> or from the messages translation context.</li>
@@ -426,6 +426,7 @@ Information variables of the program:
 <li> <i>static float floatLErev( float in ); static double doubleLErev( double in );</i> — Real number <i>in</i> conversion from format IEEE754 Little-Endian (LE) to internal.</li>
 <li> <i>static float floatBE( float in ); static double doubleBE( double in );</i> — Real number <i>in</i> conversion from internal to format IEEE754 Big-Endian (BE).</li>
 <li> <i>static float floatBErev( float in ); static double doubleBErev( double in );</i> — Real number <i>in</i> conversion from format IEEE754 Big-Endian (BE) to internal.</li>
+<li> <i>static uint64_t rand( bool pseudo = true );</i> — Random number generator wrapped on <i>::rand()</i> for pseudo and <i>getrandom()</i>.</li>
 <li> <i>string optDescr( );</i> — Full localized help on the options of the command line and parameters of the configuration file.</li>
 <li> <i>string getCmdOpt( int &amp;curPos, string *argVal = NULL ); static string getCmdOpt_( int &amp;curPos, string *argVal, int argc, char **argv );</i> — Command line parameters parsing by cursor scanning <i>curPos</i>. Return argument name and it's possible value into <i>argVal</i>. Implement formats for short keys: "-v", "-v val", "-abcv", "-abcv val"; and long keys: "--var", "--var=val", "--var val".</li>
 <li> <i>bool cmdOptPresent( const string &amp;opt );</i> — Check the command-line option <i>opt</i> for presence.</li>
@@ -442,7 +443,7 @@ Information variables of the program:
 <ul><li> <i>template &lt;class fVal&gt; fVal fmin( fVal a, fVal b ); template &lt;class fVal&gt; fVal fmax( fVal a, fVal b );</i> — functional templates for obtain of two values minimum and maximum.</li>
 <li> <i>inline string i2s( int val, TSYS::IntView view = TSYS::Dec )</i> —&gt; TSYS::int2str(val, view);</li>
 <li> <i>inline string u2s( unsigned val, TSYS::IntView view = TSYS::Dec )</i> —&gt; TSYS::uint2str(val, view);</li>
-<li> <i>inline string ll2s( long long val, TSYS::IntView view = TSYS::Dec )</i> —&gt; TSYS::ll2str(val, view);</li>
+<li> <i>inline string ll2s( long long int val, TSYS::IntView view = TSYS::Dec )</i> —&gt; TSYS::ll2str(val, view);</li>
 <li> <i>inline string r2s( double val, int prec = 15, char tp = 'g' )</i> —&gt; TSYS::real2str(val, prec, tp);</li>
 <li> <i>inline double rRnd( double val, int dig = 0, bool toint = false )</i> —&gt; TSYS::realRound(val, dig, toint);</li>
 <li> <i>inline string atm2s( time_t tm, const string &amp;format = "", bool gmt = false )</i> —&gt; TSYS::atime2str(tm, format, gmt);</li>
@@ -5063,5 +5064,5 @@ Error codes (enum — TError::Codes):
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/en">Documents/API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">October 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3073</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Documents/API/en">Documents/API/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">November 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3075</td></tr></table></body>
 </html>

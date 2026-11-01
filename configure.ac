@@ -58,6 +58,7 @@ AC_CHECK_HEADERS([langinfo.h syscall.h iconv.h libintl.h pthread.h], [], AC_MSG_
 AC_CHECK_DECLS([clock_nanosleep, pthread_rwlock_timedwrlock, newlocale], [], [],
 [[#include <pthread.h>
 #include <locale.h>]])
+AC_CHECK_DECLS([getrandom], [], [], [[#include <sys/random.h>]])
 
 if test $ac_cv_header_iconv_h = yes; then
     AC_SEARCH_LIBS(libiconv_open, [iconv])

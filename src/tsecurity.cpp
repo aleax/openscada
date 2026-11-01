@@ -326,7 +326,7 @@ void TUser::setPass( const string &n_pass )
     char *tRez = NULL;
     string tPass = n_pass;
 #if defined(HAVE_CRYPT_H)
-    string salt = "$1$" + i2s(rand()%0xFFFFFFFF,TSYS::Hex);
+    string salt = "$1$" + i2s(TSYS::rand(false)%0xFFFFFFFF,TSYS::Hex);
 # if defined(__USE_GNU) && !defined(__UCLIBC__)
     crypt_data data;
     data.initialized = 0;

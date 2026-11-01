@@ -1360,8 +1360,9 @@ void TTypeArchivator::cntrCmdProc( XMLNode *opt )
 	    for(unsigned iA = 0; iA < list.size(); iA++)
 		opt->childAdd("el")->setAttr("id",list[iA])->setText(trD(messAt(list[iA]).at().name()));
 	}
-	else if(ctrChkNode(opt,"add",RWRWR_,"root",SARH_ID,SEC_WR))	{ opt->setAttr("id", messAdd(opt->attr("id"))); messAt(opt->attr("id")).at().setName(opt->text()); }
-	else if(ctrChkNode(opt,"del",RWRWR_,"root",SARH_ID,SEC_WR))	messDel(opt->attr("id"),true);
+	else if(ctrChkNode(opt,"add",RWRWR_,"root",SARH_ID,SEC_WR))
+	{ opt->setAttr("id", messAdd(opt->attr("id"))); messAt(opt->attr("id")).at().setName(opt->text()); }
+	else if(ctrChkNode(opt,"del",RWRWR_,"root",SARH_ID,SEC_WR)) messDel(opt->attr("id"),true);
     }
     else if(a_path == "/br/val_" || a_path == "/arch/val") {
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SARH_ID,SEC_RD)) {
@@ -1370,8 +1371,9 @@ void TTypeArchivator::cntrCmdProc( XMLNode *opt )
 	    for(unsigned iA = 0; iA < list.size(); iA++)
 		opt->childAdd("el")->setAttr("id",list[iA])->setText(trD(valAt(list[iA]).at().name()));
 	}
-	else if(ctrChkNode(opt,"add",RWRWR_,"root",SARH_ID,SEC_WR))	{ opt->setAttr("id", valAdd(opt->attr("id"))); valAt(opt->attr("id")).at().setName(opt->text()); }
-	else if(ctrChkNode(opt,"del",RWRWR_,"root",SARH_ID,SEC_WR))	valDel(opt->attr("id"),true);
+	else if(ctrChkNode(opt,"add",RWRWR_,"root",SARH_ID,SEC_WR))
+	{ opt->setAttr("id", valAdd(opt->attr("id"))); valAt(opt->attr("id")).at().setName(opt->text()); }
+	else if(ctrChkNode(opt,"del",RWRWR_,"root",SARH_ID,SEC_WR)) valDel(opt->attr("id"),true);
     }
     else TModule::cntrCmdProc(opt);
 }
