@@ -613,9 +613,7 @@ void ModVArch::cntrCmdProc( XMLNode *opt )
     }
     //Process command to page
     string a_path = opt->attr("path");
-    if(a_path == "/prm/cfg/ADDR" && ctrChkNode(opt,"set",RWRWR_,"root",SARH_ID,SEC_WR))	//???? Remove with moving compression to the libz library
-	cfg("ADDR").setS(TSYS::strEncode(opt->text(),TSYS::oscdID,"$()"), TCfg::ForceUse);
-    else if(a_path == "/prm/cfg/dirList" && ctrChkNode(opt))	TSYS::ctrListFS(opt, addr());
+    if(a_path == "/prm/cfg/dirList" && ctrChkNode(opt))		TSYS::ctrListFS(opt, addr());
     else if(a_path == "/prm/st/fsz" && ctrChkNode(opt))		opt->setText(TSYS::cpct2str(curCapacity()));
     else if(a_path == "/prm/add/tm") {
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SARH_ID,SEC_RD))	opt->setText(r2s(fileTimeSize(),6));

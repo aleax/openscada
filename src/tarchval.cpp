@@ -1445,7 +1445,8 @@ string TVArchive::makeTrendImg( int64_t ibeg, int64_t iend, const string &iarch,
 		*clr_trnd = "#1ff2ff";
 
     XMLNode im("svg");
-    im.setAttr("xmlns","http://www.w3.org/2000/svg")->setAttr("version","1.1")->setAttr("width",i2s(hsz))->setAttr("height",i2s(vsz));
+    im.setAttr("xmlns","http://www.w3.org/2000/svg")->setAttr("version","1.1")->
+	setAttr("width",i2s(hsz))->setAttr("height",i2s(vsz));
     im.childAdd("rect")->setAttr("width",i2s(hsz))->setAttr("height",i2s(vsz))->
 	setAttr("stroke","none")->setAttr("stroke-width","0")->setAttr("fill",clr_backgr);
     /*im.childAdd("rect")->setAttr("x",i2s(h_w_start))->setAttr("y",i2s(v_w_start))->
@@ -2616,7 +2617,7 @@ void TVArchEl::getVals( TValBuf &buf, int64_t ibeg, int64_t iend, bool onlyLocal
 	AutoHD<TVal> paVl = archive().srcPAttr();
 	AutoHD<TParamContr> sPrm(dynamic_cast<TParamContr*>(&paVl.at().owner()));
 	if(sPrm.at().owner().owner().redntAllow() && sPrm.at().owner().redntMode() != TController::Off) {
-	    // Holes process
+	    // Holes processing
 	    int64_t firstEval = 0, curEval = 0;
 	    int64_t cbeg = buf.begin();
 	    iend = buf.end();
@@ -2636,8 +2637,8 @@ void TVArchEl::getVals( TValBuf &buf, int64_t ibeg, int64_t iend, bool onlyLocal
 			setAttr("path", paVl.at().nodePath(0,true)+"/%2fserv%2fval")->
 			setAttr("tm_grnd", ll2s(firstEval))->
 			setAttr("tm", ll2s(curEval))->
-			setAttr("arch",archivator().workId())->
-			setAttr("mode","1");
+			setAttr("arch", archivator().workId())->
+			setAttr("mode", "1");
 
 		    lstStat = SYS->daq().at().rdStRequest(sPrm.at().owner().workId(), req, lstStat, false);
 		    bool evalOk = false, noEvalOk = false;
@@ -2651,7 +2652,7 @@ void TVArchEl::getVals( TValBuf &buf, int64_t ibeg, int64_t iend, bool onlyLocal
 			string prevVal = EVAL_STR, curVal;
 
 			for(int v_off = 0, var_off = 0; true; ) {
-			    string svl = TSYS::strSepParse(req.text(),0,'\n',&v_off);
+			    string svl = TSYS::strSepParse(req.text(), 0, '\n', &v_off);
 			    if(svl.size()) {
 				var_off = 0;
 				curPos = s2i(TSYS::strParse(svl,0," ",&var_off,true));
@@ -2662,24 +2663,24 @@ void TVArchEl::getVals( TValBuf &buf, int64_t ibeg, int64_t iend, bool onlyLocal
 				case TFld::Boolean: {
 				    char vl = s2i(prevVal);
 				    if(prevVal == EVAL_STR || vl == EVAL_BOOL) { evalOk = true; prevPos = curPos; }
-				    else { noEvalOk = true; for( ; prevPos < curPos; prevPos++ ) buf.setB(vl, bbeg+prevPos*bper); }
+				    else { noEvalOk = true; for( ; prevPos < curPos; prevPos++) buf.setB(vl, bbeg+prevPos*bper); }
 				    break;
 				}
 				case TFld::Integer: {
 				    int64_t vl = s2ll(prevVal);
 				    if(prevVal == EVAL_STR || vl == EVAL_INT) { evalOk = true; prevPos = curPos; }
-				    else { noEvalOk = true; for( ; prevPos < curPos; prevPos++ ) buf.setI(vl, bbeg+prevPos*bper); }
+				    else { noEvalOk = true; for( ; prevPos < curPos; prevPos++) buf.setI(vl, bbeg+prevPos*bper); }
 				    break;
 				}
 				case TFld::Real: {
 				    double vl = s2r(prevVal);
 				    if(prevVal == EVAL_STR || vl == EVAL_REAL) { evalOk = true; prevPos = curPos; }
-				    else { noEvalOk = true; for( ; prevPos < curPos; prevPos++ ) buf.setR(vl, bbeg+prevPos*bper); }
+				    else { noEvalOk = true; for( ; prevPos < curPos; prevPos++) buf.setR(vl, bbeg+prevPos*bper); }
 				    break;
 				}
 				case TFld::String: {
 				    if(prevVal == EVAL_STR) { evalOk = true; prevPos = curPos; }
-				    else { noEvalOk = true; for( ; prevPos < curPos; prevPos++ ) buf.setS(prevVal, bbeg+prevPos*bper); }
+				    else { noEvalOk = true; for( ; prevPos < curPos; prevPos++) buf.setS(prevVal, bbeg+prevPos*bper); }
 				    break;
 				}
 			    }

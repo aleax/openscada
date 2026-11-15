@@ -1,7 +1,7 @@
 
 //OpenSCADA module UI.WebVision file: web_vision.h
 /***************************************************************************
- *   Copyright (C) 2007-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2007-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -42,7 +42,7 @@
 #define DEF_SessLimit	5
 #define DEF_CachePgLife	1
 #define DEF_CachePgSz	10
-#define DEF_PNGCompLev	1
+#define DEF_ImgCompLev	1
 #define DEF_ImgResize	false
 
 
@@ -97,9 +97,10 @@ class TWEB: public TUI
 
 	int	sessTime( )				{ return mTSess; }
 	int	sessLimit( )				{ return mSessLimit; }
-	int	PNGCompLev( )				{ return mPNGCompLev; }
 	double	cachePgLife( )				{ return mCachePgLife; }
 	int	cachePgSz( )				{ return mCachePgSz; }
+	bool	imgPreferSVG( )				{ return mImgPreferSVG; }
+	int	imgCompLev( )				{ return mImgCompLev; }
 	bool	imgResize( )				{ return mImgResize; }
 	string	custCSS( )				{ return mCustCSS; }
 
@@ -107,7 +108,8 @@ class TWEB: public TUI
 	void setSessLimit( int vl )			{ mSessLimit = vmax(1,vmin(100,vl)); modif(); }
 	void setCachePgLife( double vl )		{ mCachePgLife = vmax(0, vmin(1000,vl)); modif(); }
 	void setCachePgSz( int vl )			{ mCachePgSz = vmax(0, vmin(100,vl)); modif(); }
-	void setPNGCompLev( int vl )			{ mPNGCompLev = vmax(-1,vmin(9,vl)); modif(); }
+	void setImgPreferSVG( bool vl )			{ mImgPreferSVG = vl; modif(); }
+	void setImgCompLev( int vl )			{ mImgCompLev = vmax(-1,vmin(9,vl)); modif(); }
 	void setImgResize( bool vl )			{ mImgResize = vl; modif(); }
 	void setCustCSS( const string &vl )		{ mCustCSS = vl; modif(); }
 
@@ -134,6 +136,7 @@ class TWEB: public TUI
 
 	void imgConvert( SSess &ses, const string &mime = "" );
 	int colorParse( const string &clr );
+	static string colorWeb( int clr );
 	static int colorResolve( gdImagePtr im, int clr );
 	string trMessReplace( const string &tsrc );
 
@@ -160,7 +163,8 @@ class TWEB: public TUI
 	int		mSessLimit;			//Sessions limit
 	double		mCachePgLife;			//Cached pages lifetime
 	int		mCachePgSz;			//Cached pages number
-	int		mPNGCompLev;			//PNG images compression level
+	bool		mImgPreferSVG;			//To prefer SVG instead raster images
+	int		mImgCompLev;			//Images compression level
 	bool		mImgResize;			//Resizing raster images on the server side
 	int		id_vcases;			//VCA session's container identifier
 	map<string,int> colors;				//Named colors

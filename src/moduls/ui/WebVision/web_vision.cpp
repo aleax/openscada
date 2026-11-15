@@ -35,7 +35,7 @@
 #define MOD_TYPE	SUI_ID
 #define VER_TYPE	SUI_VER
 #define SUB_TYPE	"WWW"
-#define MOD_VER		"6.17.3"
+#define MOD_VER		"6.18.0"
 #define AUTHORS		trS("Roman Savochenko, Lysenko Maxim (2008-2012), Yashina Kseniya (2007)")
 #define DESCRIPTION	trS("Visual operation user interface, based on the WEB - front-end to the VCA engine.")
 #define LICENSE		"GPL2"
@@ -75,7 +75,7 @@ using namespace WebVision;
 //************************************************
 TWEB::TWEB( string name ) : TUI(MOD_ID),
     mTSess(DEF_SessTimeLife), mSessLimit(DEF_SessLimit), mCachePgLife(DEF_CachePgLife), mCachePgSz(DEF_CachePgSz),
-    mPNGCompLev(DEF_PNGCompLev), mImgResize(DEF_ImgResize), mCustCSS(dataRes())
+    mImgPreferSVG(true), mImgCompLev(DEF_ImgCompLev), mImgResize(DEF_ImgResize), mCustCSS(dataRes())
 {
     mod = this;
 
@@ -273,7 +273,8 @@ string TWEB::optDescr( )
 	"SessLimit    <numb>     Maximum number of the sessions (by default 5).\n"
 	"CachePgLife  <hours>    Lifetime of the pages in the cache (by default 1).\n"
 	"CachePgSz    <numb>     Maximum number of the pages in the cache (by default 10).\n"
-	"PNGCompLev   <lev>      Compression level [-1..9] of the creating PNG-images.\n"
+	"ImgPreferSVG <0|1>      To prefer the Images generation in SVG instead PNG (by default 1).\n"
+	"PNGCompLev   <lev>      Compression level [-1..9] of the creating Images.\n"
 	"ImgResize    <0|1>      Resizing raster images on the server side.\n"
 	"CustCSS      <CSS>      Custom interface CSS rules.\n\n"),
 	MOD_TYPE, MOD_ID, nodePath().c_str());
@@ -288,7 +289,8 @@ void TWEB::load_( )
     setSessLimit(s2i(TBDS::genPrmGet(nodePath()+"SessLimit",i2s(DEF_SessLimit))));
     setCachePgLife(s2r(TBDS::genPrmGet(nodePath()+"CachePgLife",r2s(DEF_CachePgLife))));
     setCachePgSz(s2i(TBDS::genPrmGet(nodePath()+"CachePgSz",i2s(DEF_CachePgSz))));
-    setPNGCompLev(s2i(TBDS::genPrmGet(nodePath()+"PNGCompLev",i2s(DEF_PNGCompLev))));
+    setImgPreferSVG(s2i(TBDS::genPrmGet(nodePath()+"ImgPreferSVG",i2s(1))));
+    setImgCompLev(s2i(TBDS::genPrmGet(nodePath()+"PNGCompLev",i2s(DEF_ImgCompLev))));
     setImgResize(s2i(TBDS::genPrmGet(nodePath()+"ImgResize",i2s(DEF_ImgResize))));
     setCustCSS(TBDS::genPrmGet(nodePath()+"CustCSS"));
 }
@@ -299,7 +301,8 @@ void TWEB::save_( )
     TBDS::genPrmSet(nodePath()+"SessLimit", i2s(sessLimit()));
     TBDS::genPrmSet(nodePath()+"CachePgLife", r2s(cachePgLife()));
     TBDS::genPrmSet(nodePath()+"CachePgSz",  i2s(cachePgSz()));
-    TBDS::genPrmSet(nodePath()+"PNGCompLev", i2s(PNGCompLev()));
+    TBDS::genPrmSet(nodePath()+"ImgPreferSVG", i2s(imgPreferSVG()));
+    TBDS::genPrmSet(nodePath()+"PNGCompLev", i2s(imgCompLev()));
     TBDS::genPrmSet(nodePath()+"ImgResize", i2s(imgResize()));
     TBDS::genPrmSet(nodePath()+"CustCSS", custCSS());
 }
@@ -658,6 +661,7 @@ void TWEB::cntrCmdProc( XMLNode *opt )
     //Get page info
     if(opt->name() == "info") {
 	TUI::cntrCmdProc(opt);
+	ctrRemoveNode(opt, "/prm/st/r_st");		//We need no control here of starting the module
 	if(ctrMkNode("area",opt,1,"/prm/st",_("State")))
 	    ctrMkNode("list",opt,-1,"/prm/st/ses",_("Sessions"),R_R_R_,"root",SUI_ID);
 	if(ctrMkNode("area",opt,1,"/prm/cfg",_("Module options"),R_R_R_)) {
@@ -671,8 +675,9 @@ void TWEB::cntrCmdProc( XMLNode *opt )
 	    ctrMkNode("fld",opt,-1,"/prm/cfg/cachePgSz","",RWRWR_,"root",SUI_ID,2,"tp","dec",
 		"help",_("The number defines a limit of pages in the cache.\n"
 			"Zero value of the number excludes the cache limit."));
-	    ctrMkNode("fld",opt,-1,"/prm/cfg/PNGCompLev",_("Level of the PNG compression"),RWRWR_,"root",SUI_ID,4,
-		"tp","dec", "min","-1", "max","9", "help",_("Level of the PNG (ZLib) compression:\n"
+	    ctrMkNode("fld",opt,-1,"/prm/cfg/imgPreferSVG",_("To prefer images in SVG instead raster"),RWRWR_,"root",SUI_ID,1,"tp","bool");
+	    ctrMkNode("fld",opt,-1,"/prm/cfg/PNGCompLev",_("Level of the image compression"),RWRWR_,"root",SUI_ID,4,
+		"tp","dec", "min","-1", "max","9", "help",_("Level of the PNG, SVG compression:\n"
 			    "  -1  - optimal speed-size;\n"
 			    "  0   - disable;\n"
 			    "  1-9 - direct level."));
@@ -719,9 +724,13 @@ void TWEB::cntrCmdProc( XMLNode *opt )
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SUI_ID,SEC_RD))	opt->setText(i2s(cachePgSz()));
 	if(ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR))	setCachePgSz(s2i(opt->text()));
     }
+    else if(a_path == "/prm/cfg/imgPreferSVG") {
+	if(ctrChkNode(opt,"get",RWRWR_,"root",SUI_ID,SEC_RD))	opt->setText(i2s(imgPreferSVG()));
+	if(ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR))	setImgPreferSVG(s2i(opt->text()));
+    }
     else if(a_path == "/prm/cfg/PNGCompLev") {
-	if(ctrChkNode(opt,"get",RWRWR_,"root",SUI_ID,SEC_RD))	opt->setText(i2s(PNGCompLev()));
-	if(ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR))	setPNGCompLev(s2i(opt->text()));
+	if(ctrChkNode(opt,"get",RWRWR_,"root",SUI_ID,SEC_RD))	opt->setText(i2s(imgCompLev()));
+	if(ctrChkNode(opt,"set",RWRWR_,"root",SUI_ID,SEC_WR))	setImgCompLev(s2i(opt->text()));
     }
     else if(a_path == "/prm/cfg/imgResize") {
 	if(ctrChkNode(opt,"get",RWRWR_,"root",SUI_ID,SEC_RD))	opt->setText(i2s(imgResize()));
@@ -734,8 +743,8 @@ void TWEB::cntrCmdProc( XMLNode *opt )
 	    opt->setAttr("font", SYS->ui().at().fontSnthHglCode());
 	    opt->childAdd("blk")->setAttr("beg", "/\\*")->setAttr("end", "\\*/")->setAttr("color", "gray")->setAttr("font_italic", "1");
 	    opt->childAdd("blk")->setAttr("beg", "\\{")->setAttr("end", "\\}")->setAttr("color", "#666666")->
-		childAdd("rule")->setAttr("expr", ":[^;]+")->setAttr("color", "blue");
-	    opt->childAdd("rule")->setAttr("expr", "(\\.|#)\\w+\\s")->setAttr("color", "darkorange");
+		childAdd("rule")->setAttr("expr", ":[^;}]+")->setAttr("color", "blue");
+	    opt->childAdd("rule")->setAttr("expr", "(\\.|#)[^\\s,{]+")->setAttr("color", "darkorange");
 	}
     }
     else TUI::cntrCmdProc(opt);
@@ -801,7 +810,7 @@ void TWEB::imgConvert( SSess &ses, const string &mime )
 	int img_sz;
 	char *img_ptr = NULL;
 	gdImageSaveAlpha(sim, 1);
-	if(itp == "png")	img_ptr = (char *)gdImagePngPtrEx(sim, &img_sz, PNGCompLev());
+	if(itp == "png")	img_ptr = (char *)gdImagePngPtrEx(sim, &img_sz, imgCompLev());
 	else if(itp == "jpg")	img_ptr = (char *)gdImageJpegPtr(sim, &img_sz,-1);
 	else if(itp == "gif")	img_ptr = (char *)gdImageGifPtr(sim, &img_sz);
 	if(img_ptr) {
@@ -815,12 +824,12 @@ void TWEB::imgConvert( SSess &ses, const string &mime )
 int TWEB::colorParse( const string &tclr )
 {
     string clr = tclr;
-    int alpha;
+    int alpha = 255;
     size_t found = clr.find("-");
     if(found != string::npos) {
 	clr = tclr.substr(0,found);
 	alpha =  s2i(tclr.substr(found+1));
-    } else alpha = 255;
+    }
 
     if(clr.size() >= 4 && clr[0] == '#') {
 	int el_sz = clr.size()/3;
@@ -837,9 +846,21 @@ int TWEB::colorParse( const string &tclr )
     return -1;
 }
 
+string TWEB::colorWeb( int clr )
+{
+    float sOp = (clr>>24) ? vmax(0,vmin(127,((float)(clr>>24))/127)) : 1;
+
+    if(sOp < 1)
+	return string("rgba(")+i2s((clr>>16)&0xFF)+","+i2s((clr>>8)&0xFF)+","+i2s(clr&0xFF)+","+r2s(sOp,2)+")";
+	// "color-mix(in srgb, "+sClr+", transparent "+Math.floor((1-sOp)*100)+"%)";
+
+    string rez = i2s(clr&0xFFFFFF, TSYS::Hex);
+    return "#" + string(vmax(0,6-(int)rez.size()),'0') + rez;
+}
+
 int TWEB::colorResolve( gdImagePtr im, int clr )
 {
-    return gdImageColorResolveAlpha(im, (uint8_t)(clr>>16), (uint8_t)(clr>>8), (uint8_t)clr, 127-(uint8_t)(clr>>24));
+    return !im ? 0 : gdImageColorResolveAlpha(im, (uint8_t)(clr>>16), (uint8_t)(clr>>8), (uint8_t)clr, 127-(uint8_t)(clr>>24));
 }
 
 string TWEB::trMessReplace( const string &tsrc )

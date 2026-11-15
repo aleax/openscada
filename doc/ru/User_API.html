@@ -508,6 +508,16 @@
 <dd>"Base64" — same from Base 64;</dd>
 <dd>"Bin" — the binary string to ASCII bytes ("XX XX XX XX ..   A.b.c.."), <i>opt</i> points to the separator or "&lt;text&gt;" for enable the offset to the left and the text part to the right;</dd>
 <dd>"ShieldSymb" — shielded symbols like to '\n', '\r', ..., '\0NNN', '\xNN', '\uXXXX' to the binary represent.</dd></dl>
+</li>
+<li><i>string strCompr( string in, string opts = "" );</i> — compression of the string <i>in</i> by <b>LIBZ</b> with the options <i>opts</i> through the symbol "|":
+<dl><dd>"lev={lev}" — compression level <i>lev</i> [-1..9] with 0 for disable;</dd>
+<dd>"toFile={path}" — compression to the gzip file <i>path</i>;</dd>
+<dd>"fromFile" — compression a sequence from a file on path in <i>in</i>;</dd>
+<dd>"GZ" — compression to gzip for non files.</dd></dl>
+</li>
+<li><i>string strUncompr( string in, string opts = "" );</i> — decompression of the string <i>in</i> by <b>LIBZ</b> with the options <i>opts</i> through the symbol "|":
+<dl><dd>"toFile={path}" — compression to the gzip file <i>path</i>;</dd>
+<dd>"fromFile" — compression a sequence from a file on path in <i>in</i>.</dd></dl>
 </li></ul>
 <h2><span class="mw-headline" id="Any_object_.28TCntrNode.29_of_OpenSCADA_objects_tree_.28SYS..2A.29"><span class="mw-headline-number">4</span> <span id="TCntrNode" title="#TCntrNode">Any object (TCntrNode) of OpenSCADA objects tree (SYS.*)</span></span></h2>
 <p>Object functions:

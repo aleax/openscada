@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Modules/FSArch</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/FSArch.html" title="Модули/Архивация на ФС (98% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/FSArch.html" title="Модулі/Архівація на ФС (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/FSArch.html" title="Модули/Архивация на ФС (88% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/FSArch.html" title="Модулі/Архівація на ФС (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -31,15 +31,17 @@
 <td> <a href="../Modules/FSArch.html" title="Special:MyLanguage/Modules/FSArch">FSArch</a> </td>
 <td> Archiver on the file system
 </td>
-<td> 3.8 </td>
+<td> 3.10 </td>
 <td> GPL2 </td>
 <td> arh_FSArch.so </td>
 <td> en,uk,ru,de </td>
 <td> x86,x86_64,ARM
 </td>
 <td> Archive </td>
-<td> Roman Savochenko<br />&nbsp;&nbsp;<font size="-2"><i>Maxim Lysenko (2009) — the page initial translation</i></font> </td>
+<td> Roman Savochenko<br />&nbsp;&nbsp;<font size="-2"><i>Maxim Lysenko (2009) — the page initial translation</i></font>
+</td>
 <td> The archiver module. Provides functions for messages and values archiving to the file system.
+<ul><li> <b>Security revision by:</b> <a class="external text" href="https://bugpwn.com/" rel="nofollow noreferrer noopener" target="_blank">BUG|PWN</a></li></ul>
 </td></tr></table>
 <p>The module is designed for archiving messages and values of OpenSCADA on the file system.
 </p><p>Any SCADA system provides the ability to archive the acquired data, i.e. formation of history of the changes (dynamics) of processes. Archives conditionally can be divided into two types: archives of messages and archives of values.
@@ -71,7 +73,7 @@
 </p><p>In any case, the both formats are supported and the user can select any of them in accordance with his requirements.
 </p><p>Archive files are named by archivers according to the date of the first message in the archive, for example: "2018-05-03 17.57.03.msg".
 </p><p>Files of the archive can be limited in size and time. After exceeding the limit a new file is created. Maximum number of files in the archiver directory can also be restricted. After exceeding the limit on the number of files old files will be deleted!
-</p><p>In order to optimize the use of disk space, archivers support the packaging of old archives by the gzip packer. The packaging is carried out after a long non-use of the archive.
+</p><p>In order to optimize the use of disk space, archivers support the packaging of old archives by the gzip packer (from LIBZ). The packaging is carried out after a long non-use of the archive.
 </p><p>When you are using the archives in the form of XML, appropriate files are loaded entirely! For a long time unused archives unloading the timeout of access to the archive is used, after the exceeding of which the archive is unloaded from memory and then is packaged.
 </p><p>The module provides additional settings for the archiving process, Figure 1.
 </p>
@@ -203,7 +205,7 @@ FSArch 3.2.0    UTF-8 5aec2095 5aec2097
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:621px;"><a class="image" href="http://oscada.org/wiki/File:Arch_val_sh.png"><img class="thumbimage" height="391" src="../files/Arch_val_sh.png" width="619" /></a>  <div class="thumbcaption">Fig.3. General schema of archiving values process.</div></div></div></div>
 <p>Archive files are named by archivers according to the date of the first value in the archive and archive ID, for example: "CPULoad_load 2018-04-03 19.13.52.val."
 </p><p>Files of the archive can be limited in time. After exceeding the limit a new file is created. Maximum number of files in the archiver directory can also be restricted. After exceeding the limit on the number of files old files will be deleted!
-</p><p>In order to save disk space, archivers support packaging, in addition to the sequential packaging, of old archives by the gzip packer. Packaging is carried out after a long non-use of the archive. To allow fast connection of large archives to another station, it is possible to enable the use of an information file for the packaged files, which prevents the previous unpacking of all files at another station.
+</p><p>In order to save disk space, archivers support packaging, in addition to the sequential packaging, of old archives by the gzip packer (from LIBZ). Packaging is carried out after a long non-use of the archive. To allow fast connection of large archives to another station, it is possible to enable the use of an information file for the packaged files, which prevents the previous unpacking of all files at another station.
 </p><p>The module provides additional settings for the archiving process, Figure 4.
 </p>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:768px;"><a class="image" href="http://oscada.org/wiki/File:FSArch_val_a_prm.png"><img class="thumbimage" height="893" src="../files/FSArch_val_a_prm.png" width="766" /></a>  <div class="thumbcaption">Fig.4. Additional settings of the value archiving process.</div></div></div></div>
@@ -300,8 +302,8 @@ FSArch 3.2.0    UTF-8 5aec2095 5aec2097
 </p>
 <h2><span class="mw-headline" id="Efficiency"><span class="mw-headline-number">3</span> <span id="Efficiency" title="#Efficiency">Efficiency</span></span></h2>
 <p>During the design and implementation of this module, mechanisms for increasing the efficiency of the archiving process were laid.
-</p><p>The first mechanism is block (single-frame or transactional) location of data in the value archive file. Such a mechanism allows to achieve the maximum archiving speed, and, accordingly, allows simultaneous archiving of more data streams. Practical experience has shown that the K8-3000 system with a regular IDE hard drive can archive up to 300000 data streams with a period of 1 second, or, the K5-400 system with IDE disk (2.5") can archive up to 100 parameters with a period of 1 millisecond.
-</p><p>The second mechanism is to pack both current values and outdated archive files to optimize disk space usage. Two mechanisms of packaging are implemented: the sequential packaging mechanism (value archives) and the mechanism of compressing archives by the standard packer (gzip). This approach has made it possible to achieve high performance in the process of archiving current data with the efficient sequential compression mechanism, and finishing the outdated archives by the standard packer completes the overall picture of compact storage of large data arrays. The statistics of practical application in the conditions of the real noisy signal (the worst situation) showed that the degree of the sequential packaging was 10%, and the degree of the finishing packaging was 71%.
+</p><p>The first mechanism is the block location (single-frame or transactional) of data in the value archive file. Such mechanism allows to achieve the maximum archiving speed, and, accordingly, allows simultaneous archiving of more data streams. Practical experience has shown that the K8-3000 system with a regular IDE hard drive can archive up to 300000 data streams with a period of 1 second, or, the K5-400 system with IDE disk (2.5") can archive up to 100 parameters with a period of 1 millisecond.
+</p><p>The second mechanism is to pack both current values and outdated archive files to optimize disk space usage. The two mechanisms of packaging are implemented: the sequential packaging mechanism (value archives) and the mechanism of compressing archives by the standard packer (gzip from LIBZ). This approach has made it is possible to achieve high performance in the process of archiving current data with the efficient sequential compression mechanism, and finishing the outdated archives by the standard packer completes the overall picture of compact storage of large data arrays. The statistics of practical application in the conditions of the real noisy signal (the worst situation) showed that the degree of the sequential packaging was 10%, and the degree of the finishing packaging was 71%.
 </p>
 <h2><span class="mw-headline" id="Links"><span class="mw-headline-number">4</span> Links</span></h2>
 <ul><li> <a class="external" href="http://oscada.org/wiki/File:Arch_val_sh.odg" title="File:Arch val sh.odg">Diagram: General schema of archiving values process.</a></li>

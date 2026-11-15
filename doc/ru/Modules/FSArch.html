@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Модули/Архивация на ФС</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FFSArch&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/FSArch" title="Modules/FSArch">Modules/FSArch</a> and the translation is 98% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/FSArch.html" title="Modules/FSArch (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/FSArch.html" title="Модулі/Архівація на ФС (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FFSArch&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/FSArch" title="Modules/FSArch">Modules/FSArch</a> and the translation is 88% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/FSArch.html" title="Modules/FSArch (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/FSArch.html" title="Модулі/Архівація на ФС (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -31,15 +31,17 @@
 <td> <a href="../Modules/FSArch.html" title="Special:MyLanguage/Modules/FSArch">FSArch</a> </td>
 <td> Архиватор на файловую систему
 </td>
-<td> 3.8 </td>
+<td> 3.10 </td>
 <td> GPL2 </td>
 <td> arh_FSArch.so </td>
 <td> en,uk,ru,de </td>
 <td> x86,x86_64,ARM
 </td>
-<td> Архив </td>
-<td> Роман Савоченко </td>
-<td> Модуль архиватора. Предоставляет функции архивирования сообщений и значений на файловую систему.
+<td> Archive </td>
+<td> Roman Savochenko<br />&nbsp;&nbsp;<font size="-2"><i>Maxim Lysenko (2009) — the page initial translation</i></font>
+</td>
+<td> The archiver module. Provides functions for messages and values archiving to the file system.
+<ul><li> <b>Security revision by:</b> <a class="external text" href="https://bugpwn.com/" rel="nofollow noreferrer noopener" target="_blank">BUG|PWN</a></li></ul>
 </td></tr></table>
 <p>Модуль предназначен для архивирования сообщений и значений OpenSCADA на файловую систему.
 </p><p>Любая SCADA система предоставляет возможность архивирования собранных данных, т.е. формирование истории изменения (динамики) процессов. Архивы условно можно разделить на два типа: архивы сообщений и архивы значений.
@@ -71,7 +73,7 @@
 </p><p>В любом случае, поддерживаются оба формата и пользователь может выбрать любой из них в соответствии со своими требованиями.
 </p><p>Файлы архивов именуются архиваторами согласно даты первого сообщения в архиве, например, так: "2018-05-03 17.57.03.msg".
 </p><p>Файлы архивов могут ограничиваться по размеру и времени. После превышения лимита создаётся новый файл. Максимальное количество файлов в директории архиватора также может быть ограничено. После превышения лимита на количество файлов, старые файлы начнут удаляться!
-</p><p>С целью оптимизации использования дискового пространства архиваторы поддерживают упаковку старых архивов упаковщиком gzip. Упаковка производится после продолжительного неиспользования архива.
+</p><p>In order to optimize the use of disk space, archivers support the packaging of old archives by the gzip packer (from LIBZ). The packaging is carried out after a long non-use of the archive.
 </p><p>При использовании архивов в формате языка XML, соответствующие файлы загружаются целиком! Для выгрузки неиспользуемых продолжительное время архивов применяется таймаут доступа к архиву, после превышения которого архив выгружается из памяти, а затем и пакуется.
 </p><p>Модулем предоставляются дополнительные параметры настройки процесса архивирования, рисунок 1.
 </p>
@@ -199,7 +201,7 @@ FSArch 3.2.0    UTF-8 4a27dfbb 4a28c991
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:621px;"><a class="image" href="http://oscada.org/wiki/File:Arch_val_sh_ru.png"><img class="thumbimage" height="391" src="../files/Arch_val_sh_ru.png" width="619" /></a>  <div class="thumbcaption">Рис.3. Общая схема процесса архивирования значений.</div></div></div></div>
 <p>Файлы архивов именуются архиваторами в соответствии с датой первого значения в архиве и идентификатора архива, например, так: "CPULoad_load 2018-04-03 19.13.52.val".
 </p><p>Файлы архивов могут ограничиваться по времени. После превышения лимита создаётся новый файл. Максимальное количество файлов в директории архиватора также может ограничиваться. После превышения лимита на количество файлов старые файлы начнут удаляться!
-</p><p>С целью экономии дискового пространства архиваторы поддерживают упаковку, в дополнении к последовательной упаковке, старых архивов упаковщиком gzip. Упаковка производится после продолжительного неиспользования архива. Для обеспечения возможности быстрого подключения больших архивов к другой станции можно для упакованных файлов включить использование информационного файла, что предотвратит предварительную распаковку всех файлов на другой станции.
+</p><p>In order to save disk space, archivers support packaging, in addition to the sequential packaging, of old archives by the gzip packer (from LIBZ). Packaging is carried out after a long non-use of the archive. To allow fast connection of large archives to another station, it is possible to enable the use of an information file for the packaged files, which prevents the previous unpacking of all files at another station.
 </p><p>Модулем предоставляются дополнительные параметры настройки процесса архивирования, рисунок 4.
 </p>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:795px;"><a class="image" href="http://oscada.org/wiki/File:FSArch_val_a_prm_ru.png"><img class="thumbimage" height="746" src="../files/FSArch_val_a_prm_ru.png" width="793" /></a>  <div class="thumbcaption">Рис.4. Дополнительные параметры настройки процесса архивирования значений.</div></div></div></div>
@@ -296,8 +298,8 @@ FSArch 3.2.0    UTF-8 4a27dfbb 4a28c991
 </p>
 <h2><span class="mw-headline" id=".D0.AD.D1.84.D1.84.D0.B5.D0.BA.D1.82.D0.B8.D0.B2.D0.BD.D0.BE.D1.81.D1.82.D1.8C"><span class="mw-headline-number">3</span> <span id="Efficiency" title="#Efficiency">Эффективность</span></span></h2>
 <p>При проектировании и реализации данного модуля были заложены механизмы повышения эффективности процесса архивирования.
-</p><p>Первым механизмом является блочное (покадровое или транзакционное) помещение данных в файл архива значений. Такой механизм позволяет достичь максимальной скорости архивирования, а следовательно и позволяет одновременно архивировать больше потоков данных. Опыт практического применение показал, что система K8-3000 с обычным IDE жестким диском способна архивировать до 300000 потоков данных с периодом 1 секунда или, система K5-400 с IDE диском (2.5") способна архивировать до 100 параметров с периодом 1 миллисекунда.
-</p><p>Вторым механизмом является упаковка как текущих значений, так и устаревших файлов архивов, для оптимизации используемого дискового пространства. Реализовано два механизма упаковки: механизм последовательной упаковки (архивы значений) и механизм дожатия архивов стандартным упаковщиком (gzip). Данный подход позволил достичь высокой производительности в процессе архивирования текущих данных с эффективным механизмом последовательного сжатия, а дожатие стандартным упаковщиком устаревших архивов завершает общую картину компактного хранения больших массивов данных. Статистика практического применения в условиях реального зашумленного сигнала(худшая ситуация) показала, что степень последовательной упаковки составила 10%, а степень полной упаковки составила 71%.
+</p><p>The first mechanism is the block location (single-frame or transactional) of data in the value archive file. Such mechanism allows to achieve the maximum archiving speed, and, accordingly, allows simultaneous archiving of more data streams. Practical experience has shown that the K8-3000 system with a regular IDE hard drive can archive up to 300000 data streams with a period of 1 second, or, the K5-400 system with IDE disk (2.5") can archive up to 100 parameters with a period of 1 millisecond.
+</p><p>The second mechanism is to pack both current values and outdated archive files to optimize disk space usage. The two mechanisms of packaging are implemented: the sequential packaging mechanism (value archives) and the mechanism of compressing archives by the standard packer (gzip from LIBZ). This approach has made it is possible to achieve high performance in the process of archiving current data with the efficient sequential compression mechanism, and finishing the outdated archives by the standard packer completes the overall picture of compact storage of large data arrays. The statistics of practical application in the conditions of the real noisy signal (the worst situation) showed that the degree of the sequential packaging was 10%, and the degree of the finishing packaging was 71%.
 </p>
 <h2><span class="mw-headline" id=".D0.A1.D1.81.D1.8B.D0.BB.D0.BA.D0.B8"><span class="mw-headline-number">4</span> Ссылки</span></h2>
 <ul><li> <a class="external" href="http://oscada.org/wiki/File:Arch_val_sh_ru.odg" title="File:Arch val sh ru.odg">Диаграмма: Общая схема процесса архивирования значений.</a></li>

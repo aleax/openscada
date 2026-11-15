@@ -356,8 +356,8 @@ class TSYS : public TCntrNode
 	static string strMess( const char *fmt, ... );
 	static string strLabEnum( const string &base, bool onlyDec = true );
 
-	static string strCompr( const string &in, int lev = -1 );
-	static string strUncompr( const string &in );
+	static string strCompr( const string &in, const string &opts = "" );
+	static string strUncompr( const string &in, const string &opts = "" );
 
 	// Unaligned read from memory for some ARM and other
 	static inline uint16_t getUnalign16( const void *p ) {

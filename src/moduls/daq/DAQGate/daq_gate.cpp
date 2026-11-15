@@ -31,7 +31,7 @@
 #define MOD_NAME	trS("Data sources gate")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.15.4"
+#define MOD_VER		"2.16.0"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows to locate data sources of the remote OpenSCADA stations to local ones.")
 #define LICENSE		"GPL2"
@@ -1463,8 +1463,124 @@ TMdPrm &TMdVl::owner( ) const	{ return *(dynamic_cast<TMdPrm*>(nodePrev())); }
 
 void TMdVl::cntrCmdProc( XMLNode *opt )
 {
-    if(!arch().freeStat()) { TVal::cntrCmdProc(opt); return; }
+    //Requesting the local archive
+    if(!arch().freeStat()) {
+	TVal::cntrCmdProc(opt);
 
+	// To check the local archive for holes and their filling from the remote archive
+	if(ctrChkNode3(opt,"get",RWRWRW,SEC_RD) && hasArch() && s2ll(opt->attr("tm_grnd"))) {
+	    string scntr, curVal;
+	    int64_t bbeg = s2ll(opt->attr("tm_grnd")),
+		    bend = s2ll(opt->attr("tm")),
+		    bper = s2ll(opt->attr("per")),
+		    cbeg;
+	    int val_tp = s2i(opt->attr("vtp")), curPos;
+
+	    TValBuf buf((TFld::Type)val_tp, 0, bper, true, true);
+
+	    // Requesting begin the remote archive and setting its earlier for the local one
+	    if((cbeg=property("beginArch",TVariant(),"DAQ").getI()) == EVAL_INT || cbeg < arch().at().begin("")) {
+		XMLNode info("info");
+		for(int cOff = 0; (scntr=TSYS::strParse(owner().stats(),0,";",&cOff)).size(); )
+		    try {
+			info.clear()->
+			    setAttr("path", scntr+"/DAQ/"+owner().prmAddr()+"/a_"+name()+"/"+TSYS::strEncode(opt->attr("path"),TSYS::PathEl));
+			if(!owner().owner().cntrIfCmd(info,true)) break;
+		    } catch(TError &err) { continue; }
+		if((cbeg=s2ll(info.attr("beg")))) {
+		    if(arch().at().begin("") > cbeg) { buf.setS(EVAL_STR, cbeg); arch().at().setVals(buf, cbeg, cbeg, ""); }
+		    property("beginArch", cbeg, "DAQ");
+		}
+	    }
+
+	    // Getting the archive data for filling the holes
+	    if(opt->text().find("<EVAL>") != string::npos) {
+		buf.clear();
+
+		// Loading to the buffer for local data
+		for(int v_off = 0, var_off = 0; true; ) {
+		    curVal = TSYS::strSepParse(opt->text(), 0, '\n', &v_off);
+		    if(curVal.size()) {
+			var_off = 0;
+			curPos = s2i(TSYS::strParse(curVal,0," ",&var_off,true));
+			curVal = TSYS::strParse(curVal, 0, " ", &var_off, true);
+		    }
+		    else curPos = ((bend-bbeg)/bper)+1;
+
+		    buf.setS(curVal, bbeg+curPos*bper);
+
+		    if(curPos > (bend-bbeg)/bper) break;
+		}
+
+		// Holes processing
+		int64_t firstEval = 0, curEval = 0,
+			iend = buf.end();
+		cbeg = buf.begin();
+		bool    hasFill = false;
+		XMLNode req("get");
+
+		do {
+		    if((curVal=buf.getS(&cbeg,true)) == EVAL_STR) {
+			curEval = cbeg;
+			if(!firstEval) firstEval = curEval;
+		    }
+		    cbeg++;
+		    // Request to remote station for data
+		    if((curVal != EVAL_STR || cbeg > iend) && firstEval) {
+			reqCall:
+			for(int cOff = 0; (scntr=TSYS::strParse(owner().stats(),0,";",&cOff)).size(); )
+			    try {
+				req.clear()->
+				    setAttr("path", scntr+"/DAQ/"+owner().prmAddr()+"/a_"+name()+"/"+TSYS::strEncode(opt->attr("path"),TSYS::PathEl))->
+				    setAttr("tm_grnd", ll2s(firstEval))->
+				    setAttr("tm", ll2s(curEval))->
+				    //setAttr("arch", opt->attr("arch"))->	//!!!! There can be a problem at requesting big ranges for the big periodic archivers
+				    setAttr("mode", "1");
+				if(!owner().owner().cntrIfCmd(req,true)) break;
+			    } catch(TError &err) { continue; }
+
+			bool noEvalOk = false;
+			if(!s2i(req.attr("rez")) && (bbeg=s2ll(req.attr("tm_grnd"))) && (bend=s2ll(req.attr("tm"))) && (bper=s2ll(req.attr("per"))))
+			{
+			    // Get values and put to buffer
+			    int prevPos = 0;
+			    string prevVal = EVAL_STR;
+
+			    for(int v_off = 0, var_off = 0; true; ) {
+				curVal = TSYS::strSepParse(req.text(), 0, '\n', &v_off);
+				if(curVal.size()) {
+				    var_off = 0;
+				    curPos = s2i(TSYS::strParse(curVal,0," ",&var_off,true));
+				    curVal = TSYS::strParse(curVal, 0, " ", &var_off, true);
+				}
+				else curPos = ((bend-bbeg)/bper)+1;
+
+				if(prevVal == EVAL_STR) prevPos = curPos;
+				else { noEvalOk = true; for( ; prevPos < curPos; prevPos++) buf.setS(prevVal, bbeg+prevPos*bper); }
+
+				prevVal = curVal;
+				if(prevPos > (bend-bbeg)/bper) break;
+			    }
+
+			    //Put a buffer part to the archive
+			    if(noEvalOk) {
+				arch().at().setVals(buf, firstEval, curEval, opt->attr("arch"));
+				hasFill = true;
+			    }
+			}
+			firstEval = 0;
+		    }
+		} while(cbeg <= iend);
+
+		// Repeat the local request after the filling
+		if(hasFill) { opt->setText(""); TVal::cntrCmdProc(opt); }
+	    }
+	}
+
+	return;
+    }
+
+    //Requesting the remote archive completely
     string a_path = opt->attr("path");
     //Service commands process
     if(a_path == "/serv/val" && owner().owner().restDtTm()) {	//Values access

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 0.9.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-19 11:54+0300\n"
+"POT-Creation-Date: 2026-11-14 17:51+0200\n"
 "PO-Revision-Date: 2026-04-05 22:10-0300\n"
 "Last-Translator: Diego Eckhard <diego@catfish.eng.br>\n"
 "Language-Team: Portuguese (Brazil) <pt-br@li.org>\n"
@@ -2266,6 +2266,30 @@ msgstr "Tempo esgotado !!!"
 msgid "Waiting for event ..."
 msgstr "Aguardando evento ..."
 
+#, fuzzy, c-format
+msgid "Error opening the source file '%s (%d)'."
+msgstr "2:Erro ao abrir o arquivo '%s': %s"
+
+#, fuzzy, c-format
+msgid "Error opening the destination file '%s (%d)'."
+msgstr "Erro ao carregar o arquivo de configuração '%s'."
+
+msgid "Error gzdopen()."
+msgstr ""
+
+#, fuzzy, c-format
+msgid "Error reading '%s (%d)'."
+msgstr "Erro ao remover a IO %d."
+
+msgid "Error deflateInit2()."
+msgstr ""
+
+msgid "Error gzclose()."
+msgstr ""
+
+msgid "Error inflateInit()."
+msgstr ""
+
 #, c-format
 msgid "Task '%s' is already present!"
 msgstr "A tarefa '%s' já está presente!"
@@ -2317,6 +2341,9 @@ msgstr "A estação redundante '%s' está inativa."
 msgid "System clock changed to '%s'. Correction the cron '%s' target!"
 msgstr ""
 "O relógio do sistema foi alterado para '%s'. Corrigindo o alvo do cron '%s'!"
+
+msgid "No access for not root!"
+msgstr ""
 
 #, c-format
 msgid "Closing the pipe %p error '%s (%d)'!"
@@ -3101,7 +3128,8 @@ msgstr "Arquivamento"
 msgid "Error writing a value to the archive: %s"
 msgstr "Erro ao gravar um valor no arquivo: %s"
 
-msgid "Attribute does not have an archive"
+#, fuzzy, c-format
+msgid "Attribute '%s' does not have an archive"
 msgstr "O atributo não possui arquivo"
 
 msgid "Very large string for non STL string (> 30 MB)!"

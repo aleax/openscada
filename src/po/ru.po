@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-19 11:54+0300\n"
+"POT-Creation-Date: 2026-11-14 17:51+0200\n"
 "PO-Revision-Date: 2007-10-05 19:25+0300\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -2232,6 +2232,30 @@ msgstr "Превышение времени ожидания !!!"
 msgid "Waiting for event ..."
 msgstr "Ожидание события..."
 
+#, fuzzy, c-format
+msgid "Error opening the source file '%s (%d)'."
+msgstr "2:Ошибка открытия файла '%s': %s"
+
+#, fuzzy, c-format
+msgid "Error opening the destination file '%s (%d)'."
+msgstr "Ошибка загрузки конфигурационного файла '%s'."
+
+msgid "Error gzdopen()."
+msgstr ""
+
+#, fuzzy, c-format
+msgid "Error reading '%s (%d)'."
+msgstr "Ошибка удаления IO '%d'."
+
+msgid "Error deflateInit2()."
+msgstr ""
+
+msgid "Error gzclose()."
+msgstr ""
+
+msgid "Error inflateInit()."
+msgstr ""
+
 #, c-format
 msgid "Task '%s' is already present!"
 msgstr "Задача '%s' уже присутствует!"
@@ -2282,6 +2306,9 @@ msgstr "Резервная станция '%s' недоступна."
 #, c-format
 msgid "System clock changed to '%s'. Correction the cron '%s' target!"
 msgstr "Системные часы изменены в '%s'. Коррекция цели крона '%s'!"
+
+msgid "No access for not root!"
+msgstr ""
 
 #, c-format
 msgid "Closing the pipe %p error '%s (%d)'!"
@@ -3070,7 +3097,8 @@ msgstr "Архивация"
 msgid "Error writing a value to the archive: %s"
 msgstr "Ошибка записи значения в архив: %s"
 
-msgid "Attribute does not have an archive"
+#, fuzzy, c-format
+msgid "Attribute '%s' does not have an archive"
 msgstr "Атрибут не имеет архива"
 
 msgid "Very large string for non STL string (> 30 MB)!"

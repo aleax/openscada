@@ -4156,7 +4156,7 @@ void VCAElFigure::getReq( SSess &ses )
 
 	//> Get image and transfer it
 	int img_sz;
-	char *img_ptr = (char *)gdImagePngPtrEx(im, &img_sz, mod->PNGCompLev());
+	char *img_ptr = (char *)gdImagePngPtrEx(im, &img_sz, mod->imgCompLev());
 	ses.page = mod->pgCreator(ses.prt, string(img_ptr,img_sz), "200 OK", "Content-Type: image/png");
 	gdFree(img_ptr);
     }
@@ -4835,7 +4835,7 @@ void VCAText::getReq( SSess &ses )
 	gdImageSaveAlpha(im, 1);
 	//Get image and transfer it
 	int img_sz;
-	char *img_ptr = (char *)gdImagePngPtrEx(im, &img_sz, mod->PNGCompLev());
+	char *img_ptr = (char *)gdImagePngPtrEx(im, &img_sz, mod->imgCompLev());
 	ses.page = mod->pgCreator(ses.prt, string(img_ptr,img_sz), "200 OK", "Content-Type: image/png");
 	gdFree(img_ptr);
     }
@@ -5107,15 +5107,37 @@ void VCADiagram::getReq( SSess &ses )
     }
 }
 
-void VCADiagram::makeImgPng( SSess &ses, gdImagePtr im )
+void VCADiagram::imgFinish( SSess &ses, gdImagePtr im )
 {
     gdImageSaveAlpha(im, 1);
     int img_sz;
-    char *img_ptr = (char*)gdImagePngPtrEx(im, &img_sz, mod->PNGCompLev());
+    char *img_ptr = (char*)gdImagePngPtrEx(im, &img_sz, mod->imgCompLev());
     ses.page = mod->pgCreator(ses.prt, string(img_ptr,img_sz), "200 OK", "Content-Type: image/png");
     gdFree(img_ptr);
     gdImageDestroy(im);
 }
+
+void VCADiagram::imgFinish( SSess &ses, XMLNode &im )
+{
+    if(mod->imgCompLev()) {
+	bool isGZ = false, isDeflate = false;
+	for(size_t iVr = 0; iVr < ses.vars.size(); ++iVr)
+	    if(TSYS::strParse(ses.vars[iVr],0,":") == "Accept-Encoding") {
+		if(ses.vars[iVr].find("deflate") != string::npos) isDeflate = true;
+		if(ses.vars[iVr].find("gzip") != string::npos) isGZ = true;
+		break;
+	    }
+
+	if(isGZ || isDeflate) {
+	    ses.page = mod->pgCreator(ses.prt, TSYS::strCompr(im.save(XMLNode::XMLHeader),string(isGZ?"GZ|":"")+"lev="+i2s(mod->imgCompLev())),
+			"200 OK", "Content-Type: image/svg+xml" "\x0D\x0A" "Content-Encoding: "+string(isGZ?"gzip":"deflate"));
+	    return;
+	}
+    }
+    ses.page = mod->pgCreator(ses.prt, im.save(XMLNode::XMLHeader), "200 OK", "Content-Type: image/svg+xml");
+}
+
+#define fontSVGAspRtWH	0.6
 
 void VCADiagram::makeTrendsPicture( SSess &ses )
 {
@@ -5126,7 +5148,7 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 
     //Check for trend's data reload
     bool rld = true;
-    if(tTimeCurent)	tTime = (int64_t)time(NULL)*1000000;
+    if(tTimeCurent) tTime = (int64_t)time(NULL)*1000000;
     else if(trcPer && lstTrc < time(NULL)) { tTime += (time(NULL)-lstTrc)*1000000; lstTrc = time(NULL); }
     else rld = false;
     if(rld) {
@@ -5138,10 +5160,6 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 		setCursor(tTime, ses.user);
 	}
     }
-
-    int mrkFontSize = 0;
-    int mrkHeight = 0, mrkWidth = 0;
-    int clrGrid = 0, clrMrk = 0;				//Colors
 
     //Get generic parameters
     int64_t tSz  = (int64_t)(1e6*tSize);			//Trends size (us)
@@ -5157,47 +5175,60 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
     int imW = (int)rRnd((float)width*xSc,POS_PREC_DIG,true);
     int imH = (int)rRnd((float)height*ySc,POS_PREC_DIG,true);
 
-    //Prepare picture
-    gdImagePtr im = gdImageCreateTrueColor(imW,imH);
-    if(!im) { ses.page = mod->pgCreator(ses.prt, ses.page, "200 OK", "Content-Type: image/png"); return; }
-    gdImageAlphaBlending(im, 0);
-    gdImageFilledRectangle(im, 0, 0, imW-1, imH-1, gdImageColorResolveAlpha(im,0,0,0,127));
-    gdImageAlphaBlending(im, 1);
-    int brect[8];
+    int mrkFontSize = (float)sclMarkFontSize * vmin(xSc,ySc);
+    int mrkHeight = 0, mrkWidth = 0;
+    int clrGrid = sclColor, clrMrk = sclMarkColor;		//Colors
+    int lnWdth = vmax(1,(int)rRnd(vmin(xSc,ySc)));
 
-    if(!trnds.size() || tSz <= 0)	{ makeImgPng(ses,im); return; }
-
-    //Make decoration and prepare trends area
     tArX = 1, tArY = 1,						//Curves of trends area rect
     tArW = imW - 2*(geomMargin+bordWidth+1),
     tArH = imH - 2*(geomMargin+bordWidth+1);
 
-    //Setting the resolution for the text's font
+    //Specific definitions for
+    // ... raster
+    gdImagePtr im = NULL;
+    int brect[8];
     gdFTStringExtra strex;
-    strex.flags =  gdFTEX_RESOLUTION;
-    strex.vdpi = 72;
-    strex.hdpi = 72;
+    // ... SVG
+    XMLNode imSVG("svg");
 
-    if(sclHor&FD_GRD_MARKS || sclVer&FD_GRD_MARKS) {
-	gdImageSetThickness(im, vmax(1,(int)rRnd(vmin(xSc,ySc))));
-	// Set grid color
-	clrGrid = TWEB::colorResolve(im, sclColor);
-	//gdImageColorAllocate(im,(uint8_t)(sclColor>>16),(uint8_t)(sclColor>>8),(uint8_t)sclColor);
-	if(sclHor&FD_MARKS || sclVer&FD_MARKS) {
-	    //>> Set markers font and color
-	    mrkFontSize = (float)sclMarkFontSize * vmin(xSc,ySc);
-	    clrMrk = TWEB::colorResolve(im, sclMarkColor);
-	    //gdImageColorAllocate(im,(uint8_t)(sclMarkColor>>16),(uint8_t)(sclMarkColor>>8),(uint8_t)sclMarkColor);
+    if(!mod->imgPreferSVG()) {
+	//Prepare GD picture
+	im = gdImageCreateTrueColor(imW, imH);
+	if(!im) { ses.page = mod->pgCreator(ses.prt, ses.page, "200 OK", "Content-Type: image/png"); return; }
+	gdImageAlphaBlending(im, 0);
+	gdImageFilledRectangle(im, 0, 0, imW-1, imH-1, gdImageColorResolveAlpha(im,0,0,0,127));
+	gdImageAlphaBlending(im, 1);
+	gdImageSetThickness(im, lnWdth);
+
+	strex.flags = gdFTEX_RESOLUTION, strex.vdpi = 72, strex.hdpi = 72;
+
+	if((sclHor&FD_GRD_MARKS || sclVer&FD_GRD_MARKS) && (sclHor&FD_MARKS || sclVer&FD_MARKS)) {
 	    char *rez = gdImageStringFTEx(NULL,&brect[0],0,(char*)sclMarkFont.c_str(),mrkFontSize,0.,0,0,(char*)"000000", &strex);
 	    if(rez) mess_err(nodePath().c_str(),_("gdImageStringFTEx: error for the font '%s': %s."),sclMarkFont.c_str(),rez);
 	    else { mrkHeight = brect[3]-brect[7]; mrkWidth = brect[2]-brect[6]; }
-	    if(sclHor & FD_MARKS) {
+	    if(sclHor&FD_MARKS) {
 		if(tArH < (int)(100*vmin(xSc,ySc))) sclHor &= ~(FD_MARKS);
 		else tArH -= 2*(mrkHeight+2);
 	    }
-	    if(sclVer&FD_MARKS && tArW < (int)(100*vmin(xSc,ySc)) ) sclVer &= ~(FD_MARKS);
+	    if(sclVer&FD_MARKS && tArW < (int)(100*vmin(xSc,ySc))) sclVer &= ~(FD_MARKS);
 	}
     }
+    else {
+	imSVG.setAttr("xmlns","http://www.w3.org/2000/svg")->setAttr("version","1.1")->
+	      setAttr("width",i2s(imW))->setAttr("height",i2s(imH));
+
+	if((sclHor&FD_GRD_MARKS || sclVer&FD_GRD_MARKS) && (sclHor&FD_MARKS || sclVer&FD_MARKS)) {
+	    mrkHeight = mrkFontSize; mrkWidth = (float)mrkFontSize*fontSVGAspRtWH*6;
+	    if(sclHor&FD_MARKS) {
+		if(tArH < (int)(100*vmin(xSc,ySc))) sclHor &= ~(FD_MARKS);
+		else tArH -= 2*(mrkHeight+2);
+	    }
+	    if(sclVer&FD_MARKS && tArW < (int)(100*vmin(xSc,ySc))) sclVer &= ~(FD_MARKS);
+	}
+    }
+
+    if(!trnds.size() || tSz <= 0) { if(im) imgFinish(ses, im); else imgFinish(ses, imSVG); return; }
 
     //Calc vertical scale
     int64_t aVend;					//Corrected for allow data the trend end point
@@ -5219,7 +5250,7 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 	    aVbeg = vmax(tBeg, cP.valBeg());
 	    aVend = vmin(tEnd, cP.valEnd());
 
-	    if(aVbeg >= aVend)	{ makeImgPng(ses,im); return; }
+	    if(aVbeg >= aVend)	{ if(im) imgFinish(ses, im); else imgFinish(ses, imSVG); return; }
 	    // Calc value borders
 	    bool end_vl = false;
 	    int ipos = cP.val(aVbeg);
@@ -5321,7 +5352,7 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
     for(unsigned iP = 0; vmax_ln >= 2 && iP < prmsInd.size(); iP++) {	//prmsInd[i]=-1 - for main scale
 	bool	isLogT, vsPercT;
 	char	sclVerT;
-	int	clrGridT = TWEB::colorResolve(im, sclColor);
+	int	clrT = sclColor;
 	double	vsMinT, vsMaxT;
 	double	vDiv = 1;
 	if(prmsInd[iP] < 0) {	//Main scale process
@@ -5329,10 +5360,10 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 	    vsPercT = vsPerc;
 	    isLogT = isLog;
 	    sclVerT = sclVer;
-	    clrGridT = TWEB::colorResolve(im, sclColor);
-	    clrMrk = TWEB::colorResolve(im, sclMarkColor);
+	    clrT = sclColor;
+	    clrMrk = sclMarkColor;
 	    if(prmInGrp == 1 && prmGrpLast >= 0)	//Set color for single parameter in main group
-		clrGridT = clrMrk = TWEB::colorResolve(im, trnds[prmGrpLast].color());
+		clrT = clrMrk = trnds[prmGrpLast].color();
 	    // Rounding
 	    double v_len = vsMax - vsMin;
 	    while(v_len > vmax_ln)		{ vDiv *= 10; v_len /= 10; }
@@ -5347,7 +5378,7 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 	    vsPercT = false;
 	    isLogT = cP.mScale&FD_LOG;
 	    sclVerT = cP.wScale;
-	    clrGridT = clrMrk = TWEB::colorResolve(im, cP.color());
+	    clrT = clrMrk = cP.color();
 	    // Rounding
 	    double v_len = cP.adjU - cP.adjL;
 	    while(v_len > vmax_ln)		{ vDiv *= 10; v_len /= 10; }
@@ -5362,26 +5393,53 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 	int markWdth = 0;
 	if(sclVerT&FD_GRD_MARKS) {
 	    string labVal;
-	    gdImageLine(im, tArX-1, tArY, tArX-1, tArH, clrGridT);
+	    int clrT_ = TWEB::colorResolve(im, clrT),
+		clrGrid_  = TWEB::colorResolve(im, clrGrid),
+		clrMrk_   = TWEB::colorResolve(im, clrMrk);
+
+	    if(im) gdImageLine(im, tArX-1, tArY, tArX-1, tArH, clrT_);
+	    else imSVG.childAdd("rect")->setAttr("x",i2s(tArX-1))->setAttr("y",i2s(tArY))->
+		    setAttr("width",i2s(lnWdth))->setAttr("height",i2s(tArH-tArY))->
+		    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrT));
 	    for(double iV = ceil(vsMinT/vDiv)*vDiv; (vsMaxT-iV)/vDiv > -0.1; iV += vDiv) {
 		//  Draw grid
 		int v_pos = tArY + tArH - (int)((double)tArH*(iV-vsMinT)/(vsMaxT-vsMinT));
-		if(sclVerT&FD_GRD) gdImageLine(im, tArX, v_pos, tArX+tArW, v_pos, clrGrid);
-		else gdImageLine(im, tArX-3, v_pos, tArX+3, v_pos, clrGridT);
+		if(im) {
+		    if(sclVerT&FD_GRD) gdImageLine(im, tArX, v_pos, tArX+tArW, v_pos, clrGrid_);
+		    else gdImageLine(im, tArX-3, v_pos, tArX+3, v_pos, clrT_);
+		}
+		else {
+		    if(sclVerT&FD_GRD)
+			imSVG.childAdd("rect")->setAttr("x",i2s(tArX))->setAttr("y",i2s(v_pos))->
+			    setAttr("width",i2s(tArW))->setAttr("height",i2s(lnWdth))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrGrid));
+		    else imSVG.childAdd("rect")->setAttr("x",i2s(tArX-3))->setAttr("y",i2s(v_pos))->
+			    setAttr("width","6")->setAttr("height",i2s(lnWdth))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrT));
+		}
 		//  Draw markers
 		if(sclVerT&FD_MARKS && mrkHeight) {
 		    bool isPerc = vsPercT && ((vsMaxT-iV-vDiv)/vDiv <= -0.1);
 		    bool isMax = (v_pos-1-mrkHeight) < tArY;
 		    labVal = TSYS::strMess("%0.5g",(isLogT?pow(10,iV):iV)) + (isPerc?" %":"");
-		    gdImageStringFTEx(im, &brect[0], clrMrk, (char*)sclMarkFont.c_str(), mrkFontSize, 0,
-			tArX+2, v_pos-1+(isMax?mrkHeight:0), (char*)labVal.c_str(), &strex);
-		    markWdth = vmax(markWdth, brect[2]-brect[6]);
+		    if(im) {
+			gdImageStringFTEx(im, &brect[0], clrMrk_, (char*)sclMarkFont.c_str(), mrkFontSize, 0,
+			    tArX+2, v_pos-1+(isMax?mrkHeight:0), (char*)labVal.c_str(), &strex);
+			markWdth = vmax(markWdth, brect[2]-brect[6]);
+		    }
+		    else {
+			imSVG.childAdd("text")->setAttr("text-anchor","start")->setAttr("stroke","none")->
+			      setAttr("font-family",sclMarkFont)->setAttr("font-size",TSYS::strMess("%dpx",mrkFontSize))->
+			      setAttr("fill",TWEB::colorWeb(clrMrk))->setAttr("x",i2s(tArX+2))->setAttr("y",i2s(v_pos-1+(isMax?mrkHeight:0)))->
+			      setText(labVal);
+			markWdth = vmax(markWdth, fontSVGAspRtWH*(Mess->codeConvOut("UTF-16",labVal).size()-2)*mrkFontSize/2);
+		    }
 		}
 	    }
 	}
 	if(iP < (prmsInd.size()-1)) { tArX += markWdth?(markWdth+5):0; tArW -= markWdth?(markWdth+5):0; }
     }
-    clrMrk = TWEB::colorResolve(im, sclMarkColor);
+    clrMrk = sclMarkColor;
 
     //Calc and draw the horizontal scale
     int64_t hDiv = 1;					//Horisontal scale divisor
@@ -5419,9 +5477,14 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 	    time_t tm_t = 0;
 	    struct tm ttm, ttm1 = ttm;
 	    string lab_tm, lab_dt;
+	    int clrGrid_  = TWEB::colorResolve(im, clrGrid),
+		clrMrk_   = TWEB::colorResolve(im, clrMrk);
 
 	    //  Draw generic grid line
-	    gdImageLine(im, tArX, tArY+tArH, tArX+tArW, tArY+tArH, clrGrid);
+	    if(im) gdImageLine(im, tArX, tArY+tArH, tArX+tArW, tArY+tArH, clrGrid_);
+	    else imSVG.childAdd("rect")->setAttr("x",i2s(tArX))->setAttr("y",i2s(tArY+tArH))->
+		    setAttr("width",i2s(tArW))->setAttr("height",i2s(lnWdth))->
+		    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrGrid));
 	    //  Draw full trend's data and time to the trend end position
 	    int begMarkBrd = -5;
 	    int endMarkBrd = tArX+tArW;
@@ -5434,18 +5497,36 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 		else lab_tm = TSYS::strMess("%d:%02d:%g",ttm.tm_hour,ttm.tm_min,(float)ttm.tm_sec+(float)(tPict%1000000)/1e6);
 
 		int markBrd = 0, markY = tArY+tArH+3;
-		if(hvLev < 6) {
-		    gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0.0, 0, 0, (char*)lab_tm.c_str(), &strex);
+		if(im) {
+		    if(hvLev < 6) {
+			gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0.0, 0, 0, (char*)lab_tm.c_str(), &strex);
+			markBrd = tArX + tArW - (brect[2]-brect[6]);
+			markY += (brect[3] - brect[7]);
+			endMarkBrd = vmin(endMarkBrd, markBrd);
+			gdImageStringFTEx(im, NULL, clrMrk_, (char*)sclMarkFont.c_str(), mrkFontSize, 0.0, markBrd, markY, (char*)lab_tm.c_str(), &strex);
+		    }
+		    gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0.0, 0, 0, (char*)lab_dt.c_str(), &strex);
 		    markBrd = tArX + tArW - (brect[2]-brect[6]);
 		    markY += (brect[3] - brect[7]);
 		    endMarkBrd = vmin(endMarkBrd, markBrd);
-		    gdImageStringFTEx(im, NULL, clrMrk, (char*)sclMarkFont.c_str(), mrkFontSize, 0.0, markBrd, markY, (char*)lab_tm.c_str(), &strex);
+		    gdImageStringFTEx(im, NULL, clrMrk_, (char*)sclMarkFont.c_str(), mrkFontSize, 0.0, markBrd, markY, (char*)lab_dt.c_str(), &strex);
 		}
-		gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0.0, 0, 0, (char*)lab_dt.c_str(), &strex);
-		markBrd = tArX + tArW - (brect[2]-brect[6]);
-		markY += (brect[3] - brect[7]);
-		endMarkBrd = vmin(endMarkBrd, markBrd);
-		gdImageStringFTEx(im, NULL, clrMrk, (char*)sclMarkFont.c_str(), mrkFontSize, 0.0, markBrd, markY, (char*)lab_dt.c_str(), &strex);
+		else {
+		    if(hvLev < 6) {
+			markBrd = tArX + tArW - fontSVGAspRtWH*(Mess->codeConvOut("UTF-16",lab_tm).size()-2)*mrkFontSize/2;
+			markY += mrkFontSize;
+			endMarkBrd = vmin(endMarkBrd, markBrd);
+			imSVG.childAdd("text")->setAttr("text-anchor","end")->setAttr("stroke","none")->
+			      setAttr("font-family",sclMarkFont)->setAttr("font-size",TSYS::strMess("%dpx",mrkFontSize))->
+			      setAttr("fill",TWEB::colorWeb(clrMrk))->setAttr("x",i2s(tArX+tArW))->setAttr("y",i2s(markY))->setText(lab_tm);
+		    }
+		    markBrd = tArX + tArW - fontSVGAspRtWH*(Mess->codeConvOut("UTF-16",lab_dt).size()-2)*mrkFontSize/2;
+		    markY += mrkFontSize;
+		    endMarkBrd = vmin(endMarkBrd, markBrd);
+		    imSVG.childAdd("text")->setAttr("text-anchor","end")->setAttr("stroke","none")->
+			  setAttr("font-family",sclMarkFont)->setAttr("font-size",TSYS::strMess("%dpx",mrkFontSize))->
+			  setAttr("fill",TWEB::colorWeb(clrMrk))->setAttr("x",i2s(tArX+tArW))->setAttr("y",i2s(markY))->setText(lab_dt);
+		}
 	    }
 
 	    //  Draw grid and/or markers
@@ -5453,8 +5534,19 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 	    for(int64_t iH = tBeg; true; ) {
 		//   Draw grid
 		int h_pos = tArX + tArW*(iH-tBeg)/(tPict-tBeg);
-		if(sclHor&FD_GRD) gdImageLine(im, h_pos, tArY, h_pos, tArY+tArH, clrGrid);
-		else gdImageLine(im, h_pos, tArY+tArH-3, h_pos, tArY+tArH+3, clrGrid);
+		if(im) {
+		    if(sclHor&FD_GRD) gdImageLine(im, h_pos, tArY, h_pos, tArY+tArH, clrGrid_);
+		    else gdImageLine(im, h_pos, tArY+tArH-3, h_pos, tArY+tArH+3, clrGrid_);
+		}
+		else {
+		    if(sclHor&FD_GRD)
+			imSVG.childAdd("rect")->setAttr("x",i2s(h_pos))->setAttr("y",i2s(tArY))->
+			    setAttr("width",i2s(lnWdth))->setAttr("height",i2s(tArH))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrGrid));
+		    else imSVG.childAdd("rect")->setAttr("x",i2s(h_pos))->setAttr("y",i2s(tArY+tArH-3))->
+			    setAttr("width",i2s(lnWdth))->setAttr("height",i2s(6))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrGrid));
+		}
 		//   Draw markers
 		if(sclHor&FD_MARKS && mrkHeight && (!((iH+UTChourDt)%hDiv) || hvLev >= 7) && iH != tPict) {
 		    if(first_m) tm_t = (tBeg-(tEnd-tBeg))/1000000, localtime_r(&tm_t, &ttm1);
@@ -5488,28 +5580,58 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 				 chLev >= 1 ? Mess->codeConvOut("UTF-8",TSYS::strMess(_("%gs"),(float)ttm.tm_sec+(float)(((iH/hDiv)*hDiv)%1000000)/1e6)) :
 					      Mess->codeConvOut("UTF-8",TSYS::strMess(_("%gms"),(double)(((iH/hDiv)*hDiv)%1000000)/1000.));
 		    int wdth, tpos, endPosTm = 0, endPosDt = 0, markY = tArY + tArH + 3;
-		    if(hvLev < 6) {
-			gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)lab_tm.c_str(), &strex);
-			markY += (brect[3] - brect[7]);
-			if(lab_tm.size()) {
+		    if(im) {
+			if(hvLev < 6) {
+			    gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)lab_tm.c_str(), &strex);
+			    markY += (brect[3] - brect[7]);
+			    if(lab_tm.size()) {
+				wdth = brect[2]-brect[6];
+				tpos = vmax(h_pos-wdth/2, 0);
+				if(first_m || ((tpos+wdth) < (endMarkBrd-3) && tpos > (begMarkBrd+3))) {
+				    if(first_m) tpos = vmax(begMarkBrd, tpos);
+				    gdImageStringFTEx(im, NULL, clrMrk_, (char*)sclMarkFont.c_str(), mrkFontSize, 0, tpos, markY, (char*)lab_tm.c_str(), &strex);
+				    endPosTm = tpos+wdth;
+				}
+			    }
+			}
+			if(lab_dt.size()) {
+			    gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)lab_dt.c_str(), &strex);
+			    markY += (brect[3] - brect[7]);
 			    wdth = brect[2]-brect[6];
 			    tpos = vmax(h_pos-wdth/2, 0);
 			    if(first_m || ((tpos+wdth) < (endMarkBrd-3) && tpos > (begMarkBrd+3))) {
 				if(first_m) tpos = vmax(begMarkBrd, tpos);
-				gdImageStringFTEx(im, NULL, clrMrk, (char*)sclMarkFont.c_str(), mrkFontSize, 0, tpos, markY, (char*)lab_tm.c_str(), &strex);
-				endPosTm = tpos+wdth;
+				gdImageStringFTEx(im, NULL, clrMrk_, (char*)sclMarkFont.c_str(), mrkFontSize, 0, tpos, markY, (char*)lab_dt.c_str(), &strex);
+				endPosDt = tpos+wdth;
 			    }
 			}
 		    }
-		    if(lab_dt.size()) {
-			gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)lab_dt.c_str(), &strex);
-			markY += (brect[3] - brect[7]);
-			wdth = brect[2]-brect[6];
-			tpos = vmax(h_pos-wdth/2, 0);
-			if(first_m || ((tpos+wdth) < (endMarkBrd-3) && tpos > (begMarkBrd+3))) {
-			    if(first_m) tpos = vmax(begMarkBrd, tpos);
-			    gdImageStringFTEx(im, NULL, clrMrk, (char*)sclMarkFont.c_str(), mrkFontSize, 0, tpos, markY, (char*)lab_dt.c_str(), &strex);
-			    endPosDt = tpos+wdth;
+		    else {
+			if(hvLev < 6) {
+			    markY += mrkFontSize;
+			    if(lab_tm.size()) {
+				wdth = fontSVGAspRtWH*(Mess->codeConvOut("UTF-16",lab_tm).size()-2)*mrkFontSize/2;
+				tpos = vmax(h_pos-wdth/2, 0);
+				if(first_m || ((tpos+wdth) < (endMarkBrd-3) && tpos > (begMarkBrd+3))) {
+				    if(first_m) tpos = vmax(begMarkBrd, tpos);
+				    imSVG.childAdd("text")->setAttr("text-anchor",first_m?"start":"middle")->setAttr("stroke","none")->
+					setAttr("font-family",sclMarkFont)->setAttr("font-size",TSYS::strMess("%dpx",mrkFontSize))->
+					setAttr("fill",TWEB::colorWeb(clrMrk))->setAttr("x",i2s(first_m?tpos:h_pos))->setAttr("y",i2s(markY))->setText(lab_tm);
+				    endPosTm = tpos+wdth;
+				}
+			    }
+			}
+			if(lab_dt.size()) {
+			    markY += mrkFontSize;
+			    wdth = fontSVGAspRtWH*(Mess->codeConvOut("UTF-16",lab_dt).size()-2)*mrkFontSize/2;
+			    tpos = vmax(h_pos-wdth/2, 0);
+			    if(first_m || ((tpos+wdth) < (endMarkBrd-3) && tpos > (begMarkBrd+3))) {
+				if(first_m) tpos = vmax(begMarkBrd, tpos);
+				imSVG.childAdd("text")->setAttr("text-anchor",first_m?"start":"middle")->setAttr("stroke","none")->
+				    setAttr("font-family",sclMarkFont)->setAttr("font-size",TSYS::strMess("%dpx",mrkFontSize))->
+				    setAttr("fill",TWEB::colorWeb(clrMrk))->setAttr("x",i2s(first_m?tpos:h_pos))->setAttr("y",i2s(markY))->setText(lab_dt);
+				endPosDt = tpos+wdth;
+			    }
 			}
 		    }
 		    begMarkBrd = vmax(begMarkBrd, vmax(endPosTm,endPosDt));
@@ -5536,9 +5658,10 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 	TrendObj &cP = trnds[iT];
 
 	// Set trend's pen
-	int lnWdth = vmax(1,vmin(10,(int)rRnd(cP.width()*vmin(xSc,ySc))));
-	gdImageSetThickness(im, lnWdth);
-	int clr_t = TWEB::colorResolve(im, cP.color());
+	lnWdth = vmax(1,vmin(10,(int)rRnd(cP.width()*vmin(xSc,ySc))));
+	if(im) gdImageSetThickness(im, lnWdth);
+	int clrT = TWEB::colorResolve(im, cP.color());
+	XMLNode *trPath = imSVG.childAdd("path")->setAttr("stroke",TWEB::colorWeb(cP.color()))->setAttr("stroke-width",i2s(lnWdth))->setAttr("fill","none");
 
 	// Prepare generic parameters
 	aVbeg = vmax(tBeg, cP.valBeg());
@@ -5602,8 +5725,14 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 		    z_vpos = tArY + tArH - (int)((double)tArH*vmax(0,vmin(1,((vsPercT?(100*(0-bordL)/(bordU-bordL)):0)-vsMinT)/(vsMaxT-vsMinT))));
 		int c_vpos = tArY + tArH - (int)((double)tArH*vmax(0,vmin(1,((isLogT?log10(vmax(1e-100,averVl)):averVl)-vsMinT)/(vsMaxT-vsMinT))));
 		if(prevVl == EVAL_REAL) {
-		    if(cP.valTp() != 0) gdImageSetPixel(im, averPos, c_vpos, clr_t);
-		    else gdImageLine(im, averPos, z_vpos, averPos, vmin(z_vpos-lnWdth,c_vpos), clr_t);
+		    if(im) {
+			if(cP.valTp() != 0) gdImageSetPixel(im, averPos, c_vpos, clrT);
+			else gdImageLine(im, averPos, z_vpos, averPos, vmin(z_vpos-lnWdth,c_vpos), clrT);
+		    }
+		    else {
+			if(cP.valTp() != 0) trPath->setAttr("d",trPath->attr("d")+TSYS::strMess("M%d,%d",averPos,c_vpos));
+			else trPath->setAttr("d",trPath->attr("d")+TSYS::strMess("M%d,%dL%d,%d",averPos,z_vpos,averPos,vmin(z_vpos-lnWdth,c_vpos)));
+		    }
 		}
 		else {
 		    if(cP.valTp() != TFld::Boolean) {
@@ -5615,11 +5744,16 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 			    double curvLev = vmax(0.25, 0.5*vmin(30*TRND_RND_RANGE,abs(c_vpos_prv-c_vpos))/(30*TRND_RND_RANGE));
 			    int wPos = curvLev*(averPos-prevPos);
 			    // Same drawing
-			    gdImageCubic(im, Point(prevPos,c_vpos_prv), Point(prevPos+wPos,c_vpos_prv), Point(averPos-wPos,c_vpos), Point(averPos,c_vpos), clr_t);
-			} else gdImageLine(im, prevPos, c_vpos_prv, averPos, c_vpos, clr_t);
-		    } else
+			    if(im) gdImageCubic(im, Point(prevPos,c_vpos_prv), Point(prevPos+wPos,c_vpos_prv), Point(averPos-wPos,c_vpos), Point(averPos,c_vpos), clrT);
+			    else trPath->setAttr("d",trPath->attr("d")+TSYS::strMess("C%d %d,%d %d,%d %d",prevPos+wPos,c_vpos_prv,averPos-wPos,c_vpos,averPos,c_vpos));
+			}
+			else if(im) gdImageLine(im, prevPos, c_vpos_prv, averPos, c_vpos, clrT);
+			else trPath->setAttr("d",trPath->attr("d")+TSYS::strMess("L%d,%d",averPos,c_vpos));
+		    } else {
 			for(int sps = prevPos+1; sps <= averPos; sps++)
-			    gdImageLine(im, sps, z_vpos, sps, vmin(z_vpos-lnWdth,c_vpos), clr_t);
+			    if(im) gdImageLine(im, sps, z_vpos, sps, vmin(z_vpos-lnWdth,c_vpos), clrT);
+			    else trPath->setAttr("d",trPath->attr("d")+TSYS::strMess("M%d,%dL%d,%d",sps,z_vpos,sps,vmin(z_vpos-lnWdth,c_vpos)));
+		    }
 		}
 	    }
 	    prevVl  = averVl;
@@ -5633,19 +5767,20 @@ void VCADiagram::makeTrendsPicture( SSess &ses )
 
     //Draw cursor
     if(active && curTime && tBeg && tPict && (curTime >= tBeg || curTime <= tPict)) {
-	// Set trend's pen
-	gdImageSetThickness(im, 1);
-	int clr_cur = TWEB::colorResolve(im, curColor);
-	//gdImageColorAllocate(im,(uint8_t)(curColor>>16),(uint8_t)(curColor>>8),(uint8_t)curColor);
 	int curPos = tArX + tArW*(curTime-tBeg)/(tPict-tBeg);
-	gdImageLine(im, curPos, tArY, curPos, tArY+tArH, clr_cur);
+	if(im) {
+	    gdImageSetThickness(im, 1);
+	    gdImageLine(im, curPos, tArY, curPos, tArY+tArH, TWEB::colorResolve(im,curColor));
+	}
+	else imSVG.childAdd("path")->setAttr("stroke",TWEB::colorWeb(curColor))->setAttr("stroke-width","1")->setAttr("fill","none")->
+		  setAttr("d", TSYS::strMess("M%d,%dL%d,%d",curPos,tArY,curPos,tArY+tArH));
     }
 
     if(mess_lev() == TMess::Debug)
 	mess_debug(nodePath().c_str(), _("Creating time of the trend %gms"), 1e-3*(TSYS::curTime()-dbTm));
 
     //Get image and transfer it
-    makeImgPng(ses, im);
+    if(im) imgFinish(ses, im); else imgFinish(ses, imSVG);
 
     if(mess_lev() == TMess::Debug)
 	mess_debug(nodePath().c_str(), _("+ Creating time of the PNG-image(%d) %gms"), ses.page.size(), 1e-3*(TSYS::curTime()-dbTm));
@@ -5662,10 +5797,6 @@ void VCADiagram::makeSpectrumPicture( SSess &ses )
     else rld = false;
     if(rld) for(unsigned iP = 0; iP < trnds.size(); iP++) trnds[iP].loadData(ses.user);
 
-    int mrkFontSize = 0;
-    int mrkHeight = 0, mrkWidth = 0;
-    int clrGrid = 0, clrMrk = 0;					//Colors
-
     //Get generic parameters
     int64_t tSz  = (int64_t)(1e6*tSize);				//Time size (us)
 
@@ -5677,38 +5808,35 @@ void VCADiagram::makeSpectrumPicture( SSess &ses )
     int imW = (int)rRnd((double)width*xSc,POS_PREC_DIG,true);
     int imH = (int)rRnd((double)height*ySc,POS_PREC_DIG,true);
 
-    //Prepare picture
-    gdImagePtr im = gdImageCreateTrueColor(imW, imH);
-    if(!im) { ses.page = mod->pgCreator(ses.prt, ses.page, "200 OK", "Content-Type: image/png"); return; }
-    gdImageAlphaBlending(im,0);
-    gdImageFilledRectangle(im, 0, 0, imW-1, imH-1, gdImageColorResolveAlpha(im,0,0,0,127));
-    gdImageAlphaBlending(im,1);
-    int brect[8];
+    int mrkFontSize = (double)sclMarkFontSize * vmin(xSc,ySc);
+    int mrkHeight = 0, mrkWidth = 0;
+    int clrGrid = sclColor, clrMrk = sclMarkColor;		//Colors
+    int lnWdth = vmax(1,(int)rRnd(vmin(xSc,ySc)));
 
-    if(!trnds.size() || tSz <= 0)	{ makeImgPng(ses,im); return; }
-
-    //Make decoration and prepare trends area
     tArX = 1, tArY = 1,						//Curves of trends area rect
-    tArW = imW-2*(geomMargin+bordWidth+1),
-    tArH = imH-2*(geomMargin+bordWidth+1);
+    tArW = imW - 2*(geomMargin+bordWidth+1),
+    tArH = imH - 2*(geomMargin+bordWidth+1);
 
-    //Setting the resolution for the text's font
+    //Specific definitions for
+    // ... raster
+    gdImagePtr im = NULL;
+    int brect[8];
     gdFTStringExtra strex;
-    strex.flags =  gdFTEX_RESOLUTION;
-    strex.vdpi = 72;
-    strex.hdpi = 72;
+    // ... SVG
+    XMLNode imSVG("svg");
 
-    //Process scale
-    if(sclHor&FD_GRD_MARKS || sclVer&FD_GRD_MARKS) {
-	gdImageSetThickness(im, vmax(1,rRnd(vmin(xSc,ySc))));
-	// Set grid color
-	clrGrid = TWEB::colorResolve(im, sclColor);
-	//gdImageColorAllocate(im,(uint8_t)(sclColor>>16),(uint8_t)(sclColor>>8),(uint8_t)sclColor);
-	if(sclHor&FD_MARKS || sclVer&FD_MARKS) {
-	    // Set markers font and color
-	    mrkFontSize = (double)sclMarkFontSize*vmin(xSc, ySc);
-	    clrMrk = TWEB::colorResolve(im, sclMarkColor);
-	    //gdImageColorAllocate(im,(uint8_t)(sclMarkColor>>16),(uint8_t)(sclMarkColor>>8),(uint8_t)sclMarkColor);
+    if(!mod->imgPreferSVG()) {
+	//Prepare GD picture
+	im = gdImageCreateTrueColor(imW, imH);
+	if(!im) { ses.page = mod->pgCreator(ses.prt, ses.page, "200 OK", "Content-Type: image/png"); return; }
+	gdImageAlphaBlending(im, 0);
+	gdImageFilledRectangle(im, 0, 0, imW-1, imH-1, gdImageColorResolveAlpha(im,0,0,0,127));
+	gdImageAlphaBlending(im, 1);
+	gdImageSetThickness(im, lnWdth);
+
+	strex.flags = gdFTEX_RESOLUTION, strex.vdpi = 72, strex.hdpi = 72;
+
+	if((sclHor&FD_GRD_MARKS || sclVer&FD_GRD_MARKS) && (sclHor&FD_MARKS || sclVer&FD_MARKS)) {
 	    char *rez = gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)"000000", &strex);
 	    if(rez) mess_err(nodePath().c_str(),_("gdImageStringFTEx: error for the font '%s': %s."),sclMarkFont.c_str(),rez);
 	    else { mrkHeight = brect[3]-brect[7]; mrkWidth = brect[2]-brect[6]; }
@@ -5719,6 +5847,21 @@ void VCADiagram::makeSpectrumPicture( SSess &ses )
 	    if(sclVer&FD_MARKS && tArW < (int)(100*vmin(xSc,ySc))) sclVer &= ~(FD_MARKS);
 	}
     }
+    else {
+	imSVG.setAttr("xmlns","http://www.w3.org/2000/svg")->setAttr("version","1.1")->
+	      setAttr("width",i2s(imW))->setAttr("height",i2s(imH));
+
+	if((sclHor&FD_GRD_MARKS || sclVer&FD_GRD_MARKS) && (sclHor&FD_MARKS || sclVer&FD_MARKS)) {
+	    mrkHeight = mrkFontSize; mrkWidth = (float)mrkFontSize*fontSVGAspRtWH*6;
+	    if(sclHor&FD_MARKS) {
+		if(tArH < (int)(100*vmin(xSc,ySc))) sclHor &= ~(FD_MARKS);
+		else tArH -= mrkHeight+4;
+	    }
+	    if(sclVer&FD_MARKS && tArW < (int)(100*vmin(xSc,ySc))) sclVer &= ~(FD_MARKS);
+	}
+    }
+
+    if(!trnds.size() || tSz <= 0) { if(im) imgFinish(ses, im); else imgFinish(ses, imSVG); return; }
 
 #if HAVE_FFTW3_H
     // Calc vertical scale for main and individual
@@ -5803,17 +5946,17 @@ void VCADiagram::makeSpectrumPicture( SSess &ses )
     for(unsigned iP = 0; vmax_ln >= 2 && iP < prmsInd.size(); iP++) {	//prmsInd[i]=-1 - for main scale
 	bool	vsPercT;
 	char	sclVerT;
-	int	clrGridT = TWEB::colorResolve(im, sclColor);
+	int	clrT = sclColor;
 	double	vsMinT, vsMaxT;
 	double	vDiv = 1;
 	if(prmsInd[iP] < 0) {	//Main scale process
 	    // Draw environment
 	    vsPercT = vsPerc;
 	    sclVerT = sclVer;
-	    clrGridT = TWEB::colorResolve(im, sclColor);
-	    clrMrk = TWEB::colorResolve(im, sclMarkColor);
+	    clrT = sclColor;
+	    clrMrk = sclMarkColor;
 	    if(prmInGrp == 1 && prmGrpLast >= 0)        //Set color for single parameter in main group
-		clrGridT = clrMrk = TWEB::colorResolve(im, trnds[prmGrpLast].color());
+		clrT = clrMrk = trnds[prmGrpLast].color();
 	    // Rounding
 	    double v_len = vsMax - vsMin;
 	    while(v_len > vmax_ln)	{ vDiv *= 10; v_len /= 10; }
@@ -5827,7 +5970,7 @@ void VCADiagram::makeSpectrumPicture( SSess &ses )
 	    // Draw environment
 	    vsPercT = false;
 	    sclVerT = cP.wScale;
-	    clrGridT = clrMrk = TWEB::colorResolve(im, cP.color());
+	    clrT = clrMrk = cP.color();
 	    // Rounding
 	    double v_len = cP.adjU - cP.adjL;
 	    while(v_len > vmax_ln)	{ vDiv *= 10; v_len /= 10; }
@@ -5842,24 +5985,51 @@ void VCADiagram::makeSpectrumPicture( SSess &ses )
 	int markWdth = 0;
 	if(sclVerT&FD_GRD_MARKS) {
 	    string labVal;
-	    gdImageLine(im, tArX-1, tArY, tArX-1, tArH, clrGridT);
+	    int clrT_ = TWEB::colorResolve(im, clrT),
+		clrGrid_  = TWEB::colorResolve(im, clrGrid),
+		clrMrk_   = TWEB::colorResolve(im, clrMrk);
+
+	    if(im) gdImageLine(im, tArX-1, tArY, tArX-1, tArH, clrT_);
+	    else imSVG.childAdd("rect")->setAttr("x",i2s(tArX-1))->setAttr("y",i2s(tArY))->
+		    setAttr("width",i2s(lnWdth))->setAttr("height",i2s(tArH-tArY))->
+		    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrT));
 	    for(double iV = ceil(vsMinT/vDiv)*vDiv; (vsMaxT-iV)/vDiv > -0.1; iV += vDiv) {
 		int v_pos = tArY + tArH - (int)((double)tArH*(iV-vsMinT)/(vsMaxT-vsMinT));
-		if(sclVerT&FD_GRD) gdImageLine(im, tArX, v_pos, tArX+tArW, v_pos, clrGrid);
-		else gdImageLine(im, tArX-3, v_pos, tArX+3, v_pos, clrGridT);
+		if(im) {
+		    if(sclVerT&FD_GRD) gdImageLine(im, tArX, v_pos, tArX+tArW, v_pos, clrGrid_);
+		    else gdImageLine(im, tArX-3, v_pos, tArX+3, v_pos, clrT_);
+		}
+		else {
+		    if(sclVerT&FD_GRD)
+			imSVG.childAdd("rect")->setAttr("x",i2s(tArX))->setAttr("y",i2s(v_pos))->
+			    setAttr("width",i2s(tArW))->setAttr("height",i2s(lnWdth))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrGrid));
+		    else imSVG.childAdd("rect")->setAttr("x",i2s(tArX-3))->setAttr("y",i2s(v_pos))->
+			    setAttr("width","6")->setAttr("height",i2s(lnWdth))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrT));
+		}
 		if(sclVerT&FD_MARKS && mrkHeight) {
 		    bool isPerc = vsPercT && ((vsMaxT-iV-vDiv)/vDiv <= -0.1);
 		    bool isMax = (v_pos-1-mrkHeight) < tArY;
 		    labVal = TSYS::strMess("%0.5g",iV)+(isPerc?" %":"");
-		    gdImageStringFTEx(im, &brect[0], clrMrk, (char*)sclMarkFont.c_str(), mrkFontSize, 0,
-			tArX+2, v_pos-1+(isMax?mrkHeight:0), (char*)labVal.c_str(), &strex);	//!!!! Checking for correct work of the combining mode
-		    markWdth = vmax(markWdth, brect[2]-brect[6]);
+		    if(im) {
+			gdImageStringFTEx(im, &brect[0], clrMrk_, (char*)sclMarkFont.c_str(), mrkFontSize, 0,
+			    tArX+2, v_pos-1+(isMax?mrkHeight:0), (char*)labVal.c_str(), &strex);	//!!!! Checking for correct work of the combining mode
+			markWdth = vmax(markWdth, brect[2]-brect[6]);
+		    }
+		    else {
+			imSVG.childAdd("text")->setAttr("text-anchor","start")->setAttr("stroke","none")->
+			      setAttr("font-family",sclMarkFont)->setAttr("font-size",TSYS::strMess("%dpx",mrkFontSize))->
+			      setAttr("fill",TWEB::colorWeb(clrMrk))->setAttr("x",i2s(tArX+2))->setAttr("y",i2s(v_pos-1+(isMax?mrkHeight:0)))->
+			      setText(labVal);
+			markWdth = vmax(markWdth, fontSVGAspRtWH*(Mess->codeConvOut("UTF-16",labVal).size()-2)*mrkFontSize/2);
+		    }
 		}
 	    }
 	}
 	if(iP < (prmsInd.size()-1)) { tArX += markWdth?(markWdth+5):0; tArW -= markWdth?(markWdth+5):0; }
     }
-    clrMrk = TWEB::colorResolve(im, sclMarkColor);
+    clrMrk = sclMarkColor;
 #endif
 
     //Calc horizontal scale
@@ -5881,32 +6051,69 @@ void VCADiagram::makeSpectrumPicture( SSess &ses )
 	    string labH;
 	    double labDiv = 1;
 	    if(fftEnd > 1000) labDiv = 1000;
+	    int clrGrid_  = TWEB::colorResolve(im, clrGrid),
+		clrMrk_   = TWEB::colorResolve(im, clrMrk);
+
 	    //  Draw generic grid line
-	    gdImageLine(im, tArX, tArY+tArH, tArX+tArW, tArY+tArH, clrGrid);
+	    if(im) gdImageLine(im, tArX, tArY+tArH, tArX+tArW, tArY+tArH, clrGrid_);
+	    else imSVG.childAdd("rect")->setAttr("x",i2s(tArX))->setAttr("y",i2s(tArY+tArH))->
+		    setAttr("width",i2s(tArW))->setAttr("height",i2s(lnWdth))->
+		    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrGrid));
 	    //  Draw full trend's data and time to the trend end position
 	    int begMarkBrd = -5;
 	    int endMarkBrd = tArX + tArW;
 	    if(sclHor&FD_MARKS && mrkHeight) {
 		labH = TSYS::strMess("%0.5g",fftEnd/labDiv) + Mess->codeConvOut("UTF-8",(labDiv==1000)?_("kHz"):_("Hz"));
-		gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)labH.c_str(), &strex);
-		int markBrd = tArX + tArW - (brect[2]-brect[6]);
-		endMarkBrd = vmin(endMarkBrd, markBrd);
-		gdImageStringFTEx(im, NULL, clrMrk, (char*)sclMarkFont.c_str(), mrkFontSize, 0, markBrd, tArY+tArH+3+(brect[3]-brect[7]), (char*)labH.c_str(), &strex);
+		if(im) {
+		    gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)labH.c_str(), &strex);
+		    int markBrd = tArX + tArW - (brect[2]-brect[6]);
+		    endMarkBrd = vmin(endMarkBrd, markBrd);
+		    gdImageStringFTEx(im, NULL, clrMrk_, (char*)sclMarkFont.c_str(), mrkFontSize, 0, markBrd, tArY+tArH+3+(brect[3]-brect[7]), (char*)labH.c_str(), &strex);
+		}
+		else {
+		    int markBrd = tArX + tArW - fontSVGAspRtWH*(Mess->codeConvOut("UTF-16",labH).size()-2)*mrkFontSize/2;
+		    endMarkBrd = vmin(endMarkBrd, markBrd);
+		    imSVG.childAdd("text")->setAttr("text-anchor","end")->setAttr("stroke","none")->
+			setAttr("font-family",sclMarkFont)->setAttr("font-size",TSYS::strMess("%dpx",mrkFontSize))->
+			setAttr("fill",TWEB::colorWeb(clrMrk))->setAttr("x",i2s(tArX+tArW))->setAttr("y",i2s(tArY+tArH+3+mrkFontSize))->setText(labH);
+		}
 	    }
 	    //  Draw grid and/or markers
 	    for(double iH = fftBeg; (fftEnd-iH)/hDiv > -0.1; iH += hDiv) {
 		//   Draw grid
 		int h_pos = tArX + (int)((double)tArW*(iH-fftBeg)/(fftEnd-fftBeg));
-		if(sclHor&FD_GRD) gdImageLine(im, h_pos, tArY, h_pos, tArY+tArH, clrGrid);
-		else gdImageLine(im, h_pos, tArY+tArH-3, h_pos, tArY+tArH+3, clrGrid);
+		if(im) {
+		    if(sclHor&FD_GRD) gdImageLine(im, h_pos, tArY, h_pos, tArY+tArH, clrGrid_);
+		    else gdImageLine(im, h_pos, tArY+tArH-3, h_pos, tArY+tArH+3, clrGrid_);
+		}
+		else {
+		    if(sclHor&FD_GRD)
+			imSVG.childAdd("rect")->setAttr("x",i2s(h_pos))->setAttr("y",i2s(tArY))->
+			    setAttr("width",i2s(lnWdth))->setAttr("height",i2s(tArH))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrGrid));
+		    else imSVG.childAdd("rect")->setAttr("x",i2s(h_pos))->setAttr("y",i2s(tArY+tArH-3))->
+			    setAttr("width",i2s(lnWdth))->setAttr("height",i2s(6))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrGrid));
+		}
 
 		if(sclHor&FD_MARKS && mrkHeight) {
 		    labH = TSYS::strMess("%0.5g", iH/labDiv);
-		    gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)labH.c_str(), &strex);
-		    int wdth = brect[2]-brect[6];
-		    int tpos = vmax(h_pos-wdth/2,0);
-		    if((tpos+wdth) < (endMarkBrd-3) && tpos > (begMarkBrd+3))
-			gdImageStringFTEx(im, NULL, clrMrk, (char*)sclMarkFont.c_str(), mrkFontSize, 0, tpos, tArY+tArH+3+(brect[3]-brect[7]), (char*)labH.c_str(), &strex);
+		    int wdth, tpos;
+		    if(im) {
+			gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)labH.c_str(), &strex);
+			wdth = brect[2]-brect[6];
+			tpos = vmax(h_pos-wdth/2,0);
+			if((tpos+wdth) < (endMarkBrd-3) && tpos > (begMarkBrd+3))
+			    gdImageStringFTEx(im, NULL, clrMrk_, (char*)sclMarkFont.c_str(), mrkFontSize, 0, tpos, tArY+tArH+3+(brect[3]-brect[7]), (char*)labH.c_str(), &strex);
+		    }
+		    else {
+			wdth = fontSVGAspRtWH*(Mess->codeConvOut("UTF-16",labH).size()-2)*mrkFontSize/2;
+			tpos = vmax(h_pos-wdth/2,0);
+			if((tpos+wdth) < (endMarkBrd-3) && tpos > (begMarkBrd+3))
+			    imSVG.childAdd("text")->setAttr("text-anchor",(iH==fftBeg)?"start":"middle")->setAttr("stroke","none")->
+				  setAttr("font-family",sclMarkFont)->setAttr("font-size",TSYS::strMess("%dpx",mrkFontSize))->
+				  setAttr("fill",TWEB::colorWeb(clrMrk))->setAttr("x",i2s((iH==fftBeg)?tpos:h_pos))->setAttr("y",i2s(tArY+tArH+3+mrkFontSize))->setText(labH);
+		    }
 		    begMarkBrd = vmax(begMarkBrd, tpos+wdth);
 		}
 	    }
@@ -5920,12 +6127,13 @@ void VCADiagram::makeSpectrumPicture( SSess &ses )
 	if(!cP.fftN || (cP.color()>>31)&0x01) continue;
 
 	// Set trend's pen
-	gdImageSetThickness(im,vmax(1,vmin(10,(int)rRnd(cP.width()*vmin(xSc,ySc)))));
-	int clr_t = TWEB::colorResolve(im, cP.color());
-	//gdImageColorAllocate(im,(uint8_t)(cP.color()>>16),(uint8_t)(cP.color()>>8),(uint8_t)cP.color());
+	lnWdth = vmax(1,vmin(10,(int)rRnd(cP.width()*vmin(xSc,ySc))));
+	if(im) gdImageSetThickness(im, lnWdth);
+	int clrT = TWEB::colorResolve(im, cP.color());
+	XMLNode *trPath = imSVG.childAdd("path")->setAttr("stroke",TWEB::colorWeb(cP.color()))->setAttr("stroke-width",i2s(lnWdth))->setAttr("fill","none");
+
 	double vlOff = cP.fftOut[0][0]/cP.fftN;
 	double fftDt = (1e6/(double)tSz)*(double)width/cP.fftN;
-
 	bool vsPercT = cP.isIndiv ? false : vsPerc;
 	double vsMaxT = cP.isIndiv ? cP.adjU : vsMax;
 	double vsMinT = cP.isIndiv ? cP.adjL : vsMin;
@@ -5954,10 +6162,14 @@ void VCADiagram::makeSpectrumPicture( SSess &ses )
 	    curPos = tArX + (int)((double)tArW*(fftDt*iV-fftBeg)/(fftEnd-fftBeg));
 
 	    int c_vpos = tArY + tArH - (int)((double)tArH*vmax(0,vmin(1,(curVl-vsMinT)/(vsMaxT-vsMinT))));
-	    if(prevVl == EVAL_REAL) gdImageSetPixel(im, curPos, c_vpos, clr_t);
+	    if(prevVl == EVAL_REAL) {
+		if(im) gdImageSetPixel(im, curPos, c_vpos, clrT);
+		else trPath->setAttr("d",trPath->attr("d")+TSYS::strMess("M%d,%d",curPos,c_vpos));
+	    }
 	    else {
 		int c_vpos_prv = tArY + tArH - (int)((double)tArH*vmax(0,vmin(1,(prevVl-vsMinT)/(vsMaxT-vsMinT))));
-		gdImageLine(im, prevPos, c_vpos_prv, curPos, c_vpos, clr_t);
+		if(im) gdImageLine(im, prevPos, c_vpos_prv, curPos, c_vpos, clrT);
+		else trPath->setAttr("d",trPath->attr("d")+TSYS::strMess("L%d,%d",curPos,c_vpos));
 	    }
 	    prevPos = curPos;
 	    prevVl = curVl;
@@ -5982,13 +6194,13 @@ void VCADiagram::makeSpectrumPicture( SSess &ses )
     if(active && tSz) {
 	float curFrq = vmax(vmin(1e6/(float)curTime,fftEnd), fftBeg);
 	int curPos = tArX + (int)(tArW*(curFrq-fftBeg)/(fftEnd-fftBeg));
-	int clr_cur = TWEB::colorResolve(im, curColor);
-	//gdImageColorAllocate(im,(uint8_t)(curColor>>16),(uint8_t)(curColor>>8),(uint8_t)curColor);
-	gdImageLine(im, curPos, tArY, curPos, tArY+tArH, clr_cur);
+	if(im) gdImageLine(im, curPos, tArY, curPos, tArY+tArH, TWEB::colorResolve(im,curColor));
+	else imSVG.childAdd("path")->setAttr("stroke",TWEB::colorWeb(curColor))->setAttr("stroke-width","1")->setAttr("fill","none")->
+		setAttr("d", TSYS::strMess("M%d,%dL%d,%d",curPos,tArY,curPos,tArY+tArH));
     }
 
     //Get image and transfer it
-    makeImgPng(ses, im);
+    if(im) imgFinish(ses, im); else imgFinish(ses, imSVG);
 }
 
 void VCADiagram::makeXYPicture( SSess &ses )
@@ -6006,10 +6218,6 @@ void VCADiagram::makeXYPicture( SSess &ses )
     if(rld)
 	for(unsigned iP = 0; iP < trnds.size(); iP++) trnds[iP].loadData(ses.user);
 
-    int mrkFontSize = 0;
-    int mrkHeight = 0, mrkWidth = 0;
-    int clrGrid = 0, clrMrk = 0;				//Colors
-
     //Get generic parameters
     int64_t tSz  = (int64_t)(1e6*tSize);			//Trends size (us)
     int64_t tEnd = tTime;					//Trends end point (us)
@@ -6024,36 +6232,35 @@ void VCADiagram::makeXYPicture( SSess &ses )
     int imW = (int)rRnd((float)width*xSc, POS_PREC_DIG, true);
     int imH = (int)rRnd((float)height*ySc, POS_PREC_DIG, true);
 
-    //Prepare picture
-    gdImagePtr im = gdImageCreateTrueColor(imW, imH);
-    if(!im) { ses.page = mod->pgCreator(ses.prt, ses.page, "200 OK", "Content-Type: image/png"); return; }
-    gdImageAlphaBlending(im, 0);
-    gdImageFilledRectangle(im, 0, 0, imW-1, imH-1, gdImageColorResolveAlpha(im,0,0,0,127));
-    gdImageAlphaBlending(im, 1);
-    int brect[8];
+    int mrkFontSize = (float)sclMarkFontSize * vmin(xSc,ySc);
+    int mrkHeight = 0, mrkWidth = 0;
+    int clrGrid = sclColor, clrMrk = sclMarkColor;		//Colors
+    int lnWdth = vmax(1,(int)rRnd(vmin(xSc,ySc)));
 
-    if(!trnds.size() || tSz <= 0)	{ makeImgPng(ses, im); return; }
-
-    //Make decoration and prepare trends area
     tArX = 1, tArY = 1;						//Curves of trends area rect
-    tArW = imW - 2*(geomMargin+bordWidth+1), tArH = imH - 2*(geomMargin+bordWidth+1);
+    tArW = imW - 2*(geomMargin+bordWidth+1),
+    tArH = imH - 2*(geomMargin+bordWidth+1);
 
-    //Setting the resolution for the text's font
+    //Specific definitions for
+    // ... raster
+    gdImagePtr im = NULL;
+    int brect[8];
     gdFTStringExtra strex;
-    strex.flags =  gdFTEX_RESOLUTION;
-    strex.vdpi = 72;
-    strex.hdpi = 72;
+    // ... SVG
+    XMLNode imSVG("svg");
 
-    if(sclHor&FD_GRD_MARKS || sclVer&FD_GRD_MARKS) {
-	gdImageSetThickness(im, vmax(1,(int)rRnd(vmin(xSc,ySc))));
-	// Set grid color
-	clrGrid = TWEB::colorResolve(im, sclColor);
-	//gdImageColorAllocate(im,(uint8_t)(sclColor>>16),(uint8_t)(sclColor>>8),(uint8_t)sclColor);
-	if(sclHor&FD_MARKS || sclVer&FD_MARKS) {
-	    // Set markers font and color
-	    mrkFontSize = (float)sclMarkFontSize * vmin(xSc, ySc);
-	    clrMrk = TWEB::colorResolve(im, sclMarkColor);
-	    //gdImageColorAllocate(im,(uint8_t)(sclMarkColor>>16),(uint8_t)(sclMarkColor>>8),(uint8_t)sclMarkColor);
+    if(!mod->imgPreferSVG()) {
+	//Prepare GD picture
+	im = gdImageCreateTrueColor(imW, imH);
+	if(!im) { ses.page = mod->pgCreator(ses.prt, ses.page, "200 OK", "Content-Type: image/png"); return; }
+	gdImageAlphaBlending(im, 0);
+	gdImageFilledRectangle(im, 0, 0, imW-1, imH-1, gdImageColorResolveAlpha(im,0,0,0,127));
+	gdImageAlphaBlending(im, 1);
+	gdImageSetThickness(im, lnWdth);
+
+	strex.flags =  gdFTEX_RESOLUTION, strex.vdpi = 72, strex.hdpi = 72;
+
+	if((sclHor&FD_GRD_MARKS || sclVer&FD_GRD_MARKS) && (sclHor&FD_MARKS || sclVer&FD_MARKS)) {
 	    char *rez = gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)"000000", &strex);
 	    if(rez) mess_err(nodePath().c_str(), _("gdImageStringFTEx: error for the font '%s': %s."), sclMarkFont.c_str(), rez);
 	    else { mrkHeight = brect[3] - brect[7]; mrkWidth = brect[2] - brect[6]; }
@@ -6064,6 +6271,21 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	    if(sclVer&FD_MARKS && tArW < (int)(100*vmin(xSc,ySc))) sclVer &= ~(FD_MARKS);
 	}
     }
+    else {
+	imSVG.setAttr("xmlns","http://www.w3.org/2000/svg")->setAttr("version","1.1")->
+	      setAttr("width",i2s(imW))->setAttr("height",i2s(imH));
+
+	if((sclHor&FD_GRD_MARKS || sclVer&FD_GRD_MARKS) && (sclHor&FD_MARKS || sclVer&FD_MARKS)) {
+	    mrkHeight = mrkFontSize; mrkWidth = (float)mrkFontSize*fontSVGAspRtWH*6;
+	    if(sclHor&FD_MARKS) {
+		if(tArH < (int)(100*vmin(xSc,ySc))) sclHor &= ~(FD_MARKS);
+		else tArH -= mrkHeight + 2;
+	    }
+	    if(sclVer&FD_MARKS && tArW < (int)(100*vmin(xSc,ySc))) sclVer &= ~(FD_MARKS);
+	}
+    }
+
+    if(!trnds.size() || tSz <= 0) { if(im) imgFinish(ses, im); else imgFinish(ses, imSVG); return; }
 
     //Calc vertical scale
     int64_t	aVbeg, aVend;				//Corrected for allow data the trend begin and end point
@@ -6085,7 +6307,7 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	    aVbeg = vmax(tBeg, cP.valBeg());
 	    aVend = vmin(tEnd, cP.valEnd());
 
-	    if(aVbeg >= aVend)	{ makeImgPng(ses, im); return; }
+	    if(aVbeg >= aVend)	{ if(im) imgFinish(ses, im); else imgFinish(ses, imSVG); return; }
 	    // Calc value borders
 	    bool end_vl = false;
 	    int ipos = cP.val(aVbeg);
@@ -6187,7 +6409,7 @@ void VCADiagram::makeXYPicture( SSess &ses )
     for(unsigned iP = 0; vmax_ln >= 2 && iP < prmsInd.size(); iP++) {	//prmsInd[i]=-1 - for main scale
 	bool	isLogT, vsPercT;
 	char	sclVerT;
-	int	clrGridT = TWEB::colorResolve(im, sclColor);
+	int	clrT = sclColor;
 	double	vsMinT, vsMaxT;
 	double	vDiv = 1;
 	if(prmsInd[iP] < 0) {	//Main scale process
@@ -6195,10 +6417,10 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	    vsPercT = vsPerc;
 	    isLogT = isLog;
 	    sclVerT = sclVer;
-	    clrGridT = TWEB::colorResolve(im, sclColor);
-	    clrMrk = TWEB::colorResolve(im, sclMarkColor);
+	    clrT = sclColor;
+	    clrMrk = sclMarkColor;
 	    if(prmInGrp == 1 && prmGrpLast >= 0)	//Set color for single parameter in main group
-		clrGridT = clrMrk = TWEB::colorResolve(im, trnds[prmGrpLast].color());
+		clrT = clrMrk = trnds[prmGrpLast].color();
 	    // Rounding
 	    double v_len = vsMax - vsMin;
 	    while(v_len > vmax_ln)		{ vDiv *= 10; v_len /= 10; }
@@ -6213,7 +6435,7 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	    vsPercT = false;
 	    isLogT = cP.mScale&FD_LOG;
 	    sclVerT = cP.wScale;
-	    clrGridT = clrMrk = TWEB::colorResolve(im, cP.color());
+	    clrT = clrMrk = cP.color();
 	    // Rounding
 	    double v_len = cP.adjU - cP.adjL;
 	    while(v_len > vmax_ln)		{ vDiv *= 10; v_len /= 10; }
@@ -6228,26 +6450,53 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	int markWdth = 0;
 	if(sclVerT&FD_GRD_MARKS) {
 	    string labVal;
-	    gdImageLine(im, tArX-1, tArY, tArX-1, tArH, clrGridT);
+	    int clrT_ = TWEB::colorResolve(im, clrT),
+		clrGrid_  = TWEB::colorResolve(im, clrGrid),
+		clrMrk_   = TWEB::colorResolve(im, clrMrk);
+
+	    if(im) gdImageLine(im, tArX-1, tArY, tArX-1, tArH, clrT_);
+	    else imSVG.childAdd("rect")->setAttr("x",i2s(tArX-1))->setAttr("y",i2s(tArY))->
+		    setAttr("width",i2s(lnWdth))->setAttr("height",i2s(tArH-tArY))->
+		    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrT));
 	    for(double iV = ceil(vsMinT/vDiv)*vDiv; (vsMaxT-iV)/vDiv > -0.1; iV += vDiv) {
 		//  Draw grid
 		int v_pos = tArY + tArH - (int)((double)tArH*(iV-vsMinT)/(vsMaxT-vsMinT));
-		if(sclVerT&FD_GRD) gdImageLine(im, tArX, v_pos, tArX+tArW, v_pos, clrGrid);
-		else gdImageLine(im, tArX-3, v_pos, tArX+3, v_pos, clrGridT);
+		if(im) {
+		    if(sclVerT&FD_GRD) gdImageLine(im, tArX, v_pos, tArX+tArW, v_pos, clrGrid_);
+		    else gdImageLine(im, tArX-3, v_pos, tArX+3, v_pos, clrT_);
+		}
+		else {
+		    if(sclVerT&FD_GRD)
+			imSVG.childAdd("rect")->setAttr("x",i2s(tArX))->setAttr("y",i2s(v_pos))->
+			    setAttr("width",i2s(tArW))->setAttr("height",i2s(lnWdth))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrGrid));
+		    else imSVG.childAdd("rect")->setAttr("x",i2s(tArX-3))->setAttr("y",i2s(v_pos))->
+			    setAttr("width","6")->setAttr("height",i2s(lnWdth))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrT));
+		}
 		//  Draw markers
 		if(sclVerT&FD_MARKS && mrkHeight) {
 		    bool isPerc = vsPercT && ((vsMaxT-iV-vDiv)/vDiv <= -0.1);
 		    bool isMax = (v_pos-1-mrkHeight) < tArY;
 		    labVal = TSYS::strMess("%0.5g",(isLogT?pow(10,iV):iV)) + (isPerc?" %":"");
-		    gdImageStringFTEx(im, &brect[0], clrMrk, (char*)sclMarkFont.c_str(), mrkFontSize, 0,
-			tArX+2, v_pos-1+(isMax?mrkHeight:0), (char*)labVal.c_str(), &strex);
-		    markWdth = vmax(markWdth, brect[2]-brect[6]);
+		    if(im) {
+			gdImageStringFTEx(im, &brect[0], clrMrk_, (char*)sclMarkFont.c_str(), mrkFontSize, 0,
+			    tArX+2, v_pos-1+(isMax?mrkHeight:0), (char*)labVal.c_str(), &strex);
+			markWdth = vmax(markWdth, brect[2]-brect[6]);
+		    }
+		    else {
+			imSVG.childAdd("text")->setAttr("text-anchor","start")->setAttr("stroke","none")->
+			      setAttr("font-family",sclMarkFont)->setAttr("font-size",TSYS::strMess("%dpx",mrkFontSize))->
+			      setAttr("fill",TWEB::colorWeb(clrMrk))->setAttr("x",i2s(tArX+2))->setAttr("y",i2s(v_pos-1+(isMax?mrkHeight:0)))->
+			      setText(labVal);
+			markWdth = vmax(markWdth, fontSVGAspRtWH*(Mess->codeConvOut("UTF-16",labVal).size()-2)*mrkFontSize/2);
+		    }
 		}
 	    }
 	}
 	if(iP < (prmsInd.size()-1)) { tArX += markWdth?(markWdth+5):0; tArW -= markWdth?(markWdth+5):0; }
     }
-    clrMrk = TWEB::colorResolve(im, sclMarkColor);
+    clrMrk = sclMarkColor;
 
     //Calc horizontal scale for main and individual
     int64_t	aHbeg, aHend;				//Corrected for allow data the trend begin and end point
@@ -6268,7 +6517,7 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	    aHbeg = vmax(tBeg, cP.valBeg());
 	    aHend = vmin(tEnd, cP.valEnd());
 
-	    if(aHbeg >= aHend)	{ makeImgPng(ses, im); return; }
+	    if(aHbeg >= aHend)	{ if(im) imgFinish(ses, im); else imgFinish(ses, imSVG); return; }
 	    // Calc value borders
 	    bool end_vl = false;
 	    int ipos = cP.val(aHbeg);
@@ -6370,7 +6619,7 @@ void VCADiagram::makeXYPicture( SSess &ses )
     for(unsigned iP = 0; hmax_ln >= 2 && iP < prmsInd.size(); iP++) {	//prmsInd[i]=-1 - for main scale
 	bool	isLogT, hsPercT;
 	char	sclHorT;
-	int	clrGridT = TWEB::colorResolve(im, sclColor);
+	int	clrT = sclColor;
 	double	hsMinT, hsMaxT;
 	double	hDiv = 1;
 	if(prmsInd[iP] < 0) {	//Main scale process
@@ -6378,10 +6627,10 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	    hsPercT = hsPerc;
 	    isLogT = isHLog;
 	    sclHorT = sclHor;
-	    clrGridT = TWEB::colorResolve(im, sclColor);
-	    clrMrk = TWEB::colorResolve(im, sclMarkColor);
+	    clrT = sclColor;
+	    clrMrk = sclMarkColor;
 	    if(prmInGrp == 1 && prmGrpLast >= 0)	//Set color for single parameter in main group
-		clrGridT = clrMrk = TWEB::colorResolve(im, trnds[prmGrpLast].color());
+		clrT = clrMrk = trnds[prmGrpLast].color();
 	    // Rounding
 	    double h_len = hsMax - hsMin;
 	    while(h_len > hmax_ln)		{ hDiv *= 10; h_len /= 10; }
@@ -6396,7 +6645,7 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	    hsPercT = false;
 	    isLogT = cP.mScale&FD_LOG;
 	    sclHorT = cP.wScale;
-	    clrGridT = clrMrk = TWEB::colorResolve(im, cP.color());
+	    clrT = clrMrk = cP.color();
 	    // Rounding
 	    double h_len = cP.adjU - cP.adjL;
 	    while(h_len > hmax_ln)		{ hDiv *= 10; h_len /= 10; }
@@ -6410,40 +6659,70 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	// Draw horizontal grid and markers
 	if(sclHorT&FD_GRD_MARKS) {
 	    string labVal;
+	    int clrT_ = TWEB::colorResolve(im, clrT),
+		clrGrid_  = TWEB::colorResolve(im, clrGrid),
+		clrMrk_   = TWEB::colorResolve(im, clrMrk);
 	    int begMarkBrd = -5, endMarkBrd = tArX + tArW + 5;
-	    gdImageLine(im, tArX, tArY+tArH+1, tArX+tArW, tArY+tArH+1, clrGridT);
+	    if(im) gdImageLine(im, tArX, tArY+tArH+1, tArX+tArW, tArY+tArH+1, clrT_);
+	    else imSVG.childAdd("rect")->setAttr("x",i2s(tArX))->setAttr("y",i2s(tArY+tArH+1))->
+		    setAttr("width",i2s(tArW))->setAttr("height",i2s(lnWdth))->
+		    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrT));
 	    for(double iH = ceil(hsMinT/hDiv)*hDiv; (hsMaxT-iH)/hDiv > -0.1; iH += hDiv) {
 		//  Draw grid
-		int h_pos = tArY + (int)((double)tArW*(iH-hsMinT)/(hsMaxT-hsMinT));
-		if(sclHorT&FD_GRD) gdImageLine(im, h_pos, tArY, h_pos, tArY+tArH, clrGrid);
-		else gdImageLine(im, h_pos, tArY+tArH-3, h_pos, tArY+tArH+3, clrGridT);
+		int h_pos = tArX + (int)((double)tArW*(iH-hsMinT)/(hsMaxT-hsMinT));
+		if(im) {
+		    if(sclHorT&FD_GRD) gdImageLine(im, h_pos, tArY, h_pos, tArY+tArH, clrGrid_);
+		    else gdImageLine(im, h_pos, tArY+tArH-3, h_pos, tArY+tArH+3, clrT_);
+		}
+		else {
+		    if(sclHorT&FD_GRD)
+			imSVG.childAdd("rect")->setAttr("x",i2s(h_pos))->setAttr("y",i2s(tArY))->
+			    setAttr("width",i2s(lnWdth))->setAttr("height",i2s(tArH))->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrGrid));
+		    else imSVG.childAdd("rect")->setAttr("x",i2s(h_pos))->setAttr("y",i2s(tArY+tArH-3))->
+			    setAttr("width",i2s(lnWdth))->setAttr("height","6")->
+			    setAttr("stroke","none")->setAttr("fill",TWEB::colorWeb(clrT));
+		}
 		//  Draw markers
 		if(sclHorT&FD_MARKS && mrkHeight) {
 		    bool isPerc = hsPercT && ((hsMaxT-iH-hDiv)/hDiv <= -0.1);
 		    labVal = TSYS::strMess("%0.5g",(isLogT?pow(10,iH):iH)) + (isPerc?" %":"");
-		    gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)labVal.c_str(), &strex);
-		    int wdth = brect[2] - brect[6];
-		    int tpos = vmax(0, vmin(endMarkBrd-3-wdth,h_pos-wdth/2));
-		    if((tpos+wdth) <= (endMarkBrd-3) && tpos >= (begMarkBrd+3)) {
-			gdImageStringFTEx(im, NULL, clrMrk, (char*)sclMarkFont.c_str(), mrkFontSize, 0,
-			    tpos, tArY+tArH+mrkHeight, (char*)labVal.c_str(), &strex);
-			begMarkBrd = vmax(begMarkBrd, tpos+wdth);
+		    if(im) {
+			gdImageStringFTEx(NULL, &brect[0], 0, (char*)sclMarkFont.c_str(), mrkFontSize, 0, 0, 0, (char*)labVal.c_str(), &strex);
+			int wdth = brect[2] - brect[6];
+			int tpos = vmax(0, vmin(endMarkBrd-3-wdth,h_pos-wdth/2));
+			if((tpos+wdth) <= (endMarkBrd-3) && tpos >= (begMarkBrd+3)) {
+			    gdImageStringFTEx(im, NULL, clrMrk_, (char*)sclMarkFont.c_str(), mrkFontSize, 0,
+				tpos, tArY+tArH+mrkHeight, (char*)labVal.c_str(), &strex);
+			    begMarkBrd = vmax(begMarkBrd, tpos+wdth);
+			}
+		    }
+		    else {
+			int wdth = fontSVGAspRtWH*(Mess->codeConvOut("UTF-16",labVal).size()-2)*mrkFontSize/2;
+			int tpos = vmax(0, vmin(endMarkBrd-3-wdth,h_pos-wdth/2));
+			if((tpos+wdth) <= (endMarkBrd-3) && tpos >= (begMarkBrd+3)) {
+			    imSVG.childAdd("text")->setAttr("text-anchor","start")->setAttr("stroke","none")->
+				    setAttr("font-family",sclMarkFont)->setAttr("font-size",TSYS::strMess("%dpx",mrkFontSize))->
+				    setAttr("fill",TWEB::colorWeb(clrMrk))->setAttr("x",i2s(tpos))->setAttr("y",i2s(tArY+tArH+mrkHeight))->
+				    setText(labVal);
+			    begMarkBrd = vmax(begMarkBrd, tpos+wdth);
+			}
 		    }
 		}
 	    }
 	}
 	if(iP < (prmsInd.size()-1)) { tArY += mrkHeight ? (mrkHeight+5) : 0; tArH -= mrkHeight ? (mrkHeight+5) : 0; }
     }
-    clrMrk = TWEB::colorResolve(im, sclMarkColor);
 
     //Draw curves
     for(unsigned iT = 0; (iT+1) < trnds.size(); iT += 2) {
 	TrendObj &cP = trnds[iT], &cPX = trnds[iT+1];
 
 	// Set trend's pen
-	int lnWdth = vmax(1, vmin(10,(int)rRnd(cP.width()*vmin(xSc,ySc))));
-	gdImageSetThickness(im, lnWdth);
-	int clr_t = TWEB::colorResolve(im, cP.color());
+	lnWdth = vmax(1, vmin(10,(int)rRnd(cP.width()*vmin(xSc,ySc))));
+	if(im) gdImageSetThickness(im, lnWdth);
+	int clrT = TWEB::colorResolve(im, cP.color());
+	XMLNode *trPath = imSVG.childAdd("path")->setAttr("stroke",TWEB::colorWeb(cP.color()))->setAttr("stroke-width",i2s(lnWdth))->setAttr("fill","none");
 
 	// Prepare generic parameters
 	aVbeg = vmax(tBeg, vmax(cP.valBeg(),cPX.valBeg()));
@@ -6521,8 +6800,15 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	    curVlX = hsPercT ? 100*(iD->first-xBordL)/(xBordU-xBordL) : iD->first;
 	    c_vpos = tArY + tArH - (int)((double)tArH*vmax(0,vmin(1,((isLogT?log10(vmax(1e-100,curVl)):curVl)-vsMinT)/(vsMaxT-vsMinT))));
 	    c_hpos = tArX + (int)((double)tArW*vmax(0,vmin(1,((isHLogT?log10(vmax(1e-100,curVlX)):curVlX)-hsMinT)/(hsMaxT-hsMinT))));
-	    if(c_vposPrev < 0 || c_hposPrev < 0) gdImageSetPixel(im, c_hpos, c_vpos, clr_t);
-	    else if(c_hposPrev != c_hpos || c_vposPrev != c_vpos) gdImageLine(im, c_hposPrev, c_vposPrev, c_hpos, c_vpos, clr_t);
+	    if(im) {
+		if(c_vposPrev < 0 || c_hposPrev < 0) gdImageSetPixel(im, c_hpos, c_vpos, clrT);
+		else if(c_hposPrev != c_hpos || c_vposPrev != c_vpos) gdImageLine(im, c_hposPrev, c_vposPrev, c_hpos, c_vpos, clrT);
+	    }
+	    else {
+		if(c_vposPrev < 0 || c_hposPrev < 0) trPath->setAttr("d",trPath->attr("d")+TSYS::strMess("M%d,%d",c_hpos,c_vpos));
+		else if(c_hposPrev != c_hpos || c_vposPrev != c_vpos)
+		    trPath->setAttr("d",trPath->attr("d")+TSYS::strMess("M%d,%dL%d,%d",c_hposPrev,c_vposPrev,c_hpos,c_vpos));
+	    }
 	    c_hposPrev = c_hpos; c_vposPrev = c_vpos;
 	}
 
@@ -6534,9 +6820,13 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	    curVlX = hsPercT ? 100*(cPX.val()[iVposX].val-xBordL)/(xBordU-xBordL) : cPX.val()[iVposX].val;
 	    c_vpos = tArY + tArH - (int)((double)tArH*vmax(0,vmin(1,((isLogT?log10(vmax(1e-100,curVl)):curVl)-vsMinT)/(vsMaxT-vsMinT))));
 	    c_hpos = tArX + (int)((double)tArW*vmax(0,vmin(1,((isHLogT?log10(vmax(1e-100,curVlX)):curVlX)-hsMinT)/(hsMaxT-hsMinT))));
-	    gdImageLine(im, c_hpos-lnWdth*3, c_vpos-lnWdth*3, c_hpos+lnWdth*3, c_vpos+lnWdth*3, clr_t);
-	    gdImageLine(im, c_hpos-lnWdth*3, c_vpos+lnWdth*3, c_hpos+lnWdth*3, c_vpos-lnWdth*3, clr_t);
-
+	    if(im) {
+		gdImageLine(im, c_hpos-lnWdth*3, c_vpos-lnWdth*3, c_hpos+lnWdth*3, c_vpos+lnWdth*3, clrT);
+		gdImageLine(im, c_hpos-lnWdth*3, c_vpos+lnWdth*3, c_hpos+lnWdth*3, c_vpos-lnWdth*3, clrT);
+	    }
+	    else trPath->setAttr("d",trPath->attr("d")+TSYS::strMess("M%d,%dL%d,%dM%d,%dL%d,%d",
+							    c_hpos-lnWdth*3,c_vpos-lnWdth*3,c_hpos+lnWdth*3,c_vpos+lnWdth*3,
+							    c_hpos-lnWdth*3,c_vpos+lnWdth*3,c_hpos+lnWdth*3,c_vpos-lnWdth*3));
 	    XMLNode req("set");
 	    req.setAttr("path",path()+"/%2fserv%2fattr")->setAttr("noUser", "1");
 	    req.childAdd("el")->setAttr("id",TSYS::strMess("prm%dval",iT))->setText(r2s(cP.val()[iVpos].val));
@@ -6551,7 +6841,7 @@ void VCADiagram::makeXYPicture( SSess &ses )
 	mess_debug(nodePath().c_str(), _("Creating time of the trend %gms"), 1e-3*(TSYS::curTime()-dbTm));
 
     //Get image and transfer it
-    makeImgPng(ses, im);
+    if(im) imgFinish(ses, im); else imgFinish(ses, imSVG);
 
     if(mess_lev() == TMess::Debug)
 	mess_debug(nodePath().c_str(), _("+ Creating time of the PNG-image(%d) %gms"), ses.page.size(), 1e-3*(TSYS::curTime()-dbTm));

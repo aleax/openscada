@@ -42,7 +42,7 @@
 #define MOD_NAME	trS("Block based calculator")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"1.12.27"
+#define MOD_VER		"1.12.28"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides a block based calculator.")
 #define LICENSE		"GPL2"
@@ -703,5 +703,14 @@ void Prm::cntrCmdProc( XMLNode *opt )
 	opt->childAdd("rule")->setAttr("expr","^.*\\.[^\\:]*")->setAttr("color","darkblue");
 	opt->childAdd("rule")->setAttr("expr","\\:")->setAttr("color","blue");
     }
-    else TParamContr::cntrCmdProc(opt);
+    else {
+	TParamContr::cntrCmdProc(opt);
+
+	// Value setting
+	if(a_path.starts_with("/val") && ctrChkNode2(opt,"set",SEC_WR)) {
+	    AutoHD<TVal> vl = vlAt(TSYS::pathLev(a_path,1));
+	    if(vl.at().fld().reserve().size())
+		((Contr&)owner()).blkAt(TSYS::strSepParse(vl.at().fld().reserve(),0,'.')).at().modif();
+	}
+    }
 }

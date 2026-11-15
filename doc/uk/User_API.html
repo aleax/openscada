@@ -507,6 +507,16 @@
 <dd>"Base64" — відповідно з Base 64;</dd>
 <dd>"Bin" — бінарний рядок у ASCII байти ("XX XX XX XX ..   A.b.c.."), <i>opt</i> вказує на роздільник або "&lt;text&gt;", для включення зміщення ліворуч та текстової частини праворуч;</dd>
 <dd>"ShieldSymb" — захищені символи на кшталт '\n', '\r', ..., '\0NNN', '\xNN', '\uXXXX' у бінарне представлення.</dd></dl>
+</li>
+<li><i>string strCompr( string in, string opts = "" );</i> — стиснення рядка <i>in</i> за допомогою <b>LIBZ</b> із параметрами <i>opts</i> через символ "|":
+<dl><dd>"lev={lev}" — рівень стиснення <i>lev</i> [-1..9] із 0 для вимкнення;</dd>
+<dd>"toFile={path}" — стиснення у gzip файл <i>path</i>;</dd>
+<dd>"fromFile" — стиснення послідовності із файлу за шляхом у <i>in</i>;</dd>
+<dd>"GZ" — стиснення у gzip для не файлів.</dd></dl>
+</li>
+<li><i>string strUncompr( string in, string opts = "" );</i> — розпакування рядка у <i>in</i> за допомогою <b>LIBZ</b> із параметрами <i>opts</i> через символ "|":
+<dl><dd>"toFile={path}" — стиснення у gzip файл <i>path</i>;</dd>
+<dd>"fromFile" — стиснення послідовності із файлу за шляхом у <i>in</i>.</dd></dl>
 </li></ul>
 <h2><span class="mw-headline" id=".D0.91.D1.83.D0.B4.D1.8C_.D1.8F.D0.BA.D0.B8.D0.B9_.D0.BE.D0.B1.27.D1.94.D0.BA.D1.82_.28TCntrNode.29_.D0.B4.D0.B5.D1.80.D0.B5.D0.B2.D0.B0_OpenSCADA_.28SYS..2A.29"><span class="mw-headline-number">4</span> <span id="TCntrNode" title="#TCntrNode">Будь який об'єкт (TCntrNode) дерева OpenSCADA (SYS.*)</span></span></h2>
 <p>Функції об'єкту:

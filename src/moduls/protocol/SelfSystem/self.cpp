@@ -32,7 +32,7 @@
 #define MOD_NAME	trS("Own protocol of OpenSCADA")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"2.1.1"
+#define MOD_VER		"2.1.2"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides own OpenSCADA protocol based at XML and the control interface of OpenSCADA.")
 #define LICENSE		"GPL2"
@@ -219,7 +219,7 @@ void TProt::outMess( XMLNode &io, TTransportOut &tro )
 
 	// Compressing the data
 	bool reqCompr = (comprL && (int)data.size() > comprB);
-	if(reqCompr) data = TSYS::strCompr(data, comprL);
+	if(reqCompr) data = TSYS::strCompr(data, "lev="+i2s(comprL));
 
 	string errTr;
 	for(iTr = 0; iTr < reqTrs; ++iTr) {
@@ -511,7 +511,7 @@ bool TProtIn::mess( const string &request, string &answer )
 
 	    //Compress respond
 	    bool respCompr = ((req_sz < 0 || comprL) && (int)resp.size() > comprB);
-	    if(respCompr) resp = TSYS::strCompr(resp, comprL?comprL:-1);
+	    if(respCompr) resp = TSYS::strCompr(resp, "lev="+i2s(comprL?comprL:-1));
 
 	    if(mess_lev() == TMess::Debug)
 		mess_debug(nodePath().c_str(), _("Response saved to a stream and packed: '%s': %d, time: %g ms."),

@@ -316,7 +316,8 @@ class VCADiagram : public VCAObj
 	void getReq( SSess &ses );
 	void postReq( SSess &ses );
 	void setAttrs( XMLNode &node, const SSess &ses );
-	void makeImgPng( SSess &ses, gdImagePtr im );
+	void imgFinish( SSess &ses, gdImagePtr im );
+	void imgFinish( SSess &ses, XMLNode &im );
 
 	void makeTrendsPicture( SSess &ses );
 	void makeSpectrumPicture( SSess &ses );

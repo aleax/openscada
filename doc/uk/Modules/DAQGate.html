@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="uk">Модулі/Шлюз збору даних</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="uk"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FDAQGate&amp;action=page&amp;filter=&amp;language=uk" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/DAQGate" title="Modules/DAQGate">Modules/DAQGate</a> and the translation is 100% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/DAQGate.html" title="Modules/DAQGate (100% translated)">English</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/DAQGate.html" title="Модули/Шлюз сбора данных (93% translated)">mRussian</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">Українська</span></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="uk"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FDAQGate&amp;action=page&amp;filter=&amp;language=uk" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/DAQGate" title="Modules/DAQGate">Modules/DAQGate</a> and the translation is 100% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/DAQGate.html" title="Modules/DAQGate (100% translated)">English</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/DAQGate.html" title="Модули/Шлюз сбора данных (86% translated)">mRussian</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">Українська</span></div></div>
 <table class="wikitable">
 
 <tr>
@@ -30,7 +30,7 @@
 <td> <a href="../Modules/DAQGate.html" title="Special:MyLanguage/Modules/DAQGate">DAQGate</a> </td>
 <td> Шлюз джерел даних
 </td>
-<td> 2.15 </td>
+<td> 2.16 </td>
 <td> GPL2 </td>
 <td> daq_DAQGate.so </td>
 <td> en,uk,ru,de </td>
@@ -54,8 +54,8 @@
 <li> Доступ до конфігурації параметрів. Конфігурація параметрів контролерів віддалених станцій прозоро віддзеркалюється, що дозволяє змінювати її віддалено.</li>
 <li> Доступ до поточних значень атрибутів параметрів та можливість їх модифікації. Значення атрибутів параметрів оновлюються з періодичністю виконання локального об'єкту контролера. Запити на модифікацію атрибутів транслюються на віддалену станцію.</li>
 <li> Віддзеркалення архівів значень окремих атрибутів параметрів. Реалізовано віддзеркалення архівів двома способами:</li></ul>
-<dl><dd><ol><li> передбачає створення локального архіву для атрибута та його синхронізацію з віддаленим, при цьому підтримується відновлення архіву на час недоступності віддаленої станції;</li>
-<li> передбачає трансляцію запитів локального архіву до архіву віддаленої станції.</li></ol></dd></dl>
+<dl><dd><ol><li> передбачає створення локального архіву для атрибута та його синхронізацію з віддаленим; надається відновлення архіву при запуску на "Глибина часу відновлення даних" недоступності віддаленої станції і поточне відновлення "дірок" при запиті на велику глибину;</li>
+<li> передбачає трансляцію запитів локального архіву до архіву віддаленої станції за відсутності локального архіву.</li></ol></dd></dl>
 <ul><li> Віддзеркалення повідомлень обраних джерел даних віддаленої станції в локальному архіві повідомлень з префіксом "{Станція}:", включаючи й порушення (негативний рівень). Процедура первинної синхронізації загалом передбачає:</li></ul>
 <dl><dd><ol><li> запит всіх активних порушень;</li>
 <li> запит повідомлень визначених джерел на глибину, вказану параметром "Максимальна глибина даних архіву значень та повідомлень для їх відновлення при запуску", та по час попереднього запиту, тобто коли нові активні порушення напевне не з'являться;</li>

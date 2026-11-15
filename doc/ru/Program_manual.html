@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Документы/Руководство по программе</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Documents%2FProgram+manual&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Documents/Program_manual" title="Documents/Program manual">Documents/Program manual</a> and the translation is 87% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/Program_manual.html" title="Documents/Program manual (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/Program_manual.html" title="Документи/Посібник по програмі (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Documents%2FProgram+manual&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Documents/Program_manual" title="Documents/Program manual">Documents/Program manual</a> and the translation is 86% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../en/Program_manual.html" title="Documents/Program manual (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../uk/Program_manual.html" title="Документи/Посібник по програмі (100% translated)">Українська</a></div></div>
 <div style="float:right; border:1px solid gray; width:300px; padding:2px; margin-left: 10pt; margin-bottom: 10pt;">
 <ul><li> <b>Автор:</b> <a class="external" href="http://oscada.org/wiki/User:RomanSavochenko" title="User:RomanSavochenko">Роман Савоченко</a></li>
 <li> <b>Изначально создано:</b> в <a class="external text" href="http://wiki.oscada.org/HomePageEn/Doc/ProgrammManual" rel="nofollow noreferrer noopener" target="_blank">старой Wiki</a> </li></ul>
@@ -1758,14 +1758,16 @@ StyleSheets &lt;CSS&gt;       Rules of the Cascade Style Sheets.
 StartPath  &lt;path&gt;       Путь первичной страницы конфигуратора.
 StartUser  &lt;user&gt;       Стартовый пользователь, беспарольный.
 
-======================== Опции модуля &lt;UI:WebVision&gt; ============================
------- Параметры модульной секции '/sub_UI/mod_WebVision/' конфигурационного файла ------
-SessTimeLife &lt;мин&gt;      Время жизни сеансов в минутах (по умолчанию 10).
-SessLimit    &lt;кол.&gt;     Максимальное количество сеансов (по умолчанию 5).
-CachePgLife  &lt;часы&gt;     Время жизни страниц в кеше (по умолчанию = 1).
-CachePgSz    &lt;кол.&gt;     Максимальное количество страниц в кеше (по умолчанию 10).
-PNGCompLev   &lt;уров.&gt;    Уровень сжатия [-1..9] создаваемых PNG-фафлов.
-ImgResize    &lt;0|1&gt;      Изменение размера растровых изображений на стороне сервера.
+======================= Module &lt;UI:WebVision&gt; options =======================
+---- Parameters of the module section '/sub_UI/mod_WebVision/' of the configuration file ----
+SessTimeLife &lt;min&gt;      Lifetime of the sessions in minutes (by default, 10).
+SessLimit    &lt;numb&gt;     Maximum number of the sessions (by default 5).
+CachePgLife  &lt;hours&gt;    Lifetime of the pages in the cache (by default 1).
+CachePgSz    &lt;numb&gt;     Maximum number of the pages in the cache (by default 10).
+ImgPreferSVG &lt;0|1&gt;      To prefer the Images generation in SVG instead PNG (by default 1).
+PNGCompLev   &lt;lev&gt;      Compression level [-1..9] of the creating Images.
+ImgResize    &lt;0|1&gt;      Resizing raster images on the server side.
+CustCSS      &lt;CSS&gt;      Custom interface CSS rules.
 
 =================== Опции подсистемы "Планировщик модулей" ====================
     --ModPath=&lt;путь&gt;    Директории модулей, разделённые ';', и в конце могут содержать шаблон файлов.

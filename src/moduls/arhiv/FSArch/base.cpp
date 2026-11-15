@@ -99,6 +99,13 @@ string ModArch::packArch( const string &anm, bool replace )
 {
     string rez_nm = anm + ".gz";
 
+#ifdef USE_LIBZ
+    string err = TSYS::strCompr(anm, "lev=-1|fromFile|toFile="+rez_nm);
+    if(err.size()) {
+	remove(rez_nm.c_str());
+	throw TError(nodePath().c_str(), _("Error compressing for '%s'!"), err.c_str());
+    }
+#else
     //sighandler_t prevs = signal(SIGCHLD,SIG_DFL);
     int sysres = system((string("gzip -c \"")+anm+"\" > \""+rez_nm+"\"").c_str());
     //signal(SIGCHLD,prevs);
@@ -107,6 +114,8 @@ string ModArch::packArch( const string &anm, bool replace )
 	if(!WIFEXITED(sysres)) throw TError(nodePath().c_str(), _("Error call the packing program!"));
 	throw TError(nodePath().c_str(), _("Error compressing for '%s': %d!"), anm.c_str(), WEXITSTATUS(sysres));
     }
+#endif
+
     if(replace) remove(anm.c_str());
 
     return rez_nm;
@@ -116,6 +125,14 @@ string ModArch::unPackArch( const string &anm, bool replace, bool removeOrigAtEr
 {
     string rez_nm = anm.substr(0, anm.size()-3);
 
+#ifdef USE_LIBZ
+    string err = TSYS::strUncompr(anm, "fromFile|toFile="+rez_nm);
+    if(err.size()) {
+	remove(rez_nm.c_str());
+	if(removeOrigAtErr) remove(anm.c_str());
+	throw TError(nodePath().c_str(), _("Error decompressing for '%s'!"), err.c_str());
+    }
+#else
     //sighandler_t prevs = signal(SIGCHLD,SIG_DFL);
     int sysres = system((string("gzip -cd \"")+anm+"\" > \""+rez_nm+"\"").c_str());
     //signal(SIGCHLD,prevs);
@@ -125,6 +142,8 @@ string ModArch::unPackArch( const string &anm, bool replace, bool removeOrigAtEr
 	if(!WIFEXITED(sysres)) throw TError(nodePath().c_str(), _("Error call the packing program!"));
 	throw TError(nodePath().c_str(), _("Error decompressing for '%s': %d!"), anm.c_str(), WEXITSTATUS(sysres));
     }
+#endif
+
     if(replace) remove(anm.c_str());
 
     return rez_nm;
@@ -137,21 +156,6 @@ string ModArch::optDescr( )
 	"    --noArchLimit       Disable limit on number of files.\n"
 	"                        Use for archive viewing mode, not for work.\n"
 	"\n"), MOD_TYPE,MOD_ID);
-}
-
-//???? Remove with moving compression to the libz library
-void ModArch::cntrCmdProc( XMLNode *opt )
-{
-    //Get page info
-    if(opt->name() == "info") TTypeArchivator::cntrCmdProc(opt);
-
-    //Process command to page
-    string a_path = opt->attr("path");
-    if((a_path == "/br/mess_" || a_path == "/arch/mess") && ctrChkNode(opt,"add",RWRWR_,"root",SARH_ID,SEC_WR))
-    { opt->setAttr("id", messAdd(TSYS::strEncode(opt->attr("id"),TSYS::oscdID,"$"))); messAt(opt->attr("id")).at().setName(opt->text()); }
-    else if((a_path == "/br/val_" || a_path == "/arch/val") && ctrChkNode(opt,"add",RWRWR_,"root",SARH_ID,SEC_WR))
-    { opt->setAttr("id", valAdd(TSYS::strEncode(opt->attr("id"),TSYS::oscdID,"$"))); valAt(opt->attr("id")).at().setName(opt->text()); }
-    else TTypeArchivator::cntrCmdProc(opt);
 }
 
 void ModArch::load_( )

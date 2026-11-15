@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Modules/WebVision</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/WebVision.html" title="Модули/WebVision (88% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/WebVision.html" title="Модулі/WebVision (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/WebVision.html" title="Модули/WebVision (86% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/WebVision.html" title="Модулі/WebVision (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -30,7 +30,7 @@
 <td> <a href="../Modules/WebVision.html" title="Special:MyLanguage/Modules/WebVision">WebVision</a> </td>
 <td> Operation user interface (WEB)
 </td>
-<td> 6.17 </td>
+<td> 6.18 </td>
 <td> GPL2 </td>
 <td> ui_WebVision.so </td>
 <td> en,uk,ru,de </td>
@@ -56,7 +56,7 @@
 <dd> - ElFigure: fix some properties loss (line width at least) at the actions processing in the way of the primitive code common refactoring;</dd>
 <dd> + expand the status-bar with the functions:
 <dl><dd> + Diagram: exporting.</dd></dl></dd>
-<dd> - Diagram: implement in SVG;</dd>
+<dd> + Diagram: implement in SVG;</dd>
 <dd> - ElFigure: implement in SVG;</dd>
 <dd> - Media: expand the variant "Animation" in using the raw image files like to PNG.</dd></dl>
 </td></tr></table>
@@ -398,7 +398,8 @@
 <li> imaging dimensional grid and markers in horizontal and vertical with adapting to the imaging range;</li>
 <li> tracing mode of the current time by periodically updating and shifting the time of the diagram to the current time — the time of the last data in the archive buffer;</li>
 <li> horizontal sliding by mouse;</li>
-<li> scaling of a window selected part, by the mouse.</li></ul></li>
+<li> scaling of a window selected part, by the mouse;</li>
+<li> building whether in raster (PNG) or SVG with compression by "gzip" or "deflate" by the option "To prefer images in SVG instead raster".</li></ul></li>
 <li> Properties of the diagram type "Graph":
 <ul><li> constructing graphics up to 100 parameters per diagram in a percentage scale and displaying the selected parameters in its own scale;</li>
 <li> constructing graph for: current, archiving and users data;</li>
@@ -463,10 +464,11 @@
 <li> Configuring:
 <ul><li> Lifetime, in minutes, and maximum number of the sessions.</li>
 <li> Lifetime, in hours, and maximum number of the cached pages.</li>
-<li> Level of the PNG-images compression. The optimum is the minimum level 1, since large files get uncompressed, and higher compression levels create a higher load on the processor.</li>
+<li> To prefer images in SVG instead raster in PNG, also compressed by "gzip" or "deflate".</li>
+<li> Level of the images compression. The optimum is the minimum level 1, since large files get uncompressed, and higher compression levels create a higher load on the processor.</li>
 <li> Resizing raster images on the server side. Mostly to decrease too big images size then decrease the traffic, what causes to rise the server load.</li>
 <li> Custom interface CSS rules. CSS rules to override the standard ones what placed in the special token ##CUST_CSS## of the file WebVisionVCA.html.</li></ul></li></ul>
-<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:1089px;"><a class="image" href="http://oscada.org/wiki/File:WebVision_wvis_cfg.png"><img class="thumbimage" height="605" src="../files/WebVision_wvis_cfg.png" width="1087" /></a>  <div class="thumbcaption">Fig.4. Configuration page of the module.</div></div></div></div>
+<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:1058px;"><a class="image" href="http://oscada.org/wiki/File:WebVision_wvis_cfg.png"><img class="thumbimage" height="653" src="../files/WebVision_wvis_cfg.png" width="1056" /></a>  <div class="thumbcaption">Fig.4. Configuration page of the module.</div></div></div></div>
 <p>You can deeply customise main interface of the module overriding and adding the HTML and JavaScript code by placing to folder of your OpenSCADA project files WebVisionVCA.html and WebVisionVCA.js which initially you can obtain from the module source code — <a class="external text" href="http://oscada.org/svn/trunk/OpenSCADA/src/moduls/ui/WebVision/" rel="nofollow noreferrer noopener" target="_blank">UI.WebVision</a>.
 </p>
 <h2><span class="mw-headline" id="Efficiency_and_scalability"><span class="mw-headline-number">5</span> <span id="Efficiency" title="#Efficiency">Efficiency and scalability</span></span></h2>

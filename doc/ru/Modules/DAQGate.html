@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="ru">Модули/Шлюз сбора данных</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FDAQGate&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/DAQGate" title="Modules/DAQGate">Modules/DAQGate</a> and the translation is 93% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/DAQGate.html" title="Modules/DAQGate (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/DAQGate.html" title="Модулі/Шлюз збору даних (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="ru"><div class="mw-pt-translate-header noprint" dir="ltr" lang="en">This page is a <span class="plainlinks"><a class="external text" href="http://oscada.org/wiki/index.php?title=Special:Translate&amp;group=page-Modules%2FDAQGate&amp;action=page&amp;filter=&amp;language=ru" rel="nofollow noreferrer noopener" target="_blank">translated version</a></span> of the page <a class="external" href="http://oscada.org/wiki/Modules/DAQGate" title="Modules/DAQGate">Modules/DAQGate</a> and the translation is 86% complete.</div><hr /><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><a class="mw-pt-languages-ui mw-pt-progress mw-pt-progress--complete" href="../../en/Modules/DAQGate.html" title="Modules/DAQGate (100% translated)">English</a>&nbsp;• ‎<span class="mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">mRussian</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/DAQGate.html" title="Модулі/Шлюз збору даних (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -30,7 +30,7 @@
 <td> <a href="../Modules/DAQGate.html" title="Special:MyLanguage/Modules/DAQGate">DAQGate</a> </td>
 <td> Шлюз источников данных
 </td>
-<td> 2.15 </td>
+<td> 2.16 </td>
 <td> GPL2 </td>
 <td> daq_DAQGate.so </td>
 <td> en,uk,ru,de </td>
@@ -47,20 +47,20 @@
 <ul><li> <b>Спонсировано, асинхронной записи, усовершенствование в целом и в сообщениях с нарушениями и действий на 1.5 <span title="человеко-дней, 1ЧД — 10 часов">ЧД<sup style="color: blue">[!]</sup></span>:</b> INSERTEC LTDA, Винницкая Птицефабрика</li></ul>
 </td></tr></table>
 <p>Основной функцией данного модуля является отражение данных <a href="../Program_manual.html#DAQ" title="Special:MyLanguage/Documents/Program manual">подсистемы "Сбор данных"</a> удалённых OpenSCADA станций на локальные. В своей работе модуль использует <a href="../Modules/SelfSystem.html" title="Special:MyLanguage/Modules/SelfSystem">Собственный Протокол OpenSCADA</a> и сервисные функции подсистемы "Сбор данных".
-</p><p>Модулем реализуются следующие функции:
+</p><p>The module realises the following functions:
 </p>
-<ul><li> Отражение структуры параметров подсистемы "Сбор данных" удалённой станции. Эта структура может периодически синхронизироваться при работе.</li>
-<li> Доступ к конфигурации параметров. Конфигурация параметров контроллеров удалённых станций прозрачно отражается, что позволяет менять её удалённо.</li>
-<li> Доступ к текущим значениям атрибутов параметров и возможность их модификации. Значения атрибутов параметров обновляются с периодичностью исполнения локального объекта контроллера. Запросы на модификацию атрибутов транслируются на удалённую станцию.</li>
-<li> Отражение архивов значений отдельных атрибутов параметров. Реализовано отражение архивов двумя способами:</li></ul>
-<dl><dd><ol><li> предусматривает создание локального архива для атрибута и его синхронизацию с удалённым, при этом поддерживается восстановление архива на время недоступности удалённой станции;</li>
-<li> предусматривает трансляцию запросов локального архива к архиву удалённой станции.</li></ol></dd></dl>
-<ul><li> Отражение сообщений выбранных источников данных удалённой станции в локальном архиве сообщений с префиксом "{Станция}:", включая и нарушения (отрицательный уровень). Процедура первичной синхронизации в целом предусматривает:</li></ul>
-<dl><dd><ol><li> запрос всех активных нарушений;</li>
-<li> запрос сообщений определённых источников на глубину, указанную параметром "Максимальная глубина данных архива значений и сообщений для восстановления при запуске", и по время предыдущего запроса, т.е. когда новые активные нарушения точно не появятся;</li>
-<li> переход в нормальный режим отслеживания новых сообщений и нарушений определённых источников.</li></ol></dd></dl>
-<ul><li> Предоставление реализации механизма вертикального резервирования, а именно возможность отражения данных с нескольких станций одного уровня.</li>
-<li> Реализация функции горизонтального резервирования, а именно совместной работы с удалённой станцией этого же уровня.</li></ul>
+<ul><li> Reflection of the parameters structure of the subsystem "Data acquisition" of the remote station. This structure can be periodically synchronised while working.</li>
+<li> Access to the parameters configuration. Configuration of the controllers parameters of the remote stations is transparently reflected that lets you to change it remotely.</li>
+<li> Access to the current values of the parameters attributes and the possibility of their modification. Values of the parameters attributes are updated at a periodicity of execution of the local controller object. Requests for modification of the attributes are transmitted to the remote station.</li>
+<li> Reflection of the value archives of individual attributes of the parameters. The archives reflection is realised in two ways:</li></ul>
+<dl><dd><ol><li> means the local archive creating for the attribute and its synchronization with the remote one; there is provided the archive recovering at start for the "Depth time of restore data" of the remote station's inaccessibility and ongoing "holes" recovering at request for big depths;</li>
+<li> means the translation of the requests of the local archive to the one of the remote station at missing the local archive.</li></ol></dd></dl>
+<ul><li> Messages reflection from selected data sources of the remote station to local messages archive with the prefix "{Station}:", including violations (the negative level). The initial synchronisation procedure involves in general:</li></ul>
+<dl><dd><ol><li> requesting for all active alarms;</li>
+<li> requesting for messages of the specified sources on the depth specified by the parameter "Maximum depth of data of the archive values and messages to restore when start" and up to the time of the previous request, so all new alarms won't definitely appear;</li>
+<li> coming to the normal mode of tracing new messages and alarms about the specified sources.</li></ol></dd></dl>
+<ul><li> Provides implementation of the vertical redundancy mechanism as an opportunity to reflect data from the multiple stations at the same level.</li>
+<li> Realisation of the horizontal redundancy functions, that is working in the conjunction with the remote station of the same level.</li></ul>
 <p>Использование доступных схем резервирования наглядно представлено на рисунке 1.
 </p>
 <div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:515px;"><a class="image" href="http://oscada.org/wiki/File:DAQ_red_ru.png"><img class="thumbimage" height="351" src="../files/DAQ_red_ru.png" width="513" /></a>  <div class="thumbcaption">Рис.1. Горизонтальное и вертикальное резервирование.</div></div></div></div>
