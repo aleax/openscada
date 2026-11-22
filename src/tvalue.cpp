@@ -944,7 +944,7 @@ void TVal::cntrCmdProc( XMLNode *opt )
 		opt->setAttr("tm", ll2s(tm));
 	    }
 	    else if(!arch().freeStat()) arch().at().cntrCmdProc(opt);
-	    else throw err_sys(_("Attribute does not have an archive"));
+	    else throw err_sys(_("Attribute '%s' does not have an archive"), name().c_str());
 	}
 	else if(ctrChkNode3(opt,"name",RWRWRW,SEC_RD)) {	//Archive name request
 	    if(owner().vlPresent("NAME") && owner().vlAt("NAME").at().getS().size())

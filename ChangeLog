@@ -1,3 +1,18 @@
+2026-11-22 Roman 0.9.9.4
+- !!!!: BUG|PWN and OpenSCADA announce a security partnership from which there were the last bunch of fixes.
+- FIX:LibsDB.vcaBase.wlb_Main.ElCadr: Fixing of show analog at discret signals from elements of the Graph Group.
+- DAQ,UI.VCAEngine: The variant "val:Constant value" allowed to select always.
+- SYS,Protocol.SelfSystem: The compression function strCompr() and strUncompr() expanded for:
+    - an options argument "opts";
+    - support gzip format (header) of compression by an option "GZ";
+    - [BUG|PWN] support compression/decompression from/to a file (only gzip);
+    - adding the UserAPI variants.
+- DAQ: Expanding the message "Attribute does not have an archive" by the attribute name.
+    BlockCalc: Adding of setting of the blocks modification at changing the corresponding parameter attribute.
+- !!:Archive.FSArch: [BUG|PWN] Moving of packing the archive files on TSYS::strCompr() and TSYS::strUncompr() functions
+    and removing the temporary code of protection from the bash procedures injection.
+
+
 2026-11-01 Roman 0.9.9.3
 - ModelsDB/AGLKS/oscada_AGLKS.xml: Storing in ExtTansp the password directly instead not actual hash now.
 - SYS: Move the random rand() function to a wrapper in the TSYS object for treating all random functions include

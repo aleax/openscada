@@ -1,12 +1,12 @@
 # OpenSCADA core translate to Ukrainian.
 # This file is distributed under the same license as the OpenSCADA package.
 #
-# Roman Savochenko <roman@oscada.org>, 2003-2025.
+# Roman Savochenko <roman@oscada.org>, 2003-2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-07 21:22+0300\n"
+"POT-Creation-Date: 2026-11-14 17:51+0200\n"
 "PO-Revision-Date: 2020-10-25 10:52+0200\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team:  <uk@li.org>\n"
@@ -2244,6 +2244,30 @@ msgid "Waiting for event ..."
 msgstr "Очікування повідомлення..."
 
 #, c-format
+msgid "Error opening the source file '%s (%d)'."
+msgstr "Помилка відкриття файлу джерела '%s (%d)'."
+
+#, c-format
+msgid "Error opening the destination file '%s (%d)'."
+msgstr "Помилка відкриття цільового файлу '%s (%d)'."
+
+msgid "Error gzdopen()."
+msgstr "Помилка gzdopen()."
+
+#, c-format
+msgid "Error reading '%s (%d)'."
+msgstr "Помилка читання '%s (%d)'."
+
+msgid "Error deflateInit2()."
+msgstr "Помилка deflateInit2()."
+
+msgid "Error gzclose()."
+msgstr "Помилка gzclose()."
+
+msgid "Error inflateInit()."
+msgstr "Помилка inflateInit()."
+
+#, c-format
 msgid "Task '%s' is already present!"
 msgstr "Завдання '%s' вже присутнє!"
 
@@ -2293,6 +2317,9 @@ msgstr "Резервна станція '%s' недоступна."
 #, c-format
 msgid "System clock changed to '%s'. Correction the cron '%s' target!"
 msgstr "Системний годинник змінено у '%s'. Корекція цілі крону '%s'!"
+
+msgid "No access for not root!"
+msgstr "Відсутній доступ для не root!"
 
 #, c-format
 msgid "Closing the pipe %p error '%s (%d)'!"
@@ -3074,8 +3101,9 @@ msgstr "Архівація"
 msgid "Error writing a value to the archive: %s"
 msgstr "Помилка запису значення до архіву: %s"
 
-msgid "Attribute does not have an archive"
-msgstr "Атрибут не має архіву"
+#, c-format
+msgid "Attribute '%s' does not have an archive"
+msgstr "Атрибут '%s' не має архіву"
 
 msgid "Very large string for non STL string (> 30 MB)!"
 msgstr "Дуже великий рядок для не STL рядку (> 30 МБ)!"

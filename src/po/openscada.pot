@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-11 20:12+0300\n"
+"POT-Creation-Date: 2026-11-14 17:51+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1836,6 +1836,30 @@ msgid "Waiting for event ..."
 msgstr ""
 
 #, c-format
+msgid "Error opening the source file '%s (%d)'."
+msgstr ""
+
+#, c-format
+msgid "Error opening the destination file '%s (%d)'."
+msgstr ""
+
+msgid "Error gzdopen()."
+msgstr ""
+
+#, c-format
+msgid "Error reading '%s (%d)'."
+msgstr ""
+
+msgid "Error deflateInit2()."
+msgstr ""
+
+msgid "Error gzclose()."
+msgstr ""
+
+msgid "Error inflateInit()."
+msgstr ""
+
+#, c-format
 msgid "Task '%s' is already present!"
 msgstr ""
 
@@ -1880,6 +1904,9 @@ msgstr ""
 
 #, c-format
 msgid "System clock changed to '%s'. Correction the cron '%s' target!"
+msgstr ""
+
+msgid "No access for not root!"
 msgstr ""
 
 #, c-format
@@ -2549,7 +2576,8 @@ msgstr ""
 msgid "Error writing a value to the archive: %s"
 msgstr ""
 
-msgid "Attribute does not have an archive"
+#, c-format
+msgid "Attribute '%s' does not have an archive"
 msgstr ""
 
 msgid "Very large string for non STL string (> 30 MB)!"

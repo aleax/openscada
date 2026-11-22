@@ -1820,64 +1820,169 @@ string TSYS::strDecode( const string &in, TSYS::Code tp, const string &opt )
     return sout;
 }
 
-string TSYS::strCompr( const string &in, int lev )
+string TSYS::strCompr( const string &in, const string &opts )
 {
     if(in.empty())	return "";
 
-    string rez;
-    z_stream strm;
-    strm.zalloc = Z_NULL;
-    strm.zfree = Z_NULL;
-    strm.opaque = Z_NULL;
+    int lev = -1, errnum = -1, hdSrc = -1, hdDst = -1;
+    string toFile, tStr, rez;
+    bool fromFile = false, isGZ = false;
+    gzFile fl = NULL;
+    TError errRez;
 
-    if(deflateInit(&strm,lev) != Z_OK) return "";
+    //Reading the options
+    for(int off = 0; (tStr=strParse(opts,0,"|",&off)).size(); )
+	if(tStr.starts_with("lev=")) lev = vmax(-1, vmin(9,s2i(tStr.substr(4))));
+	else if(tStr.starts_with("toFile=")) toFile = tStr.substr(7);
+	else if(tStr == "fromFile") fromFile = true;
+	else if(tStr == "GZ") isGZ = true;
 
-    strm.next_in = (Bytef*)in.data();
-    strm.avail_in = (uInt)in.size();
+    try {
+	if(fromFile) {
+	    hdSrc = open(in.c_str(), O_RDONLY);
+	    if(hdSrc < 0) throw TError("/SYS", _("Error opening the source file '%s (%d)'."), strerror(errno), errno);
+	}
+	if(toFile.size()) {
+	    hdDst = open(toFile.c_str(), O_CREAT|O_TRUNC|O_WRONLY, SYS->permCrtFiles());
+	    if(hdDst < 0) throw TError("/SYS", _("Error opening the destination file '%s (%d)'."), strerror(errno), errno);
 
-    unsigned char out[vmax(100,vmin((in.size()/10)*10,prmStrBuf_SZ))];
+	    fl = gzdopen(hdDst, "w");
+	    if(fl == NULL) throw TError("/SYS", _("Error gzdopen()."));
 
-    do {
-	strm.next_out = (Bytef*)out;
-	strm.avail_out = sizeof(out);
-	int ret = deflate(&strm, Z_FINISH);
-	if(ret == Z_STREAM_ERROR) { rez = ""; break; }
-	rez.append((char*)out, sizeof(out)-strm.avail_out);
-    } while(strm.avail_out == 0);
+	    if(gzsetparams(fl,lev,Z_DEFAULT_STRATEGY) != Z_OK)
+		throw TError("/SYS", _("Error reading '%s (%d)'."), gzerror(fl,&errnum), errnum);
 
-    deflateEnd(&strm);
+	    if(fromFile) {
+		lseek(hdSrc, 0, SEEK_SET);
+		char buf[prmStrBuf_SZ];
+		for(int rdLen = 0; (rdLen=read(hdSrc,buf,sizeof(buf))) > 0; )
+		    if(gzwrite(fl,buf,rdLen) == 0)
+			throw TError("/SYS", _("Error reading '%s (%d)'."), gzerror(fl,&errnum), errnum);
+	    }
+	    else if(gzwrite(fl,in.data(),in.size()) == 0)
+		throw TError("/SYS", _("Error reading '%s (%d)'."), gzerror(fl,&errnum), errnum);
+	}
+	else {
+	    string fIn;
+	    z_stream strm;
+	    strm.zalloc = Z_NULL;
+	    strm.zfree = Z_NULL;
+	    strm.opaque = Z_NULL;
+
+	    //if(deflateInit(&strm,lev) != Z_OK) throw TError("/SYS", _("Error deflateInit()."));
+	    if(deflateInit2(&strm,lev,Z_DEFLATED,15+(isGZ?16:0),8,Z_DEFAULT_STRATEGY) != Z_OK)
+		throw TError("/SYS", _("Error deflateInit2()."));
+
+	    char out[prmStrBuf_SZ];
+
+	    if(fromFile) {
+		lseek(hdSrc, 0, SEEK_SET);
+		for(int rdLen = 0; (rdLen=read(hdSrc,out,sizeof(out))) > 0; )
+		    fIn += string(out, rdLen);
+	    } else fIn = in;
+
+	    strm.next_in = (Bytef*)fIn.data(), strm.avail_in = (uInt)fIn.size();
+
+	    do {
+		strm.next_out = (Bytef*)out;
+		strm.avail_out = sizeof(out);
+		int ret = deflate(&strm, Z_FINISH);
+		if(ret == Z_STREAM_ERROR) { rez = ""; break; }
+		rez.append((char*)out, sizeof(out)-strm.avail_out);
+	    } while(strm.avail_out == 0);
+
+	    deflateEnd(&strm);
+	}
+    } catch(TError& err) { errRez = err; }
+
+    if(fl != NULL) {
+	if(gzclose(fl) != Z_OK) throw TError("/SYS", _("Error gzclose()."));
+	else hdDst = -1;
+    }
+    if(hdSrc >= 0 && close(hdSrc) != 0)
+	mess_warning("/SYS", _("Closing the file %d error '%s (%d)'!"), hdSrc, strerror(errno), errno);
+    if(hdDst >= 0 && close(hdDst) != 0)
+	mess_warning("/SYS", _("Closing the file %d error '%s (%d)'!"), hdDst, strerror(errno), errno);
+
+    if(toFile.size()) return errRez.mess.size() ? errRez.mess : "";
 
     return rez;
 }
 
-string TSYS::strUncompr( const string &in )
+string TSYS::strUncompr( const string &in, const string &opts )
 {
-    int ret;
-    z_stream strm;
-    string rez;
+    if(in.empty())	return "";
 
-    strm.zalloc = Z_NULL;
-    strm.zfree = Z_NULL;
-    strm.opaque = Z_NULL;
-    strm.avail_in = 0;
-    strm.next_in = Z_NULL;
+    int errnum = -1, hdSrc = -1, hdDst = -1, ret;
+    string toFile, tStr, rez;
+    bool fromFile = false;
+    gzFile fl = NULL;
+    TError errRez;
 
-    if(in.empty() || inflateInit(&strm) != Z_OK) return "";
+    //Reading the options
+    for(int off = 0; (tStr=strParse(opts,0,"|",&off)).size(); )
+	if(tStr.starts_with("toFile=")) toFile = tStr.substr(7);
+	else if(tStr == "fromFile") fromFile = true;
 
-    unsigned char out[fmax(100,fmin((((int)in.size()*2)/10)*10,prmStrBuf_SZ))];
+    try {
+	if(toFile.size()) {
+	    hdDst = open(toFile.c_str(), O_CREAT|O_TRUNC|O_WRONLY, SYS->permCrtFiles());
+	    if(hdDst < 0) throw TError("/SYS", _("Error opening the destination file '%s (%d)'."), strerror(errno), errno);
+	}
+	if(fromFile) {
+	    hdSrc = open(in.c_str(), O_RDONLY);
+	    if(hdSrc < 0) throw TError("/SYS", _("Error opening the source file '%s (%d)'."), strerror(errno), errno);
 
-    strm.avail_in = in.size();
-    strm.next_in = (Bytef*)in.data();
-    do {
-	strm.avail_out = sizeof(out);
-	strm.next_out = out;
-	ret = inflate(&strm, Z_NO_FLUSH);
-	if(ret == Z_STREAM_ERROR || ret == Z_NEED_DICT || ret == Z_DATA_ERROR || ret == Z_MEM_ERROR || ret == Z_VERSION_ERROR)
-	    break;
-	rez.append((char*)out, sizeof(out)-strm.avail_out);
-    } while(strm.avail_out == 0 && ret != Z_STREAM_END);
+	    fl = gzdopen(hdSrc, "r");
+	    if(fl == NULL) throw TError("/SYS", _("Error gzdopen()."));
 
-    inflateEnd(&strm);
+	    char inb[prmStrBuf_SZ];
+	    while(!gzeof(fl)) {
+		int rdLen = gzread(fl, inb, prmStrBuf_SZ);
+		if(rdLen < 0) throw TError("/SYS", _("Error reading '%s (%d)'."), gzerror(fl,&errnum), errnum);
+		if(toFile.size()) write(hdDst, inb, rdLen);
+		else rez += string(inb, rdLen);
+	    }
+	}
+	else {
+	    z_stream strm;
+
+	    strm.zalloc = Z_NULL;
+	    strm.zfree = Z_NULL;
+	    strm.opaque = Z_NULL;
+	    strm.avail_in = 0;
+	    strm.next_in = Z_NULL;
+
+	    if(inflateInit(&strm) != Z_OK) throw TError("/SYS", _("Error inflateInit()."));
+
+	    unsigned char out[prmStrBuf_SZ];
+
+	    strm.avail_in = in.size();
+	    strm.next_in = (Bytef*)in.data();
+	    do {
+		strm.avail_out = sizeof(out);
+		strm.next_out = out;
+		ret = inflate(&strm, Z_NO_FLUSH);
+		if(ret == Z_STREAM_ERROR || ret == Z_NEED_DICT || ret == Z_DATA_ERROR || ret == Z_MEM_ERROR || ret == Z_VERSION_ERROR)
+		    break;
+		if(toFile.size()) write(hdDst, out, sizeof(out)-strm.avail_out);
+		else rez.append((char*)out, sizeof(out)-strm.avail_out);
+	    } while(strm.avail_out == 0 && ret != Z_STREAM_END);
+
+	    inflateEnd(&strm);
+	}
+    } catch(TError& err) { errRez = err; }
+
+    if(fl != NULL) {
+	if(gzclose(fl) != Z_OK) throw TError("/SYS", _("Error gzclose()."));
+	else hdSrc = -1;
+    }
+    if(hdSrc >= 0 && close(hdSrc) != 0)
+	mess_warning("/SYS", _("Closing the file %d error '%s (%d)'!"), hdSrc, strerror(errno), errno);
+    if(hdDst >= 0 && close(hdDst) != 0)
+	mess_warning("/SYS", _("Closing the file %d error '%s (%d)'!"), hdDst, strerror(errno), errno);
+
+    if(toFile.size()) return errRez.mess.size() ? errRez.mess : "";
 
     return (ret == Z_STREAM_END) ? rez : "";
 }
@@ -3304,6 +3409,24 @@ TVariant TSYS::objFuncCall( const string &iid, vector<TVariant> &prms, const str
 	else return "";
 	return strDecode(prms[0].getS(), tp, (prms.size()>2) ? prms[2].getS() : "");
     }
+
+    // string strCompr( string in, string opts = "" ) - Compression of the string <in> by LIBZ with the options <opts>.
+    //  in - input sequence or the file path at the option "fromFile";
+    //  opts - options through the symbol "|":
+    //    "lev={lev}" - compression level <lev> [-1..9] with 0 for disable;
+    //    "toFile={path}" - compression to the gzip file <path>;
+    //    "fromFile" - compression a sequence from a file on path in <in>;
+    //    "GZ" - compression to gzip for non files.
+    if(iid == "strCompr" && prms.size())
+	return strCompr(prms[0].getS(), (prms.size() >= 2) ? prms[1].getS() : "");
+
+    // string strUncompr( string in, string opts = "" ) - Decompression of the string <in> by LIBZ with the options <opts>.
+    //  in - input sequence or the file path at the option "fromFile";
+    //  opts - options through the symbol "|":
+    //    "toFile={path}" - decompression the gzip file <path>;
+    //    "fromFile" - decompression a sequence from a file on path in <in>.
+    if(iid == "strUncompr" && prms.size())
+	return strUncompr(prms[0].getS(), (prms.size() >= 2) ? prms[1].getS() : "");
 
     return TCntrNode::objFuncCall(iid, prms, user_lang);
 }

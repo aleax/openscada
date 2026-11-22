@@ -34,6 +34,7 @@
 #define trS(mess) mod->I18N(mess,mess_PreSave)
 
 #define CHECK_ARH_PER 60
+#define USE_LIBZ
 
 //*************************************************
 //* Info of the module                            *
@@ -41,7 +42,7 @@
 #define MOD_NAME	trS("Archiver on the file system")
 #define MOD_TYPE	SARH_ID
 #define VER_TYPE	SARH_VER
-#define MOD_VER		"3.9.3"
+#define MOD_VER		"3.10.0"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("The archiver module. Provides functions for messages and values archiving to the file system.")
 #define LICENSE		"GPL2"
@@ -81,8 +82,6 @@ class ModArch: public TTypeArchivator
 
     protected:
 	//Methods
-	void cntrCmdProc( XMLNode *opt );	//Control interface command process
-
 	void load_( );
 	void postEnable( int flag );
 

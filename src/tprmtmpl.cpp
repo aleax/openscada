@@ -823,12 +823,12 @@ bool TPrmTempl::Impl::cntrCmdProc( XMLNode *opt, const string &pref )
 	bool isPath = (m_prm.find("prm:") == 0);
 	if(is_pl && !SYS->daq().at().attrAt(m_prm,isPath?0:'.',true,obj).freeStat())
 	    m_prm = m_prm.substr(0, m_prm.rfind(isPath?"/":"."));
+	if(!is_pl) opt->childAdd("el")->setText(_("val:Constant value"));
 	if(m_prm.size() && !isVal)
 	    SYS->daq().at().ctrListPrmAttr(opt, m_prm, is_pl, isPath?0:'.', isPath?"prm:":"", obj);
 	else if(m_prm.empty()) {
 	    SYS->daq().at().ctrListPrmAttr(opt, m_prm, is_pl, '.');
 	    SYS->daq().at().ctrListPrmAttr(opt, m_prm, is_pl, 0, "prm:", obj);
-	    if(!is_pl) opt->childAdd("el")->setText(_("val:Constant value"));
 	}
     }
     else if(a_path.find("/prm/el_") == 0) {

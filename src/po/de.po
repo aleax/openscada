@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-07 21:22+0300\n"
+"POT-Creation-Date: 2026-11-14 17:51+0200\n"
 "PO-Revision-Date: 2011-07-24 22:47+0400\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: German <de@li.org>\n"
@@ -2273,6 +2273,30 @@ msgid "Waiting for event ..."
 msgstr "Warten auf ein Ereignis ..."
 
 #, c-format
+msgid "Error opening the source file '%s (%d)'."
+msgstr "Fehler beim Öffnen der Quelldatei \"%s (%d)\"."
+
+#, c-format
+msgid "Error opening the destination file '%s (%d)'."
+msgstr "Fehler beim Öffnen der Zieldatei \"%s (%d)\"."
+
+msgid "Error gzdopen()."
+msgstr "Fehler gzdopen()."
+
+#, c-format
+msgid "Error reading '%s (%d)'."
+msgstr "Fehler beim Lesen von \"%s (%d)\"."
+
+msgid "Error deflateInit2()."
+msgstr "Fehler deflateInit2()."
+
+msgid "Error gzclose()."
+msgstr "Fehler gzclose()."
+
+msgid "Error inflateInit()."
+msgstr "Fehler inflateInit()."
+
+#, c-format
 msgid "Task '%s' is already present!"
 msgstr "Task '%s' ist bereits vorhanden!"
 
@@ -2322,6 +2346,9 @@ msgstr "Redundancy station '%s' abwärts."
 #, c-format
 msgid "System clock changed to '%s'. Correction the cron '%s' target!"
 msgstr "Der Systemtakt geändert '%s'. Korrektur der cron '%s' Ziel!"
+
+msgid "No access for not root!"
+msgstr "Kein Zugriff für Nicht-Root-Benutzer!"
 
 #, c-format
 msgid "Closing the pipe %p error '%s (%d)'!"
@@ -3114,8 +3141,9 @@ msgstr "Archivierung"
 msgid "Error writing a value to the archive: %s"
 msgstr "Fehler beim Schreiben eines Werts in das Archiv: %s"
 
-msgid "Attribute does not have an archive"
-msgstr "Attribut hat kein Archiv"
+#, c-format
+msgid "Attribute '%s' does not have an archive"
+msgstr "Attribut \"'%s\" hat kein Archiv"
 
 msgid "Very large string for non STL string (> 30 MB)!"
 msgstr "Sehr große Zeichenfolge für Nicht-STL-Zeichenfolge (> 30 MB)!"

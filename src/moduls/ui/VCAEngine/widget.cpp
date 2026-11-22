@@ -1414,8 +1414,8 @@ bool Widget::cntrCmdLinks( XMLNode *opt, bool lnk_ro )
 
 	// Link interface process
 	int c_lv = 0;
+	if(!is_pl) opt->childAdd("el")->setText(_("val:Constant value"));
 	if(!(m_prm.starts_with("val:") || m_prm.starts_with("prm:") || m_prm.starts_with("wdg:") || m_prm.starts_with("arh:"))) {
-	    if(!is_pl) opt->childAdd("el")->setText(_("val:Constant value"));
 	    opt->childAdd("el")->setText("prm:");
 	    opt->childAdd("el")->setText("wdg:");
 	    if(!is_pl && srcwdg.at().attrAt(nattr).at().flgGlob()&Attr::Address)
