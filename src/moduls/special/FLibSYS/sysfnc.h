@@ -639,8 +639,14 @@ class dgst : public TFunction
 
 	string name( )	{ return _("Message Digests"); }
 	string descr( )	{
-	    string rez = "sha1, sha224, sha256, sha3-224, sha3-256, sha3-384, sha3-512, sha384, "
-			 "sha512, sha512-224, sha512-256, shake128, shake256";
+	    string rez = "sha1, sha224, sha256, sha384";
+#if OPENSSL_VERSION_NUMBER >= 0x10200000L
+	    rez += ", sha3-224, sha3-256, sha3-384, sha3-512, sha384, "
+		    "sha512, sha512-224, sha512-256, shake128, shake256";
+# ifndef OPENSSL_NO_SM3
+	    rez += ", sm3";
+# endif
+#endif
 #ifndef OPENSSL_NO_BLAKE2
 	    rez += ", blake2b512, blake2s256";
 #endif
@@ -652,9 +658,6 @@ class dgst : public TFunction
 #endif
 #ifndef OPENSSL_NO_RMD160
 	    rez += ", rmd160";
-#endif
-#ifndef OPENSSL_NO_SM3
-	    rez += ", sm3";
 #endif
 	    return TSYS::strMess(_("Calculating for the Message Digests of the <data> for <type>:\n%s."), rez.c_str());
 	}
@@ -685,20 +688,22 @@ class dgst : public TFunction
 	    if(strcasecmp(type.c_str(),"sha1") == 0)	md = EVP_sha1();
 	    else if(strcasecmp(type.c_str(),"sha224") == 0)	md = EVP_sha224();
 	    else if(strcasecmp(type.c_str(),"sha256") == 0)	md = EVP_sha256();
+	    else if(strcasecmp(type.c_str(),"sha384") == 0)	md = EVP_sha384();
+#if OPENSSL_VERSION_NUMBER >= 0x10200000L
 	    else if(strcasecmp(type.c_str(),"sha3-224") == 0)	md = EVP_sha3_224();
 	    else if(strcasecmp(type.c_str(),"sha3-256") == 0)	md = EVP_sha3_256();
 	    else if(strcasecmp(type.c_str(),"sha3-384") == 0)	md = EVP_sha3_384();
 	    else if(strcasecmp(type.c_str(),"sha3-512") == 0)	md = EVP_sha3_512();
-	    else if(strcasecmp(type.c_str(),"sha384") == 0)	md = EVP_sha384();
 	    else if(strcasecmp(type.c_str(),"sha512") == 0)	md = EVP_sha512();
 	    else if(strcasecmp(type.c_str(),"sha512-224") == 0)	md = EVP_sha512_224();
 	    else if(strcasecmp(type.c_str(),"sha512-256") == 0)	md = EVP_sha512_256();
 	    else if(strcasecmp(type.c_str(),"shake128") == 0)	md = EVP_shake128();
 	    else if(strcasecmp(type.c_str(),"shake256") == 0)	md = EVP_shake256();
 	    else
-#ifndef OPENSSL_NO_SM3
+# ifndef OPENSSL_NO_SM3
 	    if(strcasecmp(type.c_str(),"sm3") == 0)	md = EVP_sm3();
 	    else
+# endif
 #endif
 		{ EVP_MD_CTX_free(mdctx); val->setS(0, ""); return; }
 
@@ -731,11 +736,7 @@ class enc : public TFunction
 	string name( )	{ return _("Cipher encoding/decoding"); }
 	string descr( )	{
 	    string rez = "aes-128-cbc, aes-128-ecb, aes-192-cbc, aes-192-ecb, aes-256-cbc, aes-256-ecb";
-#ifndef OPENSSL_NO_ARIA
-	    rez += ", aria-128-ecb, aria-128-cbc, aria-128-cfb, aria-128-cfb1, aria-128-cfb8, aria-128-ctr, aria-128-ecb, aria-128-ofb"
-		   ", aria-192-ecb, aria-192-cbc, aria-192-cfb, aria-192-cfb1, aria-192-cfb8, aria-192-ctr, aria-192-ecb, aria-192-ofb"
-		   ", aria-256-ecb, aria-256-cbc, aria-256-cfb, aria-256-cfb1, aria-256-cfb8, aria-256-ctr, aria-256-ecb, aria-256-ofb";
-#endif
+
 #ifndef OPENSSL_NO_BF
 	    rez += ", bf-cbc, bf-cfb, bf-ecb, bf-ofb";
 #endif
@@ -759,8 +760,15 @@ class enc : public TFunction
 #ifndef OPENSSL_NO_SEED
 	    rez += ", seed-cbc, seed-cfb, seed-ecb, seed-ofb";
 #endif
-#ifndef OPENSSL_NO_SM4
+#if OPENSSL_VERSION_NUMBER >= 0x10200000L
+# ifndef OPENSSL_NO_ARIA
+	    rez += ", aria-128-ecb, aria-128-cbc, aria-128-cfb, aria-128-cfb1, aria-128-cfb8, aria-128-ctr, aria-128-ecb, aria-128-ofb"
+		   ", aria-192-ecb, aria-192-cbc, aria-192-cfb, aria-192-cfb1, aria-192-cfb8, aria-192-ctr, aria-192-ecb, aria-192-ofb"
+		   ", aria-256-ecb, aria-256-cbc, aria-256-cfb, aria-256-cfb1, aria-256-cfb8, aria-256-ctr, aria-256-ecb, aria-256-ofb";
+# endif
+# ifndef OPENSSL_NO_SM4
 	    rez += ", sm4-cbc, sm4-cfb, sm4-ctr, sm4-ecb, sm4-ofb";
+# endif
 #endif
 	    return TSYS::strMess(_("Cipher encoding/decoding of the <data> for <type>:\n%s."), rez.c_str());
 	}
@@ -786,31 +794,6 @@ class enc : public TFunction
 	    else if(strcasecmp(type.c_str(),"aes-256-cbc") == 0)   chiper = EVP_aes_256_cbc();
 	    else if(strcasecmp(type.c_str(),"aes-256-ecb") == 0)   chiper = EVP_aes_256_ecb();
 	    else
-#ifndef OPENSSL_NO_ARIA
-	    if(strcasecmp(type.c_str(),"aria-128-ecb") == 0)       chiper = EVP_aria_128_ecb();
-	    else if(strcasecmp(type.c_str(),"aria-128-cbc") == 0)  chiper = EVP_aria_128_cbc();
-	    else if(strcasecmp(type.c_str(),"aria-128-cfb") == 0)  chiper = EVP_aria_128_cfb();
-	    else if(strcasecmp(type.c_str(),"aria-128-cfb1") == 0) chiper = EVP_aria_128_cfb1();
-	    else if(strcasecmp(type.c_str(),"aria-128-cfb8") == 0) chiper = EVP_aria_128_cfb8();
-	    else if(strcasecmp(type.c_str(),"aria-128-ctr") == 0)  chiper = EVP_aria_128_ctr();
-	    else if(strcasecmp(type.c_str(),"aria-128-ecb") == 0)  chiper = EVP_aria_128_ecb();
-	    else if(strcasecmp(type.c_str(),"aria-128-ofb") == 0)  chiper = EVP_aria_128_ofb();
-	    else if(strcasecmp(type.c_str(),"aria-192-cbc") == 0)  chiper = EVP_aria_192_cbc();
-	    else if(strcasecmp(type.c_str(),"aria-192-cfb") == 0)  chiper = EVP_aria_192_cfb();
-	    else if(strcasecmp(type.c_str(),"aria-192-cfb1") == 0) chiper = EVP_aria_192_cfb1();
-	    else if(strcasecmp(type.c_str(),"aria-192-cfb8") == 0) chiper = EVP_aria_192_cfb8();
-	    else if(strcasecmp(type.c_str(),"aria-192-ctr") == 0)  chiper = EVP_aria_192_ctr();
-	    else if(strcasecmp(type.c_str(),"aria-192-ecb") == 0)  chiper = EVP_aria_192_ecb();
-	    else if(strcasecmp(type.c_str(),"aria-192-ofb") == 0)  chiper = EVP_aria_192_ofb();
-	    else if(strcasecmp(type.c_str(),"aria-256-cbc") == 0)  chiper = EVP_aria_256_cbc();
-	    else if(strcasecmp(type.c_str(),"aria-256-cfb") == 0)  chiper = EVP_aria_256_cfb();
-	    else if(strcasecmp(type.c_str(),"aria-256-cfb1") == 0) chiper = EVP_aria_256_cfb1();
-	    else if(strcasecmp(type.c_str(),"aria-256-cfb8") == 0) chiper = EVP_aria_256_cfb8();
-	    else if(strcasecmp(type.c_str(),"aria-256-ctr") == 0)  chiper = EVP_aria_256_ctr();
-	    else if(strcasecmp(type.c_str(),"aria-256-ecb") == 0)  chiper = EVP_aria_256_ecb();
-	    else if(strcasecmp(type.c_str(),"aria-256-ofb") == 0)  chiper = EVP_aria_256_ofb();
-	    else
-#endif
 #ifndef OPENSSL_NO_BF
 	    if(strcasecmp(type.c_str(),"bf-cbc") == 0)		chiper = EVP_bf_cbc();
 	    else if(strcasecmp(type.c_str(),"bf-cfb") == 0)	chiper = EVP_bf_cfb();
@@ -870,13 +853,40 @@ class enc : public TFunction
 	    else if(strcasecmp(type.c_str(),"seed-ofb") == 0)	chiper = EVP_seed_ofb();
 	    else
 #endif
-#ifndef OPENSSL_NO_SM4
+#if OPENSSL_VERSION_NUMBER >= 0x10200000L
+# ifndef OPENSSL_NO_ARIA
+	    if(strcasecmp(type.c_str(),"aria-128-ecb") == 0)       chiper = EVP_aria_128_ecb();
+	    else if(strcasecmp(type.c_str(),"aria-128-cbc") == 0)  chiper = EVP_aria_128_cbc();
+	    else if(strcasecmp(type.c_str(),"aria-128-cfb") == 0)  chiper = EVP_aria_128_cfb();
+	    else if(strcasecmp(type.c_str(),"aria-128-cfb1") == 0) chiper = EVP_aria_128_cfb1();
+	    else if(strcasecmp(type.c_str(),"aria-128-cfb8") == 0) chiper = EVP_aria_128_cfb8();
+	    else if(strcasecmp(type.c_str(),"aria-128-ctr") == 0)  chiper = EVP_aria_128_ctr();
+	    else if(strcasecmp(type.c_str(),"aria-128-ecb") == 0)  chiper = EVP_aria_128_ecb();
+	    else if(strcasecmp(type.c_str(),"aria-128-ofb") == 0)  chiper = EVP_aria_128_ofb();
+	    else if(strcasecmp(type.c_str(),"aria-192-cbc") == 0)  chiper = EVP_aria_192_cbc();
+	    else if(strcasecmp(type.c_str(),"aria-192-cfb") == 0)  chiper = EVP_aria_192_cfb();
+	    else if(strcasecmp(type.c_str(),"aria-192-cfb1") == 0) chiper = EVP_aria_192_cfb1();
+	    else if(strcasecmp(type.c_str(),"aria-192-cfb8") == 0) chiper = EVP_aria_192_cfb8();
+	    else if(strcasecmp(type.c_str(),"aria-192-ctr") == 0)  chiper = EVP_aria_192_ctr();
+	    else if(strcasecmp(type.c_str(),"aria-192-ecb") == 0)  chiper = EVP_aria_192_ecb();
+	    else if(strcasecmp(type.c_str(),"aria-192-ofb") == 0)  chiper = EVP_aria_192_ofb();
+	    else if(strcasecmp(type.c_str(),"aria-256-cbc") == 0)  chiper = EVP_aria_256_cbc();
+	    else if(strcasecmp(type.c_str(),"aria-256-cfb") == 0)  chiper = EVP_aria_256_cfb();
+	    else if(strcasecmp(type.c_str(),"aria-256-cfb1") == 0) chiper = EVP_aria_256_cfb1();
+	    else if(strcasecmp(type.c_str(),"aria-256-cfb8") == 0) chiper = EVP_aria_256_cfb8();
+	    else if(strcasecmp(type.c_str(),"aria-256-ctr") == 0)  chiper = EVP_aria_256_ctr();
+	    else if(strcasecmp(type.c_str(),"aria-256-ecb") == 0)  chiper = EVP_aria_256_ecb();
+	    else if(strcasecmp(type.c_str(),"aria-256-ofb") == 0)  chiper = EVP_aria_256_ofb();
+	    else
+# endif
+# ifndef OPENSSL_NO_SM4
 	    if(strcasecmp(type.c_str(),"sm4-cbc") == 0)		chiper = EVP_sm4_cbc();
 	    else if(strcasecmp(type.c_str(),"sm4-cfb") == 0)	chiper = EVP_sm4_cfb();
 	    else if(strcasecmp(type.c_str(),"sm4-ctr") == 0)	chiper = EVP_sm4_ctr();
 	    else if(strcasecmp(type.c_str(),"sm4-ecb") == 0)	chiper = EVP_sm4_ecb();
 	    else if(strcasecmp(type.c_str(),"sm4-ofb") == 0)	chiper = EVP_sm4_ofb();
 	    else
+# endif
 #endif
 		{ EVP_CIPHER_CTX_free(ctx); val->setS(0, ""); return; }
 

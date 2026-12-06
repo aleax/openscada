@@ -1,4 +1,8 @@
 2026-12-06 Roman (stable)
+- FIX:Special.FLibSYS: Adaption dgst() and enc() for building on OpenSSL < v1.2.
+
+
+2026-12-06 Roman (stable)
 - !!:LibsDB.OscadaLibs: The library tmplib_LowDevLib appended by the templates "CozyLife Smart Devices (cozylife)"
     and "TUYA Smart Devices (tuya)" with the initial implementation.
 - !!:FIX:Tansport.SSL,Special.FLibSYS: Fixing of slight memory leakage in calculation MD5 at OpenSSL API 3.0 (>= v1.1).
