@@ -1,7 +1,7 @@
 
 //OpenSCADA module Protocol.UserProtocol file: user_prt.cpp
 /***************************************************************************
- *   Copyright (C) 2010-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2010-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -33,7 +33,7 @@
 #define MOD_NAME	trS("User protocol")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"1.6.11"
+#define MOD_VER		"1.6.12"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows you to create your own user protocols on an internal OpenSCADA language.")
 #define LICENSE		"GPL2"
@@ -455,7 +455,7 @@ void UserPrt::outMess( XMLNode &io, TTransportOut &tro )
 	cntOutReq++;
     }
     catch(TError &err) {
-	if(!s2i(err.mess)) err.mess = (TError::Tr_ErrUnknown)+":"+err.mess;
+	if(!s2i(err.mess)) err.mess = i2s(TError::Tr_ErrUnknown)+":"+err.mess;
 	io.setAttr("err", err.mess);
 	throw TError(nodePath(), err.mess);
     }

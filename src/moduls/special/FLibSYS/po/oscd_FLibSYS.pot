@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-15 20:51+0300\n"
+"POT-Creation-Date: 2026-12-06 08:22+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -326,6 +326,33 @@ msgid "Message Digest 5 (MD5)"
 msgstr ""
 
 msgid "Calculating for the message Digest 5 of the <data>."
+msgstr ""
+
+msgid "Message Digests"
+msgstr ""
+
+#, c-format
+msgid ""
+"Calculating for the Message Digests of the <data> for <type>:\n"
+"%s."
+msgstr ""
+
+msgid "Key"
+msgstr ""
+
+msgid "Decrypt"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Cipher encoding/decoding"
+msgstr ""
+
+#, c-format
+msgid ""
+"Cipher encoding/decoding of the <data> for <type>:\n"
+"%s."
 msgstr ""
 
 msgid "Date and time string"

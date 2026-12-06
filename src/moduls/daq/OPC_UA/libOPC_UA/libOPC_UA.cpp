@@ -1,7 +1,7 @@
 
 //OpenSCADA OPC_UA implementation library file: libOPC_UA.cpp
 /******************************************************************************
- *   Copyright (C) 2009-2025 by Roman Savochenko, <roman@oscada.org>	      *
+ *   Copyright (C) 2009-2026 by Roman Savochenko, <roman@oscada.org>	      *
  *									      *
  *   This library is free software; you can redistribute it and/or modify     *
  *   it under the terms of the GNU Lesser General Public License as	      *
@@ -576,9 +576,9 @@ double UA::iR( const string &rb, int &off, char vSz )
 string UA::iS( const string &rb, int &off )
 {
     int sSz = iN(rb, off, 4); sSz = std::max(0, sSz);
-    off += sSz;
-    if(off > (int)rb.size())
+    if(sSz > ((int)rb.size()-off))	//Check against the remaining buffer without overflowing "off"
 	throw OPCError(OpcUa_BadDecodingError, "Buffer size is lesser requested string.");
+    off += sSz;
     return rb.substr(off-sSz,sSz);
 }
 

@@ -94,7 +94,7 @@ The template''s names and their parameters are available in languages: English, 
 
 Author: Roman Savochenko <roman@oscada.org>, Arcadiy Kisel (2017)
 Founded: Jul 2016
-Version: 1.6.1
+Version: 1.7.0
 License: GPLv2
 DOC: Libs_LowLevelDevices|Libs/LowLevelDevices','Бібліотека шаблонів надання доступу до даних пристроїв низькорівневих шин.
 
@@ -104,7 +104,7 @@ DOC: Libs_LowLevelDevices|Libs/LowLevelDevices','Бібліотека шабло
 
 Автор: Роман Савоченко <roman@oscada.org>, Аркадій Кисіль (2017)
 Засновано: Липень 2016
-Версія: 1.6.1
+Версія: 1.7.0
 Ліцензія: GPLv2
 DOC: Libs_LowLevelDevices|Libs/LowLevelDevices','tmplib_LowDevLib','Низкоуровневые устройства','Библиотека шаблонов предоставления доступа к данным устройств низкоуровневых шин.
 
@@ -114,7 +114,7 @@ DOC: Libs_LowLevelDevices|Libs/LowLevelDevices','tmplib_LowDevLib','Низкоу
 
 Автор: Роман Савоченко <roman@oscada.org>, Аркадий Кысиль (2017)
 Основано: Июль 2016
-Версия: 1.6.1
+Версия: 1.7.0
 Лицензия: GPLv2
 DOC: Libs_LowLevelDevices|Libs/LowLevelDevices');
 CREATE TABLE IF NOT EXISTS 'UserFuncLibs' ("ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"DB" TEXT DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#DESCR" TEXT DEFAULT '' ,"PROG_TR" INTEGER DEFAULT '' , PRIMARY KEY ("ID"));
@@ -18627,6 +18627,14 @@ INSERT INTO tmplib_LowDevLib_io VALUES('1W','addr','Address of the I2C driver
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','adapterS','Type of the detected adaptor',0,16,'Not detected',5,'Тип виявленого адаптеру','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','tr','Вихідний транспорт',4,1,'',9,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','setKWh','Set Energy, KWh',2,32,'',7,'Встановити Енергію, кВтГодин','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','transport','Transport',0,64,'Sockets.cozy:192.168.1.119:5555||0.2:0.1',0,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','inProc','Input procedure',0,68,'',1,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','this','Parameter Object',4,0,'0',2,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','transport','Transport',0,64,'Sockets.tuya:192.168.1.228:6668||0.2:0.1',0,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','devID','Device ID',0,64,'bfb600e0ad2c615b4bdwdx',1,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','devKey','Device Key',0,64,'h#efEa/+V_Nv~0Z`',2,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','inProc','Input procedure',0,68,'',3,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','this','Parameter Object',4,0,'0',4,'','','','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_tests_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"FLAGS" INTEGER DEFAULT '' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_tests_io VALUES('ai_simple','val_cod','Value''s source code',1,128,'',0,'Вихідний код значення','','Исходный код значения','','');
 INSERT INTO tmplib_tests_io VALUES('ai_simple','val','Value',2,16,'0',1,'Значення','','Значение','','Вредност');
@@ -21962,6 +21970,301 @@ else {
 }
 
 f_err = tErr;','',1780385144);
+INSERT INTO tmplib_LowDevLib VALUES('cozylife','CozyLife Smart Devices','','Initial implementation of support the CozyLife devices.
+
+TODO:
+- preset/known devices;
+- scanning for such devices through UDP.','',10,0,'JavaLikeCalc.JavaScript
+var tr;
+var vars;
+
+//Forming of the message and placing its to the output buffer
+//  Commands: 2-reading, 3-writing
+function mess( com, data ) {
+	if(com == null || data == null || !data.length) return "10:"+tr("Wrong requesting data");
+	req = "{\"cmd\":"+com+",\"pv\":0,\"sn\":\""+(reqTm=SYS.mtime())+"\",\"msg\":"+data+"}\r\n";
+
+	//Synchronous request-response
+	SYS.messDebug("/cozy","Request: "+req);
+	tErr = "0";
+	resp = tr.messIO(req);
+	if(!resp.length) return "1:"+tr("No response");
+	else while(resp.length >= 2 && resp.slice(-2) != "\r\n" && (respTail=tr.messIO("")).length)
+		resp += respTail;
+
+	if(resp.length < 4 || resp.slice(-2) != "\r\n")	return "2:"+tr("Too short response");
+	data = SYS.str2obj(resp.slice(0,-2));	//Parsing JSON and checking
+	if(data.cmd != com || data.sn != reqTm) return "10:"+tr("Not my response");
+
+	SYS.messDebug("/cozy","Response: "+resp);
+
+	return "0";
+}
+
+function inVal( aId, aVal ) {
+	aId = "p"+aId;
+	if((aO=this[aId]) == null) {
+		if((aTp=typeof(aVal)) == "real") ;
+		else if(aTp == "int") aTp = "integer";
+		else aTp = "string";
+		this.attrAdd(aId, "Property "+aId, aTp);
+		aO = this[aId];
+	}
+	aO.set(vars[aId]=aVal, 0, 0, true);
+}
+
+if(f_start) {
+	transport_ = "", tr = EVAL;
+	vars = new Object();
+
+	//Prepare data for preprocessing
+	inPrcId = this.nodePath("_");
+	inPrcLng = "JavaLikeCalc.JavaScript";
+	inPrcLn = 0;
+	inPrcArgs = new Object();
+	inPrcArgs.this = this;
+	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
+	inPrcArgs.toSave = false;
+
+	return;
+}
+
+tErr = "0";
+
+if(f_stop) {
+	if(inProc.length && inPrcArgs.toSave)
+	    SYS.cntrReq(SYS.XMLNode("save").setAttr("path",this.nodePath()+"/%2fobj").setAttr("force","1"));
+}
+
+//Check for the transport change and connect
+if(tr == null || transport != transport_) {
+	tr = SYS.Transport.outAt(transport);
+	transport_ = transport;
+	if(tr) tr.start(false);
+}
+if(!tr) tErr = "1:"+tr("Output transport ''%1'' error.").replace("%1",transport);
+else {
+	//Changes writing
+	for(var iV in vars)
+		if(tErr.toInt()) break;
+		else if((tVl=this[iV].get()) != EVAL && tVl != vars[iV]) {
+			if((aTp=typeof(tVl)) == "boolean") tVl = tVl?"true":"false";
+			else if(aTp == "string") tVl = "\""+tVl+"\"";
+			data = "{\"data\":{\""+iV.slice(1)+"\":"+tVl+"},\"attr\":["+iV.slice(1)+"]}";
+			tErr = mess(3, data);
+		}
+
+	//Reading generic parameters
+	data = "{\"attr\":[0]}";
+	if(!(tErr=mess(2,data)).toInt())
+		for(var iprm in data.msg.data)
+			inVal(iprm, data.msg.data[iprm]);
+			//SYS.messDebug("/cozy","TEST 00: "+iprm+"="+data.msg.data[iprm]);
+
+	//Call the specific preprocessing procedure
+	if(inProc.length) {
+		// Checking the builtin syntax highlight
+		if(inProc.length != inPrcLn) {
+			inPrcLn = inProc.length;
+			if(!inProc.match("<SnthHgl\\b.*>.*<\\/ *SnthHgl>","gm").length)
+				inProc = SYS.DAQ.funcSnthHgl(inPrcLng).replace(new RegExp("^","gm"),"//") + "\n\n" + inProc;
+		}
+
+		// Same calculation
+		inPrcArgs.f_frq = f_frq;
+		inPrcArgs.tErr = tErr;
+		SYS.DAQ.funcCall(inPrcLng, inPrcArgs, inProc, inPrcId);
+		tErr = inPrcArgs.tErr;
+	}
+}
+
+//Error set
+if(tErr.toInt()) {
+	if(!tr.isEVal() && tr.start()) tr.start(false);
+	if(f_err != tErr) SYS.messDebug("/cozy", tr("Error")+": "+tErr);
+}
+f_err = tErr;','',1796534615);
+INSERT INTO tmplib_LowDevLib VALUES('tuya','TUYA Smart Devices','','Initial implementation of support the TUYA/SmartLife devices on the protocol versions < 3.4.
+
+TODO:
+- compact version in the JSON serializer;
+- protocol versions >= 3.4;
+- preset/known devices;
+- scanning for such devices through UDP and addessing at the Device ID.','',10,0,'JavaLikeCalc.JavaScript
+//Commands:
+//7  - set dps
+//     needs the Version header
+//	{"devId":"bfb600e0ad2c615b4bdwdx","uid":"bfb600e0ad2c615b4bdwdx","t":"1795940677","dps":{"1":true}}
+//10 - monitor/read all dps''
+//	{"gwId":"bfb600e0ad2c615b4bdwdx","devId":"bfb600e0ad2c615b4bdwdx","uid":"bfb600e0ad2c615b4bdwdx","t":"1796323131"}
+//-------------
+//Known dps'' (see devices.json)
+//"1" - On/Off (true)
+//"9" - countdown, s (0)
+//"17" - 0.005kWh x0.001 (5)
+//"18" - mA (127)
+//"19" - W x0.1 (155)
+//"20" - Voltage x0.1 (2141)
+//"21":1
+//"22":549
+//"23":26256
+//"24":14300
+//"25":1456
+//"26":0
+
+var tr;
+var vars;
+
+//Forming of the message and placing its to the output buffer
+//  Commands: 10-monitor, 7-writing
+function mess( com, data ) {
+	if(com == null || data == null) return "10:"+tr("Wrong requesting data");
+
+	//Form the request
+	req = "{";
+	if(com == 10) req += "\"gwId\":\""+devID+"\",";
+	req += "\"devId\":\""+devID+"\",\"uid\":\""+devID+"\",\"t\":\""+(reqTm=SYS.time())+"\"";
+	if(data.length) req += ","+data;
+	req += "}";
+	SYS.messDebug("/tuya","Request: "+req);
+
+	//Padding
+	padLen = 16 - req.length%16;
+	for(iP = 0; iP < padLen; iP++) req += SYS.strFromCharCode(padLen);
+
+	//Encripting
+	req = Special.FLibSYS.enc(req, "aes-128-ecb", devKey);
+
+	//Version 3.3
+	if(com == 7) req = "3.3" + SYS.strEncode("000000000000000000000000") + req;
+
+	//TUYA header
+	req = SYS.strFromCharUTF("UTF-32BE",0x55AA,1,com,req.length+8) + req;
+	//TUYA tail with CRC32
+	req += SYS.strFromCharUTF("UTF-32BE", Special.FLibSYS.CRC(req,32,0x04C11DB7,-1,true,true,-1), 0xAA55);
+
+	//Requesting
+	req = tr.messIO(req);
+	if(!req.length)	return "1:"+tr("No response");
+	if(req.length < 20) return "2:"+tr("No header received");
+	if(req.charCodeAt(0,"UTF-32BE") != 0x55AA) return "2:"+tr("Wrong prefix");
+	while(req.length < (req.charCodeAt(12,"UTF-32BE")+16) && (trez=tr.messIO("")).length) req += trez;
+
+	if(req.length < (req.charCodeAt(12,"UTF-32BE")+16)) return "1:"+tr("Not whole package");
+	if(req.charCodeAt(req.length-8,"UTF-32BE") != Special.FLibSYS.CRC(req.slice(0,req.length-8),32,0x04C11DB7,-1,true,true,-1))
+		return "2:"+tr("CRC error");
+
+	seqno = req.charCodeAt(4,"UTF-32BE");
+	cmd = req.charCodeAt(8,"UTF-32BE");
+	retCode = req.charCodeAt(18,"UTF-32BE");
+
+	//Removing the TUYA tail and header
+	req = req.slice(20,-8);
+
+	//Removing the version 3.x header
+	if(com == 7) req = req.slice(15);
+
+	//Decripting
+	req = Special.FLibSYS.enc(req, "aes-128-ecb", devKey, true);
+
+	//Unpadding
+	if((padLen=req.charCodeAt(req.length-1)) < 0 || padLen > 16) return "3:"+tr("Wrong padding");
+
+	data = SYS.str2obj(req.slice(0,-padLen));
+
+	SYS.messDebug("/tuya","Response: "+data);
+
+	//if(data.devId != devID || data.t != reqTm) return "4:"+tr("Not my response");
+
+	return "0";
+}
+
+function inVal( aId, aVal ) {
+	aId = "p"+aId;
+	if((aO=this[aId]) == null) {
+		if((aTp=typeof(aVal)) == "real") ;
+		else if(aTp == "int") aTp = "integer";
+		else if(aTp == "boolean") aTp = "boolean";
+		else aTp = "string";
+		this.attrAdd(aId, "Property "+aId, aTp);
+		aO = this[aId];
+	}
+	aO.set(vars[aId]=aVal, 0, 0, true);
+}
+
+if(f_start) {
+	transport_ = "", tr = EVAL;
+	vars = new Object();
+
+	//Prepare data for preprocessing
+	inPrcId = this.nodePath("_");
+	inPrcLng = "JavaLikeCalc.JavaScript";
+	inPrcLn = 0;
+	inPrcArgs = new Object();
+	inPrcArgs.this = this;
+	inPrcArgs.ctx = new Object();
+	inPrcArgs.args = arguments;
+	inPrcArgs.toSave = false;
+
+	return;
+}
+
+tErr = "0";
+
+if(f_stop) {
+	if(inProc.length && inPrcArgs.toSave)
+	    SYS.cntrReq(SYS.XMLNode("save").setAttr("path",this.nodePath()+"/%2fobj").setAttr("force","1"));
+}
+
+//Check for the transport change and connect
+if(tr == null || transport != transport_) {
+	tr = SYS.Transport.outAt(transport);
+	transport_ = transport;
+	if(tr) tr.start(false);
+}
+if(!tr) tErr = "1:"+tr("Output transport ''%1'' error.").replace("%1",transport);
+else {
+	//Changes writing
+	for(var iV in vars)
+		if(tErr.toInt()) break;
+		else if((tVl=this[iV].get()) != EVAL && tVl != vars[iV]) {
+			if((aTp=typeof(tVl)) == "boolean") tVl = tVl?"true":"false";
+			else if(aTp == "string") tVl = "\""+tVl+"\"";
+			data = "\"dps\":{\""+iV.slice(1)+"\":"+tVl+"}";
+			tErr = mess(7, data);
+		}
+
+	//Reading generic parameters
+	data = "";
+	if(!(tErr=mess(10,data)).toInt())
+		for(var iprm in data.dps)
+			inVal(iprm, data.dps[iprm]);
+			//SYS.messDebug("/cozy","TEST 00: "+iprm+"="+data.msg.data[iprm]);
+
+	//Call the specific preprocessing procedure
+	if(inProc.length) {
+		// Checking the builtin syntax highlight
+		if(inProc.length != inPrcLn) {
+			inPrcLn = inProc.length;
+			if(!inProc.match("<SnthHgl\\b.*>.*<\\/ *SnthHgl>","gm").length)
+				inProc = SYS.DAQ.funcSnthHgl(inPrcLng).replace(new RegExp("^","gm"),"//") + "\n\n" + inProc;
+		}
+
+		// Same calculation
+		inPrcArgs.f_frq = f_frq;
+		inPrcArgs.tErr = tErr;
+		SYS.DAQ.funcCall(inPrcLng, inPrcArgs, inProc, inPrcId);
+		tErr = inPrcArgs.tErr;
+	}
+}
+
+//Error set
+if(tErr.toInt()) {
+	if(!tr.isEVal() && tr.start()) tr.start(false);
+	if(f_err != tErr) SYS.messDebug("/tuya", tr("Error")+": "+tErr);
+}
+f_err = tErr;','',1796534836);
 CREATE TABLE IF NOT EXISTS 'Security_grp' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"USERS" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
 INSERT INTO Security_grp VALUES('DAQ','Data Acquisition','','root;RemCntr;');
 CREATE TABLE IF NOT EXISTS 'Security_user' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"uk#LONGDESCR" TEXT DEFAULT '' ,"PASS" TEXT DEFAULT '' ,"LANG" TEXT DEFAULT '' ,"PICTURE" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));

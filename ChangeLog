@@ -1,3 +1,20 @@
+2026-12-06 Roman (stable)
+- !!:LibsDB.OscadaLibs: The library tmplib_LowDevLib appended by the templates "CozyLife Smart Devices (cozylife)"
+    and "TUYA Smart Devices (tuya)" with the initial implementation.
+- !!:FIX:Tansport.SSL,Special.FLibSYS: Fixing of slight memory leakage in calculation MD5 at OpenSSL API 3.0 (>= v1.1).
+- !!!!:FIX:DAQ.OPC_UA.libOPC_UA: [BUG|PWN] Preventing of Int32 string‑length overflow in UA::iS().
+- !!:FIX:Protocol.OPC_UA: [BUG|PWN] Preventing of acception ActivateSession with empty policyId.
+- !!!!:FIX:Protocol.ModBus: [BUG|PWN] Adding of checking for length the ASCII sequence of the ASCII variant.
+- !:Protocol.HTTP: [BUG|PWN] Extending of length the authentication session number in the cookie upto 1e9 non pseudo random.
+- Protocol.UserProtocol: [BUG|PWN] Setting of missing i2s() at the error code.
+- !!!!:FIX:SYS: [BUG|PWN] Adding of locking the STask structure in taskCreate() after the thread creation and its checking.
+- !!!!:FIX:TUIS: [BUG|PWN] Prevent escaping the icons directory or truncating the extension through the requested name
+	into icoGet() and docGet().
+    Adding the "svg" image extension into icoGet().
+- !!!!:Special.FLibSYS: Adding the unified dgst() function of Message Digests
+    and the unified enc() function of Cipher encoding/decoding, both grounded on OpenSSL API 3.0 (>= v1.1).
+
+
 2026-11-14 Roman (stable)
 - !!!!: BUG|PWN and OpenSCADA announce a security partnership from which there were the last bunch of fixes.
 - FIX:LibsDB.vcaBase.wlb_Main.ElCadr: Fixing of show analog at discret signals from elements of the Graph Group.

@@ -1,7 +1,7 @@
 
 //OpenSCADA file: tuis.cpp
 /***************************************************************************
- *   Copyright (C) 2003-2024 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2003-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -85,8 +85,12 @@ string TUIS::icoGet( const string &inm, string *tp, bool retPath )
     unsigned iT = 0;
     int hd = -1;
     string rez, pathi;
-    char types[][5] = {"png", "gif", "jpg", "jpeg"};
+    char types[][5] = {"png", "gif", "jpg", "jpeg", "svg"};
 
+    //Prevent escaping the icons directory or truncating the extension through the requested name
+    if(inm.find('/') != string::npos || inm.find('\0') != string::npos) return "";
+
+    //Try all allowed types
     for(int off = 0; hd == -1 && (pathi=TSYS::strParse(SYS->icoDir(),0,";",&off)).size(); )
 	for(iT = 0; iT < sizeof(types)/5; iT++)
 	    if((hd=open((pathi+"/"+inm+"."+types[iT]).c_str(),O_RDONLY)) != -1) break;
@@ -113,11 +117,15 @@ string TUIS::docGet( const string &iinm, string *tp, unsigned opt )
 	nm = TSYS::strParse(inm, 0, "|");
     vector<string> transl;
 
+    //Prevent escaping the icons directory or truncating the extension through the requested name
+    if(inm.find('/') != string::npos || inm.find('\0') != string::npos) return "";
+
     //Find the offline document on the filesystem
     int hd = -1;
     char types[][5] = {"pdf", "html", "odt"};
     transl.push_back(""); transl.push_back(lang.size()?lang:Mess->langCode()); transl.push_back("en");
 
+    //Try all allowed types
     for(int off = 0; nm.size() && hd == -1 && (pathi=TSYS::strParse(SYS->docDir(),0,";",&off)).size(); )
 	for(iTr = 0; iTr < transl.size(); ++iTr) {
 	    for(iT = 0; iT < sizeof(types)/5; ++iT)

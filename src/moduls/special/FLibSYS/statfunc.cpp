@@ -1,7 +1,7 @@
 
 //OpenSCADA module Special.FLibSYS file: statfunc.cpp
 /***************************************************************************
- *   Copyright (C) 2005-2023 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2005-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -36,7 +36,7 @@
 #define MOD_TYPE	SSPC_ID
 #define VER_TYPE	SSPC_VER
 #define SUB_TYPE	"LIB"
-#define MOD_VER		"1.8.0"
+#define MOD_VER		"1.9.1"
 #define MOD_AUTOR	trS("Roman Savochenko")
 #define MOD_DESCR	trS("Provides a library of the system functions of the user programming area of OpenSCADA.")
 #define MOD_LICENSE	"GPL2"
@@ -122,6 +122,10 @@ void Lib::postEnable( int flag )
     reg(new CRC());
 #if HAVE_OPENSSL_SSL_H
     reg(new MD5());
+# if OPENSSL_VERSION_NUMBER >= 0x10100000L
+    reg(new dgst());
+    reg(new enc());
+# endif
 #endif
 
     // Time functions

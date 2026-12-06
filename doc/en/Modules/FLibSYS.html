@@ -11,7 +11,7 @@
 			<div class="mw-indicators">
 </div>
 			<h1 id="firstHeading" lang="en">Modules/FLibSYS</h1>
-		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/FLibSYS.html" title="Модули/FLibSYS (100% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/FLibSYS.html" title="Модулі/FLibSYS (100% translated)">Українська</a></div></div>
+		</div><div class="mw-content-ltr" dir="ltr" id="mw-content-text" lang="en"><div class="mw-pt-languages" dir="ltr" lang="en"><div class="mw-pt-languages-list autonym"><span class="mw-pt-languages-ui mw-pt-languages-selected mw-pt-progress mw-pt-progress--complete">English</span>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../ru/Modules/FLibSYS.html" title="Модули/FLibSYS (96% translated)">mRussian</a>&nbsp;• ‎<a class="mw-pt-progress mw-pt-progress--complete" href="../../uk/Modules/FLibSYS.html" title="Модулі/FLibSYS (100% translated)">Українська</a></div></div>
 <table class="wikitable">
 
 <tr>
@@ -31,7 +31,7 @@
 <td> <a href="../Modules/FLibSYS.html" title="Special:MyLanguage/Modules/FLibSYS">FLibSYS</a> </td>
 <td> System functions
 </td>
-<td> 1.8 </td>
+<td> 1.9 </td>
 <td> GPL2 </td>
 <td> spec_FLibSYS.so </td>
 <td> en,uk,ru,de </td>
@@ -84,28 +84,30 @@
 <li class="toclevel-2 tocsection-29"><a href="#String:_String_to_integer_.28str2int.29"><span class="tocnumber">3.14</span> <span class="toctext"><span>String: String to integer (str2int)</span></span></a></li>
 <li class="toclevel-2 tocsection-30"><a href="#Cyclic_Redundancy_Code_.28CRC.29"><span class="tocnumber">3.15</span> <span class="toctext"><span>Cyclic Redundancy Code (CRC)</span></span></a></li>
 <li class="toclevel-2 tocsection-31"><a href="#Message_Digest_5_.28MD5.29"><span class="tocnumber">3.16</span> <span class="toctext"><span>Message Digest 5 (MD5)</span></span></a></li>
+<li class="toclevel-2 tocsection-32"><a href="#Message_Digests_.28dgst.29"><span class="tocnumber">3.17</span> <span class="toctext"><span>Message Digests (dgst)</span></span></a></li>
+<li class="toclevel-2 tocsection-33"><a href="#Cipher_encoding.2Fdecoding_.28enc.29"><span class="tocnumber">3.18</span> <span class="toctext"><span>Cipher encoding/decoding (enc)</span></span></a></li>
 </ul>
 </li>
-<li class="toclevel-1 tocsection-32"><a href="#Functions_for_the_real_processing"><span class="tocnumber">4</span> <span class="toctext">Functions for the real processing</span></a>
+<li class="toclevel-1 tocsection-34"><a href="#Functions_for_the_real_processing"><span class="tocnumber">4</span> <span class="toctext">Functions for the real processing</span></a>
 <ul>
-<li class="toclevel-2 tocsection-33"><a href="#Float:_Split_to_the_words_.28floatSplitWord.29"><span class="tocnumber">4.1</span> <span class="toctext"><span>Float: Split to the words (floatSplitWord)</span></span></a></li>
-<li class="toclevel-2 tocsection-34"><a href="#Float:_Merge_from_the_words_.28floatMergeWord.29"><span class="tocnumber">4.2</span> <span class="toctext"><span>Float: Merge from the words (floatMergeWord)</span></span></a></li>
-<li class="toclevel-2 tocsection-35"><a href="#Float:_Extract_.28floatExtract.29"><span class="tocnumber">4.3</span> <span class="toctext"><span>Float: Extract (floatExtract)</span></span></a></li>
+<li class="toclevel-2 tocsection-35"><a href="#Float:_Split_to_the_words_.28floatSplitWord.29"><span class="tocnumber">4.1</span> <span class="toctext"><span>Float: Split to the words (floatSplitWord)</span></span></a></li>
+<li class="toclevel-2 tocsection-36"><a href="#Float:_Merge_from_the_words_.28floatMergeWord.29"><span class="tocnumber">4.2</span> <span class="toctext"><span>Float: Merge from the words (floatMergeWord)</span></span></a></li>
+<li class="toclevel-2 tocsection-37"><a href="#Float:_Extract_.28floatExtract.29"><span class="tocnumber">4.3</span> <span class="toctext"><span>Float: Extract (floatExtract)</span></span></a></li>
 </ul>
 </li>
-<li class="toclevel-1 tocsection-36"><a href="#Functions_of_archives"><span class="tocnumber">5</span> <span class="toctext">Functions of archives</span></a>
+<li class="toclevel-1 tocsection-38"><a href="#Functions_of_archives"><span class="tocnumber">5</span> <span class="toctext">Functions of archives</span></a>
 <ul>
-<li class="toclevel-2 tocsection-37"><a href="#Mess:_Get_.28messGet.29"><span class="tocnumber">5.1</span> <span class="toctext"><span>Mess: Get (messGet)</span></span></a></li>
-<li class="toclevel-2 tocsection-38"><a href="#Mess:_Put_.28messPut.29"><span class="tocnumber">5.2</span> <span class="toctext"><span>Mess: Put (messPut)</span></span></a></li>
-<li class="toclevel-2 tocsection-39"><a href="#Val:_Archive_.28vArh.29"><span class="tocnumber">5.3</span> <span class="toctext"><span>Val: Archive (vArh)</span></span></a>
+<li class="toclevel-2 tocsection-39"><a href="#Mess:_Get_.28messGet.29"><span class="tocnumber">5.1</span> <span class="toctext"><span>Mess: Get (messGet)</span></span></a></li>
+<li class="toclevel-2 tocsection-40"><a href="#Mess:_Put_.28messPut.29"><span class="tocnumber">5.2</span> <span class="toctext"><span>Mess: Put (messPut)</span></span></a></li>
+<li class="toclevel-2 tocsection-41"><a href="#Val:_Archive_.28vArh.29"><span class="tocnumber">5.3</span> <span class="toctext"><span>Val: Archive (vArh)</span></span></a>
 <ul>
-<li class="toclevel-3 tocsection-40"><a href="#VArchObj_object"><span class="tocnumber">5.3.1</span> <span class="toctext">VArchObj object</span></a></li>
+<li class="toclevel-3 tocsection-42"><a href="#VArchObj_object"><span class="tocnumber">5.3.1</span> <span class="toctext">VArchObj object</span></a></li>
 </ul>
 </li>
-<li class="toclevel-2 tocsection-41"><a href="#Val:_Archive_buffer_.28vArhBuf.29"><span class="tocnumber">5.4</span> <span class="toctext"><span>Val: Archive buffer (vArhBuf)</span></span></a></li>
+<li class="toclevel-2 tocsection-43"><a href="#Val:_Archive_buffer_.28vArhBuf.29"><span class="tocnumber">5.4</span> <span class="toctext"><span>Val: Archive buffer (vArhBuf)</span></span></a></li>
 </ul>
 </li>
-<li class="toclevel-1 tocsection-42"><a href="#User_programming_API"><span class="tocnumber">6</span> <span class="toctext">User programming API</span></a></li>
+<li class="toclevel-1 tocsection-44"><a href="#User_programming_API"><span class="tocnumber">6</span> <span class="toctext">User programming API</span></a></li>
 </ul>
 </div>
 
@@ -1237,6 +1239,99 @@ The previous notation of the function is supported also, where the reversed poly
 <td> Input </td>
 <td>
 </td></tr></table>
+<h3><span class="mw-headline" id="Message_Digests_.28dgst.29"><span class="mw-headline-number">3.17</span> <span id="dgst" title="#dgst">Message Digests (dgst)</span></span></h3>
+<p><i>Description:</i> Calculating for the Message Digests of the <i>data</i> for <i>type</i>:
+</p>
+<dl><dd> sha1, sha224, sha256, sha3-224, sha3-256, sha3-384, sha3-512, sha384, sha512, sha512-224, sha512-256, shake128, shake256, blake2b512, blake2s256, md4, md5, rmd160, sm3.<br /></dd></dl>
+<p><i>Parameters:</i>
+</p>
+<table class="wikitable">
+
+<tr>
+<th> Identifier </th>
+<th> Parameter </th>
+<th> Type </th>
+<th> Mode </th>
+<th> By defaults
+</th></tr>
+<tr>
+<td> rez </td>
+<td> Result </td>
+<td> String </td>
+<td> Return </td>
+<td>
+</td></tr>
+<tr>
+<td> data </td>
+<td> Data </td>
+<td> String </td>
+<td> Input </td>
+<td>
+</td></tr>
+<tr>
+<td> type </td>
+<td> Type </td>
+<td> String </td>
+<td> Input </td>
+<td> md5
+</td></tr></table>
+<h3><span class="mw-headline" id="Cipher_encoding.2Fdecoding_.28enc.29"><span class="mw-headline-number">3.18</span> <span id="enc" title="#enc">Cipher encoding/decoding (enc)</span></span></h3>
+<p><i>Description:</i> Cipher encoding/decoding of the <i>data</i> for <i>type</i>:
+</p>
+<dl><dd> aes-128-cbc, aes-128-ecb, aes-192-cbc, aes-192-ecb, aes-256-cbc, aes-256-ecb, aria-128-ecb, aria-128-cbc, aria-128-cfb, aria-128-cfb1, aria-128-cfb8, aria-128-ctr, aria-128-ecb, aria-128-ofb, aria-192-ecb, aria-192-cbc, aria-192-cfb, aria-192-cfb1, aria-192-cfb8, aria-192-ctr, aria-192-ecb, aria-192-ofb, aria-256-ecb, aria-256-cbc, aria-256-cfb, aria-256-cfb1, aria-256-cfb8, aria-256-ctr, aria-256-ecb, aria-256-ofb, bf-cbc, bf-cfb, bf-ecb, bf-ofb, camellia-128-cbc, camellia-128-ecb, camellia-192-cbc, camellia-192-ecb, camellia-256-cbc, camellia-256-ecb, cast5-cbc, cast5-cfb, cast5-ecb, cast5-ofb, des-cbc, des-cfb, des-ecb, des-ede, des-ofb, des-ede-cbc, des-ede-cfb, des-ede-ofb, des-ede3, des-ede3-cbc, des-ede3-cfb, des-ede3-ofb, rc2-40-cbc, rc2-64-cbc, rc2-cbc, rc2-cfb, rc2-ecb, rc2-ofb, rc4, rc4-40, seed-cbc, seed-cfb, seed-ecb, seed-ofb, sm4-cbc, sm4-cfb, sm4-ctr, sm4-ecb, sm4-ofb.<br /></dd></dl>
+<p><i>Parameters:</i>
+</p>
+<table class="wikitable">
+
+<tr>
+<th> Identifier </th>
+<th> Parameter </th>
+<th> Type </th>
+<th> Mode </th>
+<th> By defaults
+</th></tr>
+<tr>
+<td> rez </td>
+<td> Result </td>
+<td> String </td>
+<td> Return </td>
+<td>
+</td></tr>
+<tr>
+<td> data </td>
+<td> Data </td>
+<td> String </td>
+<td> Input </td>
+<td>
+</td></tr>
+<tr>
+<td> type </td>
+<td> Type </td>
+<td> String </td>
+<td> Input </td>
+<td>
+</td></tr>
+<tr>
+<td> key </td>
+<td> Key </td>
+<td> String </td>
+<td> Input </td>
+<td>
+</td></tr>
+<tr>
+<td> decrypt </td>
+<td> Decrypt </td>
+<td> Bool </td>
+<td> Input </td>
+<td> 0
+</td></tr>
+<tr>
+<td> opts </td>
+<td> Options </td>
+<td> String </td>
+<td> Input </td>
+<td>
+</td></tr></table>
 <h2><span class="mw-headline" id="Functions_for_the_real_processing"><span class="mw-headline-number">4</span> Functions for the real processing</span></h2>
 <h3><span class="mw-headline" id="Float:_Split_to_the_words_.28floatSplitWord.29"><span class="mw-headline-number">4.1</span> <span id="floatSplitWord" title="#floatSplitWord">Float: Split to the words (floatSplitWord)</span></span></h3>
 <p><i>Description:</i> Splitting the float value (4 bytes) to the two words (2 bytes).<br />
@@ -1548,5 +1643,5 @@ The previous notation of the function is supported also, where the reversed poly
 
 
 
-</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/FLibSYS/en">Modules/FLibSYS/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">November 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3075</td></tr></table></body>
+</div><table style="border-top: dotted 2px #999999; margin-top: 20pt; color: gray;" width="100%"><tr><td style="text-align: left;" width="40%"><a href="http://oscada.org/wiki/Modules/FLibSYS/en">Modules/FLibSYS/en</a> - <a href="http://oscada.org/en/main/about-the-project/licenses/">GFDL</a></td><td style="text-align: center;">December 2026</td><td style="text-align: right;" width="40%">OpenSCADA 1+r3079</td></tr></table></body>
 </html>

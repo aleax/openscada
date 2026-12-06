@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.Special.FLibSYS 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-15 20:51+0300\n"
+"POT-Creation-Date: 2026-12-06 08:22+0200\n"
 "PO-Revision-Date: 2011-07-19 20:52+0400\n"
 "Last-Translator: Irina Popkova <IrischkaPopkova@yandex.ru>\n"
 "Language-Team: German <de@li.org>\n"
@@ -358,6 +358,37 @@ msgstr "Message Digest 5 (MD5)"
 msgid "Calculating for the message Digest 5 of the <data>."
 msgstr "Berechnung für die Message Digest 5 der <Daten>."
 
+msgid "Message Digests"
+msgstr "Nachrichtenzusammenfassungen"
+
+#, c-format
+msgid ""
+"Calculating for the Message Digests of the <data> for <type>:\n"
+"%s."
+msgstr ""
+"Berechnung der Message-Digests für die <data> vom Typ <type>:\n"
+"%s."
+
+msgid "Key"
+msgstr "Schlüssel"
+
+msgid "Decrypt"
+msgstr "Entschlüsseln"
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid "Cipher encoding/decoding"
+msgstr "Verschlüsselung/Entschlüsselung"
+
+#, c-format
+msgid ""
+"Cipher encoding/decoding of the <data> for <type>:\n"
+"%s."
+msgstr ""
+"Verschlüsselung/Entschlüsselung der <data> für <type>:\n"
+"%s."
+
 msgid "Date and time string"
 msgstr "Zeile für Datum und Zeit"
 
@@ -456,8 +487,8 @@ msgid ""
 "Scheduling the time at the CRON standard, returning the planned time from "
 "the <base> time or from the current time, if the base is not specified."
 msgstr ""
-"Zeitplanung nach CRON-Standard, Rückgabe der geplanten Zeit von der <base> -"
-"Zeit oder von der aktuellen Uhrzeit, wenn die Basis nicht angegeben wird."
+"Zeitplanung nach CRON-Standard, Rückgabe der geplanten Zeit von der <base> "
+"-Zeit oder von der aktuellen Uhrzeit, wenn die Basis nicht angegeben wird."
 
 msgid "Time, seconds"
 msgstr "Zeit, Sekunden"

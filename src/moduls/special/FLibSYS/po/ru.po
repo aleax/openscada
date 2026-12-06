@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.Special.FLibSYS 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-15 20:51+0300\n"
+"POT-Creation-Date: 2026-12-06 08:22+0200\n"
 "PO-Revision-Date: 2007-10-24 18:37+0300\n"
 "Last-Translator: Roman Savochenko <roman@oscada.org>\n"
 "Language-Team: <ru@li.org>\n"
@@ -357,6 +357,35 @@ msgstr "Слепок сообщения 5 (MD5)"
 
 msgid "Calculating for the message Digest 5 of the <data>."
 msgstr "Расчёт слепка сообщения 5 для данных <data>."
+
+#, fuzzy
+msgid "Message Digests"
+msgstr "Слепок сообщения 5 (MD5)"
+
+#, fuzzy, c-format
+msgid ""
+"Calculating for the Message Digests of the <data> for <type>:\n"
+"%s."
+msgstr "Расчёт слепка сообщения 5 для данных <data>."
+
+msgid "Key"
+msgstr ""
+
+msgid "Decrypt"
+msgstr ""
+
+#, fuzzy
+msgid "Options"
+msgstr "Функции"
+
+msgid "Cipher encoding/decoding"
+msgstr ""
+
+#, c-format
+msgid ""
+"Cipher encoding/decoding of the <data> for <type>:\n"
+"%s."
+msgstr ""
 
 msgid "Date and time string"
 msgstr "Строка даты и времени"
