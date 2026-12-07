@@ -2523,19 +2523,18 @@ void TSYS::taskCreate( const string &path, int priority, void *(*start_routine)(
 
 	if(rez) throw err_sys(TError::Core_TaskCrt, _("Error %d creation a task."), rez);
 
-	//Wait for thread structure initialization finish for not detachable tasks
-	while(!(htsk.flgs&STask::Detached) && !htsk.thr) TSYS::sysSleep(1e-3); //sched_yield(); !!! don't use for hard realtime systems with high priority
-	//Wait for start status
-	for(time_t c_tm = time(NULL); !(htsk.flgs&STask::Detached) && startSt && !(*startSt); ) {
-	    if(time(NULL) >= (c_tm+wtm)) throw err_sys(_("Timeout of starting the task '%s'!"), path.c_str());
-	    sysSleep(prmWait_DL);
+	res.request(false);
+	if((ti=mTasks.find(path)) != mTasks.end()) {
+	    //Wait for thread structure initialization finish for not detachable tasks
+	    while(!(ti->second.flgs&STask::Detached) && !ti->second.thr) TSYS::sysSleep(1e-3); //sched_yield(); !!! don't use for hard realtime systems with high priority
+	    //Wait for start status
+	    for(time_t c_tm = time(NULL); !(ti->second.flgs&STask::Detached) && startSt && !(*startSt); ) {
+		if(time(NULL) >= (c_tm+wtm)) { res.release(); throw err_sys(_("Timeout of starting the task '%s'!"), path.c_str()); }
+		sysSleep(prmWait_DL);
+	    }
 	}
     } catch(TError &err) {
-	if(err.cod) {		//Remove info for pthread_create() but left for other by possible start later
-	    res.request(true);
-	    mTasks.erase(path);
-	    res.release();
-	}
+	if(err.cod) { res.request(true); mTasks.erase(path); }	//Remove info for pthread_create() but left for other by possible start later
 	throw;
     }
 }
@@ -2649,7 +2648,7 @@ void *TSYS::taskWrap( void *stas )
 	    if(s2i(sval) < SYS->nCPU()) CPU_SET(s2i(sval), &cpuset);
 	if(cpuSetOK) pthread_setaffinity_np(pthread_self(), sizeof(cpu_set_t), &cpuset);
     }
-    else if(SYS->nCPU() > 1 && (tsk->flgs & STask::Detached)) tsk->cpuSet = "NA";
+    else if(SYS->nCPU() > 1 && (tsk->flgs&STask::Detached)) tsk->cpuSet = "NA";
 #endif
 
     //Final set for init finish indicate
@@ -2681,7 +2680,7 @@ void *TSYS::taskWrap( void *stas )
     //Mark for task finish
     tsk->flgs |= STask::FinishTask;
 
-    //> Remove task object for detached
+    // Remove task object for detached
     if(tsk->flgs & STask::Detached)	SYS->taskDestroy(tsk->path, NULL);
 
     return rez;
@@ -3882,7 +3881,7 @@ void TSYS::cntrCmdProc( XMLNode *opt )
 	    ResAlloc res(taskRes, true);
 	    map<string,STask>::iterator it = mTasks.find(opt->attr("key_path"));
 	    if(it == mTasks.end()) throw err_sys(_("The task '%s' is missing."));
-	    if(it->second.flgs & STask::Detached) return;
+	    if(it->second.flgs&STask::Detached) return;
 
 	    it->second.cpuSet = TSYS::strParse(opt->text(),0,"(");
 
@@ -3910,7 +3909,7 @@ void TSYS::cntrCmdProc( XMLNode *opt )
 	    ResAlloc res(taskRes, true);
 	    map<string,STask>::iterator it = mTasks.find(opt->attr("key_path"));
 	    if(it == mTasks.end()) throw err_sys(_("The task '%s' is missing."));
-	    if(it->second.flgs & STask::Detached) return;
+	    if(it->second.flgs&STask::Detached) return;
 
 	    int tVl = vmax(0, vmin(100,s2i(opt->text())));
 	    it->second.phase = tVl;

@@ -605,17 +605,18 @@ class MD5 : public TFunction
 
 	void calc( TValFunc *val ) {
 	    string data = val->getS(1);
+	    unsigned int result_len;
 
 # if OPENSSL_VERSION_NUMBER >= 0x10100000L
 	    EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
 	    EVP_DigestInit_ex(mdctx, EVP_md5(), NULL);
 	    EVP_DigestUpdate(mdctx, (unsigned char*)data.data(), data.size());
-	    unsigned int result_len = EVP_MD_size(EVP_md5());
-	    unsigned char *result = (unsigned char *)OPENSSL_malloc(result_len);
+	    result_len = EVP_MD_size(EVP_md5());
+	    unsigned char result[result_len];
 	    EVP_DigestFinal_ex(mdctx, result, &result_len);
 	    EVP_MD_CTX_free(mdctx);
 # else
-	    unsigned int result_len = MD5_DIGEST_LENGTH;
+	    result_len = MD5_DIGEST_LENGTH;
 	    unsigned char result[result_len];
 	    ::MD5((unsigned char*)data.data(), data.size(), result);
 # endif

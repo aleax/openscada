@@ -506,7 +506,7 @@ retry:
     if(isASCII) {
 	prt = "ASCII";
 	string req = modPrt->ASCIIToData(reqst.substr(1,reqst.size()-3));
-	if(modPrt->LRC(req.substr(0,req.size()-1)) != (uint8_t)req[req.size()-1]) return false;
+	if(req.size() < 2 || modPrt->LRC(req.substr(0,req.size()-1)) != (uint8_t)req[req.size()-1]) return false;
 	node = req[0];
 	pdu = req.substr(1, req.size()-2);
     }

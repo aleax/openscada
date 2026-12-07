@@ -36,7 +36,7 @@
 #define MOD_NAME	trS("HTTP-realization")
 #define MOD_TYPE	SPRT_ID
 #define VER_TYPE	SPRT_VER
-#define MOD_VER		"3.12.1"
+#define MOD_VER		"3.12.2"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Provides support for the HTTP protocol for WWW-based user interfaces.")
 #define LICENSE		"GPL2"
@@ -312,8 +312,10 @@ int TProt::sesOpen( const string &name, const string &srcAddr, const string &use
     MtxAlloc res(authM, true);
 
     //Get free identifier
-    do{ sess_id = 1e6*((authSessTbl().size()?spaceUID():0) + (float)rand()/RAND_MAX); }
-    while(sess_id == 0 || mAuth.find(sess_id) != mAuth.end());
+    do {
+	sess_id = authSessTbl().size() ? 10000000*spaceUID() + TSYS::rand(false)%10000000	//SSRRRRRRR
+				       : TSYS::rand(false)%1000000000;				//RRRRRRRRR
+    } while(sess_id == 0 || mAuth.find(sess_id) != mAuth.end()) ;
 
     //Add new session authentification
     mAuth[sess_id] = SAuth(name, time(NULL), srcAddr, userAgent);

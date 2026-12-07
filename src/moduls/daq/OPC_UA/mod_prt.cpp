@@ -1,7 +1,7 @@
 
 //OpenSCADA module DAQ.OPC_UA file: mod_prt.cpp
 /***************************************************************************
- *   Copyright (C) 2009-2025 by Roman Savochenko, <roman@oscada.org>       *
+ *   Copyright (C) 2009-2026 by Roman Savochenko, <roman@oscada.org>       *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -443,7 +443,10 @@ uint32_t OPCEndPoint::sessActivate( int sid, uint32_t secCnl, bool check, const 
 	    stCode = OpcUa_BadUserAccessDenied;
 	else identTknW.setAttr("userAuthenticated", tVl);
     }
-    else if(policyId.size()) stCode = OpcUa_BadUserAccessDenied;
+    else if(!check ||	//On real activation (check=false) an empty or
+			//unknown policy identifier performs no authentication and must be rejected;
+			//the internal per-request re-binding check (check=true, empty token) is left to pass
+		policyId.size()) stCode = OpcUa_BadUserAccessDenied;
 
     return stCode || Server::EP::sessActivate(sid, secCnl, check, inPrtId, identTknW);
 }
