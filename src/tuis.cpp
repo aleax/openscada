@@ -117,9 +117,6 @@ string TUIS::docGet( const string &iinm, string *tp, unsigned opt )
 	nm = TSYS::strParse(inm, 0, "|");
     vector<string> transl;
 
-    //Prevent escaping the icons directory or truncating the extension through the requested name
-    if(inm.find('/') != string::npos || inm.find('\0') != string::npos) return "";
-
     //Find the offline document on the filesystem
     int hd = -1;
     char types[][5] = {"pdf", "html", "odt"};

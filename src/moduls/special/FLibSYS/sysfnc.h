@@ -635,6 +635,7 @@ class dgst : public TFunction
 	    ioAdd(new IO("rez",trS("Result"),IO::String,IO::Return));
 	    ioAdd(new IO("data",trS("Data"),IO::String,IO::Default));
 	    ioAdd(new IO("type",trS("Type"),IO::String,IO::Default,"md5"));
+	    ioAdd(new IO("hmac_key",trS("HMAC Key"),IO::String,IO::Default));
 	}
 
 	string name( )	{ return _("Message Digests"); }
@@ -659,14 +660,14 @@ class dgst : public TFunction
 #ifndef OPENSSL_NO_RMD160
 	    rez += ", rmd160";
 #endif
-	    return TSYS::strMess(_("Calculating for the Message Digests of the <data> for <type>:\n%s."), rez.c_str());
+	    return TSYS::strMess(_("Calculating for the Message Digests of the <data> for <type>, also with HMAC:\n%s."), rez.c_str());
 	}
 
 	void calc( TValFunc *val ) {
 	    string data = val->getS(1),
-		   type = val->getS(2);
+		   type = val->getS(2),
+		   hmac_key = val->getS(3);
 
-	    EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
 	    const EVP_MD *md = NULL;
 #ifndef OPENSSL_NO_BLAKE2
 	    if(strcasecmp(type.c_str(),"blake2b512") == 0)	md = EVP_blake2b512();
@@ -705,15 +706,43 @@ class dgst : public TFunction
 	    else
 # endif
 #endif
-		{ EVP_MD_CTX_free(mdctx); val->setS(0, ""); return; }
+		{ val->setS(0, ""); return; }
 
+	    if(hmac_key.size()) {
+		unsigned char result[4096];
+
+#if OPENSSL_VERSION_NUMBER >= 0x10200000L
+		size_t result_len;
+		EVP_MAC *mac = EVP_MAC_fetch(NULL, "HMAC", NULL);
+		EVP_MAC_CTX *ctx = EVP_MAC_CTX_new(mac);
+		OSSL_PARAM params[3];
+		params[0] = OSSL_PARAM_construct_utf8_string("digest", (char*)type.c_str(), 0);
+		params[1] = OSSL_PARAM_construct_end();
+		EVP_MAC_init(ctx, (unsigned char*)hmac_key.data(), hmac_key.size(), params);
+		EVP_MAC_update(ctx, (unsigned char*)data.data(), data.size());
+		EVP_MAC_final(ctx, result, &result_len, sizeof(result));
+		EVP_MAC_CTX_free(ctx);
+		EVP_MAC_free(mac);
+#else
+		unsigned int result_len;
+		HMAC_CTX *mac = HMAC_CTX_new();
+		HMAC_Init_ex(mac, (unsigned char*)hmac_key.data(), hmac_key.size(), md, NULL);
+		HMAC_Update(mac, (unsigned char*)data.data(), data.size());
+		HMAC_Final(mac, result, &result_len);
+		HMAC_CTX_free(mac);
+#endif
+		val->setS(0, string((char*)result, result_len));
+
+		return;
+	    }
+
+	    EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
 	    EVP_DigestInit_ex(mdctx, md, NULL);
-	    unsigned int result_len = EVP_MD_size(md);
 	    EVP_DigestUpdate(mdctx, (unsigned char*)data.data(), data.size());
+	    unsigned int result_len = EVP_MD_size(md);
 	    unsigned char result[result_len];
 	    EVP_DigestFinal_ex(mdctx, result, &result_len);
 	    EVP_MD_CTX_free(mdctx);
-
 	    val->setS(0, string((char*)result, result_len));
 	}
 };
@@ -730,13 +759,28 @@ class enc : public TFunction
 	    ioAdd(new IO("type",trS("Type"),IO::String,IO::Default));
 	    ioAdd(new IO("key",trS("Key"),IO::String,IO::Default));
 	    ioAdd(new IO("decrypt",trS("Decrypt"),IO::Boolean,IO::Default,"0"));
-	    ioAdd(new IO("opts",trS("Options"),IO::String,IO::Default));
+	    ioAdd(new IO("pad",trS("Add/remove padding"),IO::Boolean,IO::Default,"0"));
+	    ioAdd(new IO("IV",trS("Initial Vector"),IO::String,IO::Default));
+#if OPENSSL_VERSION_NUMBER >= 0x10200000L
+	    ioAdd(new IO("AEAD_AAD",trS("AEAD Additional Authenticated Data"),IO::String,IO::Default));
+	    ioAdd(new IO("AEAD_tag",trS("AEAD tag"),IO::String,IO::Output));
+#endif
 	}
 
 	string name( )	{ return _("Cipher encoding/decoding"); }
 	string descr( )	{
-	    string rez = "aes-128-cbc, aes-128-ecb, aes-192-cbc, aes-192-ecb, aes-256-cbc, aes-256-ecb";
-
+	    string rez = "aes-128-cbc, aes-128-ecb, aes-128-ofb, aes-128-ctr, aes-128-ccm, aes-128-gcm, aes-128-xts, aes-128-wrap";
+#ifndef OPENSSL_NO_OCB
+	    rez += ", aes-128-ocb";
+#endif
+	    rez += ", aes-192-cbc, aes-192-ecb, aes-192-ofb, aes-192-ctr, aes-192-ccm, aes-192-gcm, aes-192-wrap";
+#ifndef OPENSSL_NO_OCB
+	    rez += ", aes-192-ocb";
+#endif
+	    rez += ", aes-256-cbc, aes-256-ecb, aes-256-ofb, aes-256-ctr, aes-256-ccm, aes-256-gcm, aes-256-xts, aes-256-wrap";
+#ifndef OPENSSL_NO_OCB
+	    rez += ", aes-256-ocb";
+#endif
 #ifndef OPENSSL_NO_BF
 	    rez += ", bf-cbc, bf-cfb, bf-ecb, bf-ofb";
 #endif
@@ -770,29 +814,59 @@ class enc : public TFunction
 	    rez += ", sm4-cbc, sm4-cfb, sm4-ctr, sm4-ecb, sm4-ofb";
 # endif
 #endif
-	    return TSYS::strMess(_("Cipher encoding/decoding of the <data> for <type>:\n%s."), rez.c_str());
+	    return TSYS::strMess(_("Cipher encoding/decoding of the <data> for <type>, with padding, IV and AEAD:\n%s."), rez.c_str());
 	}
 
 	void calc( TValFunc *val ) {
 	    string mess = val->getS(1),
 		   type = val->getS(2),
-		   key = val->getS(3),
-		   opts = val->getS(5);
-	    bool decrypt = val->getB(4);
+		   key  = val->getS(3),
+		   iv   = val->getS(6);
+#if OPENSSL_VERSION_NUMBER >= 0x10200000L
+	    string aead_add = val->getS(7),
+		   aead_tag  = val->getS(8);
+#endif
+	    bool decrypt = val->getB(4),
+		 pad = val->getB(5);
 
-	    if(mess.empty()) { val->setS(0, ""); return; }
+	    if(mess.empty() || type.empty() || key.empty()) { val->setS(0, ""); return; }
 
-	    unsigned char obuf[mess.size()], *ivecb = NULL;
-
-	    int obufl = 0;
-	    EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
 	    const EVP_CIPHER *chiper = NULL;
 	    if(strcasecmp(type.c_str(),"aes-128-cbc") == 0)        chiper = EVP_aes_128_cbc();
 	    else if(strcasecmp(type.c_str(),"aes-128-ecb") == 0)   chiper = EVP_aes_128_ecb();
+	    else if(strcasecmp(type.c_str(),"aes-128-cfb") == 0)   chiper = EVP_aes_128_cfb();
+	    else if(strcasecmp(type.c_str(),"aes-128-ofb") == 0)   chiper = EVP_aes_128_ofb();
+	    else if(strcasecmp(type.c_str(),"aes-128-ctr") == 0)   chiper = EVP_aes_128_ctr();
+	    else if(strcasecmp(type.c_str(),"aes-128-ccm") == 0)   chiper = EVP_aes_128_ccm();
+	    else if(strcasecmp(type.c_str(),"aes-128-gcm") == 0)   chiper = EVP_aes_128_gcm();
+	    else if(strcasecmp(type.c_str(),"aes-128-xts") == 0)   chiper = EVP_aes_128_xts();
+	    else if(strcasecmp(type.c_str(),"aes-128-wrap") == 0)   chiper = EVP_aes_128_wrap();
+# ifndef OPENSSL_NO_OCB
+	    else if(strcasecmp(type.c_str(),"aes-128-ocb") == 0)   chiper = EVP_aes_128_ocb();
+# endif
 	    else if(strcasecmp(type.c_str(),"aes-192-cbc") == 0)   chiper = EVP_aes_192_cbc();
 	    else if(strcasecmp(type.c_str(),"aes-192-ecb") == 0)   chiper = EVP_aes_192_ecb();
+	    else if(strcasecmp(type.c_str(),"aes-192-cfb") == 0)   chiper = EVP_aes_192_cfb();
+	    else if(strcasecmp(type.c_str(),"aes-192-ofb") == 0)   chiper = EVP_aes_192_ofb();
+	    else if(strcasecmp(type.c_str(),"aes-192-ctr") == 0)   chiper = EVP_aes_192_ctr();
+	    else if(strcasecmp(type.c_str(),"aes-192-ccm") == 0)   chiper = EVP_aes_192_ccm();
+	    else if(strcasecmp(type.c_str(),"aes-192-gcm") == 0)   chiper = EVP_aes_192_gcm();
+	    else if(strcasecmp(type.c_str(),"aes-192-wrap") == 0)   chiper = EVP_aes_192_wrap();
+# ifndef OPENSSL_NO_OCB
+	    else if(strcasecmp(type.c_str(),"aes-192-ocb") == 0)   chiper = EVP_aes_192_ocb();
+# endif
 	    else if(strcasecmp(type.c_str(),"aes-256-cbc") == 0)   chiper = EVP_aes_256_cbc();
 	    else if(strcasecmp(type.c_str(),"aes-256-ecb") == 0)   chiper = EVP_aes_256_ecb();
+	    else if(strcasecmp(type.c_str(),"aes-256-cfb") == 0)   chiper = EVP_aes_256_cfb();
+	    else if(strcasecmp(type.c_str(),"aes-256-ofb") == 0)   chiper = EVP_aes_256_ofb();
+	    else if(strcasecmp(type.c_str(),"aes-256-ctr") == 0)   chiper = EVP_aes_256_ctr();
+	    else if(strcasecmp(type.c_str(),"aes-256-ccm") == 0)   chiper = EVP_aes_256_ccm();
+	    else if(strcasecmp(type.c_str(),"aes-256-gcm") == 0)   chiper = EVP_aes_256_gcm();
+	    else if(strcasecmp(type.c_str(),"aes-256-xts") == 0)   chiper = EVP_aes_256_xts();
+	    else if(strcasecmp(type.c_str(),"aes-256-wrap") == 0)   chiper = EVP_aes_256_wrap();
+# ifndef OPENSSL_NO_OCB
+	    else if(strcasecmp(type.c_str(),"aes-256-ocb") == 0)   chiper = EVP_aes_256_ocb();
+# endif
 	    else
 #ifndef OPENSSL_NO_BF
 	    if(strcasecmp(type.c_str(),"bf-cbc") == 0)		chiper = EVP_bf_cbc();
@@ -888,14 +962,41 @@ class enc : public TFunction
 	    else
 # endif
 #endif
-		{ EVP_CIPHER_CTX_free(ctx); val->setS(0, ""); return; }
+		{ val->setS(0, ""); return; }
 
-	    EVP_CipherInit(ctx, chiper, (const unsigned char*)key.c_str(), ivecb, !decrypt);
-	    EVP_CIPHER_CTX_set_padding(ctx, false);
+	    //if(key.size() < EVP_CIPHER_get_key_length(chiper) || (iv.size() && iv.size() < EVP_CIPHER_get_iv_length(chiper))) { val->setS(0, ""); return; }
+
+	    int obufl = 0, keyMaxSz = 2048;
+	    unsigned char obuf[mess.size()], keybuf[keyMaxSz], ivbuf[keyMaxSz];
+
+	    memset(&keybuf, 0, keyMaxSz); memcpy(keybuf, key.data(), vmin(keyMaxSz,key.size()));
+	    if(iv.size()) { memset(&ivbuf, 0, keyMaxSz); memcpy(ivbuf, iv.data(), vmin(keyMaxSz,iv.size())); }
+
+	    EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
+	    EVP_CipherInit(ctx, chiper, keybuf, iv.size()?ivbuf:NULL, !decrypt);
+	    EVP_CIPHER_CTX_set_padding(ctx, pad);
+#if OPENSSL_VERSION_NUMBER >= 0x10200000L
+	    if(aead_add.size()) {
+		EVP_CipherUpdate(ctx, NULL, &obufl, (const unsigned char*)aead_add.data(), aead_add.size());
+		if(!obufl) val->setS(8, aead_add="");
+	    }
+	    if(decrypt && aead_tag.size())
+		EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_SET_TAG, aead_tag.size(), (unsigned char*)aead_tag.data());
+#endif
 	    EVP_CipherUpdate(ctx, obuf, &obufl, (const unsigned char*)mess.data(), mess.size());
-	    EVP_CIPHER_CTX_free(ctx);
+	    if(EVP_CipherFinal_ex(ctx,obuf,&obufl))
+		val->setS(0, string((char*)obuf, mess.size()));
+	    else val->setS(0, "");
 
-	    val->setS(0, string((char*)obuf, mess.size()));
+#if OPENSSL_VERSION_NUMBER >= 0x10200000L
+	    if(!decrypt && (obufl=EVP_CIPHER_CTX_get_tag_length(ctx))) {
+		    unsigned char tagbuf[obufl];
+		    EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_GET_TAG, obufl, tagbuf);
+		    val->setS(8, string((char*)tagbuf, obufl));
+	    }
+#endif
+
+	    EVP_CIPHER_CTX_free(ctx);
 	}
 };
 

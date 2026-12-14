@@ -1,3 +1,17 @@
+2026-12-14 Roman (stable)
+- !!:LibsDB.OscadaLibs.tmplib_LowDevLib_io.tuya: Implementing the protocols 3.4 and 3.5.
+- !:FIX:DAQ.DAQGate: Adapting to request the data with big period of the diagrams.
+- DAQ.OPC_UA.libOPC_UA: Adding call EVP_CipherFinal_ex() after EVP_CipherUpdate();
+- !!!!:FIX:TUIS: Reverting the last changes of the function docGet() due to it can has the symbol '/'.
+- !!:Special.FLibSYS: The "Message Digests (dgst)" added in HMAC support.
+    The "Cipher encoding/decoding (enc)" added in:
+	- support ciphers aes-128-ofb, aes-128-ctr, aes-128-ccm, aes-128-gcm, aes-128-xts, aes-128-wrap,
+			  aes-192-ofb, aes-192-ctr, aes-192-ccm, aes-192-gcm, aes-192-wrap,
+			  aes-256-ofb, aes-256-ctr, aes-256-ccm, aes-256-gcm, aes-256-xts, aes-256-wrap;
+	- support the standard padding and the Initial Vector (IV);
+	- support AEAD.
+
+
 2026-12-06 Roman (stable)
 - FIX:Special.FLibSYS: Adaption dgst() and enc() for building on OpenSSL < v1.2.
 

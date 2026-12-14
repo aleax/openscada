@@ -31,7 +31,7 @@
 #define MOD_NAME	trS("Data sources gate")
 #define MOD_TYPE	SDAQ_ID
 #define VER_TYPE	SDAQ_VER
-#define MOD_VER		"2.16.0"
+#define MOD_VER		"2.16.1"
 #define AUTHORS		trS("Roman Savochenko")
 #define DESCRIPTION	trS("Allows to locate data sources of the remote OpenSCADA stations to local ones.")
 #define LICENSE		"GPL2"
@@ -1468,15 +1468,18 @@ void TMdVl::cntrCmdProc( XMLNode *opt )
 	TVal::cntrCmdProc(opt);
 
 	// To check the local archive for holes and their filling from the remote archive
-	if(ctrChkNode3(opt,"get",RWRWRW,SEC_RD) && hasArch() && s2ll(opt->attr("tm_grnd"))) {
+	int64_t bbeg, bend, bper, cbeg;
+	if(ctrChkNode3(opt,"get",RWRWRW,SEC_RD) && hasArch() && owner().owner().restDtTm() > 0 &&
+		(bbeg=s2ll(opt->attr("tm_grnd"))) &&
+		(bend=vmin(s2ll(opt->attr("tm")),TSYS::curTime()-owner().owner().restDtTm()*60*60*1000000)) > bbeg) {
+
+	    int64_t stTm = TSYS::curTime();
+
 	    string scntr, curVal;
-	    int64_t bbeg = s2ll(opt->attr("tm_grnd")),
-		    bend = s2ll(opt->attr("tm")),
-		    bper = s2ll(opt->attr("per")),
-		    cbeg;
+	    bper = s2ll(opt->attr("per"));
 	    int val_tp = s2i(opt->attr("vtp")), curPos;
 
-	    TValBuf buf((TFld::Type)val_tp, 0, bper, true, true);
+	    TValBuf buf((TFld::Type)val_tp, 0, arch().at().period(), true, true);
 
 	    // Requesting begin the remote archive and setting its earlier for the local one
 	    if((cbeg=property("beginArch",TVariant(),"DAQ").getI()) == EVAL_INT || cbeg < arch().at().begin("")) {
@@ -1493,25 +1496,12 @@ void TMdVl::cntrCmdProc( XMLNode *opt )
 		}
 	    }
 
+	    // Loading to the buffer for local data
+	    buf.clear();
+	    if(opt->text().find("<EVAL>") != string::npos) arch().at().getVals(buf, bbeg, bend);
+
 	    // Getting the archive data for filling the holes
-	    if(opt->text().find("<EVAL>") != string::npos) {
-		buf.clear();
-
-		// Loading to the buffer for local data
-		for(int v_off = 0, var_off = 0; true; ) {
-		    curVal = TSYS::strSepParse(opt->text(), 0, '\n', &v_off);
-		    if(curVal.size()) {
-			var_off = 0;
-			curPos = s2i(TSYS::strParse(curVal,0," ",&var_off,true));
-			curVal = TSYS::strParse(curVal, 0, " ", &var_off, true);
-		    }
-		    else curPos = ((bend-bbeg)/bper)+1;
-
-		    buf.setS(curVal, bbeg+curPos*bper);
-
-		    if(curPos > (bend-bbeg)/bper) break;
-		}
-
+	    if(buf.evalCnt()) {
 		// Holes processing
 		int64_t firstEval = 0, curEval = 0,
 			iend = buf.end();
@@ -1564,7 +1554,7 @@ void TMdVl::cntrCmdProc( XMLNode *opt )
 
 			    //Put a buffer part to the archive
 			    if(noEvalOk) {
-				arch().at().setVals(buf, firstEval, curEval, opt->attr("arch"));
+				arch().at().setVals(buf, firstEval, curEval, "");
 				hasFill = true;
 			    }
 			}

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenSCADA.Special.FLibSYS 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 08:22+0200\n"
+"POT-Creation-Date: 2026-12-14 18:40+0200\n"
 "PO-Revision-Date: 2011-07-19 20:52+0400\n"
 "Last-Translator: Irina Popkova <IrischkaPopkova@yandex.ru>\n"
 "Language-Team: German <de@li.org>\n"
@@ -358,15 +358,20 @@ msgstr "Message Digest 5 (MD5)"
 msgid "Calculating for the message Digest 5 of the <data>."
 msgstr "Berechnung für die Message Digest 5 der <Daten>."
 
+msgid "HMAC Key"
+msgstr "HMAC-Schlüssel"
+
 msgid "Message Digests"
 msgstr "Nachrichtenzusammenfassungen"
 
 #, c-format
 msgid ""
-"Calculating for the Message Digests of the <data> for <type>:\n"
+"Calculating for the Message Digests of the <data> for <type>, also with "
+"HMAC:\n"
 "%s."
 msgstr ""
-"Berechnung der Message-Digests für die <data> vom Typ <type>:\n"
+"Berechnung der Message-Digests für die <data> vom Typ <type>, auch mit"
+"HMAC:\n"
 "%s."
 
 msgid "Key"
@@ -375,18 +380,28 @@ msgstr "Schlüssel"
 msgid "Decrypt"
 msgstr "Entschlüsseln"
 
-msgid "Options"
-msgstr "Optionen"
+msgid "Add/remove padding"
+msgstr "Polsterung hinzufügen/entfernen"
+
+msgid "Initial Vector"
+msgstr "Anfangsvektor"
+
+msgid "AEAD Additional Authenticated Data"
+msgstr "AEAD Zusätzliche Authentifizierte Daten"
+
+msgid "AEAD tag"
+msgstr "AEAD-Tag"
 
 msgid "Cipher encoding/decoding"
 msgstr "Verschlüsselung/Entschlüsselung"
 
 #, c-format
 msgid ""
-"Cipher encoding/decoding of the <data> for <type>:\n"
+"Cipher encoding/decoding of the <data> for <type>, with padding, IV and "
+"AEAD:\n"
 "%s."
 msgstr ""
-"Verschlüsselung/Entschlüsselung der <data> für <type>:\n"
+"Verschlüsselung/Entschlüsselung der <data> für <type>, mit Polsterung, IV und AEAD:\n"
 "%s."
 
 msgid "Date and time string"

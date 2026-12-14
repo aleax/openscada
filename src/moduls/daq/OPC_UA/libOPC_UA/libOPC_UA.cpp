@@ -1226,6 +1226,7 @@ string UA::symmetricCrypt( const string &mess, const string &keySet, const strin
     EVP_CipherInit(ctx, (keySize==32)?EVP_aes_256_cbc():EVP_aes_128_cbc(), key, ivecb, encrypt);
     EVP_CIPHER_CTX_set_padding(ctx, false);
     EVP_CipherUpdate(ctx, obuf, &obufl, (const unsigned char*)mess.data(), mess.size());
+    EVP_CipherFinal_ex(ctx, obuf, &obufl);
     EVP_CIPHER_CTX_free(ctx);
 #else
     AES_KEY key;

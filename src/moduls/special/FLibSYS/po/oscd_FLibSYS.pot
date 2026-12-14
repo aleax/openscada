@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 08:22+0200\n"
+"POT-Creation-Date: 2026-12-14 18:40+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -328,12 +328,15 @@ msgstr ""
 msgid "Calculating for the message Digest 5 of the <data>."
 msgstr ""
 
+msgid "HMAC Key"
+msgstr ""
+
 msgid "Message Digests"
 msgstr ""
 
 #, c-format
 msgid ""
-"Calculating for the Message Digests of the <data> for <type>:\n"
+"Calculating for the Message Digests of the <data> for <type>, also with HMAC:\n"
 "%s."
 msgstr ""
 
@@ -343,7 +346,16 @@ msgstr ""
 msgid "Decrypt"
 msgstr ""
 
-msgid "Options"
+msgid "Add/remove padding"
+msgstr ""
+
+msgid "Initial Vector"
+msgstr ""
+
+msgid "AEAD Additional Authenticated Data"
+msgstr ""
+
+msgid "AEAD tag"
 msgstr ""
 
 msgid "Cipher encoding/decoding"
@@ -351,7 +363,7 @@ msgstr ""
 
 #, c-format
 msgid ""
-"Cipher encoding/decoding of the <data> for <type>:\n"
+"Cipher encoding/decoding of the <data> for <type>, with padding, IV and AEAD:\n"
 "%s."
 msgstr ""
 

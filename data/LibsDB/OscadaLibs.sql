@@ -18630,11 +18630,12 @@ INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','setKWh','Set Energy, KWh',2,32,''
 INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','transport','Transport',0,64,'Sockets.cozy:192.168.1.119:5555||0.2:0.1',0,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','inProc','Input procedure',0,68,'',1,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','this','Parameter Object',4,0,'0',2,'','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('tuya','transport','Transport',0,64,'Sockets.tuya:192.168.1.228:6668||0.2:0.1',0,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','transport','Transport',0,64,'Sockets.tuya:192.168.1.228:6668||2:0.2',0,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('tuya','devID','Device ID',0,64,'bfb600e0ad2c615b4bdwdx',1,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('tuya','devKey','Device Key',0,64,'h#efEa/+V_Nv~0Z`',2,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('tuya','inProc','Input procedure',0,68,'',3,'','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('tuya','this','Parameter Object',4,0,'0',4,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','this','Parameter Object',4,0,'0',5,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','conVers','Connection version',2,16,'',4,'','','','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_tests_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"FLAGS" INTEGER DEFAULT '' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_tests_io VALUES('ai_simple','val_cod','Value''s source code',1,128,'',0,'Вихідний код значення','','Исходный код значения','','');
 INSERT INTO tmplib_tests_io VALUES('ai_simple','val','Value',2,16,'0',1,'Значення','','Значение','','Вредност');
@@ -21974,7 +21975,12 @@ INSERT INTO tmplib_LowDevLib VALUES('cozylife','CozyLife Smart Devices','','Init
 
 TODO:
 - preset/known devices;
-- scanning for such devices through UDP.','',10,0,'JavaLikeCalc.JavaScript
+- scanning for such devices through UDP.','Initial implementation of support the CozyLife devices.
+
+TODO:
+- device description for parameters
+- preset/known devices;
+- scanning for such devices through UDP.',10,0,'JavaLikeCalc.JavaScript
 var tr;
 var vars;
 
@@ -22084,42 +22090,25 @@ if(tErr.toInt()) {
 	if(!tr.isEVal() && tr.start()) tr.start(false);
 	if(f_err != tErr) SYS.messDebug("/cozy", tr("Error")+": "+tErr);
 }
-f_err = tErr;','',1796534615);
-INSERT INTO tmplib_LowDevLib VALUES('tuya','TUYA Smart Devices','','Initial implementation of support the TUYA/SmartLife devices on the protocol versions < 3.4.
+f_err = tErr;','',1797263804);
+INSERT INTO tmplib_LowDevLib VALUES('tuya','TUYA Smart Devices','','Initial implementation of support the TUYA/SmartLife devices on the protocol versions 3.3, 3.4, 3,5.
 
 TODO:
-- compact version in the JSON serializer;
-- protocol versions >= 3.4;
+- device description for parameters
 - preset/known devices;
 - scanning for such devices through UDP and addessing at the Device ID.','',10,0,'JavaLikeCalc.JavaScript
-//Commands:
-//7  - set dps
-//     needs the Version header
-//	{"devId":"bfb600e0ad2c615b4bdwdx","uid":"bfb600e0ad2c615b4bdwdx","t":"1795940677","dps":{"1":true}}
-//10 - monitor/read all dps''
-//	{"gwId":"bfb600e0ad2c615b4bdwdx","devId":"bfb600e0ad2c615b4bdwdx","uid":"bfb600e0ad2c615b4bdwdx","t":"1796323131"}
-//-------------
-//Known dps'' (see devices.json)
-//"1" - On/Off (true)
-//"9" - countdown, s (0)
-//"17" - 0.005kWh x0.001 (5)
-//"18" - mA (127)
-//"19" - W x0.1 (155)
-//"20" - Voltage x0.1 (2141)
-//"21":1
-//"22":549
-//"23":26256
-//"24":14300
-//"25":1456
-//"26":0
-
 var tr;
 var vars;
+var reqSeq = 1;
+var sesKey = null;
 
-//Forming of the message and placing its to the output buffer
+//Requesting the device for version 3.3 at the command <com> and the <data> with its replacing by recived one.
+//Returns an error message with an error code or zero code at no error
 //  Commands: 10-monitor, 7-writing
-function mess( com, data ) {
+function mess33( com, data ) {
 	if(com == null || data == null) return "10:"+tr("Wrong requesting data");
+	if(com == 1) com = 10;
+	else if(com == 2) com = 7;
 
 	//Form the request
 	req = "{";
@@ -22129,19 +22118,14 @@ function mess( com, data ) {
 	req += "}";
 	SYS.messDebug("/tuya","Request: "+req);
 
-	//Padding
+	//Encripting padded + the v3.3 header at writing
 	padLen = 16 - req.length%16;
 	for(iP = 0; iP < padLen; iP++) req += SYS.strFromCharCode(padLen);
-
-	//Encripting
 	req = Special.FLibSYS.enc(req, "aes-128-ecb", devKey);
-
-	//Version 3.3
 	if(com == 7) req = "3.3" + SYS.strEncode("000000000000000000000000") + req;
 
-	//TUYA header
-	req = SYS.strFromCharUTF("UTF-32BE",0x55AA,1,com,req.length+8) + req;
-	//TUYA tail with CRC32
+	//TUYA header + tail with CRC32
+	req = SYS.strFromCharUTF("UTF-32BE",0x55AA,reqSeq++,com,req.length+8) + req;
 	req += SYS.strFromCharUTF("UTF-32BE", Special.FLibSYS.CRC(req,32,0x04C11DB7,-1,true,true,-1), 0xAA55);
 
 	//Requesting
@@ -22159,16 +22143,12 @@ function mess( com, data ) {
 	cmd = req.charCodeAt(8,"UTF-32BE");
 	retCode = req.charCodeAt(18,"UTF-32BE");
 
-	//Removing the TUYA tail and header
+	//Removing the TUYA tail, header and the version 3.x header
 	req = req.slice(20,-8);
-
-	//Removing the version 3.x header
 	if(com == 7) req = req.slice(15);
 
-	//Decripting
+	//Decripting with removing the padding 
 	req = Special.FLibSYS.enc(req, "aes-128-ecb", devKey, true);
-
-	//Unpadding
 	if((padLen=req.charCodeAt(req.length-1)) < 0 || padLen > 16) return "3:"+tr("Wrong padding");
 
 	data = SYS.str2obj(req.slice(0,-padLen));
@@ -22178,6 +22158,217 @@ function mess( com, data ) {
 	//if(data.devId != devID || data.t != reqTm) return "4:"+tr("Not my response");
 
 	return "0";
+}
+
+//Requesting the device for version 3.4 at the command <com> and the <data> with its replacing by recived one.
+//Returns an error message with an error code or zero code at no error
+//  Commands: 16-monitor, ?-writing
+function mess34( com, data ) {
+	if(com == null || data == null) return "10:"+tr("Wrong requesting data");
+	if(com == 1) com = 16;
+	else if(com == 2) com = 7;
+
+	if(sesKey == null) {
+		//Key obtaining
+		//----------------------
+		locaNonce = Special.FLibSYS.dgst(SYS.strDecode(rand(1e6).toString()), "sha1").slice(0,16);
+		req = locaNonce;
+
+		//Encripting with padding
+		padLen = 16 - req.length%16;
+		for(iP = 0; iP < padLen; iP++) req += SYS.strFromCharCode(padLen);
+		req = Special.FLibSYS.enc(req, "aes-128-ecb", devKey);
+
+		//TUYA header + tail with SHA256
+		req = SYS.strFromCharUTF("UTF-32BE",0x55AA,reqSeq++,3,req.length+36) + req;
+		req += Special.FLibSYS.dgst(req, "sha256", devKey) + "\x00\x00\xAA\x55";
+
+		//Requesting
+		req = tr.messIO(req);
+		if(!req.length)	return "1:"+tr("No response");
+		if(req.length < 20) return "2:"+tr("No header received");
+		if(req.charCodeAt(0,"UTF-32BE") != 0x55AA) return "2:"+tr("Wrong prefix");
+		while(req.length < (req.charCodeAt(12,"UTF-32BE")+16) && (trez=tr.messIO("")).length) req += trez;
+		if(req.length < (req.charCodeAt(12,"UTF-32BE")+16)) return "1:"+tr("Not whole package");
+		if(req.slice(-36,-4) != Special.FLibSYS.dgst(req.slice(0,-36),"sha256",devKey))
+			return "2:"+tr("CRC error");
+
+		respSeq = req.charCodeAt(4,"UTF-32BE");
+		respCmd = req.charCodeAt(8,"UTF-32BE");
+		retCode = req.charCodeAt(18,"UTF-32BE");
+
+		//Removing the TUYA tail and header
+		req = req.slice(20,-36);
+
+		//Decripting with removing padding
+		req = Special.FLibSYS.enc(req, "aes-128-ecb", devKey, true);
+		if((padLen=req.charCodeAt(req.length-1)) < 0 || padLen > 16) return "3:"+tr("Wrong padding");
+		req = req.slice(0,-padLen);
+
+		remNonce = req.slice(0,16);
+
+		if(req.slice(16) != Special.FLibSYS.dgst(locaNonce,"sha256",devKey))
+			return "3:"+tr("HMAC local nonce error");
+
+		req = Special.FLibSYS.dgst(remNonce,"sha256",devKey);
+
+		//Encripting with padding
+		padLen = 16 - req.length%16;
+		for(iP = 0; iP < padLen; iP++) req += SYS.strFromCharCode(padLen);
+		req = Special.FLibSYS.enc(req, "aes-128-ecb", devKey);
+
+		//TUYA header + tail with SHA256
+		req = SYS.strFromCharUTF("UTF-32BE",0x55AA,reqSeq++,5,req.length+36) + req;
+		req += Special.FLibSYS.dgst(req, "sha256", devKey) + "\x00\x00\xAA\x55";
+
+		tr.messIO(req, 0, 0);	//Just send
+
+		for(sesKey = "", iB = 0; iB < remNonce.length; iB++)
+			sesKey += SYS.strFromCharCode(remNonce.charCodeAt(iB)^locaNonce.charCodeAt(iB));
+		sesKey = Special.FLibSYS.enc(sesKey, "aes-128-ecb", devKey);
+	}
+
+	//Main data request
+	//-----------------
+	//Form the request
+	req = "{";
+	if(data.length) req += "," + data;
+	req += "}";
+	SYS.messDebug("/testTuya","Request: "+req);
+
+	//Encripting with padding
+	padLen = 16 - req.length%16;
+	for(iP = 0; iP < padLen; iP++) req += SYS.strFromCharCode(padLen);
+	req = Special.FLibSYS.enc(req, "aes-128-ecb", sesKey);
+
+	//TUYA header + tail with SHA256
+	req = SYS.strFromCharUTF("UTF-32BE",0x55AA,reqSeq++,com,req.length+36) + req;
+	req += Special.FLibSYS.dgst(req, "sha256", sesKey) + "\x00\x00\xAA\x55";
+
+	//Requesting
+	req = tr.messIO(req);
+	if(!req.length)	return "1:"+tr("No response");
+	if(req.length < 20) return "2:"+tr("No header received");
+	if(req.charCodeAt(0,"UTF-32BE") != 0x55AA) return "2:"+tr("Wrong prefix");
+	while(req.length < (req.charCodeAt(12,"UTF-32BE")+16) && (trez=tr.messIO("")).length) req += trez;
+	if(req.length < (req.charCodeAt(12,"UTF-32BE")+16)) return "1:"+tr("Not whole package");
+
+	respSeq = req.charCodeAt(4,"UTF-32BE");
+	respCmd = req.charCodeAt(8,"UTF-32BE");
+	retCode = req.charCodeAt(18,"UTF-32BE");
+
+	if(req.slice(-36,-4) != Special.FLibSYS.dgst(req.slice(0,-36),"sha256",sesKey))
+		return "2:"+tr("CRC error");
+
+	//Removing the TUYA tail and header
+	req = req.slice(20,-36);
+
+	//Decripting with removing padding
+	req = Special.FLibSYS.enc(req, "aes-128-ecb", sesKey, true);
+	if((padLen=req.charCodeAt(req.length-1)) < 0 || padLen > 16) return "3:"+tr("Wrong padding");
+	data = SYS.str2obj(req.slice(0,-padLen));
+
+	return "0";
+}
+
+//Requesting the device for version 3.5 at the command <com> and the <data> with its replacing by recived one.
+//Returns an error message with an error code or zero code at no error
+//  Commands: 16-monitor, ?-writing
+function mess35( com, data ) {
+	if(com == null || data == null) return "10:"+tr("Wrong requesting data");
+	if(com == 1) com = 16;
+	else if(com == 2) com = 7;
+
+	if(sesKey == null) {
+		locaNonce = Special.FLibSYS.dgst(SYS.strDecode(rand(1e6).toString()),"sha1").slice(0,16);
+		iv = Special.FLibSYS.dgst(SYS.strDecode(rand(1e6).toString()),"sha1").slice(0,12);
+		req = locaNonce;
+
+		//Encripting
+		mHdr = SYS.strFromCharUTF("UTF-32BE",0x6699)+"\x00\x00"+SYS.strFromCharUTF("UTF-32BE",reqSeq++,3,req.length+28);
+		var atag;
+		req = mHdr + iv + Special.FLibSYS.enc(req,"aes-128-gcm",devKey,false,false,iv,mHdr.slice(4),atag) + atag + "\x00\x00\x99\x66";
+
+		//Requesting
+		req = tr.messIO(req);
+		if(!req.length)	return "1:"+tr("No response");
+		if(req.length < 20) return "2:"+tr("No header received");
+		if(req.charCodeAt(0,"UTF-32BE") != 0x6699) return "2:"+tr("Wrong prefix");
+		while(req.length < (req.charCodeAt(14,"UTF-32BE")+16) && (trez=tr.messIO("")).length) req += trez;
+		if(req.length < (req.charCodeAt(14,"UTF-32BE")+16)) return "1:"+tr("Not whole package");
+		mHdr = req.slice(0,18);
+		req = Special.FLibSYS.enc(req.slice(18+12,-20), "aes-128-gcm", devKey, true, false, req.slice(18,18+12), mHdr.slice(4), req.slice(-20,-4));
+
+		respSeq = mHdr.charCodeAt(6,"UTF-32BE");
+		respCmd = mHdr.charCodeAt(10,"UTF-32BE");
+		retCode = req.charCodeAt(0,"UTF-32BE");
+
+		//Removing the retcode
+		req = req.slice(4);
+
+		remNonce = req.slice(0,16);
+
+		if(req.slice(16) != Special.FLibSYS.dgst(locaNonce,"sha256",devKey))
+			return "3:"+tr("HMAC local nonce error");
+
+		req = Special.FLibSYS.dgst(remNonce,"sha256",devKey);
+
+		//Encripting
+		mHdr = SYS.strFromCharUTF("UTF-32BE",0x6699)+"\x00\x00"+SYS.strFromCharUTF("UTF-32BE",reqSeq++,5,req.length+28);
+		var atag;
+		req = mHdr + iv + Special.FLibSYS.enc(req,"aes-128-gcm",devKey,false,false,iv,mHdr.slice(4),atag) + atag + "\x00\x00\x99\x66";
+
+		tr.messIO(req, 0, 0);	//Just send
+
+		for(sesKey = "", iB = 0; iB < remNonce.length; iB++)
+			sesKey += SYS.strFromCharCode(remNonce.charCodeAt(iB)^locaNonce.charCodeAt(iB));
+
+		sesKey = Special.FLibSYS.enc(sesKey, "aes-128-gcm", devKey, false, false, locaNonce.slice(0,12));
+	}
+
+	//Main data request
+	//-----------------
+	//Form the request
+	req = "{";
+	if(data.length) req += "," + data;
+	req += "}";
+	SYS.messDebug("/testTuya","Request: "+req);
+
+	//Encripting
+	mHdr = SYS.strFromCharUTF("UTF-32BE",0x6699)+"\x00\x00"+SYS.strFromCharUTF("UTF-32BE",reqSeq++,com,req.length+28);
+	var atag;
+	req = mHdr + iv + Special.FLibSYS.enc(req,"aes-128-gcm",sesKey,false,false,iv,mHdr.slice(4),atag) + atag + "\x00\x00\x99\x66";
+
+	//Requesting
+	req = tr.messIO(req);
+	if(!req.length)	return "1:"+tr("No response");
+	if(req.length < 20) return "2:"+tr("No header received");
+	if(req.charCodeAt(0,"UTF-32BE") != 0x6699) return "2:"+tr("Wrong prefix");
+	while(req.length < (req.charCodeAt(14,"UTF-32BE")+16) && (trez=tr.messIO("")).length) req += trez;
+	if(req.length < (req.charCodeAt(14,"UTF-32BE")+16)) return "1:"+tr("Not whole package");
+	mHdr = req.slice(0,18);
+	req = Special.FLibSYS.enc(req.slice(18+12,-20), "aes-128-gcm", sesKey, true, false, req.slice(18,18+12), mHdr.slice(4), req.slice(-20,-4));
+
+	respSeq = mHdr.charCodeAt(6,"UTF-32BE");
+	respCmd = mHdr.charCodeAt(10,"UTF-32BE");
+	retCode = req.charCodeAt(0,"UTF-32BE");
+
+	data =  SYS.str2obj(req.slice(4));
+
+	return "0";
+}
+
+//Requesting the device with trying for all known versions at the command <com> and the <data> with its replacing by recived one.
+//Returns an error message with an error code or zero code at no error
+//  Commands: 1-monitor
+//, 7-writing
+function mess( com, data ) {
+	rez = "1:Initial error";
+	if(rez.toInt() && (conVers == 0 || conVers <= 3.3) && !(rez=mess33(com,data)).toInt()) conVers = 3.3;
+	if(rez.toInt() && (conVers == 0 || conVers == 3.4) && !(rez=mess34(com,data)).toInt()) conVers = 3.4;
+	if(rez.toInt() && (conVers == 0 || conVers == 3.5) && !(rez=mess35(com,data)).toInt()) conVers = 3.5;
+
+	return rez;
 }
 
 function inVal( aId, aVal ) {
@@ -22194,7 +22385,9 @@ function inVal( aId, aVal ) {
 }
 
 if(f_start) {
-	transport_ = "", tr = EVAL;
+	conVers = 0, reqSeq = 1, sesKey = null;
+
+	transport_ = "", devID_ = devID, devKey_ = devKey, tr = EVAL;
 	vars = new Object();
 
 	//Prepare data for preprocessing
@@ -22222,7 +22415,10 @@ if(tr == null || transport != transport_) {
 	tr = SYS.Transport.outAt(transport);
 	transport_ = transport;
 	if(tr) tr.start(false);
+	conVers = 0, reqSeq = 1, sesKey = null;
 }
+if(devID_ != devID)	{ devID_ = devID; if(tr) tr.start(false); conVers = 0, reqSeq = 1, sesKey = null; }
+if(devKey_ != devKey)	{ devKey_ = devKey; if(tr) tr.start(false); conVers = 0, reqSeq = 1, sesKey = null; }
 if(!tr) tErr = "1:"+tr("Output transport ''%1'' error.").replace("%1",transport);
 else {
 	//Changes writing
@@ -22232,12 +22428,12 @@ else {
 			if((aTp=typeof(tVl)) == "boolean") tVl = tVl?"true":"false";
 			else if(aTp == "string") tVl = "\""+tVl+"\"";
 			data = "\"dps\":{\""+iV.slice(1)+"\":"+tVl+"}";
-			tErr = mess(7, data);
+			tErr = mess(2, data);
 		}
 
 	//Reading generic parameters
 	data = "";
-	if(!(tErr=mess(10,data)).toInt())
+	if(!(tErr=mess(1,data)).toInt())
 		for(var iprm in data.dps)
 			inVal(iprm, data.dps[iprm]);
 			//SYS.messDebug("/cozy","TEST 00: "+iprm+"="+data.msg.data[iprm]);
@@ -22264,7 +22460,7 @@ if(tErr.toInt()) {
 	if(!tr.isEVal() && tr.start()) tr.start(false);
 	if(f_err != tErr) SYS.messDebug("/tuya", tr("Error")+": "+tErr);
 }
-f_err = tErr;','',1796534836);
+f_err = tErr;','',1797264341);
 CREATE TABLE IF NOT EXISTS 'Security_grp' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"USERS" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
 INSERT INTO Security_grp VALUES('DAQ','Data Acquisition','','root;RemCntr;');
 CREATE TABLE IF NOT EXISTS 'Security_user' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"uk#LONGDESCR" TEXT DEFAULT '' ,"PASS" TEXT DEFAULT '' ,"LANG" TEXT DEFAULT '' ,"PICTURE" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
