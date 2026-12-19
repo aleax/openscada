@@ -1,3 +1,8 @@
+2026-12-19 Roman 0.9.9.6
+- DAQ.OPC_UA.libOPC_UA: Adding call EVP_CipherFinal_ex() after EVP_CipherUpdate().
+- !!!!:FIX:TUIS: Reverting the last changes of the function docGet() due to it can has the symbol '/'.
+
+
 2026-12-07 Roman 0.9.9.5
 - !!:FIX:Tansport.SSL,Special.FLibSYS: Fixing of slight memory leakage in calculation MD5 at OpenSSL API 3.0 (>= v1.1).
 - !!!!:FIX:DAQ.OPC_UA.libOPC_UA: [BUG|PWN] Preventing of Int32 string‑length overflow in UA::iS().

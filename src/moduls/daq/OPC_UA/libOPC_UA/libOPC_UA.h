@@ -3,7 +3,7 @@
 /********************************************************************************
  *   Copyright (C) 2009-2026 by Roman Savochenko, <roman@oscada.org>		*
  *										*
- *   Version: 2.3.2								*
+ *   Version: 2.3.3								*
  *	* fixes.
  *   Version: 2.3.1								*
  *	* implementing UserName authentication on the Server side.		*
