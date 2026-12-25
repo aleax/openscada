@@ -1147,9 +1147,9 @@ Reg *Func::cdExtFnc( int f_id, int p_cnt, bool proc, Reg *f_r )
 		break;
 
 	//Check IO and parameters count
-	if(p_cnt > mFncs[f_id].at().ioSize()-ret_ok)
+	/*if(p_cnt > (mFncs[f_id].at().ioSize()-ret_ok))
 	    throw TError(nodePath().c_str(), _("More than %d(%d) parameters are specified for the function '%s'"),
-		(mFncs[f_id].at().ioSize()-ret_ok), p_cnt, mFncs[f_id].at().id().c_str());
+		(mFncs[f_id].at().ioSize()-ret_ok), p_cnt, mFncs[f_id].at().id().c_str());*/
 
 	//Check the present return for fuction
 	if(!proc && !ret_ok)

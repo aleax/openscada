@@ -1,7 +1,18 @@
+2026-12-25 Roman (stable)
+- !!:LibsDB.OscadaLibs.tmplib_LowDevLib: tuya,cozylife: Implementing support the preset maps, the Enum type,
+	writing with scale, 
+    !!:tuya: Direct pointing the connection version, EVAL setting at no connection for no battery powered devices,
+	writing for 3.4 and 3.5 connection versions.
+- DAQ.JavaLikeCalc: Allow static linking of the library functions with spare parameters.
+- !!!!:FIX:TUIS: [BUG|PWN] Prevent escaping the documents directory or truncating the extension through the requested name
+	into docGet().
+- FIX:Special.FLibSYS.dgst: Fixing "sha256" call on OpenSSL < 1.2.
+
+
 2026-12-14 Roman (stable)
-- !!:LibsDB.OscadaLibs.tmplib_LowDevLib_io.tuya: Implementing the protocols 3.4 and 3.5.
+- !!:LibsDB.OscadaLibs.tmplib_LowDevLib.tuya: Implementing the protocols 3.4 and 3.5.
 - !:FIX:DAQ.DAQGate: Adapting to request the data with big period of the diagrams.
-- DAQ.OPC_UA.libOPC_UA: Adding call EVP_CipherFinal_ex() after EVP_CipherUpdate();
+- DAQ.OPC_UA.libOPC_UA: Adding call EVP_CipherFinal_ex() after EVP_CipherUpdate().
 - !!!!:FIX:TUIS: Reverting the last changes of the function docGet() due to it can has the symbol '/'.
 - !!:Special.FLibSYS: The "Message Digests (dgst)" added in HMAC support.
     The "Cipher encoding/decoding (enc)" added in:

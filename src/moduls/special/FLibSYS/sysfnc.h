@@ -690,8 +690,9 @@ class dgst : public TFunction
 	    else if(strcasecmp(type.c_str(),"sha224") == 0)	md = EVP_sha224();
 	    else if(strcasecmp(type.c_str(),"sha256") == 0)	md = EVP_sha256();
 	    else if(strcasecmp(type.c_str(),"sha384") == 0)	md = EVP_sha384();
+	    else
 #if OPENSSL_VERSION_NUMBER >= 0x10200000L
-	    else if(strcasecmp(type.c_str(),"sha3-224") == 0)	md = EVP_sha3_224();
+	    if(strcasecmp(type.c_str(),"sha3-224") == 0)	md = EVP_sha3_224();
 	    else if(strcasecmp(type.c_str(),"sha3-256") == 0)	md = EVP_sha3_256();
 	    else if(strcasecmp(type.c_str(),"sha3-384") == 0)	md = EVP_sha3_384();
 	    else if(strcasecmp(type.c_str(),"sha3-512") == 0)	md = EVP_sha3_512();

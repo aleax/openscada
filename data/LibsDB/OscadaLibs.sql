@@ -18628,14 +18628,68 @@ INSERT INTO tmplib_LowDevLib_io VALUES('1W','adapterS','Type of the detected ada
 INSERT INTO tmplib_LowDevLib_io VALUES('1W','tr','Вихідний транспорт',4,1,'',9,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('S1BP','setKWh','Set Energy, KWh',2,32,'',7,'Встановити Енергію, кВтГодин','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','transport','Transport',0,64,'Sockets.cozy:192.168.1.119:5555||0.2:0.1',0,'','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','inProc','Input procedure',0,68,'',1,'','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','this','Parameter Object',4,0,'0',2,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','inProc','Input procedure',0,68,'',2,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','this','Parameter Object',4,0,'0',4,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('tuya','transport','Transport',0,64,'Sockets.tuya:192.168.1.228:6668||2:0.2',0,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('tuya','devID','Device ID',0,64,'bfb600e0ad2c615b4bdwdx',1,'','','','','');
 INSERT INTO tmplib_LowDevLib_io VALUES('tuya','devKey','Device Key',0,64,'h#efEa/+V_Nv~0Z`',2,'','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('tuya','inProc','Input procedure',0,68,'',3,'','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('tuya','this','Parameter Object',4,0,'0',5,'','','','','');
-INSERT INTO tmplib_LowDevLib_io VALUES('tuya','conVers','Connection version',2,16,'',4,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','inProc','Input procedure',0,68,'',5,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','this','Parameter Object',4,0,'0',8,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','conVers','Connection version',2,40,'0
+0;3.3;3.4;3.5
+Check;3.3;3.4;3.5',7,'','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','prmMap','Parameters map',4,32,'',6,'Parameters map','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','prmPresetMaps','Preset maps',0,68,'{
+"cz": {
+  "name": "Electricity",
+  "1": { "code": "Switch", "type": "Boolean", "wr": 1 },
+  "9": { "code": "Countdown", "type": "Integer", "values": { "unit": "s", "min": 0, "max": 360000, "scale": 0, "step": 1 } },
+  "17": { "code": "add_ele", "type": "Integer", "values": { "unit": "kwh", "min": 0, "max": 50000, "scale": 3, "step": 100 } },
+  "18":{ "code": "Current", "type": "Integer", "values": { "unit": "A", "min": 0, "max": 30000, "scale": 3, "step": 1 } },
+  "19":{ "code": "Power", "type": "Integer", "values": { "unit": "W", "min": 0, "max": 50000, "scale": 1, "step": 1 } },
+  "20": { "code": "Voltage", "type": "Integer", "values": { "unit": "V", "min": 0, "max": 5000, "scale": 1, "step": 1 } }
+  "22": { "code": "voltage_coe", "type": "Integer", "values": { "min": 0, "max": 1000000, "scale": 0, "step": 1 } },
+  "23": { "code": "electric_coe", "type": "Integer", "values": { "min": 0, "max": 1000000, "scale": 0, "step": 1} },
+  "24": { "code": "power_coe", "type": "Integer", "values": { "min": 0, "max": 1000000, "scale": 0, "step": 1 } },
+  "25": { "code": "electricity_coe", "type": "Integer", "values": { "min": 0, "max": 1000000, "scale": 0, "step": 1 } },
+  "26": { "code": "Fault", "type": "Bitmap", "values": { "label": [ "ov_cr" ] } }
+  "131": { "code": "On", "type": "Enum", "wr": 1, "values": { "range": [ "close", "open", "auto" ] }  },
+},
+"wsdcg": {
+  "name": "TH",
+  "1": { "code": "Temperature", "type": "Integer", "values": { "unit": "\u00b0C", "min": -200, "max": 600, "scale": 1, "step": 1 } },
+  "2": { "code": "Humidity", "type": "Integer", "values": { "unit": "%", "min": 0, "max": 100, "scale": 0, "step": 1 } },
+  "4": { "code": "Battery charge", "type": "Integer", "values": { "unit": "%", "min": 0, "max": 100, "scale": 0, "step": 1 } },
+  "9": { "code": "Temp unit convert", "type": "Enum", "values": { "range": [ "c", "f" ] } },
+  "10": { "code": "Set maximum temp.", "type": "Integer", "wr": 1, "values": { "unit": "\u00b0C", "min": -200, "max": 600, "scale": 1, "step": 1 } },
+  "11": { "code": "Set minimum temp.", "type": "Integer", "wr": 1, "values": { "unit": "\u00b0C", "min": -200, "max": 600, "scale": 1, "step": 1 } },
+  "12": { "code": "Set maximum hum.", "type": "Integer", "wr": 1, "values": { "unit": "%", "min": 0, "max": 100, "scale": 0, "step": 1 } },
+  "13": { "code": "Set minimum hum.", "type": "Integer", "wr": 1, "values": { "unit": "%", "min": 0, "max": 100, "scale": 0, "step": 1 } },
+  "14": { "code": "Alarm temp.", "type": "Enum", "values": { "range": [ "loweralarm", "upperalarm", "cancel" ] } },
+  "15": { "code": "Alarm hum.", "type": "Enum", "values": { "range": [ "loweralarm", "upperalarm", "cancel" ] } },
+  "19": { "code": "Sensitivity temp.", "type": "Integer", "values": { "unit": "\u00b0C", "min": 3, "max": 20, "scale": 1, "step": 1 } },
+  "20": { "code": "Sensitivity hum.", "type": "Integer", "values": { "unit": "%", "min": 3, "max": 20, "scale": 0, "step": 1 } }
+},
+"mcs": {
+  "name": "Alarm",
+  "1": { "code": "Alarm state", "type": "Boolean", "values": {} },
+  "2": { "code": "Battery charge", "type": "Integer", "values": { "unit": "%", "min": 0, "max": 100, "scale": 0, "step": 1 } }
+}
+}',4,'Preset maps','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','prmPresetMaps','Preset maps',0,68,'{
+"cz": {
+  "name": "LED RGB",
+  "1": { "code": "Switch", "type": "Boolean", "wr": 1 },
+  "3": { "code": "Coldity", "type": "Integer", "wr": 1, "values": { "unit": "%", "min": 0, "max": 1000, "scale": 1, "step": 1 } },
+  "4": { "code": "Light", "type": "Integer", "wr": 1, "values": { "unit": "%", "min": 0, "max": 1000, "scale": 1, "step": 1 } },
+  "5": { "code": "Hue", "type": "Integer", "wr": 1, "values": { "unit": "%", "min": 0, "max": 1000, "scale": 1, "step": 1 } },
+  "6": { "code": "Contrast", "type": "Integer", "wr": 1, "values": { "unit": "%", "min": 0, "max": 1000, "scale": 1, "step": 1 } },
+}
+}',1,'Preset maps','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('cozylife','prmMap','Parameters map',4,32,'',3,'Parameters map','','','','');
+INSERT INTO tmplib_LowDevLib_io VALUES('tuya','batPower','Battery powered
+Do not set in EVAL at no connection.',3,64,'0',3,'Battery powered
+Do not set in EVAL at no connection.','','','','');
 CREATE TABLE IF NOT EXISTS 'tmplib_tests_io' ("TMPL_ID" TEXT DEFAULT '' ,"ID" TEXT DEFAULT '' ,"NAME" TEXT DEFAULT '' ,"TYPE" INTEGER DEFAULT '' ,"FLAGS" INTEGER DEFAULT '' ,"VALUE" TEXT DEFAULT '' ,"POS" INTEGER DEFAULT '' ,"uk#NAME" TEXT DEFAULT '' ,"uk#VALUE" TEXT DEFAULT '' ,"ru#NAME" TEXT DEFAULT '' ,"ru#VALUE" TEXT DEFAULT '' ,"sr#NAME" TEXT DEFAULT '' , PRIMARY KEY ("TMPL_ID","ID"));
 INSERT INTO tmplib_tests_io VALUES('ai_simple','val_cod','Value''s source code',1,128,'',0,'Вихідний код значення','','Исходный код значения','','');
 INSERT INTO tmplib_tests_io VALUES('ai_simple','val','Value',2,16,'0',1,'Значення','','Значение','','Вредност');
@@ -21974,15 +22028,10 @@ f_err = tErr;','',1780385144);
 INSERT INTO tmplib_LowDevLib VALUES('cozylife','CozyLife Smart Devices','','Initial implementation of support the CozyLife devices.
 
 TODO:
-- preset/known devices;
-- scanning for such devices through UDP.','Initial implementation of support the CozyLife devices.
-
-TODO:
-- device description for parameters
-- preset/known devices;
-- scanning for such devices through UDP.',10,0,'JavaLikeCalc.JavaScript
+- scanning for such devices through UDP.','',10,0,'JavaLikeCalc.JavaScript
 var tr;
 var vars;
+var prmPresetMapsObj;
 
 //Forming of the message and placing its to the output buffer
 //  Commands: 2-reading, 3-writing
@@ -22008,19 +22057,39 @@ function mess( com, data ) {
 }
 
 function inVal( aId, aVal ) {
+	if((pObj=prmMap[aId]) != null) {
+		aNm = pObj.code;
+		if(pObj.values.unit != null) aNm += ", "+pObj.values.unit;
+	}
+	else aNm = "Property " + aId;
 	aId = "p"+aId;
+
 	if((aO=this[aId]) == null) {
-		if((aTp=typeof(aVal)) == "real") ;
+		selVals = "";
+		if(pObj != null && (pObj.type == "enum" || pObj.type == "Enum")) {
+			aTp = "string|sel";
+			for(iVl = 0; iVl < pObj.values.range.length; iVl++)
+				selVals += (selVals.length?";":"") + pObj.values.range[iVl];
+		}
+		else if((aTp=typeof(aVal)) == "real") ;
 		else if(aTp == "int") aTp = "integer";
+		else if(aTp == "boolean") aTp = "boolean";
 		else aTp = "string";
-		this.attrAdd(aId, "Property "+aId, aTp);
+
+		if(pObj != null) {
+			if(pObj.values.scale != null && pObj.values.scale > 0)	aTp = "real";
+			if(pObj.wr != 1) aTp += "|ro";
+		}
+
+		this.attrAdd(aId, aNm, aTp, selVals);
 		aO = this[aId];
 	}
+	if(pObj.values.scale != null) aVal /= pow(10,pObj.values.scale);
 	aO.set(vars[aId]=aVal, 0, 0, true);
 }
 
 if(f_start) {
-	transport_ = "", tr = EVAL;
+	transport_ = "", prmPresetMaps_ = prmPresetMap_ = "", tr = EVAL;
 	vars = new Object();
 
 	//Prepare data for preprocessing
@@ -22049,6 +22118,27 @@ if(tr == null || transport != transport_) {
 	transport_ = transport;
 	if(tr) tr.start(false);
 }
+if(prmPresetMaps_ != prmPresetMaps) {
+	prmPresetMaps_ = prmPresetMaps;
+
+	prmPresetMapsObj = SYS.str2obj(prmPresetMaps);
+
+	//Getting list of the maps
+	tVl = tVl2 = "";
+	for(var iPM in prmPresetMapsObj) {
+		tVl += (tVl.length?";":"") + iPM;
+		tVl2 += (tVl2.length?";":"") + prmPresetMapsObj[iPM].name;
+	}
+	tVl = "<cust>;" + tVl; tVl2 = "<Custom>;" + tVl2;
+	this.attrAdd("prmPresetMap", "Preset map", "str|sel", tVl+"\n"+tVl2);
+	if(this.prmPresetMap.get() == null) this.prmPresetMap.set("<cust>");
+}
+if(prmPresetMap_ != this.prmPresetMap.get()) {
+	prmPresetMap_ = this.prmPresetMap.get();
+
+	if(prmPresetMap_ == "<cust>") ;
+	else prmMap = prmPresetMapsObj[prmPresetMap_];
+}
 if(!tr) tErr = "1:"+tr("Output transport ''%1'' error.").replace("%1",transport);
 else {
 	//Changes writing
@@ -22057,6 +22147,8 @@ else {
 		else if((tVl=this[iV].get()) != EVAL && tVl != vars[iV]) {
 			if((aTp=typeof(tVl)) == "boolean") tVl = tVl?"true":"false";
 			else if(aTp == "string") tVl = "\""+tVl+"\"";
+			else if((pObj=prmMap[iV.slice(1)]) != null && pObj.values.scale != null)
+				tVl *= pow(10,pObj.values.scale);
 			data = "{\"data\":{\""+iV.slice(1)+"\":"+tVl+"},\"attr\":["+iV.slice(1)+"]}";
 			tErr = mess(3, data);
 		}
@@ -22088,19 +22180,25 @@ else {
 //Error set
 if(tErr.toInt()) {
 	if(!tr.isEVal() && tr.start()) tr.start(false);
-	if(f_err != tErr) SYS.messDebug("/cozy", tr("Error")+": "+tErr);
+	if(f_err != tErr) {
+		aLs = this.nodeList("a_");
+		for(iA = 0; iA < aLs.length; iA++)
+			if((new RegExp("^a_p\\d+$")).test(aLs[iA]))
+				this[aLs[iA].slice(2)].set(EVAL, 0, 0, true);
+
+		SYS.messDebug("/cozy", tr("Error")+": "+tErr);
+	}
 }
-f_err = tErr;','',1797263804);
+f_err = tErr;','',1798135863);
 INSERT INTO tmplib_LowDevLib VALUES('tuya','TUYA Smart Devices','','Initial implementation of support the TUYA/SmartLife devices on the protocol versions 3.3, 3.4, 3,5.
 
 TODO:
-- device description for parameters
-- preset/known devices;
 - scanning for such devices through UDP and addessing at the Device ID.','',10,0,'JavaLikeCalc.JavaScript
 var tr;
 var vars;
-var reqSeq = 1;
-var sesKey = null;
+var reqSeq;
+var sesKey;
+var prmPresetMapsObj;
 
 //Requesting the device for version 3.3 at the command <com> and the <data> with its replacing by recived one.
 //Returns an error message with an error code or zero code at no error
@@ -22149,7 +22247,8 @@ function mess33( com, data ) {
 
 	//Decripting with removing the padding 
 	req = Special.FLibSYS.enc(req, "aes-128-ecb", devKey, true);
-	if((padLen=req.charCodeAt(req.length-1)) < 0 || padLen > 16) return "3:"+tr("Wrong padding");
+	if(!req.length) return "3:"+tr("Empty message with no padding");
+	else if((padLen=req.charCodeAt(req.length-1)) < 0 || padLen > 16) return "3:"+tr("Wrong padding");
 
 	data = SYS.str2obj(req.slice(0,-padLen));
 
@@ -22162,11 +22261,11 @@ function mess33( com, data ) {
 
 //Requesting the device for version 3.4 at the command <com> and the <data> with its replacing by recived one.
 //Returns an error message with an error code or zero code at no error
-//  Commands: 16-monitor, ?-writing
+//  Commands: 16-monitor, 13-writing
 function mess34( com, data ) {
 	if(com == null || data == null) return "10:"+tr("Wrong requesting data");
 	if(com == 1) com = 16;
-	else if(com == 2) com = 7;
+	else if(com == 2) com = 13;
 
 	if(sesKey == null) {
 		//Key obtaining
@@ -22231,8 +22330,10 @@ function mess34( com, data ) {
 	//Main data request
 	//-----------------
 	//Form the request
-	req = "{";
-	if(data.length) req += "," + data;
+	req = "";
+	if(com == 13) req = "3.4" + SYS.strEncode("000000000000000000000000");
+	req += "{";
+	if(data.length) req += "\"protocol\":5,\"t\":"+(reqTm=SYS.time())+",\"data\":{"+data+"}";
 	req += "}";
 	SYS.messDebug("/testTuya","Request: "+req);
 
@@ -22273,11 +22374,11 @@ function mess34( com, data ) {
 
 //Requesting the device for version 3.5 at the command <com> and the <data> with its replacing by recived one.
 //Returns an error message with an error code or zero code at no error
-//  Commands: 16-monitor, ?-writing
+//  Commands: 16-monitor, 13-writing
 function mess35( com, data ) {
 	if(com == null || data == null) return "10:"+tr("Wrong requesting data");
 	if(com == 1) com = 16;
-	else if(com == 2) com = 7;
+	else if(com == 2) com = 13;
 
 	if(sesKey == null) {
 		locaNonce = Special.FLibSYS.dgst(SYS.strDecode(rand(1e6).toString()),"sha1").slice(0,16);
@@ -22329,8 +22430,10 @@ function mess35( com, data ) {
 	//Main data request
 	//-----------------
 	//Form the request
-	req = "{";
-	if(data.length) req += "," + data;
+	req = "";
+	if(com == 13) req = "3.5" + SYS.strEncode("000000000000000000000000");
+	req += "{";
+	if(data.length) req += "\"protocol\":5,\"t\":"+(reqTm=SYS.time())+",\"data\":{"+data+"}";
 	req += "}";
 	SYS.messDebug("/testTuya","Request: "+req);
 
@@ -22360,8 +22463,7 @@ function mess35( com, data ) {
 
 //Requesting the device with trying for all known versions at the command <com> and the <data> with its replacing by recived one.
 //Returns an error message with an error code or zero code at no error
-//  Commands: 1-monitor
-//, 7-writing
+//  Commands: 1-monitor, 2-writing
 function mess( com, data ) {
 	rez = "1:Initial error";
 	if(rez.toInt() && (conVers == 0 || conVers <= 3.3) && !(rez=mess33(com,data)).toInt()) conVers = 3.3;
@@ -22372,22 +22474,40 @@ function mess( com, data ) {
 }
 
 function inVal( aId, aVal ) {
+	if((pObj=prmMap[aId]) != null) {
+		aNm = pObj.code;
+		if(pObj.values.unit != null) aNm += ", "+pObj.values.unit;
+	}
+	else aNm = "Property " + aId;
 	aId = "p"+aId;
+
 	if((aO=this[aId]) == null) {
-		if((aTp=typeof(aVal)) == "real") ;
+		selVals = "";
+		if(pObj != null && (pObj.type == "enum" || pObj.type == "Enum")) {
+			aTp = "string|sel";
+			for(iVl = 0; iVl < pObj.values.range.length; iVl++)
+				selVals += (selVals.length?";":"") + pObj.values.range[iVl];
+		}
+		else if((aTp=typeof(aVal)) == "real") ;
 		else if(aTp == "int") aTp = "integer";
 		else if(aTp == "boolean") aTp = "boolean";
 		else aTp = "string";
-		this.attrAdd(aId, "Property "+aId, aTp);
+
+		if(pObj != null) {
+			if(pObj.values.scale != null && pObj.values.scale > 0)	aTp = "real";
+			if(pObj.wr != 1) aTp += "|ro";
+		}
+
+		this.attrAdd(aId, aNm, aTp, selVals);
 		aO = this[aId];
 	}
+	if(pObj.values.scale != null) aVal /= pow(10,pObj.values.scale);
 	aO.set(vars[aId]=aVal, 0, 0, true);
 }
 
 if(f_start) {
-	conVers = 0, reqSeq = 1, sesKey = null;
-
-	transport_ = "", devID_ = devID, devKey_ = devKey, tr = EVAL;
+	transport_ = "", devID_ = devID, devKey_ = devKey, prmPresetMaps_ = prmPresetMap_ = "", tr = EVAL;
+	reqSeq = 1, sesKey = null;
 	vars = new Object();
 
 	//Prepare data for preprocessing
@@ -22415,10 +22535,31 @@ if(tr == null || transport != transport_) {
 	tr = SYS.Transport.outAt(transport);
 	transport_ = transport;
 	if(tr) tr.start(false);
-	conVers = 0, reqSeq = 1, sesKey = null;
+	reqSeq = 1, sesKey = null;
 }
-if(devID_ != devID)	{ devID_ = devID; if(tr) tr.start(false); conVers = 0, reqSeq = 1, sesKey = null; }
-if(devKey_ != devKey)	{ devKey_ = devKey; if(tr) tr.start(false); conVers = 0, reqSeq = 1, sesKey = null; }
+if(devID_ != devID)	{ devID_ = devID; if(tr) tr.start(false); reqSeq = 1, sesKey = null; }
+if(devKey_ != devKey)	{ devKey_ = devKey; if(tr) tr.start(false); reqSeq = 1, sesKey = null; }
+if(prmPresetMaps_ != prmPresetMaps) {
+	prmPresetMaps_ = prmPresetMaps;
+
+	prmPresetMapsObj = SYS.str2obj(prmPresetMaps);
+
+	//Getting list of the maps
+	tVl = tVl2 = "";
+	for(var iPM in prmPresetMapsObj) {
+		tVl += (tVl.length?";":"") + iPM;
+		tVl2 += (tVl2.length?";":"") + prmPresetMapsObj[iPM].name;
+	}
+	tVl = "<cust>;" + tVl; tVl2 = "<Custom>;" + tVl2;
+	this.attrAdd("prmPresetMap", "Preset map", "str|sel", tVl+"\n"+tVl2);
+	if(this.prmPresetMap.get() == null) this.prmPresetMap.set("<cust>");
+}
+if(prmPresetMap_ != this.prmPresetMap.get()) {
+	prmPresetMap_ = this.prmPresetMap.get();
+
+	if(prmPresetMap_ == "<cust>") ;
+	else prmMap = prmPresetMapsObj[prmPresetMap_];
+}
 if(!tr) tErr = "1:"+tr("Output transport ''%1'' error.").replace("%1",transport);
 else {
 	//Changes writing
@@ -22427,8 +22568,10 @@ else {
 		else if((tVl=this[iV].get()) != EVAL && tVl != vars[iV]) {
 			if((aTp=typeof(tVl)) == "boolean") tVl = tVl?"true":"false";
 			else if(aTp == "string") tVl = "\""+tVl+"\"";
+			else if((pObj=prmMap[iV.slice(1)]) != null && pObj.values.scale != null)
+				tVl *= pow(10,pObj.values.scale);
 			data = "\"dps\":{\""+iV.slice(1)+"\":"+tVl+"}";
-			tErr = mess(2, data);
+			if(!(tErr=mess(2,data)).toInt()) vars[iV] = this[iV].get();
 		}
 
 	//Reading generic parameters
@@ -22436,7 +22579,6 @@ else {
 	if(!(tErr=mess(1,data)).toInt())
 		for(var iprm in data.dps)
 			inVal(iprm, data.dps[iprm]);
-			//SYS.messDebug("/cozy","TEST 00: "+iprm+"="+data.msg.data[iprm]);
 
 	//Call the specific preprocessing procedure
 	if(inProc.length) {
@@ -22458,9 +22600,16 @@ else {
 //Error set
 if(tErr.toInt()) {
 	if(!tr.isEVal() && tr.start()) tr.start(false);
-	if(f_err != tErr) SYS.messDebug("/tuya", tr("Error")+": "+tErr);
+	if(f_err != tErr) {
+		aLs = this.nodeList("a_");
+		for(iA = 0; !batPower && iA < aLs.length; iA++)
+			if((new RegExp("^a_p\\d+$")).test(aLs[iA]))
+				this[aLs[iA].slice(2)].set(EVAL, 0, 0, true);
+
+		SYS.messDebug("/tuya", tr("Error")+": "+tErr);
+	}
 }
-f_err = tErr;','',1797264341);
+f_err = tErr;','',1798135709);
 CREATE TABLE IF NOT EXISTS 'Security_grp' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"USERS" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));
 INSERT INTO Security_grp VALUES('DAQ','Data Acquisition','','root;RemCntr;');
 CREATE TABLE IF NOT EXISTS 'Security_user' ("NAME" TEXT DEFAULT '' ,"DESCR" TEXT DEFAULT '' ,"uk#DESCR" TEXT DEFAULT '' ,"LONGDESCR" TEXT DEFAULT '' ,"uk#LONGDESCR" TEXT DEFAULT '' ,"PASS" TEXT DEFAULT '' ,"LANG" TEXT DEFAULT '' ,"PICTURE" TEXT DEFAULT '' , PRIMARY KEY ("NAME"));

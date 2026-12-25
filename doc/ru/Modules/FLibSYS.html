@@ -1182,7 +1182,7 @@
 <td>
 </td></tr></table>
 <h3><span class="mw-headline" id="Message_Digests_.28dgst.29"><span class="mw-headline-number">2.20</span> <span id="dgst" title="#dgst">Message Digests (dgst)</span></span></h3>
-<p><i>Description:</i> Calculating for the Message Digests of the <i>data</i> for <i>type</i>:
+<p><i>Description:</i> Calculating for the Message Digests of the <i>data</i> for <i>type</i>, also with HMAC:
 </p>
 <dl><dd> sha1, sha224, sha256, sha3-224, sha3-256, sha3-384, sha3-512, sha384, sha512, sha512-224, sha512-256, shake128, shake256, blake2b512, blake2s256, md4, md5, rmd160, sm3.<br /></dd></dl>
 <p><i>Parameters:</i>
@@ -1216,11 +1216,18 @@
 <td> String </td>
 <td> Input </td>
 <td> md5
+</td></tr>
+<tr>
+<td> hmac_key </td>
+<td> HMAC Key </td>
+<td> String </td>
+<td> Input </td>
+<td>
 </td></tr></table>
 <h3><span class="mw-headline" id="Cipher_encoding.2Fdecoding_.28enc.29"><span class="mw-headline-number">2.21</span> <span id="enc" title="#enc">Cipher encoding/decoding (enc)</span></span></h3>
-<p><i>Description:</i> Cipher encoding/decoding of the <i>data</i> for <i>type</i>:
+<p><i>Description:</i> Cipher encoding/decoding of the <i>data</i> for <i>type</i>, with padding, IV and AEAD:
 </p>
-<dl><dd> aes-128-cbc, aes-128-ecb, aes-192-cbc, aes-192-ecb, aes-256-cbc, aes-256-ecb, aria-128-ecb, aria-128-cbc, aria-128-cfb, aria-128-cfb1, aria-128-cfb8, aria-128-ctr, aria-128-ecb, aria-128-ofb, aria-192-ecb, aria-192-cbc, aria-192-cfb, aria-192-cfb1, aria-192-cfb8, aria-192-ctr, aria-192-ecb, aria-192-ofb, aria-256-ecb, aria-256-cbc, aria-256-cfb, aria-256-cfb1, aria-256-cfb8, aria-256-ctr, aria-256-ecb, aria-256-ofb, bf-cbc, bf-cfb, bf-ecb, bf-ofb, camellia-128-cbc, camellia-128-ecb, camellia-192-cbc, camellia-192-ecb, camellia-256-cbc, camellia-256-ecb, cast5-cbc, cast5-cfb, cast5-ecb, cast5-ofb, des-cbc, des-cfb, des-ecb, des-ede, des-ofb, des-ede-cbc, des-ede-cfb, des-ede-ofb, des-ede3, des-ede3-cbc, des-ede3-cfb, des-ede3-ofb, rc2-40-cbc, rc2-64-cbc, rc2-cbc, rc2-cfb, rc2-ecb, rc2-ofb, rc4, rc4-40, seed-cbc, seed-cfb, seed-ecb, seed-ofb, sm4-cbc, sm4-cfb, sm4-ctr, sm4-ecb, sm4-ofb.<br /></dd></dl>
+<dl><dd> aes-128-cbc, aes-128-ecb, aes-128-ofb, aes-128-ctr, aes-128-ccm, aes-128-gcm, aes-128-xts, aes-128-wrap, aes-128-ocb, aes-192-cbc, aes-192-ecb, aes-192-ofb, aes-192-ctr, aes-192-ccm, aes-192-gcm, aes-192-wrap, aes-192-ocb, aes-256-cbc, aes-256-ecb, aes-256-ofb, aes-256-ctr, aes-256-ccm, aes-256-gcm, aes-256-xts, aes-256-wrap, aes-256-ocb, bf-cbc, bf-cfb, bf-ecb, bf-ofb, camellia-128-cbc, camellia-128-ecb, camellia-192-cbc, camellia-192-ecb, camellia-256-cbc, camellia-256-ecb, cast5-cbc, cast5-cfb, cast5-ecb, cast5-ofb, des-cbc, des-cfb, des-ecb, des-ede, des-ofb, des-ede-cbc, des-ede-cfb, des-ede-ofb, des-ede3, des-ede3-cbc, des-ede3-cfb, des-ede3-ofb, rc2-40-cbc, rc2-64-cbc, rc2-cbc, rc2-cfb, rc2-ecb, rc2-ofb, rc4, rc4-40, seed-cbc, seed-cfb, seed-ecb, seed-ofb, aria-128-ecb, aria-128-cbc, aria-128-cfb, aria-128-cfb1, aria-128-cfb8, aria-128-ctr, aria-128-ecb, aria-128-ofb, aria-192-ecb, aria-192-cbc, aria-192-cfb, aria-192-cfb1, aria-192-cfb8, aria-192-ctr, aria-192-ecb, aria-192-ofb, aria-256-ecb, aria-256-cbc, aria-256-cfb, aria-256-cfb1, aria-256-cfb8, aria-256-ctr, aria-256-ecb, aria-256-ofb, sm4-cbc, sm4-cfb, sm4-ctr, sm4-ecb, sm4-ofb.<br /></dd></dl>
 <p><i>Parameters:</i>
 </p>
 <table class="wikitable">
@@ -1268,10 +1275,31 @@
 <td> 0
 </td></tr>
 <tr>
-<td> opts </td>
-<td> Options </td>
+<td> pad </td>
+<td> Add/remove padding </td>
+<td> Bool </td>
+<td> Input </td>
+<td> 0
+</td></tr>
+<tr>
+<td> IV </td>
+<td> Initial Vector </td>
 <td> String </td>
 <td> Input </td>
+<td>
+</td></tr>
+<tr>
+<td> AEAD_AAD </td>
+<td> AEAD Additional Authenticated Data </td>
+<td> String </td>
+<td> Input </td>
+<td>
+</td></tr>
+<tr>
+<td> AEAD_tag </td>
+<td> AEAD tag </td>
+<td> String </td>
+<td> Output </td>
 <td>
 </td></tr></table>
 <h2><span class="mw-headline" id=".D0.A4.D1.83.D0.BD.D0.BA.D1.86.D0.B8.D0.B8_.D1.80.D0.B0.D0.B1.D0.BE.D1.82.D1.8B_.D1.81_.D0.B2.D0.B5.D1.89.D0.B5.D1.81.D1.82.D0.B2.D0.B5.D0.BD.D0.BD.D1.8B.D0.BC"><span class="mw-headline-number">3</span> Функции работы с вещественным</span></h2>

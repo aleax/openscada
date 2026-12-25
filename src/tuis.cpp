@@ -117,6 +117,10 @@ string TUIS::docGet( const string &iinm, string *tp, unsigned opt )
 	nm = TSYS::strParse(inm, 0, "|");
     vector<string> transl;
 
+    //Prevent escaping the documents directory or truncating the extension through the requested name, '/' is allowed here
+    string chk = "/" + lang + "/" + nm + "/";
+    if(chk.find('\0') != string::npos || chk.find("/../") != string::npos) return "";
+
     //Find the offline document on the filesystem
     int hd = -1;
     char types[][5] = {"pdf", "html", "odt"};
